@@ -1,0 +1,29 @@
+---
+const fallback = '/en/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alexander Holf</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://holf.services/en/" />
+    <script is:inline define:vars={{ fallback }}>
+      (() => {
+        let target = fallback;
+        try {
+          const saved = localStorage.getItem('holf-language');
+          if (saved === 'nb' || saved === 'no') target = '/no/';
+          else if (saved === 'en') target = '/en/';
+          else if (/^(nb|nn|no)(-|$)/i.test(navigator.language)) target = '/no/';
+        } catch {}
+        location.replace(target);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/no/">Norsk</a></p>
+  </body>
+</html>

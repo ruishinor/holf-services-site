@@ -1,0 +1,149 @@
+{
+  "languageName": "English",
+  "languageCode": "EN",
+  "alternateLanguageCode": "NO",
+  "alternateLanguageHref": "/no/",
+  "meta": {
+    "title": "Alexander Holf — Practical tools, systems and communities",
+    "description": "Alexander Holf builds practical digital tools, community projects, events and useful systems from Oslo, Norway."
+  },
+  "nav": [
+    { "id": "start", "label": "Start" },
+    { "id": "work", "label": "Work" },
+    { "id": "community", "label": "Community" },
+    { "id": "background", "label": "Background" },
+    { "id": "writing", "label": "Writing" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "ui": {
+    "skip": "Skip to content",
+    "theme": "Change colour theme",
+    "menu": "Main navigation",
+    "language": "Switch to Norwegian",
+    "openExternal": "Opens in a new tab",
+    "details": "View case details",
+    "allWork": "See all work",
+    "backHome": "Back to the homepage",
+    "backWork": "Back to all work",
+    "status": "Current state",
+    "problem": "Need",
+    "built": "What I built",
+    "role": "My role",
+    "evidence": "Evidence so far",
+    "limits": "Limits",
+    "next": "Next step",
+    "privacy": "Privacy",
+    "notFoundTitle": "This page is not here.",
+    "notFoundText": "The address may be wrong, or the page may have moved."
+  },
+  "hero": {
+    "eyebrow": "Alexander Holf · Oslo, Norway",
+    "titleLines": ["Practical tools.", "Useful systems.", "Stronger communities."],
+    "intro": "My background in emergency management, safety, coordination and volunteering shapes the digital tools, community projects, events and services I build today.",
+    "primary": "Work with me",
+    "secondary": "See my work",
+    "imageAlt": "Alexander Holf standing on a bridge in Oslo",
+    "locationLabel": "Based in",
+    "locationValue": "Oslo. Working across Norway and online.",
+    "focusLabel": "Focus areas",
+    "focusItems": ["Digital tools", "Community and team development", "Events and scenarios", "Web and visual work", "Analysis and OSINT"],
+    "currentLabel": "Currently",
+    "currentValue": "Building practical software, running Polaris Rucking Crew and developing stronger technical skills."
+  },
+  "areas": {
+    "eyebrow": "What connects the work",
+    "title": "Different outputs. One practical approach.",
+    "intro": "I usually start with a problem I can see, a need I have experienced, or a process that should be easier to understand and use.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Tools and systems",
+        "text": "Digital products, analytical tools and local-first prototypes made to support real decisions and everyday work."
+      },
+      {
+        "number": "02",
+        "title": "Community and events",
+        "text": "Polaris, team activities, scenario material, event design, logistics and practical leadership in repeated weekly work."
+      },
+      {
+        "number": "03",
+        "title": "Digital build and design",
+        "text": "Websites, interfaces, visual material and supporting services built while moving deeper into software development."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "Built around a real need.",
+    "intro": "These are active projects, live community work and working prototypes. Each case states what exists now and what remains unfinished.",
+    "cta": "Open case"
+  },
+  "community": {
+    "eyebrow": "Community and events",
+    "title": "The work also happens away from a screen.",
+    "intro": "Polaris Rucking Crew is the clearest example: a weekly civilian community in Oslo, supported by event concepts, practical materials, identity work, equipment and repeated operational coordination.",
+    "imageAlt": "Polaris participants working through a team and first-aid scenario outdoors",
+    "quote": "Community is not a slogan. It is what people repeatedly do for each other.",
+    "cta": "Visit Polaris"
+  },
+  "background": {
+    "eyebrow": "Background",
+    "title": "Foundational layers, not a separate identity.",
+    "intro": "Emergency management, public-sector preparedness, security, volunteering, logistics and analysis are the base. The current direction applies that experience to community work, practical design and technology."
+  },
+  "writing": {
+    "eyebrow": "Writing",
+    "title": "Notes from work that is still in progress.",
+    "intro": "I write about rucking, community, discomfort, practical leadership and the lessons that appear when people keep showing up.",
+    "cta": "Read the article",
+    "all": "View the Polaris blog"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Bring me a real problem.",
+    "intro": "I am open to relevant roles, project work and collaborations where practical judgment, clear communication, community thinking or digital implementation are useful.",
+    "primary": "Contact me on LinkedIn",
+    "secondary": "View GitHub",
+    "email": "Send an email",
+    "availability": "Based in Oslo. Open to work across Norway and remotely, subject to the role and practical requirements."
+  },
+  "newsletter": {
+    "eyebrow": "Occasional updates",
+    "title": "Tools, community projects, events and what I learn while building them.",
+    "intro": "No fixed schedule. No hype. Unsubscribe at any time.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "button": "Get updates",
+    "privacyPrefix": "By subscribing, you agree that your email address is processed for these updates. Read the",
+    "privacyLink": "privacy notice",
+    "inactive": "The list is not open yet. Add a Kit form endpoint to activate it."
+  },
+  "footer": {
+    "line": "Practical work, built with care.",
+    "businessLine": "Holf Services is the business umbrella for this site.",
+    "top": "Back to top"
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "intro": "This is a simple portfolio site. It is designed to work without advertising trackers or non-essential cookies.",
+    "sections": [
+      {
+        "title": "Site hosting",
+        "text": "The site is hosted by Vercel and uses Cloudflare for domain and DNS services. Technical logs may be processed for security, reliability and delivery."
+      },
+      {
+        "title": "Newsletter",
+        "text": "If newsletter signup is activated, the email address you submit is sent to Kit and used only to send the updates described on the form. You can unsubscribe through any newsletter email."
+      },
+      {
+        "title": "Contact",
+        "text": "When you contact Alexander through LinkedIn or email, the relevant service processes your message under its own terms. Messages are retained only as long as needed for the conversation or related work."
+      },
+      {
+        "title": "Your rights",
+        "text": "You may ask what personal information is held about you, request correction or deletion, or withdraw newsletter consent. Use the public contact route on this site."
+      }
+    ],
+    "updated": "Last updated: 14 July 2026. Review this notice before launch and whenever services change."
+  }
+}

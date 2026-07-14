@@ -1,0 +1,50 @@
+[
+  {
+    "period": "2010–2017",
+    "title": { "en": "Security work and volunteering", "no": "Sikkerhetsarbeid og frivillighet" },
+    "text": {
+      "en": "Practical security roles, long-term volunteer work and experience with responsibility, people and operations in live environments.",
+      "no": "Praktiske sikkerhetsroller, langvarig frivillig arbeid og erfaring med ansvar, mennesker og drift i faktiske situasjoner."
+    }
+  },
+  {
+    "period": "2016–2017",
+    "title": { "en": "International volunteer response", "no": "Internasjonal frivillig innsats" },
+    "text": {
+      "en": "Volunteer and team-lead work with Dråpen i Havet, alongside Red Cross-related first-aid and instructional experience.",
+      "no": "Frivillig- og teamlederarbeid med Dråpen i Havet, sammen med førstehjelps- og instruktørerfaring knyttet til Røde Kors."
+    }
+  },
+  {
+    "period": "2017–2022",
+    "title": { "en": "Emergency management and societal safety", "no": "Beredskap og samfunnssikkerhet" },
+    "text": {
+      "en": "Formal study across international emergency management, crisis management and societal safety, with emphasis on risk, coordination and resilience.",
+      "no": "Utdanning innen internasjonal beredskap, kriseledelse og samfunnssikkerhet, med vekt på risiko, samvirke og motstandskraft."
+    }
+  },
+  {
+    "period": "2020–2022",
+    "title": { "en": "Analysis and public-sector coordination", "no": "Analyse og offentlig samordning" },
+    "text": {
+      "en": "OSINT research, regional preparedness work, pandemic support, situation reporting and inter-agency coordination.",
+      "no": "OSINT-arbeid, regional beredskap, pandemistøtte, situasjonsrapportering og samordning mellom aktører."
+    }
+  },
+  {
+    "period": "2024–",
+    "title": { "en": "Community and repeated operations", "no": "Fellesskap og gjentatt drift" },
+    "text": {
+      "en": "Building Polaris through weekly activity, equipment, logistics, events, communication and practical team leadership.",
+      "no": "Bygging av Polaris gjennom ukentlig aktivitet, utstyr, logistikk, arrangementer, kommunikasjon og praktisk teamledelse."
+    }
+  },
+  {
+    "period": "2025–",
+    "title": { "en": "Software, design and practical systems", "no": "Programvare, design og praktiske systemer" },
+    "text": {
+      "en": "A deliberate transition into computer science and software development through working products, testing and iterative review.",
+      "no": "En bevisst overgang til informatikk og programvareutvikling gjennom fungerende produkter, testing og gjentatt gjennomgang."
+    }
+  }
+]

@@ -1,0 +1,23 @@
+---
+import site from '../content/site.json';
+interface Props { lang: 'en' | 'no'; copy: any; }
+const { lang, copy } = Astro.props;
+---
+<header class="site-header subpage-header">
+  <a class="brand" href={lang === 'no' ? '/no/' : '/en/'} aria-label={copy.ui.backHome}>
+    <img src={site.media.brandMark} width="118" height="36" alt="" aria-hidden="true" />
+    <span>{site.identity.name}</span>
+  </a>
+  <nav class="subpage-nav" aria-label={copy.ui.menu}>
+    <a href={lang === 'no' ? '/no/#work' : '/en/#work'}>{copy.nav[1].label}</a>
+    <a href={lang === 'no' ? '/no/#community' : '/en/#community'}>{copy.nav[2].label}</a>
+    <a href={lang === 'no' ? '/no/#contact' : '/en/#contact'}>{copy.nav[5].label}</a>
+  </nav>
+  <div class="header-actions">
+    <a class="language-switch" href={copy.alternateLanguageHref} hreflang={lang === 'no' ? 'en' : 'nb'} data-language-link>{copy.alternateLanguageCode}</a>
+    <button class="icon-button" type="button" data-theme-toggle aria-label={copy.ui.theme}>
+      <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5 8.5 8.5 0 1 0 20.5 14.6Z"/></svg>
+    </button>
+  </div>
+</header>

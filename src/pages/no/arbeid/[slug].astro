@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import projects from '../../../content/projects.json';
+import copy from '../../../content/copy.no.json';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const alternatePath = `/en/work/${project.slug}/`;
+---
+<BaseLayout lang="no" title={`${project.title} — Alexander Holf`} description={project.summary.no} canonicalPath={`/no/arbeid/${project.slug}/`} alternatePath={alternatePath} alternateLang="en" ogType="article">
+  <ProjectDetail lang="no" copy={copy} project={project} />
+</BaseLayout>

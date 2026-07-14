@@ -1,0 +1,149 @@
+{
+  "languageName": "Norsk bokmål",
+  "languageCode": "NO",
+  "alternateLanguageCode": "EN",
+  "alternateLanguageHref": "/en/",
+  "meta": {
+    "title": "Alexander Holf — Praktiske verktøy, systemer og fellesskap",
+    "description": "Alexander Holf bygger praktiske digitale verktøy, fellesskapsprosjekter, arrangementer og nyttige systemer fra Oslo."
+  },
+  "nav": [
+    { "id": "start", "label": "Start" },
+    { "id": "work", "label": "Arbeid" },
+    { "id": "community", "label": "Fellesskap" },
+    { "id": "background", "label": "Bakgrunn" },
+    { "id": "writing", "label": "Tekster" },
+    { "id": "contact", "label": "Kontakt" }
+  ],
+  "ui": {
+    "skip": "Hopp til innholdet",
+    "theme": "Bytt fargetema",
+    "menu": "Hovednavigasjon",
+    "language": "Bytt til engelsk",
+    "openExternal": "Åpnes i ny fane",
+    "details": "Se mer om prosjektet",
+    "allWork": "Se alt arbeid",
+    "backHome": "Tilbake til forsiden",
+    "backWork": "Tilbake til alt arbeid",
+    "status": "Status nå",
+    "problem": "Behov",
+    "built": "Dette bygget jeg",
+    "role": "Min rolle",
+    "evidence": "Dokumentasjon så langt",
+    "limits": "Begrensninger",
+    "next": "Neste steg",
+    "privacy": "Personvern",
+    "notFoundTitle": "Denne siden finnes ikke.",
+    "notFoundText": "Adressen kan være feil, eller siden kan ha blitt flyttet."
+  },
+  "hero": {
+    "eyebrow": "Alexander Holf · Oslo, Norge",
+    "titleLines": ["Praktiske verktøy.", "Nyttige systemer.", "Sterkere fellesskap."],
+    "intro": "Bakgrunnen min fra beredskap, samfunnssikkerhet, koordinering og frivillighet former de digitale verktøyene, fellesskapsprosjektene, arrangementene og tjenestene jeg bygger i dag.",
+    "primary": "Jobb med meg",
+    "secondary": "Se arbeidet mitt",
+    "imageAlt": "Alexander Holf står på en bro i Oslo",
+    "locationLabel": "Holder til i",
+    "locationValue": "Oslo. Arbeider i Norge og digitalt.",
+    "focusLabel": "Arbeidsområder",
+    "focusItems": ["Digitale verktøy", "Fellesskap og teamutvikling", "Arrangementer og scenarioer", "Nettsider og visuelt arbeid", "Analyse og OSINT"],
+    "currentLabel": "Arbeider nå med",
+    "currentValue": "Praktisk programvare, Polaris Rucking Crew og videre utvikling av tekniske ferdigheter."
+  },
+  "areas": {
+    "eyebrow": "Det som binder arbeidet sammen",
+    "title": "Ulike resultater. Samme praktiske tilnærming.",
+    "intro": "Jeg starter som regel med et problem jeg ser, et behov jeg har erfart, eller en prosess som bør være enklere å forstå og bruke.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Verktøy og systemer",
+        "text": "Digitale produkter, analyseverktøy og lokalt lagrede prototyper som støtter faktiske vurderinger og hverdagsarbeid."
+      },
+      {
+        "number": "02",
+        "title": "Fellesskap og arrangementer",
+        "text": "Polaris, teamaktiviteter, scenariomateriell, arrangementsutvikling, logistikk og praktisk ledelse gjennom jevnlig arbeid."
+      },
+      {
+        "number": "03",
+        "title": "Digital utvikling og design",
+        "text": "Nettsider, grensesnitt, visuelt materiell og støttende tjenester, bygget mens jeg går dypere inn i programvareutvikling."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Utvalgt arbeid",
+    "title": "Bygget rundt et faktisk behov.",
+    "intro": "Dette er aktive prosjekter, levende fellesskapsarbeid og fungerende prototyper. Hver presentasjon viser hva som finnes nå og hva som ikke er ferdig.",
+    "cta": "Åpne prosjekt"
+  },
+  "community": {
+    "eyebrow": "Fellesskap og arrangementer",
+    "title": "Arbeidet skjer også utenfor en skjerm.",
+    "intro": "Polaris Rucking Crew er det tydeligste eksempelet: et ukentlig sivilt fellesskap i Oslo, støttet av arrangementskonsepter, praktisk materiell, identitetsarbeid, utstyr og gjentatt operativ koordinering.",
+    "imageAlt": "Deltakere i Polaris arbeider med en team- og førstehjelpsøvelse utendørs",
+    "quote": "Fellesskap er ikke et slagord. Det er det mennesker gjør for hverandre, igjen og igjen.",
+    "cta": "Besøk Polaris"
+  },
+  "background": {
+    "eyebrow": "Bakgrunn",
+    "title": "Grunnlag, ikke en separat identitet.",
+    "intro": "Beredskap, offentlig samfunnssikkerhetsarbeid, sikkerhet, frivillighet, logistikk og analyse er grunnlaget. Dagens retning bruker denne erfaringen i fellesskapsarbeid, praktisk design og teknologi."
+  },
+  "writing": {
+    "eyebrow": "Tekster",
+    "title": "Notater fra arbeid som fortsatt er underveis.",
+    "intro": "Jeg skriver om rucking, fellesskap, ubehag, praktisk ledelse og det man lærer når mennesker fortsetter å møte opp.",
+    "cta": "Les teksten",
+    "all": "Se Polaris-bloggen"
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Kom med et faktisk problem.",
+    "intro": "Jeg er åpen for relevante stillinger, prosjektarbeid og samarbeid der praktisk vurderingsevne, tydelig kommunikasjon, fellesskapstenkning eller digital gjennomføring er nyttig.",
+    "primary": "Kontakt meg på LinkedIn",
+    "secondary": "Se GitHub",
+    "email": "Send e-post",
+    "availability": "Holder til i Oslo. Åpen for arbeid i Norge og digitalt, avhengig av rollen og de praktiske rammene."
+  },
+  "newsletter": {
+    "eyebrow": "Oppdateringer av og til",
+    "title": "Verktøy, fellesskapsprosjekter, arrangementer og det jeg lærer mens jeg bygger.",
+    "intro": "Ingen fast publiseringsplan. Ingen reklameprat. Du kan melde deg av når som helst.",
+    "emailLabel": "E-postadresse",
+    "emailPlaceholder": "deg@eksempel.no",
+    "button": "Få oppdateringer",
+    "privacyPrefix": "Når du melder deg på, godtar du at e-postadressen behandles for disse oppdateringene. Les",
+    "privacyLink": "personvernerklæringen",
+    "inactive": "Listen er ikke åpnet ennå. Legg inn en Kit-adresse for å aktivere den."
+  },
+  "footer": {
+    "line": "Praktisk arbeid, bygget med omtanke.",
+    "businessLine": "Holf Services er virksomheten bak dette nettstedet.",
+    "top": "Til toppen"
+  },
+  "privacy": {
+    "title": "Personvernerklæring",
+    "intro": "Dette er en enkel porteføljeside. Den er laget for å fungere uten reklamesporing eller unødvendige informasjonskapsler.",
+    "sections": [
+      {
+        "title": "Drift av nettstedet",
+        "text": "Nettstedet driftes hos Vercel og bruker Cloudflare for domene og DNS. Tekniske logger kan behandles for sikkerhet, stabilitet og levering."
+      },
+      {
+        "title": "Nyhetsbrev",
+        "text": "Dersom påmelding aktiveres, sendes e-postadressen du oppgir til Kit og brukes bare til oppdateringene som beskrives i skjemaet. Du kan melde deg av gjennom hver e-post."
+      },
+      {
+        "title": "Kontakt",
+        "text": "Når du tar kontakt gjennom LinkedIn eller e-post, behandler den aktuelle tjenesten meldingen etter sine egne vilkår. Meldinger beholdes bare så lenge de trengs for samtalen eller tilknyttet arbeid."
+      },
+      {
+        "title": "Dine rettigheter",
+        "text": "Du kan be om innsyn i personopplysninger, be om retting eller sletting, eller trekke tilbake samtykke til oppdateringer. Bruk den offentlige kontaktveien på nettstedet."
+      }
+    ],
+    "updated": "Sist oppdatert: 14. juli 2026. Gå gjennom teksten før lansering og når tjenestene endres."
+  }
+}

@@ -1,0 +1,59 @@
+---
+import SubpageHeader from './SubpageHeader.astro';
+import SubpageFooter from './SubpageFooter.astro';
+interface Props { lang: 'en' | 'no'; copy: any; project: any; }
+const { lang, copy, project } = Astro.props;
+const local = <T extends Record<string, string>>(value: T) => value[lang] ?? value.en;
+const workHref = lang === 'no' ? '/no/arbeid/' : '/en/work/';
+const fields = [
+  ['problem', copy.ui.problem],
+  ['built', copy.ui.built],
+  ['role', copy.ui.role],
+  ['evidence', copy.ui.evidence],
+  ['limits', copy.ui.limits],
+  ['next', copy.ui.next]
+];
+---
+<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<SubpageHeader lang={lang} copy={copy} />
+<main id="main-content" class="project-page">
+  <section class="project-detail-hero">
+    <div class="project-detail-image">
+      <img src={project.image} alt={local(project.imageAlt)} />
+      <div class="project-detail-shade"></div>
+    </div>
+    <div class="project-detail-title section-shell" data-reveal>
+      <a class="back-link" href={workHref}>← {copy.ui.backWork}</a>
+      <p class="eyebrow">{local(project.category)} · {project.year}</p>
+      <h1>{project.title}</h1>
+      <p>{local(project.summary)}</p>
+      <div class="project-detail-actions">
+        <span class="status-pill">{local(project.stage)}</span>
+        {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noreferrer">{lang === 'no' ? 'Åpne offentlig side' : 'Open public site'} ↗</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="project-detail-body section-shell">
+    <aside data-reveal>
+      <span>{copy.ui.status}</span>
+      <strong>{local(project.stage)}</strong>
+      <ul>{project.tags.map((tag: string) => <li>{tag}</li>)}</ul>
+    </aside>
+    <div class="project-detail-grid">
+      {fields.map(([key, label], index) => (
+        <article data-reveal>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <h2>{label}</h2>
+          <p>{local(project.details[key])}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="project-next section-shell" data-reveal>
+    <p>{lang === 'no' ? 'Flere prosjekter, konsepter og eksperimenter ligger i den samlede oversikten.' : 'More projects, concepts and experiments are listed in the full work index.'}</p>
+    <a class="button button-primary" href={workHref}>{copy.ui.allWork}</a>
+  </section>
+</main>
+<SubpageFooter lang={lang} copy={copy} />

@@ -1,0 +1,36 @@
+---
+import projects from '../content/projects.json';
+import SubpageHeader from './SubpageHeader.astro';
+import SubpageFooter from './SubpageFooter.astro';
+interface Props { lang: 'en' | 'no'; copy: any; }
+const { lang, copy } = Astro.props;
+const local = <T extends Record<string, string>>(value: T) => value[lang] ?? value.en;
+const projectHref = (slug: string) => lang === 'no' ? `/no/arbeid/${slug}/` : `/en/work/${slug}/`;
+---
+<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<SubpageHeader lang={lang} copy={copy} />
+<main id="main-content" class="subpage-main">
+  <section class="subpage-hero section-shell">
+    <p class="eyebrow">{copy.work.eyebrow}</p>
+    <h1>{lang === 'no' ? 'Arbeid og aktive prosjekter.' : 'Work and active projects.'}</h1>
+    <p>{copy.work.intro}</p>
+  </section>
+  <section class="work-index section-shell" aria-label={copy.work.eyebrow}>
+    {projects.map((project, index) => (
+      <article class="work-index-card" data-reveal>
+        <a href={projectHref(project.slug)}>
+          <div class="work-index-image">
+            <img src={project.image} loading={index > 2 ? 'lazy' : 'eager'} alt={local(project.imageAlt)} />
+          </div>
+          <div class="work-index-copy">
+            <div class="project-meta"><span>{local(project.category)}</span><span>{project.year}</span></div>
+            <h2>{project.title}</h2>
+            <p>{local(project.summary)}</p>
+            <div class="project-footer"><span class="status-pill">{local(project.stage)}</span><span class="text-link">{copy.work.cta} ↗</span></div>
+          </div>
+        </a>
+      </article>
+    ))}
+  </section>
+</main>
+<SubpageFooter lang={lang} copy={copy} />

@@ -1,0 +1,21 @@
+---
+import site from '../content/site.json';
+interface Props { lang: 'en' | 'no'; copy: any; }
+const { lang, copy } = Astro.props;
+const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
+---
+<footer class="site-footer section-shell">
+  <div>
+    <strong>{site.identity.name}</strong>
+    <p>{copy.footer.line}</p>
+  </div>
+  <div>
+    <span>{copy.footer.businessLine}</span>
+    <span>© <span data-year></span> {site.identity.copyright}</span>
+  </div>
+  <nav aria-label="Footer">
+    <a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+    <a href={site.links.github} target="_blank" rel="noreferrer">GitHub</a>
+    <a href={privacyHref}>{copy.ui.privacy}</a>
+  </nav>
+</footer>

@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "name": "Alexander Holf",
+    "business": "Holf Services",
+    "domain": "holf.services",
+    "location": "Oslo, Norway",
+    "copyright": "Holf Services"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/alexander-holf/",
+    "github": "https://github.com/ruishinor",
+    "polaris": "https://polarisruckingcrew.com/",
+    "polarisBlog": "https://polarisruckingcrew.com/blog/",
+    "ruckingRevolution": "https://www.ruckingrevolution.org/"
+  },
+  "media": {
+    "heroPortrait": "/media/hero/alexander-holf-portrait.webp",
+    "heroBridge": "/media/hero/alexander-holf-bridge.webp",
+    "brandMark": "/favicon.svg",
+    "brandLockup": "/media/brand/holf-services-lockup.webp",
+    "ogImage": "/media/og/og-default.jpg"
+  },
+  "theme": {
+    "default": "dark",
+    "accent": "#f4ad37",
+    "note": "Change visual tokens in src/styles/global.css. Search for :root and [data-theme='light']."
+  }
+}

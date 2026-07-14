@@ -1,0 +1,77 @@
+[
+  {
+    "id": "hjerterom",
+    "title": "Hjerterom",
+    "year": "2025",
+    "image": "/media/community/hjerterom.webp",
+    "imageAlt": {
+      "en": "Hjerterom event poster with campfire and cabin scenes",
+      "no": "Hjerterom-plakat med bål og hyttemiljø"
+    },
+    "text": {
+      "en": "A different holiday gathering built around presence, warmth and a place to spend the day with other people.",
+      "no": "En annerledes høytidssamling bygget rundt nærvær, varme og et sted å tilbringe dagen sammen med andre."
+    },
+    "link": ""
+  },
+  {
+    "id": "polaris-way",
+    "title": "The Polaris Way",
+    "year": "2026",
+    "image": "/media/community/polaris-sunset.webp",
+    "imageAlt": {
+      "en": "Polaris team walking together at sunset",
+      "no": "Polaris-team går sammen i solnedgang"
+    },
+    "text": {
+      "en": "A longer team event where effort, responsibility and finishing together matter more than individual numbers.",
+      "no": "Et lengre teamarrangement der innsats, ansvar og det å fullføre sammen betyr mer enn individuelle tall."
+    },
+    "link": "https://polarisruckingcrew.com/polaris-way/"
+  },
+  {
+    "id": "cact",
+    "title": "CACT",
+    "year": "2026",
+    "image": "/media/community/polaris-scenario.webp",
+    "imageAlt": {
+      "en": "Participants working through a practical outdoor scenario",
+      "no": "Deltakere arbeider med et praktisk utendørsscenario"
+    },
+    "text": {
+      "en": "The Community Asset Capability Test asks whether people can carry their part and remain useful when a team becomes tired.",
+      "no": "Community Asset Capability Test spør om mennesker kan bære sin del og fortsatt være nyttige når teamet blir slitent."
+    },
+    "link": "https://polarisruckingcrew.com/cact/"
+  },
+  {
+    "id": "enduring-valor",
+    "title": "Enduring Valor",
+    "year": "2024",
+    "image": "/media/background/team-log-carry.webp",
+    "imageAlt": {
+      "en": "Team carrying a heavy log together",
+      "no": "Team bærer en tung tømmerstokk sammen"
+    },
+    "text": {
+      "en": "Written and physical scenario development for a Normandy endurance event, connecting story, tasks and participant experience.",
+      "no": "Skriftlig og fysisk scenarioutvikling for et utholdenhetsarrangement i Normandie, med sammenheng mellom historie, oppgaver og deltakeropplevelse."
+    },
+    "link": ""
+  },
+  {
+    "id": "identity-and-merch",
+    "title": "Identity and participant items",
+    "year": "2025–",
+    "image": "/media/community/loaner-rucks.webp",
+    "imageAlt": {
+      "en": "Loaner rucks with Polaris patches",
+      "no": "Utlånssekker med Polaris-merker"
+    },
+    "text": {
+      "en": "Patches, tags, clothing and practical equipment designed to support belonging, recognition and lower barriers to participation.",
+      "no": "Merker, tags, klær og praktisk utstyr utviklet for tilhørighet, gjenkjennelse og lavere terskel for deltakelse."
+    },
+    "link": "https://polarisruckingcrew.com/"
+  }
+]

@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PrivacyPage from '../../components/PrivacyPage.astro';
+import copy from '../../content/copy.no.json';
+---
+<BaseLayout lang="no" title={`Personvern — Alexander Holf`} description={copy.privacy.intro} canonicalPath="/no/personvern/" alternatePath="/en/privacy/" alternateLang="en">
+  <PrivacyPage lang="no" copy={copy} />
+</BaseLayout>

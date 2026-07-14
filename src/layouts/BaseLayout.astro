@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import site from '../content/site.json';
+
+interface Props {
+  lang: 'en' | 'no';
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePath: string;
+  alternateLang: 'en' | 'no';
+  ogType?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  alternatePath,
+  alternateLang,
+  ogType = 'website'
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, Astro.site);
+const alternate = new URL(alternatePath, Astro.site);
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.identity.name,
+  url: new URL(lang === 'no' ? '/no/' : '/en/', Astro.site).toString(),
+  image: new URL(site.media.ogImage, Astro.site).toString(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Oslo',
+    addressCountry: 'NO'
+  },
+  sameAs: [site.links.linkedin, site.links.github, site.links.polaris],
+  email: contactEmail || undefined,
+  worksFor: {
+    '@type': 'Organization',
+    name: site.identity.business,
+    url: new URL('/', Astro.site).toString()
+  }
+};
+---
+<!doctype html>
+<html lang={lang === 'no' ? 'nb' : 'en'} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#08111d" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={alternateLang === 'no' ? 'nb' : 'en'} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(site.media.ogImage, Astro.site)} />
+    <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(site.media.ogImage, Astro.site)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('holf-theme');
+          const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.dataset.theme = saved || (systemLight ? 'light' : 'dark');
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
