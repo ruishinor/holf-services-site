@@ -27,3 +27,10 @@ The following require the owner's external accounts and DNS authority and theref
 - publication permission confirmation for photographs showing other people
 
 The required owner-side steps and stop conditions are in `README.md`.
+
+## 1.0.1 portability correction — 2026-07-14
+
+- Fixed Windows path resolution in `tests/site-content.test.mjs` by converting the module URL with `fileURLToPath`.
+- Replaced build-environment-only package tarball URLs in `package-lock.json` with the public npm registry.
+- Added a credential-free `.npmrc` that pins the public npm registry.
+- Updated install instructions to use `npm ci` and documented clean recovery after an interrupted install.

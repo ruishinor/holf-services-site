@@ -23,13 +23,26 @@ A bilingual, cinematic Astro website built around Direction A: **The Route**. It
 Requirements: Node.js 22.14 or later and npm.
 
 ```powershell
-npm install
+npm ci
 npm run test
 npm run build
 npm run dev
 ```
 
 Open the local address printed by Astro. The production build is written to `dist/`.
+
+### Clean-install recovery on Windows
+
+If dependency installation was interrupted, remove the partial install before retrying:
+
+```powershell
+Remove-Item .\node_modules -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item .\.astro -Recurse -Force -ErrorAction SilentlyContinue
+npm cache verify
+npm ci
+```
+
+The committed `.npmrc` and lockfile use the public npm registry and contain no credentials.
 
 ## Edit content
 
@@ -135,7 +148,7 @@ git push -u origin main
 4. Confirm:
    - Build command: `npm run build`
    - Output directory: `dist`
-   - Install command: `npm install`
+   - Install command: `npm ci`
 5. Add the optional environment variables described above.
 6. Deploy.
 
@@ -162,7 +175,7 @@ In Cloudflare DNS:
 Run these before changing DNS:
 
 ```powershell
-npm install
+npm ci
 npm run test
 npm run build
 npm run preview
