@@ -1,0 +1,175 @@
+---
+import site from '../content/site.json';
+
+type SiteCopy = typeof import('../content/copy.en.json');
+type PageId = 'home' | 'projects' | 'community' | 'background' | 'articles' | 'contact' | 'privacy' | 'none';
+
+interface Props {
+  lang: 'en' | 'no';
+  copy: SiteCopy;
+  currentPage?: PageId;
+  alternateHref: string;
+}
+
+const { lang, copy, currentPage = 'none', alternateHref } = Astro.props;
+const homeHref = lang === 'no' ? '/no/' : '/en/';
+const currentHref = Astro.url.pathname;
+const currentLanguageCode = lang === 'no' ? 'NO' : 'EN';
+const routes = lang === 'no'
+  ? {
+      home: '/no/',
+      projects: '/no/prosjekter/',
+      community: '/no/fellesskap/',
+      background: '/no/bakgrunn/',
+      articles: '/no/artikler/',
+      contact: '/no/kontakt/'
+    }
+  : {
+      home: '/en/',
+      projects: '/en/projects/',
+      community: '/en/community/',
+      background: '/en/background/',
+      articles: '/en/articles/',
+      contact: '/en/contact/'
+    };
+const languageLinks = [
+  {
+    code: 'EN',
+    label: copy.ui.languageEnglish,
+    href: lang === 'en' ? currentHref : alternateHref,
+    hreflang: 'en',
+    active: lang === 'en'
+  },
+  {
+    code: 'NO',
+    label: copy.ui.languageNorwegian,
+    href: lang === 'no' ? currentHref : alternateHref,
+    hreflang: 'nb',
+    active: lang === 'no'
+  }
+];
+---
+<header class="site-header" data-site-header>
+  <a class="brand" href={homeHref} aria-label={copy.ui.backHome}>
+    <span class="brand-mark" aria-hidden="true"><span>A</span><span>H</span></span>
+    <span class="brand-name">{site.identity.name}</span>
+  </a>
+
+  <nav class="desktop-nav desktop-control" aria-label={copy.ui.menu}>
+    <div class="nav-links">
+      {copy.nav.map((item) => {
+        const href = routes[item.id as keyof typeof routes];
+        const active = currentPage === item.id;
+        return (
+          <a href={href} class:list={{ 'is-active': active }} aria-current={active ? 'page' : undefined}>
+            {item.label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+
+  <div class="header-actions">
+    <details class="language-menu desktop-control" data-language-menu>
+      <summary aria-label={copy.ui.language}>
+        <span>{currentLanguageCode}</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4" /></svg>
+      </summary>
+      <div class="language-options">
+        {languageLinks.map((option) => (
+          <a
+            href={option.href}
+            hreflang={option.hreflang}
+            lang={option.hreflang}
+            aria-current={option.active ? 'page' : undefined}
+          >
+            <span>{option.code}</span>
+            <span>{option.label}</span>
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <div class="theme-switch desktop-control" role="group" aria-label={copy.ui.theme}>
+      <button type="button" data-theme-select="light" aria-pressed="false">{copy.ui.themeLight}</button>
+      <button type="button" data-theme-select="dark" aria-pressed="false">{copy.ui.themeDark}</button>
+      <button type="button" data-theme-select="classic" aria-pressed="false">{copy.ui.themeClassic}</button>
+    </div>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="mobile-navigation"
+      aria-expanded="false"
+      aria-label={copy.ui.menuOpen}
+      data-menu-toggle
+      data-label-open={copy.ui.menuOpen}
+      data-label-close={copy.ui.menuClose}
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<button class="menu-backdrop" type="button" aria-label={copy.ui.menuClose} hidden data-menu-backdrop></button>
+
+<aside
+  class="mobile-drawer"
+  id="mobile-navigation"
+  role="dialog"
+  aria-modal="true"
+  aria-label={copy.ui.menu}
+  hidden
+  data-mobile-drawer
+>
+  <div class="mobile-drawer-header">
+    <a class="brand" href={homeHref} aria-label={copy.ui.backHome}>
+      <span class="brand-mark" aria-hidden="true"><span>A</span><span>H</span></span>
+      <span class="brand-name">{site.identity.name}</span>
+    </a>
+    <button class="menu-close" type="button" aria-label={copy.ui.menuClose} data-menu-close>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="mobile-drawer-controls">
+    <section aria-labelledby="mobile-language-label">
+      <h2 id="mobile-language-label">{copy.ui.languageLabel}</h2>
+      <div class="mobile-language-options">
+        {languageLinks.map((option) => (
+          <a
+            href={option.href}
+            hreflang={option.hreflang}
+            lang={option.hreflang}
+            class:list={{ 'is-active': option.active }}
+            aria-current={option.active ? 'page' : undefined}
+          >
+            <strong>{option.code}</strong>
+            <span>{option.label}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="mobile-theme-label">
+      <h2 id="mobile-theme-label">{copy.ui.themeLabel}</h2>
+      <div class="theme-switch theme-switch-mobile" role="group" aria-label={copy.ui.theme}>
+        <button type="button" data-theme-select="light" aria-pressed="false">{copy.ui.themeLight}</button>
+        <button type="button" data-theme-select="dark" aria-pressed="false">{copy.ui.themeDark}</button>
+        <button type="button" data-theme-select="classic" aria-pressed="false">{copy.ui.themeClassic}</button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="mobile-nav-links" aria-label={copy.ui.menu}>
+    {copy.nav.map((item) => {
+      const href = routes[item.id as keyof typeof routes];
+      const active = currentPage === item.id;
+      return (
+        <a href={href} class:list={{ 'is-active': active }} aria-current={active ? 'page' : undefined}>
+          {item.label}
+        </a>
+      );
+    })}
+  </nav>
+</aside>

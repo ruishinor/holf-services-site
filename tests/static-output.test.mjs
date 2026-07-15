@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { access, readFile, readdir } from 'node:fs/promises';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = join(root, 'dist');
+const htmlFiles = [];
+
+async function collect(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) await collect(path);
+    else if (extname(entry.name) === '.html') htmlFiles.push(path);
+  }
+}
+await collect(dist);
+
+assert.ok(htmlFiles.length >= 36, `Expected at least 36 HTML pages, found ${htmlFiles.length}`);
+
+function localTarget(value) {
+  if (!value?.startsWith('/') || value.startsWith('//')) return null;
+  const clean = decodeURIComponent(value.split('#', 1)[0].split('?', 1)[0]);
+  if (!clean) return null;
+  if (clean === '/') return join(dist, 'index.html');
+  const relativeTarget = clean.replace(/^\/+/, '');
+  if (clean.endsWith('/')) return join(dist, relativeTarget, 'index.html');
+  return join(dist, relativeTarget);
+}
+
+async function assertLocalReference(value, pageName) {
+  const target = localTarget(value);
+  if (!target) return;
+  try {
+    await access(target);
+  } catch {
+    throw new Error(`${pageName}: local reference does not exist: ${value}`);
+  }
+}
+
+for (const path of htmlFiles) {
+  const html = await readFile(path, 'utf8');
+  const name = relative(dist, path).replaceAll('\\', '/');
+  assert.doesNotMatch(html, /href=""|src=""|>undefined<|\bundefined\b/, `${name}: empty or undefined output`);
+  assert.match(html, /<meta name="description" content="[^"]+"/, `${name}: missing description`);
+  assert.match(html, /<link rel="canonical" href="https:\/\/holf\.services\//, `${name}: missing canonical URL`);
+  if (name !== 'index.html') {
+    assert.match(html, /data-default-theme="dark"/, `${name}: missing common theme default`);
+  }
+  assert.doesNotMatch(html.toLowerCase(), /supply manifest|secured vault|active entries|mission control/, `${name}: banned copy`);
+
+  const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  for (const reference of references) await assertLocalReference(reference, name);
+}
+
+const enHome = await readFile(join(dist, 'en/index.html'), 'utf8');
+const noHome = await readFile(join(dist, 'no/index.html'), 'utf8');
+const enProjects = await readFile(join(dist, 'en/projects/index.html'), 'utf8');
+const noProjects = await readFile(join(dist, 'no/prosjekter/index.html'), 'utf8');
+const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');
+const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'), 'utf8');
+const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
+
+assert.match(enHome, /href="\/en\/projects\/"/);
+assert.match(noHome, /href="\/no\/prosjekter\/"/);
+assert.doesNotMatch(enHome, /href="#(?:work|community|background|writing|contact)"/);
+assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
+assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
+assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
+assert.match(noCase, /href="\/en\/projects\/beredskap101\/"/);
+assert.match(enCase, /data-history-back/);
+assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101\.webp"/);
+assert.match(enArticles, /class="article-card-media"/);
+assert.match(enArticles, /media\/articles\/some-things-are-heavier-than-a-rucksack\.png/);
+assert.match(enArticles, /media\/articles\/what-i-mean-when-i-say-tie-your-shoes\.png/);
+assert.match(enArticles, /media\/articles\/urban-rucking-the-city-already-is-your-trail\.png/);
+assert.match(enHome, /<span>EN<\/span>/);
+assert.match(noHome, /<span>NO<\/span>/);
+assert.match(enHome, /data-mobile-drawer/);
+assert.match(enHome, /data-media-presentation="natural"/);
+assert.doesNotMatch(enHome, /data-media-presentation="crop"/);
+
+await readFile(join(dist, 'sitemap-index.xml'), 'utf8');
+await readFile(join(dist, 'robots.txt'), 'utf8');
+
+console.log(`Static-output validation passed: ${htmlFiles.length} HTML pages.`);

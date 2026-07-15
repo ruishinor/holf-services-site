@@ -3,8 +3,14 @@
     "slug": "beredskap101",
     "featured": true,
     "year": "2025–",
-    "stage": { "en": "Active private build", "no": "Aktivt privat prosjekt" },
-    "category": { "en": "Civil preparedness", "no": "Egenberedskap" },
+    "stage": {
+      "en": "Active private build",
+      "no": "Aktivt privat prosjekt"
+    },
+    "category": {
+      "en": "Civil preparedness",
+      "no": "Egenberedskap"
+    },
     "title": "Beredskap101",
     "summary": {
       "en": "A civilian-first preparedness project that turns broad guidance into clearer, more usable tools.",
@@ -16,7 +22,12 @@
       "no": "Dokumentarisk feltbilde brukt som plassholder for Beredskap101"
     },
     "url": "",
-    "tags": ["Preparedness", "Python", "Public information", "UX"],
+    "tags": [
+      "Preparedness",
+      "Python",
+      "Public information",
+      "UX"
+    ],
     "details": {
       "problem": {
         "en": "Preparedness information is often fragmented, abstract or difficult to translate into household action.",
@@ -42,14 +53,24 @@
         "en": "Complete the public information architecture, test comprehension and publish a bounded first release.",
         "no": "Ferdigstille offentlig informasjonsstruktur, teste forståelse og publisere en avgrenset første versjon."
       }
+    },
+    "displayTitle": {
+      "en": "Beredskap101",
+      "no": "Beredskap101"
     }
   },
   {
     "slug": "polaris-rucking-crew",
     "featured": true,
     "year": "2024–",
-    "stage": { "en": "Live community", "no": "Aktivt fellesskap" },
-    "category": { "en": "Community operations", "no": "Fellesskapsdrift" },
+    "stage": {
+      "en": "Live community",
+      "no": "Aktivt fellesskap"
+    },
+    "category": {
+      "en": "Community operations",
+      "no": "Fellesskapsdrift"
+    },
     "title": "Polaris Rucking Crew",
     "summary": {
       "en": "A weekly civilian rucking community in Oslo built around consistency, inclusion, shared effort and practical responsibility.",
@@ -61,7 +82,12 @@
       "no": "En Polaris-gruppe går mot en kraftig solnedgang"
     },
     "url": "https://polarisruckingcrew.com/",
-    "tags": ["Community", "Leadership", "Operations", "Rucking"],
+    "tags": [
+      "Community",
+      "Leadership",
+      "Operations",
+      "Rucking"
+    ],
     "details": {
       "problem": {
         "en": "Many social and fitness spaces have high entry barriers, weak continuity or little room for people who do not fit a standard performance profile.",
@@ -87,14 +113,24 @@
         "en": "Strengthen shared leadership, simplify administration and secure support without raising barriers for participants.",
         "no": "Styrke delt ledelse, forenkle administrasjonen og sikre støtte uten å øke terskelen for deltakelse."
       }
+    },
+    "displayTitle": {
+      "en": "Polaris Rucking Crew",
+      "no": "Polaris Rucking Crew"
     }
   },
   {
     "slug": "polaris-events-and-scenarios",
     "featured": true,
     "year": "2025–",
-    "stage": { "en": "Live and developing", "no": "Gjennomføres og utvikles" },
-    "category": { "en": "Events and scenario design", "no": "Arrangement og scenarioutvikling" },
+    "stage": {
+      "en": "Live and developing",
+      "no": "Gjennomføres og utvikles"
+    },
+    "category": {
+      "en": "Events and scenario design",
+      "no": "Arrangement og scenarioutvikling"
+    },
     "title": "Polaris events and scenarios",
     "summary": {
       "en": "Event concepts, written scenarios, physical material and team experiences including Hjerterom, CACT and The Polaris Way.",
@@ -106,15 +142,20 @@
       "no": "Polaris-deltakere arbeider med et utendørs teamscenario"
     },
     "url": "https://polarisruckingcrew.com/polaris-way/",
-    "tags": ["Events", "Scenario design", "Logistics", "Team development"],
+    "tags": [
+      "Events",
+      "Scenario design",
+      "Logistics",
+      "Team development"
+    ],
     "details": {
       "problem": {
         "en": "Ordinary weekly activity does not always create enough time or pressure to test planning, teamwork and responsibility in a deeper way.",
         "no": "Vanlig ukentlig aktivitet gir ikke alltid nok tid eller belastning til å prøve planlegging, samarbeid og ansvar på et dypere nivå."
       },
       "built": {
-        "en": "Bounded civilian event formats with routes, tasks, participant information, physical materials, identity items and post-event gathering.",
-        "no": "Avgrensede sivile arrangementsformater med ruter, oppgaver, deltakerinformasjon, fysisk materiell, identitetsartikler og samling etterpå."
+        "en": "Civilian event formats with routes, tasks, participant information, physical materials and a shared gathering afterwards.",
+        "no": "Sivile arrangementsformater med ruter, oppgaver, deltakerinformasjon, fysisk materiell og en felles samling etterpå."
       },
       "role": {
         "en": "Concept development, scenario writing, safety and logistics planning, visual material, facilitation and review.",
@@ -129,8 +170,8 @@
         "no": "Dette er fellesskapsarrangementer, ikke sertifiserte øvelser eller profesjonell beredskapsopplæring."
       },
       "next": {
-        "en": "Document the design method, improve reusable event kits and distribute more responsibility across the team.",
-        "no": "Dokumentere utviklingsmetoden, forbedre gjenbrukbare arrangementspakker og fordele mer ansvar i teamet."
+        "en": "Document the design method, improve reusable event resources and distribute more responsibility across the team.",
+        "no": "Dokumentere utviklingsmetoden, forbedre gjenbrukbare arrangementsressurser og fordele mer ansvar i teamet."
       }
     }
   },
@@ -138,12 +179,18 @@
     "slug": "analysis-and-decision-tools",
     "featured": true,
     "year": "2026–",
-    "stage": { "en": "Private working prototypes", "no": "Private fungerende prototyper" },
-    "category": { "en": "Analysis support", "no": "Analysestøtte" },
+    "stage": {
+      "en": "Private working prototypes",
+      "no": "Private fungerende prototyper"
+    },
+    "category": {
+      "en": "Analysis support",
+      "no": "Analysestøtte"
+    },
     "title": "Analysis and decision tools",
     "summary": {
-      "en": "A related family of local-first tools for case development, timelines, spatial context and ownership or influence analysis.",
-      "no": "En familie av lokalt lagrede verktøy for saksutvikling, tidslinjer, geografisk kontekst og analyse av eierskap eller påvirkning."
+      "en": "A related family of tools that store data locally and support case development, timelines, spatial context and ownership or influence analysis.",
+      "no": "En familie av verktøy som lagrer data lokalt og støtter saksutvikling, tidslinjer, geografisk kontekst og analyse av eierskap eller påvirkning."
     },
     "image": "/media/projects/analysis-tools.webp",
     "imageAlt": {
@@ -151,40 +198,55 @@
       "no": "Mørkt dokumentarisk arbeidsbilde brukt for analyseverktøy"
     },
     "url": "",
-    "tags": ["OSINT", "TypeScript", "Python", "Local-first"],
+    "tags": [
+      "OSINT",
+      "TypeScript",
+      "Python",
+      "Local data"
+    ],
     "details": {
       "problem": {
         "en": "Analytical work can lose source meaning, confidence, chronology and relationship type when information is forced into generic notes or attractive but weak diagrams.",
         "no": "Analysearbeid kan miste kildebetydning, sikkerhet, kronologi og relasjonstype når informasjon presses inn i generelle notater eller pene, men svake diagrammer."
       },
       "built": {
-        "en": "Target Development Caseboard, Target Timeline, VISTA, SCION and an ownership, control and influence mapper, using synthetic data for demonstrations.",
-        "no": "Target Development Caseboard, Target Timeline, VISTA, SCION og et verktøy for eierskap, kontroll og påvirkning, med syntetiske data i demonstrasjoner."
+        "en": "Target Development Caseboard, Target Timeline, VISTA, SCION and an ownership, control and influence mapper, demonstrated with made-up data.",
+        "no": "Target Development Caseboard, Target Timeline, VISTA, SCION og et verktøy for eierskap, kontroll og påvirkning, demonstrert med oppdiktede data."
       },
       "role": {
         "en": "Problem framing, information model, interface direction, implementation review, testing and security-focused remediation.",
         "no": "Problemforståelse, informasjonsmodell, grensesnittretning, gjennomgang av utvikling, testing og sikkerhetsrettet forbedring."
       },
       "evidence": {
-        "en": "Runnable local builds, automated tests and documented validation exist. Operational value outside controlled examples is not yet proven.",
-        "no": "Kjørbare lokale løsninger, automatiserte tester og dokumentert validering finnes. Operativ verdi utenfor kontrollerte eksempler er ikke bevist ennå."
+        "en": "Runnable local builds, automated tests and documented checks exist. Value in real work outside controlled examples is not yet proven.",
+        "no": "Kjørbare lokale løsninger, automatiserte tester og dokumenterte kontroller finnes. Nytten i reelt arbeid utenfor kontrollerte eksempler er ikke bevist ennå."
       },
       "limits": {
         "en": "Private prototypes, not connected to live intelligence systems and not suitable for sensitive data without further governance and security work.",
         "no": "Private prototyper, ikke koblet til operative etterretningssystemer og ikke egnet for sensitiv informasjon uten videre styring og sikkerhetsarbeid."
       },
       "next": {
-        "en": "Consolidate shared data concepts, improve evidence handling and validate one bounded user workflow end to end.",
-        "no": "Samle felles datakonsepter, forbedre bevis- og kildehåndtering og validere én avgrenset arbeidsflyt fra start til slutt."
+        "en": "Align the shared data concepts, improve source handling and test one bounded user workflow from start to finish.",
+        "no": "Samordne felles datakonsepter, forbedre kildehåndteringen og teste én avgrenset arbeidsflyt fra start til slutt."
       }
+    },
+    "displayTitle": {
+      "en": "Analysis & tools",
+      "no": "Analyse & verktøy"
     }
   },
   {
     "slug": "rucking-revolution-and-ruckleader",
     "featured": true,
     "year": "2025–",
-    "stage": { "en": "Active platform and toolkit", "no": "Aktiv plattform og verktøykasse" },
-    "category": { "en": "Education and field resources", "no": "Læring og feltressurser" },
+    "stage": {
+      "en": "Active platform and toolkit",
+      "no": "Aktiv plattform og verktøykasse"
+    },
+    "category": {
+      "en": "Learning and leader resources",
+      "no": "Læring og lederressurser"
+    },
     "title": "Rucking Revolution and RuckLeader",
     "summary": {
       "en": "A civilian knowledge platform and practical leader resources for safer, more inclusive rucking activities.",
@@ -196,15 +258,20 @@
       "no": "Rucker ser mot en kommunikasjonstopp på fjellet"
     },
     "url": "https://www.ruckingrevolution.org/",
-    "tags": ["Education", "Rucking", "Content", "Field tools"],
+    "tags": [
+      "Education",
+      "Rucking",
+      "Content",
+      "Leader resources"
+    ],
     "details": {
       "problem": {
         "en": "Rucking information is often commercial, performance-led or shaped by military aesthetics that do not fit ordinary civilian users.",
         "no": "Informasjon om rucking er ofte kommersiell, prestasjonsstyrt eller preget av militær estetikk som ikke passer vanlige sivile brukere."
       },
       "built": {
-        "en": "A knowledge platform, field-kit concepts and practical material for activity leaders and participants.",
-        "no": "En kunnskapsplattform, konsepter for feltverktøy og praktisk materiell for aktivitetsledere og deltakere."
+        "en": "A knowledge platform, leader-toolkit concepts and practical material for activity leaders and participants.",
+        "no": "En kunnskapsplattform, konsepter for lederverktøy og praktisk materiell for aktivitetsledere og deltakere."
       },
       "role": {
         "en": "Strategy, content, experience design, visual direction and implementation.",
@@ -228,12 +295,18 @@
     "slug": "geodesk-and-geoconfidence",
     "featured": true,
     "year": "2026–",
-    "stage": { "en": "Active prototypes", "no": "Aktive prototyper" },
-    "category": { "en": "Spatial tools", "no": "Geografiske verktøy" },
+    "stage": {
+      "en": "Active prototypes",
+      "no": "Aktive prototyper"
+    },
+    "category": {
+      "en": "Spatial tools",
+      "no": "Geografiske verktøy"
+    },
     "title": "GeoDesk and GeoConfidence",
     "summary": {
-      "en": "Tools for handling locations, coordinates, spatial records and confidence more carefully.",
-      "no": "Verktøy for mer kontrollert arbeid med steder, koordinater, geografiske opplysninger og sikkerhet i data."
+      "en": "Tools for handling locations, coordinates, spatial records and uncertainty more carefully.",
+      "no": "Verktøy for mer kontrollert arbeid med steder, koordinater, geografiske opplysninger og usikkerhet i data."
     },
     "image": "/media/projects/geodesk.webp",
     "imageAlt": {
@@ -241,15 +314,20 @@
       "no": "Bylandskap brukt som plassholder for geografiske verktøy"
     },
     "url": "",
-    "tags": ["Geospatial", "Django", "Python", "Data quality"],
+    "tags": [
+      "Geospatial",
+      "Django",
+      "Python",
+      "Data quality"
+    ],
     "details": {
       "problem": {
         "en": "Coordinates and place data are easy to copy incorrectly, mix across formats or present with more certainty than the source supports.",
         "no": "Koordinater og stedsdata kan lett kopieres feil, blandes mellom formater eller presenteres med større sikkerhet enn kilden støtter."
       },
       "built": {
-        "en": "A Django-based spatial workspace and a parser or command-line tool for coordinate conversion and confidence-aware handling.",
-        "no": "Et Django-basert geografisk arbeidsrom og et parser-/kommandolinjeverktøy for koordinatkonvertering og mer bevisst håndtering av sikkerhet."
+        "en": "A Django-based workspace for spatial records and a command-line tool for coordinate conversion that keeps uncertainty visible.",
+        "no": "Et Django-basert arbeidsrom for geografiske opplysninger og et kommandolinjeverktøy for koordinatkonvertering som synliggjør usikkerhet."
       },
       "role": {
         "en": "Concept, domain requirements, data model direction, implementation review and validation.",
@@ -260,12 +338,12 @@
         "no": "Automatiserte tester og lokale arbeidsflyter finnes. Ekstern brukertesting er fortsatt begrenset."
       },
       "limits": {
-        "en": "The tools are not authoritative geospatial systems and require careful source handling.",
-        "no": "Verktøyene er ikke autoritative geografiske systemer og krever forsiktig kildehåndtering."
+        "en": "The tools are not official mapping systems and still depend on careful source handling.",
+        "no": "Verktøyene er ikke offisielle kartsystemer og er fortsatt avhengige av forsiktig kildehåndtering."
       },
       "next": {
-        "en": "Stabilise deployment, clarify the primary user task and test with representative data.",
-        "no": "Stabilisere utrulling, tydeliggjøre den viktigste brukeroppgaven og teste med representative data."
+        "en": "Stabilise hosting, clarify the primary user task and test with representative data.",
+        "no": "Stabilisere publisering, tydeliggjøre den viktigste brukeroppgaven og teste med representative data."
       }
     }
   },
@@ -273,8 +351,14 @@
     "slug": "vibratoflow",
     "featured": false,
     "year": "2026–",
-    "stage": { "en": "Working prototype", "no": "Fungerende prototype" },
-    "category": { "en": "Creative software", "no": "Kreativ programvare" },
+    "stage": {
+      "en": "Working prototype",
+      "no": "Fungerende prototype"
+    },
+    "category": {
+      "en": "Creative software",
+      "no": "Kreativ programvare"
+    },
     "title": "VibratoFlow",
     "summary": {
       "en": "A real-time browser audio visualiser with microphone, file and demo sources, designed for clear control and responsive use.",
@@ -286,7 +370,12 @@
       "no": "Fargerik solnedgang brukt som plassholder for et lydvisualiseringsprosjekt"
     },
     "url": "",
-    "tags": ["TypeScript", "WebGL", "Audio", "Accessibility"],
+    "tags": [
+      "TypeScript",
+      "WebGL",
+      "Audio",
+      "Accessibility"
+    ],
     "details": {
       "problem": {
         "en": "Audio visualisers often prioritise spectacle over understandable controls, mobile reliability and accessible interaction.",
@@ -318,12 +407,18 @@
     "slug": "swipeclean",
     "featured": false,
     "year": "2026–",
-    "stage": { "en": "Android prototype", "no": "Android-prototype" },
-    "category": { "en": "Mobile utility", "no": "Mobilverktøy" },
+    "stage": {
+      "en": "Android prototype",
+      "no": "Android-prototype"
+    },
+    "category": {
+      "en": "Mobile utility",
+      "no": "Mobilverktøy"
+    },
     "title": "SwipeClean",
     "summary": {
-      "en": "A local-first Android concept for reviewing and cleaning photo libraries through a simple swipe workflow.",
-      "no": "Et lokalt lagret Android-konsept for å gå gjennom og rydde bildebibliotek med en enkel sveipeflyt."
+      "en": "An Android concept that reviews and cleans photo libraries on the device through a simple swipe workflow.",
+      "no": "Et Android-konsept som går gjennom og rydder bildebibliotek på enheten med en enkel sveipeflyt."
     },
     "image": "/media/projects/swipeclean.webp",
     "imageAlt": {
@@ -331,7 +426,12 @@
       "no": "Portrett fra en bro i Oslo brukt som plassholder for et mobilprodukt"
     },
     "url": "",
-    "tags": ["Kotlin", "Android", "Local-first", "Privacy"],
+    "tags": [
+      "Kotlin",
+      "Android",
+      "On-device",
+      "Privacy"
+    ],
     "details": {
       "problem": {
         "en": "Large photo libraries are hard to review, and cloud-based cleaning services may introduce unnecessary privacy concerns.",
@@ -363,8 +463,14 @@
     "slug": "memento-mori-journal",
     "featured": false,
     "year": "2026–",
-    "stage": { "en": "Design prototype", "no": "Designprototype" },
-    "category": { "en": "Reflective product", "no": "Refleksjonsverktøy" },
+    "stage": {
+      "en": "Design prototype",
+      "no": "Designprototype"
+    },
+    "category": {
+      "en": "Reflective product",
+      "no": "Refleksjonsverktøy"
+    },
     "title": "Memento Mori Journal",
     "summary": {
       "en": "A daily reflection product using dark humour, mortality and structured prompts without fake AI claims or shaming.",
@@ -376,7 +482,12 @@
       "no": "Silhuett i et hyttevindu brukt for et refleksjonsprosjekt"
     },
     "url": "",
-    "tags": ["TypeScript", "Product design", "Reflection", "Local-first"],
+    "tags": [
+      "TypeScript",
+      "Product design",
+      "Reflection",
+      "Private by default"
+    ],
     "details": {
       "problem": {
         "en": "Many self-improvement products become generic, moralising or falsely intelligent.",
@@ -408,8 +519,14 @@
     "slug": "progresspal",
     "featured": false,
     "year": "2026–",
-    "stage": { "en": "Early prototype", "no": "Tidlig prototype" },
-    "category": { "en": "Personal progress", "no": "Personlig fremdrift" },
+    "stage": {
+      "en": "Early prototype",
+      "no": "Tidlig prototype"
+    },
+    "category": {
+      "en": "Personal progress",
+      "no": "Personlig fremdrift"
+    },
     "title": "ProgressPal",
     "summary": {
       "en": "A small personal progress system focused on visible movement rather than inflated productivity metrics.",
@@ -421,7 +538,12 @@
       "no": "Alexander Holf på en bro brukt som plassholder for et fremdriftsprosjekt"
     },
     "url": "",
-    "tags": ["TypeScript", "Productivity", "Reflection", "Prototype"],
+    "tags": [
+      "TypeScript",
+      "Productivity",
+      "Reflection",
+      "Prototype"
+    ],
     "details": {
       "problem": {
         "en": "Productivity tools can reward activity volume without showing whether meaningful work is moving forward.",

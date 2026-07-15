@@ -1,10 +1,19 @@
 ---
-import SubpageHeader from './SubpageHeader.astro';
-import SubpageFooter from './SubpageFooter.astro';
-interface Props { lang: 'en' | 'no'; copy: any; project: any; }
+import projects from '../content/projects.json';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import PageTools from './PageTools.astro';
+import MediaImage from './MediaImage.astro';
+
+type SiteCopy = typeof import('../content/copy.en.json');
+type Project = (typeof projects)[number];
+interface Props { lang: 'en' | 'no'; copy: SiteCopy; project: Project; }
 const { lang, copy, project } = Astro.props;
-const local = <T extends Record<string, string>>(value: T) => value[lang] ?? value.en;
-const workHref = lang === 'no' ? '/no/arbeid/' : '/en/work/';
+const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
+const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
+const homeHref = lang === 'no' ? '/no/' : '/en/';
+const alternateHref = lang === 'no' ? `/en/projects/${project.slug}/` : `/no/prosjekter/${project.slug}/`;
+const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
 const fields = [
   ['problem', copy.ui.problem],
   ['built', copy.ui.built],
@@ -12,24 +21,25 @@ const fields = [
   ['evidence', copy.ui.evidence],
   ['limits', copy.ui.limits],
   ['next', copy.ui.next]
-];
+] as const;
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
-<SubpageHeader lang={lang} copy={copy} />
-<main id="main-content" class="project-page">
-  <section class="project-detail-hero">
-    <div class="project-detail-image">
-      <img src={project.image} alt={local(project.imageAlt)} />
-      <div class="project-detail-shade"></div>
-    </div>
-    <div class="project-detail-title section-shell" data-reveal>
-      <a class="back-link" href={workHref}>← {copy.ui.backWork}</a>
+<div id="top"></div>
+<SiteHeader lang={lang} copy={copy} currentPage="projects" alternateHref={alternateHref} />
+<main id="main-content" class="page-main project-page">
+  <PageTools lang={lang} copy={copy} fallbackHref={projectsHref} parentHref={projectsHref} parentLabel={copy.ui.backWork} />
+
+  <section class="project-detail-hero section-shell">
+    <figure class="project-detail-image" data-reveal>
+      <MediaImage src={project.image} alt={local(project.imageAlt)} presentation="natural" loading="eager" />
+    </figure>
+    <div class="project-detail-title" data-reveal>
       <p class="eyebrow">{local(project.category)} · {project.year}</p>
-      <h1>{project.title}</h1>
+      <h1>{title}</h1>
       <p>{local(project.summary)}</p>
       <div class="project-detail-actions">
         <span class="status-pill">{local(project.stage)}</span>
-        {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noreferrer">{lang === 'no' ? 'Åpne offentlig side' : 'Open public site'} ↗</a>}
+        {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noreferrer">{copy.publicSite} ↗</a>}
       </div>
     </div>
   </section>
@@ -38,9 +48,9 @@ const fields = [
     <aside data-reveal>
       <span>{copy.ui.status}</span>
       <strong>{local(project.stage)}</strong>
-      <ul>{project.tags.map((tag: string) => <li>{tag}</li>)}</ul>
+      <ul>{project.tags.map((tag) => <li>{tag}</li>)}</ul>
     </aside>
-    <div class="project-detail-grid">
+    <div class="project-detail-list">
       {fields.map(([key, label], index) => (
         <article data-reveal>
           <span>{String(index + 1).padStart(2, '0')}</span>
@@ -52,8 +62,11 @@ const fields = [
   </section>
 
   <section class="project-next section-shell" data-reveal>
-    <p>{lang === 'no' ? 'Flere prosjekter, konsepter og eksperimenter ligger i den samlede oversikten.' : 'More projects, concepts and experiments are listed in the full work index.'}</p>
-    <a class="button button-primary" href={workHref}>{copy.ui.allWork}</a>
+    <p>{copy.projectNext}</p>
+    <div class="button-row">
+      <a class="button button-primary" href={projectsHref}>{copy.ui.allWork}</a>
+      <a class="button button-secondary" href={homeHref}>{copy.ui.home}</a>
+    </div>
   </section>
 </main>
-<SubpageFooter lang={lang} copy={copy} />
+<SiteFooter lang={lang} copy={copy} />

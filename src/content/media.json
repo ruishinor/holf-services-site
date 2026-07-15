@@ -1,0 +1,122 @@
+{
+  "/media/articles/some-things-are-heavier-than-a-rucksack.png": {
+    "width": 1250,
+    "height": 957,
+    "presentation": "natural"
+  },
+  "/media/articles/urban-rucking-the-city-already-is-your-trail.png": {
+    "width": 1840,
+    "height": 2449,
+    "presentation": "natural"
+  },
+  "/media/articles/what-i-mean-when-i-say-tie-your-shoes.png": {
+    "width": 1250,
+    "height": 957,
+    "presentation": "natural"
+  },
+  "/media/background/athens-ruck.webp": {
+    "width": 1240,
+    "height": 960,
+    "presentation": "natural"
+  },
+  "/media/background/mountain-ruck.webp": {
+    "width": 1280,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/background/red-cross-night.webp": {
+    "width": 369,
+    "height": 646,
+    "presentation": "natural"
+  },
+  "/media/background/team-log-carry.webp": {
+    "width": 1078,
+    "height": 852,
+    "presentation": "natural"
+  },
+  "/media/background/volunteer-field.webp": {
+    "width": 361,
+    "height": 651,
+    "presentation": "natural"
+  },
+  "/media/brand/holf-mark.webp": {
+    "width": 441,
+    "height": 133,
+    "presentation": "natural"
+  },
+  "/media/brand/holf-services-lockup.webp": {
+    "width": 880,
+    "height": 325,
+    "presentation": "natural"
+  },
+  "/media/community/cabin-reflection.webp": {
+    "width": 1120,
+    "height": 642,
+    "presentation": "natural"
+  },
+  "/media/community/hjerterom.webp": {
+    "width": 1080,
+    "height": 1196,
+    "presentation": "natural"
+  },
+  "/media/community/loaner-rucks.webp": {
+    "width": 436,
+    "height": 344,
+    "presentation": "natural"
+  },
+  "/media/community/polaris-scenario.webp": {
+    "width": 1344,
+    "height": 1800,
+    "presentation": "natural"
+  },
+  "/media/community/polaris-sunset.webp": {
+    "width": 366,
+    "height": 615,
+    "presentation": "natural"
+  },
+  "/media/hero/alexander-holf-bridge.webp": {
+    "width": 727,
+    "height": 655,
+    "presentation": "natural"
+  },
+  "/media/hero/alexander-holf-portrait.webp": {
+    "width": 1280,
+    "height": 1600,
+    "presentation": "natural"
+  },
+  "/media/og/og-default.jpg": {
+    "width": 1200,
+    "height": 630,
+    "presentation": "natural"
+  },
+  "/media/projects/analysis-tools.webp": {
+    "width": 1280,
+    "height": 800,
+    "presentation": "natural"
+  },
+  "/media/projects/beredskap101.webp": {
+    "width": 1280,
+    "height": 800,
+    "presentation": "natural"
+  },
+  "/media/projects/geodesk.webp": {
+    "width": 1280,
+    "height": 800,
+    "presentation": "natural"
+  },
+  "/media/projects/rucking-revolution.webp": {
+    "width": 1280,
+    "height": 800,
+    "presentation": "natural"
+  },
+  "/media/projects/swipeclean.webp": {
+    "width": 1280,
+    "height": 800,
+    "presentation": "natural"
+  },
+  "/media/projects/vibratoflow.webp": {
+    "width": 1280,
+    "height": 800,
+    "presentation": "natural"
+  }
+}

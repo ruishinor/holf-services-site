@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContactPage from '../../../components/ContactPage.astro';
+import copy from '../../../content/copy.en.json';
+---
+<BaseLayout lang="en" title="Contact — Alexander Holf" description={copy.pages.contact.intro} canonicalPath="/en/contact/" alternatePath="/no/kontakt/" alternateLang="no">
+  <ContactPage lang="en" copy={copy} />
+</BaseLayout>

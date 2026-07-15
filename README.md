@@ -1,212 +1,573 @@
-# Alexander Holf — holf.services
+# holf.services
 
-A bilingual, cinematic Astro website built around Direction A: **The Route**. It uses real documentary imagery, a route-style navigation system, restrained motion, evidence-led project cases and separate English and Norwegian Bokmål versions.
+Static bilingual portfolio site for Alexander Holf, built with Astro and deployed as generated HTML.
 
-## What is included
+The repository contains no server-side application, database, CMS or client-side router. Navigation uses ordinary links so browser Back/Forward and mobile back gestures retain native behaviour.
 
-- English at `/en/` and Norwegian Bokmål at `/no/`
-- Root-language detection with a visible language switch
-- Responsive desktop and mobile layouts
-- Persistent desktop route rail and mobile horizontal tab navigation
-- Dark and light themes with saved preference
-- Six featured cases and a full work index
-- Ten bilingual project pages
-- Community, event, background, writing and contact sections
-- Reduced-motion support and keyboard-visible controls
-- Static privacy pages
-- Optional Kit newsletter integration
-- Sitemap, social preview image, manifest, security headers and Vercel configuration
-- No analytics, advertising trackers or non-essential cookies
+## Current version
 
-## Quick start
+`1.3.0`
 
-Requirements: Node.js 22.14 or later and npm.
+This revision fixes the mobile navigation stacking defect, makes theme state consistent across routes, displays the active language code, preserves image composition by default, uses the articles' actual source images, and adds browser interaction tests.
+
+## Requirements
+
+- Node.js 22.14.0 or newer
+- npm 11 or newer
+- Git
+- A Chromium-family browser for local end-to-end tests
+
+On Windows, the Playwright configuration uses installed Google Chrome when a dedicated Chromium path is not supplied.
+
+## Install
 
 ```powershell
 npm ci
-npm run test
-npm run build
+```
+
+## Development
+
+```powershell
 npm run dev
 ```
 
-Open the local address printed by Astro. The production build is written to `dist/`.
+Default local URL:
 
-### Clean-install recovery on Windows
+```text
+http://localhost:4321/
+```
 
-If dependency installation was interrupted, remove the partial install before retrying:
+The root route redirects to the configured language route.
+
+## Production build and preview
 
 ```powershell
-Remove-Item .\node_modules -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item .\.astro -Recurse -Force -ErrorAction SilentlyContinue
-npm cache verify
-npm ci
-```
-
-The committed `.npmrc` and lockfile use the public npm registry and contain no credentials.
-
-## Edit content
-
-No page copy is hard-coded into the layout unless it is structural UI text.
-
-| Change | File |
-|---|---|
-| Identity, social links, domain and main image paths | `src/content/site.json` |
-| English copy | `src/content/copy.en.json` |
-| Norwegian copy | `src/content/copy.no.json` |
-| Project list and case details | `src/content/projects.json` |
-| Polaris events and materials | `src/content/community.json` |
-| Background timeline | `src/content/background.json` |
-| Article links | `src/content/writing.json` |
-| Colours, spacing, type and layout | `src/styles/global.css` |
-
-JSON files require double quotes and no trailing comma after the last item.
-
-## Replace images or add video
-
-Images are in `public/media/`. The layouts use stable file names so a file can be replaced without editing the page.
-
-Important examples:
-
-```text
-public/media/hero/alexander-holf-portrait.webp
-public/media/hero/alexander-holf-bridge.webp
-public/media/community/polaris-scenario.webp
-public/media/community/polaris-sunset.webp
-public/media/community/hjerterom.webp
-public/media/community/cabin-reflection.webp
-public/media/community/loaner-rucks.webp
-public/media/background/volunteer-field.webp
-public/media/background/red-cross-night.webp
-public/media/background/athens-ruck.webp
-public/media/background/mountain-ruck.webp
-public/media/background/team-log-carry.webp
-```
-
-Use WebP or AVIF when practical. Keep a hero image near 4:5 and project images near 16:10. The current hero animation is CSS-based, so no video is required. A later real video can be added to `HomePage.astro` with the existing portrait as its poster and fallback.
-
-## Contact email
-
-No private or inferred email address is included. LinkedIn is the default contact route.
-
-To show an email button:
-
-1. Copy `.env.example` to `.env` locally.
-2. Add a public address:
-
-```text
-PUBLIC_CONTACT_EMAIL=your-public-address@example.com
-```
-
-3. Add the same variable in Vercel: **Project → Settings → Environment Variables**.
-
-## Kit newsletter
-
-The site shows a clean “not open yet” state until a Kit form action is configured. This avoids a broken public form.
-
-1. Create an inline form in Kit.
-2. Inspect or copy its form action URL. It normally resembles:
-
-```text
-https://app.kit.com/forms/123456/subscriptions
-```
-
-3. Set it locally in `.env`:
-
-```text
-PUBLIC_KIT_FORM_ACTION=https://app.kit.com/forms/123456/subscriptions
-```
-
-4. Add the same variable in Vercel.
-5. Rebuild or redeploy.
-6. Submit a real test address, confirm the success state in Kit and test unsubscribe handling.
-
-Review Kit’s current consent, branding and plan terms before launch. Update both privacy JSON files when processing changes.
-
-## GitHub and Vercel deployment
-
-### 1. Create the repository
-
-Create a new empty GitHub repository. Do not generate a README or `.gitignore` there because both are included here.
-
-From this project folder:
-
-```powershell
-git init
-git add .
-git status
-git commit -m "feat: launch Alexander Holf personal website"
-git branch -M main
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-git push -u origin main
-```
-
-### 2. Import in Vercel
-
-1. In Vercel, choose **Add New → Project**.
-2. Import the GitHub repository.
-3. Vercel should detect Astro.
-4. Confirm:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-   - Install command: `npm ci`
-5. Add the optional environment variables described above.
-6. Deploy.
-
-### 3. Attach `holf.services`
-
-In Vercel:
-
-1. Open the project.
-2. Go to **Settings → Domains**.
-3. Add `holf.services`.
-4. Add `www.holf.services` and redirect it to the root domain, or make `www` primary if that is your deliberate preference.
-5. Vercel will show the exact DNS records required. Use those values rather than copying old examples.
-
-In Cloudflare DNS:
-
-1. Remove only conflicting web records after recording the current DNS state.
-2. Add the exact apex and `www` records Vercel requested.
-3. Start with the Cloudflare proxy set to **DNS only** while Vercel verifies the domain and certificate.
-4. After the site and HTTPS are verified, the proxy may be enabled if required, but retest redirects, certificates, caching and security headers.
-5. Do not change MX, SPF, DKIM or DMARC records used for email.
-
-## Required pre-launch checks
-
-Run these before changing DNS:
-
-```powershell
-npm ci
-npm run test
 npm run build
-npm run preview
+npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Manually check:
+Preview:
 
-- `/en/`, `/no/`, both work indexes and several project pages
-- keyboard navigation and visible focus
-- language switch and remembered theme
-- mobile width around 360–430 px
-- desktop widths around 1280 and 1920 px
-- reduced-motion mode
-- every external link
-- contact route
-- Kit success, error, duplicate and unsubscribe paths if enabled
-- social preview image
-- privacy text and public claims
-- permission basis for all group photographs
+```text
+http://127.0.0.1:4321/en/
+http://127.0.0.1:4321/no/
+```
 
-## Known launch dependencies
+## Validation
 
-The source product is complete and builds without the following external access, but these items require the owner’s accounts or decisions:
+The full gate runs source tests, media validation, Astro type checking, a production build, static-output tests and Playwright interaction tests.
 
-- GitHub repository creation and push
-- Vercel import and production deployment
-- Cloudflare DNS changes for `holf.services`
-- Kit form endpoint
-- Any public contact email
-- Final confirmation that the supplied group images may be published
+```powershell
+npm run validate
+```
 
-## Licence and ownership
+Individual commands:
 
-Site code and content are prepared for Holf Services. Review third-party service terms and photograph permissions before public release.
+```powershell
+npm run test:unit
+npm run test:content
+npm run media:check
+npm run check
+npm run build
+npm run test:e2e
+npm audit --audit-level=high
+```
+
+The browser suite covers:
+
+- Mobile menu opening, closing and focus return
+- Theme selection on mobile and desktop
+- Theme persistence across Privacy, reload and Back navigation
+- Active-language labels and equivalent-route switching
+- Native Back and deterministic Previous fallback
+- Mobile hero order
+- Image presentation rules
+- Horizontal overflow at 320, 360, 390, 768, 1024 and 1440 pixels
+- Stored theme handling on the 404 page
+
+## Route map
+
+English:
+
+```text
+/en/
+/en/projects/
+/en/projects/[slug]/
+/en/community/
+/en/background/
+/en/articles/
+/en/contact/
+/en/privacy/
+```
+
+Norwegian:
+
+```text
+/no/
+/no/prosjekter/
+/no/prosjekter/[slug]/
+/no/fellesskap/
+/no/bakgrunn/
+/no/artikler/
+/no/kontakt/
+/no/personvern/
+```
+
+Legacy `/en/work/` and `/no/arbeid/` paths are redirected in `vercel.json`.
+
+## Project structure
+
+```text
+src/
+  components/       Reusable Astro components
+  content/          Bilingual copy and structured project/media data
+  layouts/          Shared document shell and metadata
+  pages/            Route files
+  scripts/site.ts   Theme, mobile drawer and history enhancement
+  styles/global.css Design tokens, layout and responsive behaviour
+scripts/
+  check-media.mjs         Media registry and dimension validation
+  sync-article-images.mjs Manual article image synchronisation
+  advise-media.mjs        Aspect-ratio and presentation guidance
+  lib/article-image.mjs   Source-page featured-image parser
+tests/
+  unit.test.mjs
+  site-content.test.mjs
+  static-output.test.mjs
+  e2e/site.spec.mjs
+public/media/       Version-controlled local media
+```
+
+## Changing text
+
+English public copy:
+
+```text
+src/content/copy.en.json
+```
+
+Norwegian public copy:
+
+```text
+src/content/copy.no.json
+```
+
+Keep both files structurally aligned. `npm run test:content` checks navigation IDs and required labels.
+
+Project descriptions:
+
+```text
+src/content/projects.json
+```
+
+Community entries:
+
+```text
+src/content/community.json
+```
+
+Background timeline:
+
+```text
+src/content/background.json
+```
+
+Article entries:
+
+```text
+src/content/writing.json
+```
+
+## Adding or changing navigation pages
+
+Primary routes are defined in two places:
+
+1. `src/components/SiteHeader.astro` — localized route mapping.
+2. `src/content/copy.en.json` and `src/content/copy.no.json` — label and ID.
+
+Add the corresponding route files under both `src/pages/en/` and `src/pages/no/`.
+
+Each page should:
+
+- Use `BaseLayout.astro`
+- Supply an explicit canonical path
+- Supply the equivalent alternate-language path
+- Render `SiteHeader` with the correct `currentPage`
+- Render `PageTools` for Previous and Home controls
+- Render `SiteFooter`
+
+Do not replace normal links with a client-side router. Native browser navigation is intentional.
+
+## Previous, Home and browser Back behaviour
+
+`PageTools.astro` always renders real fallback links.
+
+The Previous link uses `history.back()` only when `document.referrer` proves that a same-origin previous page exists. Otherwise its normal `href` is followed. This means:
+
+- A visitor arriving from the projects index returns to the index.
+- A direct deep link falls back to the configured parent or homepage.
+- Browser Back/Forward remains native.
+- Mobile back gestures are not intercepted.
+
+Project detail pages also include a deterministic All Projects link and Home link.
+
+## Mobile navigation
+
+The mobile drawer and backdrop are siblings of the fixed header. Their stacking levels are deliberately separated:
+
+```text
+Header:   z-index 200
+Backdrop: z-index 300
+Drawer:   z-index 310
+```
+
+This prevents the backdrop from covering links and theme buttons.
+
+Behaviour is implemented in `src/scripts/site.ts`:
+
+- Open from the menu button
+- Close from the close button, backdrop or Escape
+- Trap Tab focus inside the open drawer
+- Return focus to the menu button
+- Lock background scrolling
+- Close stale drawer state on `pageshow`
+
+## Theme system
+
+The supported values are:
+
+```text
+light
+dark
+classic
+```
+
+The default is defined once:
+
+```text
+src/content/site.json → theme.default
+```
+
+`BaseLayout.astro` resolves the stored theme before the body renders. `src/scripts/site.ts` then synchronises all desktop and mobile controls.
+
+Storage key:
+
+```text
+holf-theme
+```
+
+Theme state is reapplied on:
+
+- Initial load
+- Reload
+- Back/Forward cache restoration (`pageshow`)
+- Cross-tab storage changes
+
+No individual page may set its own theme.
+
+To change colours, edit the token blocks at the top of:
+
+```text
+src/styles/global.css
+```
+
+Keep `#8B1C1C` as the primary accent unless the design decision changes. Do not use it for small body text on dark surfaces; use white or muted text there.
+
+## Language system
+
+The visible language code represents the active language:
+
+```text
+EN on English pages
+NO on Norwegian pages
+```
+
+Both desktop and mobile menus display English and Norsk options and mark the current option with `aria-current="page"`.
+
+Every page passes an explicit `alternateHref` to `SiteHeader`. A language switch therefore preserves the corresponding route, including project slugs.
+
+When adding a route, update both localized pages and verify the alternate paths.
+
+## Media policy
+
+All website images must be registered in:
+
+```text
+src/content/media.json
+```
+
+Each entry records the actual width, height and default presentation.
+
+Supported presentations:
+
+### `natural`
+
+Shows the full image at its intrinsic aspect ratio. This is the default for hero, detail and standalone images.
+
+### `contain`
+
+Shows the full image inside a controlled card frame. Empty space is allowed. This is used where equal-height cards are needed without cutting off the image.
+
+### `crop`
+
+Fills a frame and removes part of the image. It is prohibited unless the registry entry has an explicit `focalPoint` and the crop has been reviewed. No current production image uses `crop`.
+
+All components must use:
+
+```text
+src/components/MediaImage.astro
+```
+
+Do not add raw `<img>` elements to other components. `npm run media:check` enforces this rule and verifies registered dimensions against the actual files.
+
+## Adding an image
+
+1. Preserve the original file.
+2. Copy the intended web file into a suitable directory under `public/media/`.
+3. Check its actual dimensions.
+4. Add it to `src/content/media.json`.
+5. Use `natural` unless a card needs `contain`.
+6. Add specific English and Norwegian alt text to the content record.
+7. Run validation.
+
+Use the advisor before deciding how a source fits a slot:
+
+```powershell
+npm run media:advise -- ".\path\to\image.png" project-card
+```
+
+Supported slot names:
+
+```text
+project-card
+article-card
+community-card
+hero
+detail
+natural
+```
+
+If the source and slot ratios differ, the tool instructs you to use `contain`, `natural`, or prepare a separate reviewed derivative. It never silently crops or overwrites the original.
+
+This repository does not include a WordPress-style browser CMS. Adding a full media administration interface would introduce a server, authentication, storage and deployment requirements beyond this static site's scope. The implemented guardrail provides the relevant decision before publication without adding that infrastructure.
+
+## Project images
+
+Project cards use a 16:10 frame with `contain`, so the complete uploaded image is visible. Project detail pages use `natural` and show the full source composition.
+
+To change a project image:
+
+1. Add and register the image.
+2. Change the `image` and bilingual `imageAlt` fields in `src/content/projects.json`.
+3. Run `npm run media:check`.
+4. Inspect the card and detail page at mobile and desktop widths.
+
+## Article images and provenance
+
+Article cards use the actual featured image from each linked article. The source page, source image URL and retrieval date are stored in `src/content/writing.json`.
+
+Example:
+
+```json
+{
+  "featuredImage": {
+    "src": "/media/articles/example.png",
+    "sourcePage": "https://example.org/article/",
+    "sourceImage": "https://example.org/uploads/featured.png",
+    "retrievedAt": "2026-07-14",
+    "presentation": "contain",
+    "alt": {
+      "en": "Specific English description",
+      "no": "Spesifikk norsk beskrivelse"
+    }
+  }
+}
+```
+
+To verify and refresh article images manually:
+
+```powershell
+npm run articles:sync
+```
+
+The command:
+
+- Fetches each source article
+- Reads its featured image metadata
+- Verifies that it still matches the reviewed `sourceImage`
+- Downloads to temporary files
+- Validates that the response is an image
+- Replaces local files only after every article succeeds
+
+If the source site's image changes, the command stops without partially replacing the local set. Review the article and update `writing.json` deliberately.
+
+The production build never fetches external article pages.
+
+## Adding a project
+
+Add one object to `src/content/projects.json` containing:
+
+- Unique `slug`
+- `featured`
+- `year`
+- Bilingual `stage`
+- Bilingual `category`
+- Title or bilingual `displayTitle`
+- Bilingual summary
+- Registered image and bilingual alt text
+- Optional public HTTPS URL
+- Tags
+- Bilingual detail fields: `problem`, `built`, `role`, `evidence`, `limits`, `next`
+
+The dynamic route files generate both language versions automatically.
+
+Run:
+
+```powershell
+npm run test:content
+npm run media:check
+npm run build
+```
+
+## Adding an article
+
+1. Add the article record to `src/content/writing.json`.
+2. Use the original article URL for both `url` and `featuredImage.sourcePage`.
+3. Record the real featured image URL.
+4. Download the image locally or run `npm run articles:sync` after registering the destination.
+5. Register the local file in `src/content/media.json`.
+6. Add bilingual alt text.
+7. Use `contain` unless a reviewed reason requires another presentation.
+8. Run the full validation gate.
+
+When no reliable featured image exists, omit `featuredImage`. The card will render as a deliberate text-only article instead of substituting an unrelated image.
+
+## Mobile homepage order
+
+The hero uses one semantic content structure. CSS grid areas change the visual order:
+
+Desktop:
+
+```text
+Copy | Portrait | Profile
+```
+
+Mobile:
+
+```text
+Portrait
+Profile
+Copy and actions
+```
+
+The breakpoint logic is in `src/styles/global.css`. Do not duplicate hero content for mobile.
+
+## Environment variables
+
+Optional variables are documented in `.env.example`:
+
+```text
+PUBLIC_KIT_FORM_ACTION
+PUBLIC_CONTACT_EMAIL
+```
+
+Never commit `.env`, `.env.local` or other environment-specific values.
+
+The newsletter section is rendered only when `PUBLIC_KIT_FORM_ACTION` exists. It does not display an inactive error panel to visitors.
+
+## Accessibility requirements
+
+Keep these behaviours when modifying the site:
+
+- Visible focus rings
+- Minimum 44-pixel interactive targets
+- Proper active-page `aria-current`
+- Drawer focus trap and Escape handling
+- Bilingual image alt text
+- Reduced-motion support
+- Ordinary anchor navigation
+- No essential information revealed only on hover
+- No low-contrast red body text on dark surfaces
+
+## Manual acceptance checklist
+
+After `npm run validate`, verify on a real browser:
+
+- 320, 360 and 390 pixel mobile widths
+- 768 and 1024 pixel tablet widths
+- 1440 pixel desktop width
+- All mobile drawer links work
+- Light, Dark and Classic work in the drawer
+- Theme persists on Privacy and after reload
+- EN is shown on English pages and NO on Norwegian pages
+- Equivalent language routes are preserved
+- Native Back and Forward work
+- Android back gesture/button works
+- iOS edge-swipe Back works
+- Portrait and profile appear before the mobile headline
+- Every image matches the uploaded composition
+- No article uses an unrelated substitute image
+- No horizontal overflow
+- No console errors
+
+## Deployment
+
+The site is designed for Vercel.
+
+Required production gate:
+
+```powershell
+npm ci
+npm run validate
+npm audit --audit-level=high
+```
+
+Push a feature branch and review the Vercel preview before merging.
+
+## Recovery and rollback
+
+Before a large replacement:
+
+```powershell
+git status -sb
+git bundle create "$HOME\Documents\Repo Backups\holf-services-backup.bundle" --all
+git bundle verify "$HOME\Documents\Repo Backups\holf-services-backup.bundle"
+```
+
+Do not continue past a command that reports `STOP` or returns a failed validation result.
+
+To discard an uncommitted local experiment only after confirming the correct repository and branch:
+
+```powershell
+git restore --source=HEAD --staged --worktree .
+git clean -nd
+git clean -fd
+```
+
+Review the `git clean -nd` output before the destructive command.
+
+## Troubleshooting
+
+### Mobile menu appears but controls do not respond
+
+Inspect the computed stacking order. The drawer must be above the backdrop. Do not place the drawer inside a lower header stacking context.
+
+### Theme resets on a page
+
+Check that the page uses `BaseLayout.astro`, that `site.theme.default` is valid, and that no page writes its own `data-theme`.
+
+### Wrong language code is shown
+
+Check `languageCode` in the active copy file and the `lang` passed to `SiteHeader`.
+
+### Image is cut off
+
+Check the `MediaImage` presentation. Use `natural` or `contain`. Do not add `object-fit: cover` to local component CSS.
+
+### Media validation fails
+
+The file is missing, unregistered, has changed dimensions, or is being rendered through a raw `<img>`. Correct the source or registry rather than weakening the test.
+
+### Article sync fails
+
+The source site may be unavailable or its featured image may have changed. No local image is replaced until the complete sync succeeds. Review the source page and provenance fields.

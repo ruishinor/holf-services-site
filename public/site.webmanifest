@@ -3,9 +3,13 @@
   "short_name": "Holf",
   "start_url": "/en/",
   "display": "standalone",
-  "background_color": "#08111d",
-  "theme_color": "#08111d",
+  "background_color": "#0f1820",
+  "theme_color": "#0f1820",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

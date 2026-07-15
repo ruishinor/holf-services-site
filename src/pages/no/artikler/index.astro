@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticlesPage from '../../../components/ArticlesPage.astro';
+import copy from '../../../content/copy.no.json';
+---
+<BaseLayout lang="no" title="Artikler — Alexander Holf" description={copy.pages.articles.intro} canonicalPath="/no/artikler/" alternatePath="/en/articles/" alternateLang="en">
+  <ArticlesPage lang="no" copy={copy} />
+</BaseLayout>

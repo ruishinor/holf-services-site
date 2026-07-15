@@ -1,21 +1,24 @@
 ---
 import site from '../content/site.json';
-interface Props { lang: 'en' | 'no'; copy: any; }
+type SiteCopy = typeof import('../content/copy.en.json');
+interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
+const homeHref = lang === 'no' ? '/no/' : '/en/';
 ---
 <footer class="site-footer section-shell">
   <div>
-    <strong>{site.identity.name}</strong>
+    <a class="footer-name" href={homeHref}>{site.identity.name}</a>
     <p>{copy.footer.line}</p>
   </div>
   <div>
     <span>{copy.footer.businessLine}</span>
     <span>© <span data-year></span> {site.identity.copyright}</span>
   </div>
-  <nav aria-label="Footer">
+  <nav aria-label={copy.ui.footerNavigation}>
     <a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
     <a href={site.links.github} target="_blank" rel="noreferrer">GitHub</a>
     <a href={privacyHref}>{copy.ui.privacy}</a>
+    <a href="#top">{copy.footer.top} ↑</a>
   </nav>
 </footer>

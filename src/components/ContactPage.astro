@@ -1,0 +1,57 @@
+---
+import site from '../content/site.json';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import PageTools from './PageTools.astro';
+import MediaImage from './MediaImage.astro';
+
+type SiteCopy = typeof import('../content/copy.en.json');
+interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
+const { lang, copy } = Astro.props;
+const homeHref = lang === 'no' ? '/no/' : '/en/';
+const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
+const alternateHref = lang === 'no' ? '/en/contact/' : '/no/kontakt/';
+const kitAction = import.meta.env.PUBLIC_KIT_FORM_ACTION || '';
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+---
+<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<div id="top"></div>
+<SiteHeader lang={lang} copy={copy} currentPage="contact" alternateHref={alternateHref} />
+<main id="main-content" class="page-main">
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <section class="contact-page section-shell">
+    <div class="contact-copy" data-reveal>
+      <p class="eyebrow">{copy.contact.eyebrow}</p>
+      <h1>{copy.pages.contact.title}</h1>
+      <p>{copy.pages.contact.intro}</p>
+      <div class="button-row">
+        <a class="button button-primary" href={site.links.linkedin} target="_blank" rel="noreferrer">{copy.contact.primary} ↗</a>
+        <a class="button button-secondary" href={site.links.github} target="_blank" rel="noreferrer">{copy.contact.secondary} ↗</a>
+        {contactEmail && <a class="button button-secondary" href={`mailto:${contactEmail}`}>{copy.contact.email}</a>}
+      </div>
+      <p class="contact-availability">{copy.contact.availability}</p>
+    </div>
+    <figure data-reveal>
+      <MediaImage src={site.media.heroBridge} alt={copy.contact.imageAlt} presentation="natural" loading="eager" />
+    </figure>
+  </section>
+
+  {kitAction && (
+    <section class="newsletter section-shell" aria-labelledby="newsletter-title">
+      <div>
+        <p class="eyebrow">{copy.newsletter.eyebrow}</p>
+        <h2 id="newsletter-title">{copy.newsletter.title}</h2>
+        <p>{copy.newsletter.intro}</p>
+      </div>
+      <form action={kitAction} method="post">
+        <label for="newsletter-email">{copy.newsletter.emailLabel}</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email" name="email_address" type="email" autocomplete="email" required placeholder={copy.newsletter.emailPlaceholder} />
+          <button class="button button-primary" type="submit">{copy.newsletter.button}</button>
+        </div>
+        <p>{copy.newsletter.privacyPrefix} <a href={privacyHref}>{copy.newsletter.privacyLink}</a>.</p>
+      </form>
+    </section>
+  )}
+</main>
+<SiteFooter lang={lang} copy={copy} />

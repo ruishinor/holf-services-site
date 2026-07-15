@@ -1,0 +1,35 @@
+---
+import projects from '../content/projects.json';
+import MediaImage from './MediaImage.astro';
+
+type SiteCopy = typeof import('../content/copy.en.json');
+type Project = (typeof projects)[number];
+interface Props {
+  lang: 'en' | 'no';
+  copy: SiteCopy;
+  project: Project;
+  href: string;
+  eager?: boolean;
+}
+const { lang, copy, project, href, eager = false } = Astro.props;
+const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
+const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
+---
+<article class="project-card" data-reveal>
+  <a href={href} aria-label={`${copy.work.cta}: ${title}`}>
+    <div class="project-card-media">
+      <MediaImage
+        src={project.image}
+        alt={local(project.imageAlt)}
+        presentation="contain"
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    </div>
+    <div class="project-card-copy">
+      <p class="project-card-category">{local(project.category)}</p>
+      <h3>{title}</h3>
+      <p class="project-summary">{local(project.summary)}</p>
+      <span class="project-link"><span aria-hidden="true"></span>{copy.work.cta}<span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>

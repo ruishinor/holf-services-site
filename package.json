@@ -1,14 +1,22 @@
 {
   "name": "holf-services-site",
-  "version": "1.0.1",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
-    "build": "npm run check && astro build",
-    "preview": "astro preview --host 0.0.0.0",
     "check": "astro check",
-    "test": "node tests/site-content.test.mjs"
+    "test": "npm run test:unit && npm run test:content && npm run media:check",
+    "test:dist": "node tests/static-output.test.mjs",
+    "build": "npm run check && astro build && npm run test:dist",
+    "preview": "astro preview",
+    "validate": "npm run test && npm run build && npm run test:e2e",
+    "test:unit": "node tests/unit.test.mjs",
+    "test:content": "node tests/site-content.test.mjs",
+    "media:check": "node scripts/check-media.mjs",
+    "articles:sync": "node scripts/sync-article-images.mjs",
+    "test:e2e": "playwright test",
+    "media:advise": "node scripts/advise-media.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.3",
@@ -16,6 +24,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
+    "@playwright/test": "^1.61.1",
+    "image-size": "^2.0.2",
     "typescript": "6.0.3"
   },
   "engines": {

@@ -6,7 +6,18 @@
       "en": "On depression, isolation and what it means to ask a team for a minute.",
       "no": "Om depresjon, isolasjon og hva det betyr å be et team om ett minutt."
     },
-    "url": "https://polarisruckingcrew.com/some-things-are-heavier-than-a-rucksack/"
+    "url": "https://polarisruckingcrew.com/some-things-are-heavier-than-a-rucksack/",
+    "featuredImage": {
+      "src": "/media/articles/some-things-are-heavier-than-a-rucksack.png",
+      "sourcePage": "https://polarisruckingcrew.com/some-things-are-heavier-than-a-rucksack/",
+      "sourceImage": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/solo-fire-WM-2-reducedlength.png",
+      "retrievedAt": "2026-07-14",
+      "presentation": "contain",
+      "alt": {
+        "en": "A person sitting alone beside a fire outside a wooden shelter on a winter night",
+        "no": "En person sitter alene ved et bål utenfor et trely på en vinternatt"
+      }
+    }
   },
   {
     "title": "What I Mean When I Say Tie Your Shoes",
@@ -15,7 +26,18 @@
       "en": "How cultures change through repeated proof of what people are allowed to need and say.",
       "no": "Hvordan kultur endres gjennom gjentatte bevis på hva mennesker får lov til å trenge og si."
     },
-    "url": "https://polarisruckingcrew.com/what-i-mean-when-i-say-tie-your-shoes/"
+    "url": "https://polarisruckingcrew.com/what-i-mean-when-i-say-tie-your-shoes/",
+    "featuredImage": {
+      "src": "/media/articles/what-i-mean-when-i-say-tie-your-shoes.png",
+      "sourcePage": "https://polarisruckingcrew.com/what-i-mean-when-i-say-tie-your-shoes/",
+      "sourceImage": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/group-fire-WM.png",
+      "retrievedAt": "2026-07-14",
+      "presentation": "contain",
+      "alt": {
+        "en": "A group gathered around a fire beside a wooden shelter at night",
+        "no": "En gruppe samlet rundt et bål ved et trely om natten"
+      }
+    }
   },
   {
     "title": "Urban Rucking: The City Already Is Your Trail",
@@ -24,6 +46,17 @@
       "en": "A plain introduction to using the city for movement, capacity and connection.",
       "no": "En enkel innføring i å bruke byen til bevegelse, kapasitet og kontakt med andre."
     },
-    "url": "https://polarisruckingcrew.com/urban-rucking-the-city-already-is-your-trail/"
+    "url": "https://polarisruckingcrew.com/urban-rucking-the-city-already-is-your-trail/",
+    "featuredImage": {
+      "src": "/media/articles/urban-rucking-the-city-already-is-your-trail.png",
+      "sourcePage": "https://polarisruckingcrew.com/urban-rucking-the-city-already-is-your-trail/",
+      "sourceImage": "https://polarisruckingcrew.com/wp-content/uploads/2026/04/image.png",
+      "retrievedAt": "2026-07-14",
+      "presentation": "contain",
+      "alt": {
+        "en": "Three people wearing rucks climb a broad outdoor staircase in the city",
+        "no": "Tre personer med sekker går opp en bred utendørstrapp i byen"
+      }
+    }
   }
 ]

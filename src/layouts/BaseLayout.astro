@@ -10,6 +10,7 @@ interface Props {
   alternatePath: string;
   alternateLang: 'en' | 'no';
   ogType?: string;
+  ogImage?: string;
 }
 
 const {
@@ -19,42 +20,43 @@ const {
   canonicalPath,
   alternatePath,
   alternateLang,
-  ogType = 'website'
+  ogType = 'website',
+  ogImage = site.media.ogImage
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, Astro.site);
 const alternate = new URL(alternatePath, Astro.site);
 const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+const defaultTheme = site.theme.default;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.identity.name,
   url: new URL(lang === 'no' ? '/no/' : '/en/', Astro.site).toString(),
-  image: new URL(site.media.ogImage, Astro.site).toString(),
+  image: new URL(site.media.heroPortrait, Astro.site).toString(),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Oslo',
     addressCountry: 'NO'
   },
   sameAs: [site.links.linkedin, site.links.github, site.links.polaris],
-  email: contactEmail || undefined,
-  worksFor: {
-    '@type': 'Organization',
-    name: site.identity.business,
-    url: new URL('/', Astro.site).toString()
-  }
+  email: contactEmail || undefined
 };
 ---
 <!doctype html>
-<html lang={lang === 'no' ? 'nb' : 'en'} data-theme="dark">
+<html
+  lang={lang === 'no' ? 'nb' : 'en'}
+  data-theme={defaultTheme}
+  data-default-theme={defaultTheme}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#08111d" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f1820" data-theme-color />
+    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={alternateLang === 'no' ? 'nb' : 'en'} href={alternate} />
     <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site)} />
@@ -64,22 +66,26 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(site.media.ogImage, Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(site.media.ogImage, Astro.site)} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline>
       (() => {
+        const root = document.documentElement;
+        const allowed = new Set(['light', 'dark', 'classic']);
+        const fallback = root.dataset.defaultTheme || 'dark';
+        let resolved = fallback;
         try {
           const saved = localStorage.getItem('holf-theme');
-          const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          document.documentElement.dataset.theme = saved || (systemLight ? 'light' : 'dark');
+          if (saved && allowed.has(saved)) resolved = saved;
         } catch {
-          document.documentElement.dataset.theme = 'dark';
+          // Storage can be unavailable in restricted browsing modes.
         }
+        root.dataset.theme = allowed.has(resolved) ? resolved : 'dark';
       })();
     </script>
   </head>

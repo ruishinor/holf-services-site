@@ -1,0 +1,51 @@
+---
+import mediaRegistry from '../content/media.json';
+
+type Presentation = 'natural' | 'contain' | 'crop';
+type RegistryEntry = {
+  width: number;
+  height: number;
+  presentation?: Presentation;
+  focalPoint?: string;
+};
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  presentation?: Presentation;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  class: className,
+  presentation,
+  loading = 'lazy',
+  decoding = 'async',
+  fetchpriority = 'auto'
+} = Astro.props;
+
+const entry = (mediaRegistry as Record<string, RegistryEntry>)[src];
+if (!entry) throw new Error(`Media is not registered in src/content/media.json: ${src}`);
+const resolvedPresentation = presentation ?? entry.presentation ?? 'natural';
+if (resolvedPresentation === 'crop' && !entry.focalPoint) {
+  throw new Error(`Crop presentation requires an explicit focalPoint in media.json: ${src}`);
+}
+const style = resolvedPresentation === 'crop' ? `object-position: ${entry.focalPoint}` : undefined;
+---
+<img
+  src={src}
+  width={entry.width}
+  height={entry.height}
+  alt={alt}
+  loading={loading}
+  decoding={decoding}
+  fetchpriority={fetchpriority}
+  class:list={['media-image', `media-image--${resolvedPresentation}`, className]}
+  data-media-presentation={resolvedPresentation}
+  style={style}
+/>

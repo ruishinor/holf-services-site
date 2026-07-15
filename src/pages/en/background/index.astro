@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BackgroundPage from '../../../components/BackgroundPage.astro';
+import copy from '../../../content/copy.en.json';
+---
+<BaseLayout lang="en" title="Background — Alexander Holf" description={copy.pages.background.intro} canonicalPath="/en/background/" alternatePath="/no/bakgrunn/" alternateLang="no">
+  <BackgroundPage lang="en" copy={copy} />
+</BaseLayout>

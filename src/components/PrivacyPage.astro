@@ -1,19 +1,25 @@
 ---
-import SubpageHeader from './SubpageHeader.astro';
-import SubpageFooter from './SubpageFooter.astro';
-interface Props { lang: 'en' | 'no'; copy: any; }
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import PageTools from './PageTools.astro';
+type SiteCopy = typeof import('../content/copy.en.json');
+interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
+const homeHref = lang === 'no' ? '/no/' : '/en/';
+const alternateHref = lang === 'no' ? '/en/privacy/' : '/no/personvern/';
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
-<SubpageHeader lang={lang} copy={copy} />
-<main id="main-content" class="subpage-main privacy-page">
-  <section class="subpage-hero section-shell">
+<div id="top"></div>
+<SiteHeader lang={lang} copy={copy} currentPage="privacy" alternateHref={alternateHref} />
+<main id="main-content" class="page-main privacy-page">
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <section class="page-hero section-shell">
     <p class="eyebrow">{copy.ui.privacy}</p>
     <h1>{copy.privacy.title}</h1>
     <p>{copy.privacy.intro}</p>
   </section>
   <section class="privacy-grid section-shell">
-    {copy.privacy.sections.map((section: any, index: number) => (
+    {copy.privacy.sections.map((section, index) => (
       <article data-reveal>
         <span>{String(index + 1).padStart(2, '0')}</span>
         <h2>{section.title}</h2>
@@ -23,4 +29,4 @@ const { lang, copy } = Astro.props;
     <p class="privacy-updated">{copy.privacy.updated}</p>
   </section>
 </main>
-<SubpageFooter lang={lang} copy={copy} />
+<SiteFooter lang={lang} copy={copy} />

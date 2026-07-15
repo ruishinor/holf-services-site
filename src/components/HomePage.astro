@@ -4,311 +4,191 @@ import projects from '../content/projects.json';
 import communityItems from '../content/community.json';
 import backgroundItems from '../content/background.json';
 import writingItems from '../content/writing.json';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import ProjectCard from './ProjectCard.astro';
+import ArticleCard from './ArticleCard.astro';
+import MediaImage from './MediaImage.astro';
 
-interface Props {
-  lang: 'en' | 'no';
-  copy: any;
-}
-
+type SiteCopy = typeof import('../content/copy.en.json');
+interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const featuredProjects = projects.filter((project) => project.featured);
-const allWorkHref = lang === 'no' ? '/no/arbeid/' : '/en/work/';
-const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
-const projectHref = (slug: string) => lang === 'no' ? `/no/arbeid/${slug}/` : `/en/work/${slug}/`;
-const local = <T extends Record<string, string>>(value: T) => value[lang] ?? value.en;
-const kitAction = import.meta.env.PUBLIC_KIT_FORM_ACTION || '';
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+const featuredOrder = [
+  'beredskap101',
+  'polaris-rucking-crew',
+  'analysis-and-decision-tools',
+  'polaris-events-and-scenarios',
+  'rucking-revolution-and-ruckleader',
+  'geodesk-and-geoconfidence'
+];
+const featuredProjects = featuredOrder
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is (typeof projects)[number] => Boolean(project));
+const routes = lang === 'no'
+  ? {
+      projects: '/no/prosjekter/', community: '/no/fellesskap/',
+      background: '/no/bakgrunn/', articles: '/no/artikler/', contact: '/no/kontakt/'
+    }
+  : {
+      projects: '/en/projects/', community: '/en/community/',
+      background: '/en/background/', articles: '/en/articles/', contact: '/en/contact/'
+    };
+const projectHref = (slug: string) => `${routes.projects}${slug}/`;
+const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
+const communityLead = communityItems[0]!;
+const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric'
+});
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
-
-<header class="site-header" data-site-header>
-  <a class="brand" href={lang === 'no' ? '/no/' : '/en/'} aria-label={`${site.identity.name}, ${copy.nav[0].label}`}>
-    <img src={site.media.brandMark} width="118" height="36" alt="" aria-hidden="true" />
-    <span>{site.identity.name}</span>
-  </a>
-
-  <nav class="top-nav" aria-label={copy.ui.menu}>
-    {copy.nav.map((item: any) => (
-      <a href={`#${item.id}`} data-route-link={item.id}>{item.label}</a>
-    ))}
-  </nav>
-
-  <div class="header-actions">
-    <a
-      class="language-switch"
-      href={copy.alternateLanguageHref}
-      hreflang={lang === 'no' ? 'en' : 'nb'}
-      aria-label={copy.ui.language}
-      data-language-link
-    >
-      {copy.alternateLanguageCode}
-    </a>
-    <button class="icon-button" type="button" data-theme-toggle aria-label={copy.ui.theme}>
-      <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5 8.5 8.5 0 1 0 20.5 14.6Z"/></svg>
-    </button>
-  </div>
-</header>
-
-<aside class="route-rail" aria-label={copy.ui.menu}>
-  <div class="route-line" aria-hidden="true"><span data-route-progress></span></div>
-  <ol>
-    {copy.nav.map((item: any, index: number) => (
-      <li>
-        <a href={`#${item.id}`} data-route-link={item.id} class={index === 0 ? 'is-active' : ''}>
-          <span class="route-dot" aria-hidden="true"></span>
-          <span class="route-index">{String(index + 1).padStart(2, '0')}</span>
-          <span>{item.label}</span>
-        </a>
-      </li>
-    ))}
-  </ol>
-</aside>
+<div id="top"></div>
+<SiteHeader lang={lang} copy={copy} currentPage="home" alternateHref={lang === 'no' ? '/en/' : '/no/'} />
 
 <main id="main-content">
-  <section id="start" class="hero route-section" data-route-section>
-    <div class="hero-noise" aria-hidden="true"></div>
-    <div class="hero-copy" data-reveal>
-      <p class="eyebrow">{copy.hero.eyebrow}</p>
-      <h1>
-        {copy.hero.titleLines.map((line: string, index: number) => (
-          <span class={index === 1 ? 'accent-line' : ''}>{line}</span>
-        ))}
-      </h1>
-      <p class="hero-intro">{copy.hero.intro}</p>
-      <div class="button-row">
-        <a class="button button-primary" href="#contact">
-          {copy.hero.primary}
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="button button-secondary" href="#work">{copy.hero.secondary}</a>
+  <section class="hero">
+    <div class="hero-shell">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">{copy.hero.eyebrow}</p>
+        <h1>
+          {copy.hero.titleLines.map((line) => <span>{line}</span>)}
+          <span class="hero-title-accent">{copy.hero.titleAccent}</span>
+        </h1>
+        <p class="hero-intro">{copy.hero.intro}</p>
+        <div class="button-row">
+          <a class="button button-primary" href={routes.projects}>{copy.hero.primary}<span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href={routes.background}>{copy.hero.secondary}<span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href={routes.contact}>{copy.hero.tertiary}<span aria-hidden="true">→</span></a>
+        </div>
       </div>
+
+      <figure class="hero-visual" data-reveal>
+        <div class="hero-image-wrap">
+          <MediaImage
+            src={site.media.heroPortrait}
+            alt={copy.hero.imageAlt}
+            presentation="natural"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </figure>
+
+      <aside class="hero-profile" data-reveal>
+        <span class="profile-rule" aria-hidden="true"></span>
+        <p class="profile-location">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          {lang === 'no' ? 'Oslo, Norge' : 'Oslo, Norway'}
+        </p>
+        <p class="profile-intro">{copy.hero.sideIntro}</p>
+        <ul class="profile-list">
+          {copy.hero.sideItems.map((item, index) => (
+            <li>
+              {index === 0 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z" /><path d="M9 12.5 11 15l4-6" /></svg>}
+              {index === 1 && <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 21v-2a6 6 0 0 1 12 0v2M15 15a5 5 0 0 1 6 4v2" /></svg>}
+              {index === 2 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 4 7 8-7 8M13 4l7 8-7 8" /></svg>}
+              {index === 3 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z" /></svg>}
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </div>
-
-    <div class="hero-visual" data-hero-media data-reveal>
-      <div class="hero-image-wrap">
-        <img src={site.media.heroPortrait} width="1280" height="1600" alt={copy.hero.imageAlt} fetchpriority="high" />
-      </div>
-      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-      <div class="hero-tag hero-tag-top">OSL · 59.91° N</div>
-      <div class="hero-tag hero-tag-bottom">BUILD · TEST · IMPROVE</div>
-    </div>
-
-    <aside class="hero-panel" data-reveal>
-      <div class="hero-panel-item">
-        <span>{copy.hero.locationLabel}</span>
-        <p>{copy.hero.locationValue}</p>
-      </div>
-      <div class="hero-panel-item">
-        <span>{copy.hero.focusLabel}</span>
-        <ul>{copy.hero.focusItems.map((item: string) => <li>{item}</li>)}</ul>
-      </div>
-      <div class="hero-panel-item">
-        <span>{copy.hero.currentLabel}</span>
-        <p>{copy.hero.currentValue}</p>
-      </div>
-    </aside>
-
-    <div class="hero-scroll" aria-hidden="true"><span></span>{copy.nav[1].label}</div>
   </section>
 
-  <section class="areas section-shell" aria-labelledby="areas-title">
-    <div class="section-heading" data-reveal>
-      <p class="eyebrow">{copy.areas.eyebrow}</p>
-      <h2 id="areas-title">{copy.areas.title}</h2>
-      <p>{copy.areas.intro}</p>
-    </div>
-    <div class="area-grid">
-      {copy.areas.items.map((item: any) => (
-        <article class="area-card" data-reveal>
-          <span>{item.number}</span>
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
+  <section class="principles" aria-label={lang === 'no' ? 'Arbeidsprinsipper' : 'Working principles'}>
+    <div class="principles-shell">
+      {copy.principles.items.map((item, index) => (
+        <article data-reveal>
+          <span class="principle-number">0{index + 1}</span>
+          <div><h2>{item.title}</h2><p>{item.text}</p></div>
         </article>
       ))}
     </div>
   </section>
 
-  <section id="work" class="work-section route-section section-shell" data-route-section aria-labelledby="work-title">
-    <div class="section-heading split-heading" data-reveal>
-      <div>
-        <p class="eyebrow">{copy.work.eyebrow}</p>
-        <h2 id="work-title">{copy.work.title}</h2>
-      </div>
-      <p>{copy.work.intro}</p>
+  <section class="home-section section-shell" aria-labelledby="featured-projects-title">
+    <div class="section-bar" data-reveal>
+      <div><p class="eyebrow">{copy.work.eyebrow}</p><h2 id="featured-projects-title">{copy.work.title}</h2></div>
+      <a class="section-link" href={routes.projects}>{copy.ui.allWork}<span aria-hidden="true">→</span></a>
     </div>
-
+    <p class="section-intro" data-reveal>{copy.work.intro}</p>
     <div class="project-grid">
       {featuredProjects.map((project, index) => (
-        <article class={`project-card project-card-${index + 1}`} data-reveal>
-          <a href={projectHref(project.slug)} aria-label={`${copy.work.cta}: ${project.title}`}>
-            <div class="project-image">
-              <img src={project.image} width="1280" height="800" loading="lazy" alt={local(project.imageAlt)} />
-              <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <div class="project-card-copy">
-              <div class="project-meta">
-                <span>{local(project.category)}</span>
-                <span>{project.year}</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p>{local(project.summary)}</p>
-              <div class="project-footer">
-                <span class="status-pill">{local(project.stage)}</span>
-                <span class="text-link">{copy.work.cta} <span aria-hidden="true">↗</span></span>
-              </div>
-            </div>
-          </a>
-        </article>
+        <ProjectCard lang={lang} copy={copy} project={project} href={projectHref(project.slug)} eager={index < 3} />
       ))}
-    </div>
-    <div class="section-cta" data-reveal>
-      <a class="button button-secondary" href={allWorkHref}>{copy.ui.allWork}</a>
     </div>
   </section>
 
-  <section id="community" class="community-section route-section" data-route-section aria-labelledby="community-title">
-    <div class="community-hero">
-      <img src="/media/community/polaris-scenario.webp" width="1529" height="2048" loading="lazy" alt={copy.community.imageAlt} />
-      <div class="community-overlay"></div>
-      <div class="community-copy" data-reveal>
-        <p class="eyebrow">{copy.community.eyebrow}</p>
-        <h2 id="community-title">{copy.community.title}</h2>
-        <p>{copy.community.intro}</p>
-        <blockquote>{copy.community.quote}</blockquote>
-        <a class="button button-primary" href={site.links.polaris} target="_blank" rel="noreferrer">{copy.community.cta}</a>
-      </div>
+  <section class="home-section home-method section-shell" aria-labelledby="method-title">
+    <div class="compact-heading" data-reveal>
+      <p class="eyebrow">{copy.areas.eyebrow}</p>
+      <h2 id="method-title">{copy.areas.title}</h2>
+      <p>{copy.areas.intro}</p>
     </div>
-
-    <div class="community-gallery section-shell">
-      {communityItems.map((item, index) => (
-        <article class={`community-card community-card-${index + 1}`} data-reveal>
-          <div class="community-card-image">
-            <img src={item.image} loading="lazy" alt={local(item.imageAlt)} />
-          </div>
-          <div class="community-card-copy">
-            <span>{item.year}</span>
-            <h3>{item.title}</h3>
-            <p>{local(item.text)}</p>
-            {item.link && (
-              <a href={item.link} target="_blank" rel="noreferrer">{copy.ui.details} <span aria-hidden="true">↗</span></a>
-            )}
-          </div>
+    <div class="area-list">
+      {copy.areas.items.map((item) => (
+        <article class="area-item" data-reveal>
+          <span>{item.number}</span>
+          <div><h3>{item.title}</h3><p>{item.text}</p></div>
         </article>
       ))}
     </div>
   </section>
 
-  <section id="background" class="background-section route-section section-shell" data-route-section aria-labelledby="background-title">
-    <div class="background-intro" data-reveal>
-      <div>
-        <p class="eyebrow">{copy.background.eyebrow}</p>
-        <h2 id="background-title">{copy.background.title}</h2>
-        <p>{copy.background.intro}</p>
-      </div>
-      <figure>
-        <img src="/media/community/cabin-reflection.webp" width="1120" height="642" loading="lazy" alt="" />
-        <figcaption>From field experience to practical systems.</figcaption>
-      </figure>
-    </div>
-
-    <ol class="background-timeline">
-      {backgroundItems.map((item, index) => (
-        <li data-reveal>
-          <span class="timeline-index">{String(index + 1).padStart(2, '0')}</span>
-          <time>{item.period}</time>
-          <div>
-            <h3>{local(item.title)}</h3>
-            <p>{local(item.text)}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section id="writing" class="writing-section route-section section-shell" data-route-section aria-labelledby="writing-title">
-    <div class="section-heading split-heading" data-reveal>
-      <div>
-        <p class="eyebrow">{copy.writing.eyebrow}</p>
-        <h2 id="writing-title">{copy.writing.title}</h2>
-      </div>
-      <p>{copy.writing.intro}</p>
-    </div>
-
-    <div class="writing-grid">
-      {writingItems.map((item, index) => (
-        <article data-reveal>
-          <span class="writing-number">{String(index + 1).padStart(2, '0')}</span>
-          <time datetime={item.date}>{item.date}</time>
-          <h3>{item.title}</h3>
-          <p>{local(item.excerpt)}</p>
-          <a href={item.url} target="_blank" rel="noreferrer">{copy.writing.cta} <span aria-hidden="true">↗</span></a>
-        </article>
-      ))}
-    </div>
-    <div class="section-cta" data-reveal>
-      <a class="button button-secondary" href={site.links.polarisBlog} target="_blank" rel="noreferrer">{copy.writing.all}</a>
-    </div>
-  </section>
-
-  <section id="contact" class="contact-section route-section" data-route-section aria-labelledby="contact-title">
-    <div class="contact-main section-shell">
-      <div class="contact-copy" data-reveal>
-        <p class="eyebrow">{copy.contact.eyebrow}</p>
-        <h2 id="contact-title">{copy.contact.title}</h2>
-        <p>{copy.contact.intro}</p>
-        <div class="button-row">
-          <a class="button button-primary" href={site.links.linkedin} target="_blank" rel="noreferrer">{copy.contact.primary}</a>
-          <a class="button button-secondary" href={site.links.github} target="_blank" rel="noreferrer">{copy.contact.secondary}</a>
-          {contactEmail && <a class="button button-text" href={`mailto:${contactEmail}`}>{copy.contact.email}</a>}
+  <section class="home-section section-shell" aria-label={copy.ui.sectionPreviews}>
+    <div class="preview-grid">
+      <article class="preview-card" data-reveal>
+        <div class="preview-card-media">
+          <MediaImage src={communityLead.image} alt={local(communityLead.imageAlt)} presentation="contain" />
         </div>
-        <p class="availability">{copy.contact.availability}</p>
-      </div>
-
-      <div class="contact-portrait" data-reveal>
-        <img src={site.media.heroBridge} width="727" height="655" loading="lazy" alt={copy.hero.imageAlt} />
-      </div>
-    </div>
-
-    <div class="newsletter section-shell" data-reveal>
-      <div>
-        <p class="eyebrow">{copy.newsletter.eyebrow}</p>
-        <h3>{copy.newsletter.title}</h3>
-        <p>{copy.newsletter.intro}</p>
-      </div>
-      {kitAction ? (
-        <form method="post" action={kitAction} data-newsletter-form>
-          <label for={`newsletter-${lang}`}>{copy.newsletter.emailLabel}</label>
-          <div class="newsletter-row">
-            <input id={`newsletter-${lang}`} type="email" name="email_address" autocomplete="email" placeholder={copy.newsletter.emailPlaceholder} required />
-            <button class="button button-primary" type="submit">{copy.newsletter.button}</button>
-          </div>
-          <p>{copy.newsletter.privacyPrefix} <a href={privacyHref}>{copy.newsletter.privacyLink}</a>.</p>
-        </form>
-      ) : (
-        <div class="newsletter-inactive">
-          <span aria-hidden="true">○</span>
-          <p>{copy.newsletter.inactive}</p>
+        <div>
+          <p class="eyebrow">{copy.community.eyebrow}</p>
+          <h2>{copy.community.title}</h2>
+          <p>{copy.community.intro}</p>
+          <a class="text-link" href={routes.community}>{copy.ui.viewCommunity} →</a>
         </div>
-      )}
+      </article>
+      <article class="preview-card" data-reveal>
+        <div class="preview-card-media preview-card-media-wide">
+          <MediaImage src="/media/community/cabin-reflection.webp" alt={copy.background.imageAlt} presentation="natural" />
+        </div>
+        <div>
+          <p class="eyebrow">{copy.background.eyebrow}</p>
+          <h2>{copy.background.title}</h2>
+          <p>{copy.background.intro}</p>
+          <a class="text-link" href={routes.background}>{copy.ui.viewBackground} →</a>
+        </div>
+      </article>
     </div>
+    <div class="background-preview" data-reveal>
+      {backgroundItems.slice(-3).map((item) => (
+        <article><time>{item.period}</time><h3>{local(item.title)}</h3><p>{local(item.text)}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section section-shell" aria-labelledby="recent-articles-title">
+    <div class="section-bar" data-reveal>
+      <div><p class="eyebrow">{copy.writing.eyebrow}</p><h2 id="recent-articles-title">{copy.writing.title}</h2></div>
+      <a class="section-link" href={routes.articles}>{copy.ui.allArticles}<span aria-hidden="true">→</span></a>
+    </div>
+    <p class="section-intro" data-reveal>{copy.writing.intro}</p>
+    <div class="article-grid article-grid-home">
+      {writingItems.slice(0, 3).map((item, index) => (
+        <ArticleCard lang={lang} copy={copy} item={item} index={index} dateFormatter={dateFormatter} />
+      ))}
+    </div>
+  </section>
+
+  <section class="home-contact section-shell" aria-labelledby="home-contact-title" data-reveal>
+    <div>
+      <p class="eyebrow">{copy.contact.eyebrow}</p>
+      <h2 id="home-contact-title">{copy.contact.title}</h2>
+      <p>{copy.contact.intro}</p>
+      <a class="button button-primary" href={routes.contact}>{copy.ui.openContact}<span aria-hidden="true">→</span></a>
+    </div>
+    <MediaImage src={site.media.heroBridge} alt={copy.contact.imageAlt} presentation="natural" />
   </section>
 </main>
 
-<footer class="site-footer section-shell">
-  <div>
-    <strong>{site.identity.name}</strong>
-    <p>{copy.footer.line}</p>
-  </div>
-  <div>
-    <span>{copy.footer.businessLine}</span>
-    <span>© <span data-year></span> {site.identity.copyright}</span>
-  </div>
-  <nav aria-label="Footer">
-    <a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-    <a href={site.links.github} target="_blank" rel="noreferrer">GitHub</a>
-    <a href={privacyHref}>{copy.ui.privacy}</a>
-    <a href="#start">{copy.footer.top} ↑</a>
-  </nav>
-</footer>
+<SiteFooter lang={lang} copy={copy} />

@@ -22,7 +22,7 @@
   },
   "theme": {
     "default": "dark",
-    "accent": "#f4ad37",
-    "note": "Change visual tokens in src/styles/global.css. Search for :root and [data-theme='light']."
+    "accent": "#8B1C1C",
+    "note": "Primary accent is deep red. Small text on dark surfaces remains white or muted for contrast."
   }
 }

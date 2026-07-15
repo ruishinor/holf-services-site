@@ -8,8 +8,8 @@ export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
-const alternatePath = `/en/work/${project.slug}/`;
+const displayTitle = project.displayTitle?.no || project.title;
 ---
-<BaseLayout lang="no" title={`${project.title} — Alexander Holf`} description={project.summary.no} canonicalPath={`/no/arbeid/${project.slug}/`} alternatePath={alternatePath} alternateLang="en" ogType="article">
+<BaseLayout lang="no" title={`${displayTitle} — Alexander Holf`} description={project.summary.no} canonicalPath={`/no/prosjekter/${project.slug}/`} alternatePath={`/en/projects/${project.slug}/`} alternateLang="en" ogType="article" ogImage={project.image}>
   <ProjectDetail lang="no" copy={copy} project={project} />
 </BaseLayout>
