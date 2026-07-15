@@ -59,6 +59,8 @@ const enProjects = await readFile(join(dist, 'en/projects/index.html'), 'utf8');
 const noProjects = await readFile(join(dist, 'no/prosjekter/index.html'), 'utf8');
 const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');
 const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'), 'utf8');
+const enDrawnBySound = await readFile(join(dist, 'en/projects/drawn-by-sound/index.html'), 'utf8');
+const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/index.html'), 'utf8');
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
 
 assert.match(enHome, /href="\/en\/projects\/"/);
@@ -68,6 +70,9 @@ assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
 assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
 assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
 assert.match(noCase, /href="\/en\/projects\/beredskap101\/"/);
+assert.match(enDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
+assert.match(noDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
+assert.doesNotMatch(enDrawnBySound + noDrawnBySound, /VibratoFlow/i);
 assert.match(enCase, /data-history-back/);
 assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101\.webp"/);
 assert.match(enArticles, /class="article-card-media"/);

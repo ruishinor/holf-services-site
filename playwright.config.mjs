@@ -28,8 +28,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     ...browserUse
   },
-  webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4327',
+  webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
+    command: 'node ./node_modules/astro/bin/astro.mjs preview --host 127.0.0.1 --port 4327',
     url: 'http://127.0.0.1:4327/en/',
     reuseExistingServer: false,
     timeout: 30_000

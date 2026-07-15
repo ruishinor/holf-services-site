@@ -5,8 +5,8 @@
     "presentation": "natural"
   },
   "/media/articles/urban-rucking-the-city-already-is-your-trail.png": {
-    "width": 1840,
-    "height": 2449,
+    "width": 1100,
+    "height": 1464,
     "presentation": "natural"
   },
   "/media/articles/what-i-mean-when-i-say-tie-your-shoes.png": {
@@ -64,14 +64,9 @@
     "height": 344,
     "presentation": "natural"
   },
-  "/media/community/polaris-scenario.webp": {
+  "/media/community/polaris-sunset.webp": {
     "width": 1344,
     "height": 1800,
-    "presentation": "natural"
-  },
-  "/media/community/polaris-sunset.webp": {
-    "width": 366,
-    "height": 615,
     "presentation": "natural"
   },
   "/media/hero/alexander-holf-bridge.webp": {
@@ -80,8 +75,8 @@
     "presentation": "natural"
   },
   "/media/hero/alexander-holf-portrait.webp": {
-    "width": 1280,
-    "height": 1600,
+    "width": 523,
+    "height": 661,
     "presentation": "natural"
   },
   "/media/og/og-default.jpg": {
@@ -95,8 +90,8 @@
     "presentation": "natural"
   },
   "/media/projects/beredskap101.webp": {
-    "width": 1280,
-    "height": 800,
+    "width": 483,
+    "height": 726,
     "presentation": "natural"
   },
   "/media/projects/geodesk.webp": {
@@ -109,14 +104,14 @@
     "height": 800,
     "presentation": "natural"
   },
-  "/media/projects/swipeclean.webp": {
+  "/media/projects/swipeclean-concept.svg": {
     "width": 1280,
     "height": 800,
     "presentation": "natural"
   },
-  "/media/projects/vibratoflow.webp": {
-    "width": 1280,
-    "height": 800,
+  "/media/projects/drawn-by-sound.webp": {
+    "width": 760,
+    "height": 547,
     "presentation": "natural"
   }
 }

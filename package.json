@@ -15,7 +15,7 @@
     "test:content": "node tests/site-content.test.mjs",
     "media:check": "node scripts/check-media.mjs",
     "articles:sync": "node scripts/sync-article-images.mjs",
-    "test:e2e": "playwright test",
+    "test:e2e": "node scripts/run-e2e.mjs",
     "media:advise": "node scripts/advise-media.mjs"
   },
   "dependencies": {

@@ -1,17 +1,25 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir, access } from 'node:fs/promises';
-import { join, extname } from 'node:path';
+import { join, extname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imageSize } from 'image-size';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = async (path) => JSON.parse(await readFile(join(root, path), 'utf8'));
-const media = await readJson('src/content/media.json');
+const mediaSource = await readFile(join(root, 'src/content/media.json'), 'utf8');
+const media = JSON.parse(mediaSource);
 const site = await readJson('src/content/site.json');
 const projects = await readJson('src/content/projects.json');
 const community = await readJson('src/content/community.json');
 const writing = await readJson('src/content/writing.json');
 const allowedPresentations = new Set(['natural', 'contain', 'crop']);
+const registeredKeys = [...mediaSource.matchAll(/^\s{2}"([^"]+)":\s*\{/gm)].map((match) => match[1]);
+assert.equal(new Set(registeredKeys).size, registeredKeys.length, 'Media registry contains duplicate public identifiers');
+
+const digestToSources = new Map();
+const registeredFiles = new Set();
+const warnings = [];
 
 for (const [src, entry] of Object.entries(media)) {
   assert.ok(src.startsWith('/media/'), `Media key must start with /media/: ${src}`);
@@ -23,16 +31,54 @@ for (const [src, entry] of Object.entries(media)) {
   const path = join(root, 'public', src.replace(/^\//, ''));
   await access(path);
   const bytes = await readFile(path);
+  const relativePath = relative(join(root, 'public'), path).split(sep).join('/');
+  registeredFiles.add(relativePath);
   const actual = imageSize(bytes);
   assert.equal(actual.width, entry.width, `${src}: registered width differs from file`);
   assert.equal(actual.height, entry.height, `${src}: registered height differs from file`);
+
+  const article = src.startsWith('/media/articles/');
+  const warningLimit = article ? 1_000_000 : 500_000;
+  const hardLimit = article ? 2_000_000 : 1_000_000;
+  assert.ok(bytes.byteLength <= hardLimit, `${src}: ${bytes.byteLength} bytes exceeds ${hardLimit}-byte hard limit`);
+  if (bytes.byteLength > warningLimit) warnings.push(`${src}: ${bytes.byteLength} bytes exceeds ${warningLimit}-byte advisory limit`);
+
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  const duplicates = digestToSources.get(digest) ?? [];
+  duplicates.push(src);
+  digestToSources.set(digest, duplicates);
 }
+
+for (const sources of digestToSources.values()) {
+  assert.equal(sources.length, 1, `Exact duplicate media files require one canonical path: ${sources.join(', ')}`);
+}
+
+const publicMediaFiles = [];
+async function collectPublicMedia(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) await collectPublicMedia(path);
+    else publicMediaFiles.push(relative(join(root, 'public'), path).split(sep).join('/'));
+  }
+}
+await collectPublicMedia(join(root, 'public/media'));
+for (const file of publicMediaFiles) {
+  assert.ok(registeredFiles.has(file), `Public media file is not registered: /${file}`);
+}
+assert.deepEqual([...registeredFiles].sort(), publicMediaFiles.sort(), 'Registry and public media directory differ');
 
 const requireRegistered = (src, label) => assert.ok(media[src], `${label}: media is not registered: ${src}`);
 for (const src of Object.values(site.media)) {
   if (src.startsWith('/media/')) requireRegistered(src, 'site.media');
 }
 for (const project of projects) requireRegistered(project.image, project.slug);
+const drawnBySound = projects.find((project) => project.slug === 'drawn-by-sound');
+assert.equal(drawnBySound?.title, 'Drawn by Sound', 'Drawn by Sound public project is missing');
+assert.equal(drawnBySound?.image, '/media/projects/drawn-by-sound.webp');
+const swipeClean = projects.find((project) => project.slug === 'swipeclean');
+assert.ok(swipeClean, 'SwipeClean project is missing');
+assert.notEqual(swipeClean.image, site.media.heroPortrait, 'SwipeClean must not use the portrait');
+assert.match(swipeClean.image, /concept\.svg$/, 'SwipeClean must use the reviewed concept visual');
 for (const item of community) requireRegistered(item.image, item.id);
 for (const item of writing) {
   const image = item.featuredImage;
@@ -60,4 +106,7 @@ for (const path of componentFiles) {
   assert.doesNotMatch(source, /<img\b/i, `${path}: use MediaImage instead of raw <img>`);
 }
 
-console.log(`Media validation passed: ${Object.keys(media).length} registered images, no implicit crops.`);
+assert.equal(warnings.length, 0, `Media advisory limits exceeded:\n${warnings.join('\n')}`);
+assert.doesNotMatch(JSON.stringify({ media, projects }), /vibratoflow/i, 'Old VibratoFlow public references remain');
+
+console.log(`Media validation passed: ${Object.keys(media).length} registered images, no implicit crops, duplicates or budget warnings.`);

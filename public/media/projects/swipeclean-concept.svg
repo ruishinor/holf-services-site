@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">SwipeClean concept visual</title>
+  <desc id="desc">A symbolic stack of photographs being reviewed with keep and remove decisions.</desc>
+  <rect width="1280" height="800" fill="#e9ece8"/>
+  <path d="M0 648h1280v152H0z" fill="#d7ddd8"/>
+  <g fill="none" stroke="#26343d" stroke-width="12" stroke-linejoin="round">
+    <path d="M420 194l346-54 68 438-346 54z" fill="#f6f7f3" opacity=".56"/>
+    <path d="M350 176l350 22-28 441-350-22z" fill="#f6f7f3" opacity=".82"/>
+    <rect x="389" y="135" width="390" height="492" rx="16" fill="#fff"/>
+  </g>
+  <rect x="425" y="177" width="318" height="304" rx="8" fill="#bcc9c8"/>
+  <circle cx="657" cy="252" r="46" fill="#f4d487"/>
+  <path d="M425 413l88-102 64 62 66-89 100 129v68H425z" fill="#687f78"/>
+  <path d="M425 437l93-83 58 54 61-74 106 113v34H425z" fill="#435d59"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="584" y="544" text-anchor="middle" font-size="27" fill="#26343d">PHOTO REVIEW</text>
+    <text x="584" y="580" text-anchor="middle" font-size="20" fill="#657078">ON DEVICE</text>
+  </g>
+  <g transform="translate(211 504)">
+    <circle cx="70" cy="70" r="62" fill="#fff" stroke="#8b1c1c" stroke-width="10"/>
+    <path d="M44 44l52 52m0-52L44 96" stroke="#8b1c1c" stroke-width="12" stroke-linecap="round"/>
+    <text x="70" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#26343d">REMOVE</text>
+  </g>
+  <g transform="translate(859 504)">
+    <circle cx="70" cy="70" r="62" fill="#fff" stroke="#38664d" stroke-width="10"/>
+    <path d="M37 70l23 24 45-52" fill="none" stroke="#38664d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#26343d">KEEP</text>
+  </g>
+  <path d="M158 350h135m-33-33l33 33-33 33M1122 350H987m33-33l-33 33 33 33" fill="none" stroke="#657078" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="746" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="#4d5a61">SWIPE-BASED PHOTO REVIEW · CONCEPT VISUAL</text>
+</svg>

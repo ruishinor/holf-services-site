@@ -37,6 +37,9 @@ assert.ok(en.ui.home && no.ui.home);
 assert.ok(en.ui.languageEnglish && en.ui.languageNorwegian);
 assert.ok(projects.length >= 10);
 assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
+assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && project.title === 'Drawn by Sound'));
+assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
+assert.match(projects.find((project) => project.slug === 'swipeclean').image, /swipeclean-concept\.svg$/);
 assert.equal(projects.filter((project) => project.featured).length, 6);
 assert.ok(community.length >= 4);
 assert.ok(background.length >= 4);
@@ -101,10 +104,13 @@ assert.match(css, /grid-template-areas:\s*'visual'\s*'profile'\s*'copy'/s);
 assert.match(css, /\.project-card > a[^}]*height:\s*100%/s);
 assert.match(css, /\.media-image--natural[^}]*height:\s*auto/s);
 assert.doesNotMatch(css, /object-position:\s*50%/i);
+assert.doesNotMatch(css, /project-card[^}]*[\s\S]{0,500}transform:\s*scale\(/i);
 
 const redirectSources = vercel.redirects.map((item) => item.source);
 assert.ok(redirectSources.includes('/en/work/:path*'));
 assert.ok(redirectSources.includes('/no/arbeid/:path*'));
+assert.ok(redirectSources.includes('/en/projects/vibratoflow/'));
+assert.ok(redirectSources.includes('/no/prosjekter/vibratoflow/'));
 
 const envExample = await readText('.env.example');
 assert.doesNotMatch(envExample, /gemini|google[_-]?genai|api[_-]?key/i);
