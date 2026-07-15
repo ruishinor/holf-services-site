@@ -4,8 +4,8 @@
   "alternateLanguageCode": "EN",
   "alternateLanguageHref": "/no/",
   "meta": {
-    "title": "Alexander Holf — Practical tools, projects and communities",
-    "description": "Alexander Holf builds practical digital tools, community projects, events and useful services from Oslo, Norway."
+    "title": "Alexander Holf — Tools, projects and community work",
+    "description": "Alexander Holf develops digital tools, runs Polaris Rucking Crew and works across preparedness, coordination and software from Oslo, Norway."
   },
   "nav": [
     {
@@ -49,7 +49,6 @@
     "role": "My role",
     "evidence": "What exists now",
     "limits": "Limits",
-    "next": "Next step",
     "privacy": "Privacy",
     "notFoundTitle": "This page is not here.",
     "notFoundText": "The address may be wrong, or the page may have moved.",
@@ -75,8 +74,8 @@
     "currentLanguage": "Current language"
   },
   "hero": {
-    "eyebrow": "Practical tools · community · technology",
-    "intro": "My background in emergency management, societal safety, coordination and volunteering shapes how I build tools, projects, communities and events that make everyday life easier and society better prepared.",
+    "eyebrow": "Preparedness · coordination · software",
+    "intro": "I work across preparedness, coordination, volunteering and software. That background shapes the tools I develop, the activities I run and the way I structure difficult information.",
     "primary": "Discuss work or collaboration",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Oslo",
@@ -91,12 +90,11 @@
       "Analysis and OSINT"
     ],
     "currentLabel": "Currently",
-    "currentValue": "Building practical software, running Polaris Rucking Crew and developing stronger technical skills.",
-    "title": "I build practical tools, useful solutions and stronger communities.",
-    "titleLead": "I build practical tools, useful solutions",
-    "titleAccent": "and stronger communities.",
+    "currentValue": "Developing civilian preparedness and analysis tools while running Polaris Rucking Crew.",
+    "title": "I turn difficult information into clear tools and workflows.",
+    "titleAccent": "and workflows.",
     "tertiary": "Join Polaris",
-    "sideIntro": "Building tools, projects and communities for a more resilient and action-ready society.",
+    "sideIntro": "Current work includes civilian preparedness tools, analysis software and weekly Polaris activities in Oslo.",
     "sideItems": [
       "Emergency management & societal safety",
       "Coordination & operations",
@@ -104,29 +102,29 @@
       "Volunteering & community"
     ],
     "titleLines": [
-      "I build practical tools,",
-      "useful solutions"
+      "I turn difficult information",
+      "into clear tools"
     ]
   },
   "areas": {
     "eyebrow": "How I work",
-    "title": "From real problems to usable tools.",
-    "intro": "The work starts with something concrete: information that is hard to use, a team that needs structure, or an activity that needs to run safely and repeatedly.",
+    "title": "Tools, activities and information people can act on.",
+    "intro": "The work starts with a specific obstacle: information that is hard to use, a team that needs structure, or an activity that must run safely more than once.",
     "items": [
       {
         "number": "01",
         "title": "Tools and systems",
-        "text": "Digital products, analysis tools and prototypes built to make information easier to use and decisions easier to explain."
+        "text": "Digital products and analysis tools that preserve sources, uncertainty and the reasoning behind a decision."
       },
       {
         "number": "02",
         "title": "Community and events",
-        "text": "Polaris, team activities, event material, logistics and practical leadership developed through repeated weekly work."
+        "text": "Polaris activities, event material, equipment and logistics developed through weekly delivery."
       },
       {
         "number": "03",
         "title": "Digital build and design",
-        "text": "Websites, interfaces and visual material built while developing deeper software and design capability."
+        "text": "Websites, interfaces and visual material developed as working products rather than presentation exercises."
       }
     ]
   },
@@ -147,13 +145,13 @@
   "background": {
     "eyebrow": "Background",
     "title": "Preparedness, coordination, security and volunteer work.",
-    "intro": "This experience shapes how I assess needs, organise work, communicate under pressure and build practical systems with other people.",
+    "intro": "This experience shapes how I assess needs, organise work, communicate under pressure and make responsibilities visible.",
     "caption": "Experience that still shapes how I work.",
     "imageAlt": "Silhouette at a table looking out across a green landscape"
   },
   "writing": {
     "eyebrow": "Articles",
-    "title": "Articles on rucking, community and practical leadership.",
+    "title": "Articles on rucking, community and activity leadership.",
     "intro": "The articles come from repeated work: running activities, building teams, handling discomfort and learning what people need in practice.",
     "cta": "Read the article",
     "all": "View the Polaris blog"
@@ -182,8 +180,7 @@
     "emailPlaceholder": "you@example.com",
     "button": "Get updates",
     "privacyPrefix": "By subscribing, you agree that your email address is processed for these updates. Read the",
-    "privacyLink": "privacy notice",
-    "inactive": "The list is not open yet. Add a Kit form endpoint to activate it."
+    "privacyLink": "privacy notice"
   },
   "footer": {
     "contactLabel": "Professional contact",
@@ -213,7 +210,7 @@
         "text": "You may ask what personal information is held about you, request correction or deletion, or withdraw newsletter consent. Use the public contact route on this site."
       }
     ],
-    "updated": "Last updated: 14 July 2026. Review this notice before launch and whenever services change."
+    "updated": "Last updated: 15 July 2026."
   },
   "workIndexTitle": "Projects and current work.",
   "projectGroups": {
@@ -223,7 +220,7 @@
     },
     "tools": {
       "title": "Tools and software",
-      "intro": "Working builds and prototypes whose usefulness is still being tested."
+      "intro": "Working builds and prototypes with limited external validation."
     },
     "concepts": {
       "title": "Concepts and experiments",
@@ -235,16 +232,16 @@
   "principles": {
     "items": [
       {
-        "title": "Practical",
-        "text": "Simple tools and solutions that work in everyday use."
+        "title": "Clear enough to use",
+        "text": "Information and controls should make the next decision easier."
       },
       {
-        "title": "Built in the real world",
-        "text": "Experience from operations, volunteering and real needs – not theory."
+        "title": "Claims stay bounded",
+        "text": "Evidence, assumptions and current limits should remain distinguishable."
       },
       {
-        "title": "People first",
-        "text": "Strong communities, open sharing and inclusion in practice."
+        "title": "Participation matters",
+        "text": "Accessibility, shared responsibility and low barriers shape the work."
       }
     ]
   },
@@ -259,10 +256,10 @@
     },
     "background": {
       "title": "Preparedness, coordination, security and volunteer work.",
-      "intro": "This experience shapes how I assess needs, organise work, communicate under pressure and build practical systems with other people."
+      "intro": "This experience shapes how I assess needs, organise work, communicate under pressure and make responsibilities visible."
     },
     "articles": {
-      "title": "Articles on rucking, community and practical leadership.",
+      "title": "Articles on rucking, community and activity leadership.",
       "intro": "The articles come from repeated work: running activities, building teams, handling discomfort and learning what people need in practice."
     },
     "contact": {

@@ -15,13 +15,13 @@
     },
     "title": "Beredskap101",
     "summary": {
-      "en": "A civilian-first preparedness project that turns broad guidance into clearer, more usable tools.",
+      "en": "A civilian preparedness project that turns broad guidance into clearer household decisions.",
       "no": "Et sivilt beredskapsprosjekt som gjør omfattende råd tydeligere og lettere å bruke."
     },
     "image": "/media/projects/beredskap101.webp",
     "imageAlt": {
-      "en": "Documentary field image used as a placeholder for Beredskap101",
-      "no": "Dokumentarisk feltbilde brukt som plassholder for Beredskap101"
+      "en": "Evening street scene with overhead lights",
+      "no": "Gatebilde om kvelden med lys over gaten"
     },
     "url": "",
     "tags": [
@@ -36,24 +36,20 @@
         "no": "Beredskapsinformasjon er ofte spredt, abstrakt eller vanskelig å omsette til handling hjemme."
       },
       "built": {
-        "en": "A growing set of practical tools and content structures for civilian preparedness, with emphasis on plain language and useful next steps.",
-        "no": "Et voksende sett med praktiske verktøy og innholdsstrukturer for sivil egenberedskap, med vekt på klart språk og nyttige neste steg."
+        "en": "A growing set of household preparedness tools and content structures, written in plain language and organised around specific decisions.",
+        "no": "Et voksende sett med verktøy og innholdsstrukturer for egenberedskap, skrevet i klart språk og organisert rundt bestemte valg."
       },
       "role": {
         "en": "Concept, domain framing, content design, interface review and implementation work.",
         "no": "Konsept, faglig innramming, innholdsdesign, grensesnittvurdering og utviklingsarbeid."
       },
       "evidence": {
-        "en": "Working software and documented validation exist in the private repository. Public impact has not yet been established.",
-        "no": "Fungerende programvare og dokumentert validering finnes i det private prosjektet. Offentlig effekt er ikke dokumentert ennå."
+        "en": "Working software and documented validation exist. Public impact has not yet been established.",
+        "no": "Fungerende programvare og dokumentert validering finnes. Offentlig effekt er ikke dokumentert ennå."
       },
       "limits": {
         "en": "The project is still under development and should not be treated as official emergency guidance.",
         "no": "Prosjektet er fortsatt under utvikling og skal ikke behandles som offisiell beredskapsveiledning."
-      },
-      "next": {
-        "en": "Complete the public information architecture, test comprehension and publish a bounded first release.",
-        "no": "Ferdigstille offentlig informasjonsstruktur, teste forståelse og publisere en avgrenset første versjon."
       }
     },
     "displayTitle": {
@@ -77,8 +73,8 @@
     },
     "title": "Polaris Rucking Crew",
     "summary": {
-      "en": "A weekly civilian rucking community in Oslo built around consistency, inclusion, shared effort and practical responsibility.",
-      "no": "Et ukentlig sivilt ruckingfellesskap i Oslo bygget rundt kontinuitet, inkludering, felles innsats og praktisk ansvar."
+      "en": "A free weekly civilian rucking activity in Oslo built around continuity, inclusion and shared responsibility.",
+      "no": "En gratis ukentlig sivil ruckingaktivitet i Oslo bygget rundt kontinuitet, inkludering og delt ansvar."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -112,10 +108,6 @@
       "limits": {
         "en": "The work depends heavily on continued volunteer effort and has limited financial capacity.",
         "no": "Arbeidet er sterkt avhengig av fortsatt frivillig innsats og har begrenset økonomisk kapasitet."
-      },
-      "next": {
-        "en": "Strengthen shared leadership, simplify administration and secure support without raising barriers for participants.",
-        "no": "Styrke delt ledelse, forenkle administrasjonen og sikre støtte uten å øke terskelen for deltakelse."
       }
     },
     "displayTitle": {
@@ -174,10 +166,6 @@
       "limits": {
         "en": "These are community events, not certified exercises or professional emergency training.",
         "no": "Dette er fellesskapsarrangementer, ikke sertifiserte øvelser eller profesjonell beredskapsopplæring."
-      },
-      "next": {
-        "en": "Document the design method, improve reusable event resources and distribute more responsibility across the team.",
-        "no": "Dokumentere utviklingsmetoden, forbedre gjenbrukbare arrangementsressurser og fordele mer ansvar i teamet."
       }
     }
   },
@@ -202,8 +190,8 @@
     },
     "image": "/media/projects/analysis-tools.webp",
     "imageAlt": {
-      "en": "Dark documentary workspace image used for analysis tools",
-      "no": "Mørkt dokumentarisk arbeidsbilde brukt for analyseverktøy"
+      "en": "Silhouette standing at a table in a dark workspace",
+      "no": "Silhuett ved et bord i et mørkt arbeidsrom"
     },
     "url": "",
     "tags": [
@@ -232,10 +220,6 @@
       "limits": {
         "en": "Private prototypes, not connected to live intelligence systems and not suitable for sensitive data without further governance and security work.",
         "no": "Private prototyper, ikke koblet til operative etterretningssystemer og ikke egnet for sensitiv informasjon uten videre styring og sikkerhetsarbeid."
-      },
-      "next": {
-        "en": "Align the shared data concepts, improve source handling and test one bounded user workflow from start to finish.",
-        "no": "Samordne felles datakonsepter, forbedre kildehåndteringen og teste én avgrenset arbeidsflyt fra start til slutt."
       }
     },
     "displayTitle": {
@@ -259,8 +243,8 @@
     },
     "title": "Rucking Revolution and RuckLeader",
     "summary": {
-      "en": "A civilian knowledge platform and practical leader resources for safer, more inclusive rucking activities.",
-      "no": "En sivil kunnskapsplattform og praktiske lederressurser for tryggere og mer inkluderende ruckingaktiviteter."
+      "en": "A civilian knowledge platform and leader resources for safer, more inclusive rucking activities.",
+      "no": "En sivil kunnskapsplattform og lederressurser for tryggere og mer inkluderende ruckingaktiviteter."
     },
     "image": "/media/projects/rucking-revolution.webp",
     "imageAlt": {
@@ -280,8 +264,8 @@
         "no": "Informasjon om rucking er ofte kommersiell, prestasjonsstyrt eller preget av militær estetikk som ikke passer vanlige sivile brukere."
       },
       "built": {
-        "en": "A knowledge platform, leader-toolkit concepts and practical material for activity leaders and participants.",
-        "no": "En kunnskapsplattform, konsepter for lederverktøy og praktisk materiell for aktivitetsledere og deltakere."
+        "en": "A knowledge platform, leader-toolkit concepts and activity material for leaders and participants.",
+        "no": "En kunnskapsplattform, konsepter for lederverktøy og aktivitetsmateriell for ledere og deltakere."
       },
       "role": {
         "en": "Strategy, content, experience design, visual direction and implementation.",
@@ -294,10 +278,6 @@
       "limits": {
         "en": "The platform is broad and needs tighter prioritisation to avoid becoming a collection of unrelated material.",
         "no": "Plattformen er bred og trenger tydeligere prioritering for ikke å bli en samling løst sammenknyttet materiale."
-      },
-      "next": {
-        "en": "Publish a smaller, clearer first learning path and connect it to tested leader resources.",
-        "no": "Publisere et mindre og tydeligere første læringsløp og koble det til utprøvde lederressurser."
       }
     }
   },
@@ -322,8 +302,8 @@
     },
     "image": "/media/projects/geodesk.webp",
     "imageAlt": {
-      "en": "City landscape used as a placeholder for spatial tools",
-      "no": "Bylandskap brukt som plassholder for geografiske verktøy"
+      "en": "Person consulting a map above a city landscape",
+      "no": "Person ser på et kart over et bylandskap"
     },
     "url": "",
     "tags": [
@@ -352,10 +332,6 @@
       "limits": {
         "en": "The tools are not official mapping systems and still depend on careful source handling.",
         "no": "Verktøyene er ikke offisielle kartsystemer og er fortsatt avhengige av forsiktig kildehåndtering."
-      },
-      "next": {
-        "en": "Stabilise hosting, clarify the primary user task and test with representative data.",
-        "no": "Stabilisere publisering, tydeliggjøre den viktigste brukeroppgaven og teste med representative data."
       }
     }
   },
@@ -410,10 +386,6 @@
       "limits": {
         "en": "Browser and device support still varies, especially around real-time audio and graphics capability.",
         "no": "Nettleser- og enhetsstøtte varierer fortsatt, særlig for sanntids lyd og grafikk."
-      },
-      "next": {
-        "en": "Refine the public use case, reduce complexity and validate performance on a broader device set.",
-        "no": "Spisse det offentlige bruksområdet, redusere kompleksitet og validere ytelse på flere enheter."
       }
     }
   },
@@ -433,8 +405,8 @@
     },
     "title": "SwipeClean",
     "summary": {
-      "en": "An Android concept that reviews and cleans photo libraries on the device through a simple swipe workflow.",
-      "no": "Et Android-konsept som går gjennom og rydder bildebibliotek på enheten med en enkel sveipeflyt."
+      "en": "An Android prototype for reviewing photo libraries on the device through a simple swipe workflow.",
+      "no": "En Android-prototype for å gå gjennom bildebibliotek på enheten med en enkel sveipeflyt."
     },
     "image": "/media/projects/swipeclean-concept.svg",
     "imageAlt": {
@@ -468,10 +440,6 @@
       "limits": {
         "en": "It remains a prototype and deletion safety needs exhaustive testing before broader use.",
         "no": "Det er fortsatt en prototype, og sikker sletting må testes grundig før bredere bruk."
-      },
-      "next": {
-        "en": "Complete recovery safeguards, scale testing and a clearer onboarding path.",
-        "no": "Ferdigstille sikkerhetsmekanismer for gjenoppretting, testing i større skala og tydeligere oppstart."
       }
     }
   },
@@ -520,16 +488,12 @@
         "no": "Konsept, tone, grensesnittretning, produktrammer og trinnvis gjennomgang."
       },
       "evidence": {
-        "en": "A functioning application and repeated interface validation exist.",
-        "no": "En fungerende applikasjon og gjentatt validering av grensesnittet finnes."
+        "en": "An interface prototype exists. Sustained use and reflection outcomes have not been tested.",
+        "no": "En grensesnittprototype finnes. Langvarig bruk og virkning på refleksjon er ikke testet."
       },
       "limits": {
         "en": "The concept is deliberately niche and requires careful handling around mental health and user expectations.",
         "no": "Konseptet er bevisst smalt og krever forsiktig håndtering av psykisk helse og brukerforventninger."
-      },
-      "next": {
-        "en": "Stabilise the visual system and test whether the humour supports reflection rather than distracting from it.",
-        "no": "Stabilisere det visuelle systemet og teste om humoren støtter refleksjon fremfor å forstyrre den."
       }
     }
   },
@@ -554,8 +518,8 @@
     },
     "image": "/media/hero/alexander-holf-bridge.webp",
     "imageAlt": {
-      "en": "Alexander Holf on a bridge used as a progress project placeholder",
-      "no": "Alexander Holf på en bro brukt som plassholder for et fremdriftsprosjekt"
+      "en": "Alexander Holf standing beside a canal in Oslo",
+      "no": "Alexander Holf står ved en kanal i Oslo"
     },
     "url": "",
     "tags": [
@@ -570,24 +534,20 @@
         "no": "Produktivitetsverktøy kan belønne mengden aktivitet uten å vise om meningsfullt arbeid faktisk går fremover."
       },
       "built": {
-        "en": "An early interface for recording practical progress and keeping attention on the next useful action.",
-        "no": "Et tidlig grensesnitt for å registrere praktisk fremdrift og holde oppmerksomheten på neste nyttige handling."
+        "en": "An early interface for recording visible progress and keeping attention on the next defined action.",
+        "no": "Et tidlig grensesnitt for å registrere synlig fremdrift og holde oppmerksomheten på neste definerte handling."
       },
       "role": {
         "en": "Concept, product framing and prototype direction.",
         "no": "Konsept, produktinnramming og prototyperetning."
       },
       "evidence": {
-        "en": "A working prototype exists. Long-term usefulness is not yet validated.",
-        "no": "En fungerende prototype finnes. Langsiktig nytte er ikke validert."
+        "en": "An early interface prototype exists. Sustained use has not been tested.",
+        "no": "En tidlig grensesnittprototype finnes. Langvarig bruk er ikke testet."
       },
       "limits": {
         "en": "The concept overlaps with many existing tools and needs a sharper reason to exist.",
         "no": "Konseptet overlapper med mange eksisterende verktøy og trenger en tydeligere grunn til å eksistere."
-      },
-      "next": {
-        "en": "Test one narrow workflow and remove anything that does not support it.",
-        "no": "Teste én smal arbeidsflyt og fjerne alt som ikke støtter den."
       }
     }
   }

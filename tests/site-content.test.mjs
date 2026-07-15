@@ -14,6 +14,7 @@ const projects = await readJson('src/content/projects.json');
 const community = await readJson('src/content/community.json');
 const background = await readJson('src/content/background.json');
 const writing = await readJson('src/content/writing.json');
+const disclosure = await readJson('src/content/project-disclosure.json');
 const packageJson = await readJson('package.json');
 const vercel = await readJson('vercel.json');
 const css = await readText('src/styles/global.css');
@@ -48,9 +49,40 @@ assert.ok(community.length >= 4);
 assert.ok(background.length >= 4);
 assert.ok(writing.length >= 1);
 
+function assertNoEmptyStrings(value, path) {
+  if (typeof value === 'string') {
+    assert.ok(value.trim(), `${path}: empty public copy`);
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => assertNoEmptyStrings(item, `${path}[${index}]`));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) assertNoEmptyStrings(item, `${path}.${key}`);
+  }
+}
+
+assertNoEmptyStrings(en, 'copy.en');
+assertNoEmptyStrings(no, 'copy.no');
+assert.notEqual(en.meta.title, no.meta.title);
+assert.notEqual(en.meta.description, no.meta.description);
+assert.equal(en.hero.title, 'I turn difficult information into clear tools and workflows.');
+assert.equal(no.hero.title, 'Jeg gjør vanskelig informasjon om til tydelige verktøy og arbeidsflyter.');
+assert.equal(`${en.hero.titleLines.join(' ')} ${en.hero.titleAccent}`, en.hero.title);
+assert.equal(`${no.hero.titleLines.join(' ')} ${no.hero.titleAccent}`, no.hero.title);
+assert.equal(en.footer.personalSite, 'Alexander Holf’s personal site. Operated by Holf Services.');
+assert.equal(no.footer.personalSite, 'Alexander Holfs personlige nettsted. Drevet av Holf Services.');
+
 const assertHttpsOrEmpty = (value, label) => {
-  assert.ok(value === '' || value.startsWith('https://'), `${label}: expected HTTPS URL or blank value`);
+  if (value === '') return;
+  const parsed = new URL(value);
+  assert.equal(parsed.protocol, 'https:', `${label}: expected HTTPS URL or blank value`);
 };
+
+assert.ok(['/en/', '/no/'].includes(en.alternateLanguageHref), 'copy.en: invalid alternate language route');
+assert.ok(['/en/', '/no/'].includes(no.alternateLanguageHref), 'copy.no: invalid alternate language route');
+assert.ok(en.ui.privacy && no.ui.privacy, 'privacy navigation labels are required');
 
 for (const [name, value] of Object.entries(site.links)) assertHttpsOrEmpty(value, `site.links.${name}`);
 
@@ -62,15 +94,26 @@ for (const [group, count] of Object.entries(expectedGroupCounts)) {
 }
 assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'tools');
 
+const disclosureLevels = new Set(disclosure.levels);
+assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map((project) => project.slug).sort());
+for (const [slug, fields] of Object.entries(disclosure.projects)) {
+  assert.deepEqual(Object.keys(fields), ['summary', 'details', 'implementation'], `${slug}: incomplete disclosure record`);
+  for (const [field, level] of Object.entries(fields)) {
+    assert.ok(disclosureLevels.has(level), `${slug}.${field}: invalid disclosure level`);
+  }
+}
+
 for (const project of projects) {
   assert.ok(project.title && project.slug && project.image);
   assert.ok(allowedProjectGroups.has(project.group), `${project.slug}: invalid public group`);
   assert.ok(allowedProjectStatuses.has(project.status), `${project.slug}: invalid public status`);
   assert.ok(project.summary.en && project.summary.no);
+  assert.ok(project.imageAlt.en && project.imageAlt.no, `${project.slug}: missing bilingual image alt text`);
   assertHttpsOrEmpty(project.url, `${project.slug}.url`);
-  for (const key of ['problem', 'built', 'role', 'evidence', 'limits', 'next']) {
+  for (const key of ['problem', 'built', 'role', 'evidence', 'limits']) {
     assert.ok(project.details[key].en && project.details[key].no, `${project.slug}: missing ${key}`);
   }
+  assert.ok(!('next' in project.details), `${project.slug}: public record contains a non-rendered roadmap field`);
   for (const banned of ['architecture', 'securityControls', 'internalRoadmap', 'privateRepository']) {
     assert.ok(!(banned in project), `${project.slug}: public record contains banned internal field ${banned}`);
   }
@@ -78,11 +121,13 @@ for (const project of projects) {
 }
 
 for (const item of community) {
-  assert.ok(item.title && item.image && item.text.en && item.text.no);
+  assert.ok(item.title && item.image && item.text.en && item.text.no && item.imageAlt.en && item.imageAlt.no);
   assertHttpsOrEmpty(item.link, `${item.id}.link`);
   await access(join(root, 'public', item.image.replace(/^\//, '')));
 }
 
+const articleLocalImages = new Set();
+const articleSourceImages = new Set();
 for (const item of writing) {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(item.date), `${item.title}: date must be ISO YYYY-MM-DD`);
   assertHttpsOrEmpty(item.url, `${item.title}.url`);
@@ -90,7 +135,12 @@ for (const item of writing) {
     assert.ok(item.featuredImage.alt?.en && item.featuredImage.alt?.no, `${item.title}: image requires bilingual alt text`);
     assert.equal(item.featuredImage.sourcePage, item.url, `${item.title}: source page must be the article URL`);
     assert.ok(item.featuredImage.sourceImage.startsWith('https://polarisruckingcrew.com/wp-content/uploads/'), `${item.title}: unexpected image provenance`);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(item.featuredImage.lastVerified), `${item.title}: lastVerified must be ISO YYYY-MM-DD`);
     assert.equal(item.featuredImage.presentation, 'contain', `${item.title}: article images must preserve full composition`);
+    assert.ok(!articleLocalImages.has(item.featuredImage.src), `${item.title}: duplicate local article image identifier`);
+    assert.ok(!articleSourceImages.has(item.featuredImage.sourceImage), `${item.title}: duplicate source article image identifier`);
+    articleLocalImages.add(item.featuredImage.src);
+    articleSourceImages.add(item.featuredImage.sourceImage);
     await access(join(root, 'public', item.featuredImage.src.replace(/^\//, '')));
   }
 }
@@ -147,13 +197,21 @@ const sourceText = (await Promise.all(sourceFiles.map((path) => readFile(path, '
 assert.doesNotMatch(sourceText, /@google\/genai|MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API|Google AI Studio/i);
 assert.doesNotMatch(sourceText, /Foundational layers, not a separate identity|Grunnlag, ikke en separat identitet/i);
 
-const publicCopy = JSON.stringify({ en, no, projects, community, background, writing }).toLowerCase();
+function collectStringValues(value, output = []) {
+  if (typeof value === 'string') output.push(value);
+  else if (Array.isArray(value)) value.forEach((item) => collectStringValues(item, output));
+  else if (value && typeof value === 'object') Object.values(value).forEach((item) => collectStringValues(item, output));
+  return output;
+}
+
+const publicCopy = collectStringValues({ en, no, projects, community, background, writing }).join('\n').toLowerCase();
 assert.equal(en.hero.primary, 'Discuss work or collaboration');
 assert.equal(no.hero.primary, 'Snakk om arbeid eller samarbeid');
 assert.equal(en.footer.contactPrompt, 'Relevant role, project or collaboration?');
 assert.equal(no.footer.contactPrompt, 'Aktuell rolle, prosjekt eller samarbeid?');
 assert.ok(!publicCopy.includes('business umbrella'));
 assert.ok(!publicCopy.includes('virksomheten bak dette nettstedet'));
+assert.doesNotMatch(publicCopy, /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum|\btodo\b|\btbd\b/);
 for (const phrase of [
   'supply manifest', 'secured vault', 'active entries', 'field equipment',
   'equipment configured', 'supply inventory', 'deallocated', 'tactical stack',

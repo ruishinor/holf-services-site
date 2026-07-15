@@ -4,8 +4,8 @@
   "alternateLanguageCode": "NO",
   "alternateLanguageHref": "/en/",
   "meta": {
-    "title": "Alexander Holf — Praktiske verktøy, prosjekter og fellesskap",
-    "description": "Alexander Holf bygger praktiske digitale verktøy, fellesskapsprosjekter, arrangementer og nyttige tjenester fra Oslo."
+    "title": "Alexander Holf — Verktøy, prosjekter og fellesskapsarbeid",
+    "description": "Alexander Holf utvikler digitale verktøy, driver Polaris Rucking Crew og arbeider med beredskap, koordinering og programvare fra Oslo."
   },
   "nav": [
     {
@@ -49,7 +49,6 @@
     "role": "Min rolle",
     "evidence": "Dette finnes nå",
     "limits": "Begrensninger",
-    "next": "Neste steg",
     "privacy": "Personvern",
     "notFoundTitle": "Denne siden finnes ikke.",
     "notFoundText": "Adressen kan være feil, eller siden kan ha blitt flyttet.",
@@ -75,8 +74,8 @@
     "currentLanguage": "Aktivt språk"
   },
   "hero": {
-    "eyebrow": "Praktiske verktøy · fellesskap · teknologi",
-    "intro": "Min bakgrunn fra beredskap, samfunnssikkerhet, koordinering og frivillighet former hvordan jeg bygger verktøy, prosjekter, fellesskap og arrangementer som gjør hverdagen enklere, og samfunnet tryggere.",
+    "eyebrow": "Beredskap · koordinering · programvare",
+    "intro": "Jeg arbeider med beredskap, koordinering, frivillighet og programvare. Denne bakgrunnen former verktøyene jeg utvikler, aktivitetene jeg driver og måten jeg strukturerer vanskelig informasjon på.",
     "primary": "Snakk om arbeid eller samarbeid",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Oslo",
@@ -91,12 +90,11 @@
       "Analyse og OSINT"
     ],
     "currentLabel": "Arbeider nå med",
-    "currentValue": "Praktisk programvare, Polaris Rucking Crew og videre utvikling av tekniske ferdigheter.",
-    "title": "Jeg bygger praktiske verktøy, nyttige løsninger og sterkere fellesskap.",
-    "titleLead": "Jeg bygger praktiske verktøy, nyttige løsninger",
-    "titleAccent": "og sterkere fellesskap.",
+    "currentValue": "Utvikler verktøy for sivil beredskap og analyse, og driver Polaris Rucking Crew.",
+    "title": "Jeg gjør vanskelig informasjon om til tydelige verktøy og arbeidsflyter.",
+    "titleAccent": "og arbeidsflyter.",
     "tertiary": "Bli med i Polaris",
-    "sideIntro": "Bygger verktøy, prosjekter og fellesskap for et mer robust og handlingsklart samfunn.",
+    "sideIntro": "Nå arbeider jeg med verktøy for sivil beredskap og analyse, og med ukentlige Polaris-aktiviteter i Oslo.",
     "sideItems": [
       "Beredskap & samfunnssikkerhet",
       "Koordinering & drift",
@@ -104,29 +102,29 @@
       "Frivillighet & fellesskap"
     ],
     "titleLines": [
-      "Jeg bygger praktiske",
-      "verktøy, nyttige løsninger"
+      "Jeg gjør vanskelig informasjon",
+      "om til tydelige verktøy"
     ]
   },
   "areas": {
     "eyebrow": "Slik arbeider jeg",
-    "title": "Fra konkrete problemer til verktøy som kan brukes.",
-    "intro": "Arbeidet starter med noe konkret: informasjon som er vanskelig å bruke, et team som trenger struktur, eller en aktivitet som må kunne gjennomføres trygt og gjentas over tid.",
+    "title": "Verktøy, aktiviteter og informasjon folk kan handle ut fra.",
+    "intro": "Arbeidet starter med en bestemt hindring: informasjon som er vanskelig å bruke, et team som trenger struktur, eller en aktivitet som må gjennomføres trygt mer enn én gang.",
     "items": [
       {
         "number": "01",
         "title": "Verktøy og systemer",
-        "text": "Digitale produkter, analyseverktøy og prototyper som gjør informasjon lettere å bruke og valg lettere å forklare."
+        "text": "Digitale produkter og analyseverktøy som bevarer kilder, usikkerhet og begrunnelsen bak en beslutning."
       },
       {
         "number": "02",
         "title": "Fellesskap og arrangementer",
-        "text": "Polaris, teamaktiviteter, arrangementsmateriell, logistikk og praktisk ledelse utviklet gjennom ukentlig arbeid over tid."
+        "text": "Polaris-aktiviteter, arrangementsmateriell, utstyr og logistikk utviklet gjennom ukentlig gjennomføring."
       },
       {
         "number": "03",
         "title": "Digital utvikling og design",
-        "text": "Nettsider, grensesnitt og visuelt materiell bygget samtidig som jeg utvikler dypere kompetanse i programvare og design."
+        "text": "Nettsider, grensesnitt og visuelt materiell utviklet som fungerende produkter, ikke presentasjonsøvelser."
       }
     ]
   },
@@ -147,13 +145,13 @@
   "background": {
     "eyebrow": "Bakgrunn",
     "title": "Beredskap, koordinering, sikkerhet og frivillig arbeid.",
-    "intro": "Erfaringen former hvordan jeg vurderer behov, organiserer arbeid, kommuniserer under press og bygger praktiske systemer sammen med andre.",
+    "intro": "Erfaringen former hvordan jeg vurderer behov, organiserer arbeid, kommuniserer under press og synliggjør ansvar.",
     "caption": "Erfaring som fortsatt former måten jeg arbeider på.",
     "imageAlt": "Silhuett ved et bord med utsikt over et grønt landskap"
   },
   "writing": {
     "eyebrow": "Artikler",
-    "title": "Artikler om rucking, fellesskap og praktisk ledelse.",
+    "title": "Artikler om rucking, fellesskap og aktivitetsledelse.",
     "intro": "Artiklene springer ut av gjentatt arbeid: å drive aktiviteter, bygge team, håndtere ubehag og lære hva mennesker faktisk trenger.",
     "cta": "Les artikkelen",
     "all": "Se Polaris-bloggen"
@@ -182,8 +180,7 @@
     "emailPlaceholder": "deg@eksempel.no",
     "button": "Få oppdateringer",
     "privacyPrefix": "Når du melder deg på, godtar du at e-postadressen behandles for disse oppdateringene. Les",
-    "privacyLink": "personvernerklæringen",
-    "inactive": "Listen er ikke åpnet ennå. Legg inn en Kit-adresse for å aktivere den."
+    "privacyLink": "personvernerklæringen"
   },
   "footer": {
     "contactLabel": "Faglig kontakt",
@@ -213,7 +210,7 @@
         "text": "Du kan be om innsyn i personopplysninger, be om retting eller sletting, eller trekke tilbake samtykke til oppdateringer. Bruk den offentlige kontaktveien på nettstedet."
       }
     ],
-    "updated": "Sist oppdatert: 14. juli 2026. Gå gjennom teksten før lansering og når tjenestene endres."
+    "updated": "Sist oppdatert: 15. juli 2026."
   },
   "workIndexTitle": "Prosjekter og arbeid som pågår.",
   "projectGroups": {
@@ -223,7 +220,7 @@
     },
     "tools": {
       "title": "Verktøy og programvare",
-      "intro": "Fungerende versjoner og prototyper der nytten fortsatt prøves ut."
+      "intro": "Fungerende versjoner og prototyper med begrenset ekstern validering."
     },
     "concepts": {
       "title": "Konsepter og eksperimenter",
@@ -235,16 +232,16 @@
   "principles": {
     "items": [
       {
-        "title": "Praktisk",
-        "text": "Enkle verktøy og løsninger som fungerer i hverdagen."
+        "title": "Tydelig nok til å brukes",
+        "text": "Informasjon og kontroller skal gjøre neste beslutning enklere."
       },
       {
-        "title": "Bygget i virkeligheten",
-        "text": "Erfaring fra felt, frivillighet og reelle behov – ikke teori."
+        "title": "Påstander avgrenses",
+        "text": "Dokumentasjon, antakelser og kjente begrensninger skal kunne skilles fra hverandre."
       },
       {
-        "title": "Mennesker først",
-        "text": "Sterke fellesskap, åpen deling og inkludering i praksis."
+        "title": "Deltakelse betyr noe",
+        "text": "Tilgjengelighet, delt ansvar og lave terskler former arbeidet."
       }
     ]
   },
@@ -259,10 +256,10 @@
     },
     "background": {
       "title": "Beredskap, koordinering, sikkerhet og frivillig arbeid.",
-      "intro": "Erfaringen former hvordan jeg vurderer behov, organiserer arbeid, kommuniserer under press og bygger praktiske systemer sammen med andre."
+      "intro": "Erfaringen former hvordan jeg vurderer behov, organiserer arbeid, kommuniserer under press og synliggjør ansvar."
     },
     "articles": {
-      "title": "Artikler om rucking, fellesskap og praktisk ledelse.",
+      "title": "Artikler om rucking, fellesskap og aktivitetsledelse.",
       "intro": "Artiklene springer ut av gjentatt arbeid: å drive aktiviteter, bygge team, håndtere ubehag og lære hva mennesker faktisk trenger."
     },
     "contact": {

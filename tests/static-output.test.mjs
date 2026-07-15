@@ -48,6 +48,7 @@ for (const path of htmlFiles) {
     assert.match(html, /data-default-theme="dark"/, `${name}: missing common theme default`);
   }
   assert.doesNotMatch(html.toLowerCase(), /supply manifest|secured vault|active entries|mission control/, `${name}: banned copy`);
+  assert.doesNotMatch(html.toLowerCase(), /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum/, `${name}: internal or placeholder copy`);
 
   const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   for (const reference of references) await assertLocalReference(reference, name);
@@ -64,6 +65,11 @@ const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/i
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
 const enContact = await readFile(join(dist, 'en/contact/index.html'), 'utf8');
 const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
+
+assert.match(enHome, /<title>Alexander Holf — Tools, projects and community work<\/title>/);
+assert.match(noHome, /<title>Alexander Holf — Verktøy, prosjekter og fellesskapsarbeid<\/title>/);
+assert.match(enHome, /<meta name="description" content="Alexander Holf develops digital tools,[^"]+"/);
+assert.match(noHome, /<meta name="description" content="Alexander Holf utvikler digitale verktøy,[^"]+"/);
 
 assert.match(enHome, /href="\/en\/projects\/"/);
 assert.match(noHome, /href="\/no\/prosjekter\/"/);

@@ -14,6 +14,10 @@ assert.equal(
   extractFeaturedImageUrl('<article><img class="wp-post-image" src="hero.webp"></article>', page),
   'https://example.org/article/hero.webp'
 );
+assert.equal(
+  extractFeaturedImageUrl('<meta property="og:image" content="/generic.png"><img class="post-top-featured wp-post-image" src="/article.png">', page),
+  'https://example.org/article.png'
+);
 assert.equal(extractFeaturedImageUrl('<article><p>No image</p></article>', page), null);
 assert.equal(assertHttpsUrl('https://example.org/a', 'test').hostname, 'example.org');
 assert.throws(() => assertHttpsUrl('http://example.org/a', 'test'), /HTTPS/);

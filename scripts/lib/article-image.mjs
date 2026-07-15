@@ -14,6 +14,11 @@ function attributes(tag) {
 }
 
 export function extractFeaturedImageUrl(html, pageUrl) {
+  const pageImages = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => attributes(match[0]));
+  const topFeatured = pageImages.find((attrs) => /(?:^|\s)post-top-featured(?:\s|$)/i.test(attrs.get('class') ?? ''));
+  const topFeaturedSrc = topFeatured?.get('src') ?? topFeatured?.get('data-src');
+  if (topFeaturedSrc) return new URL(topFeaturedSrc, pageUrl).toString();
+
   const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => attributes(match[0]));
   for (const key of ['og:image', 'og:image:secure_url', 'twitter:image']) {
     const match = metas.find((attrs) => (attrs.get('property') ?? attrs.get('name'))?.toLowerCase() === key);

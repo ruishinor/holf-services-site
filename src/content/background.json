@@ -3,8 +3,8 @@
     "period": "2010–2017",
     "title": { "en": "Security work and volunteering", "no": "Sikkerhetsarbeid og frivillighet" },
     "text": {
-      "en": "Practical security roles, long-term volunteer work and experience with responsibility, people and operations in live environments.",
-      "no": "Praktiske sikkerhetsroller, langvarig frivillig arbeid og erfaring med ansvar, mennesker og drift i faktiske situasjoner."
+      "en": "Front-line security roles, long-term volunteer work and experience with responsibility, people and operations in live environments.",
+      "no": "Operative sikkerhetsroller, langvarig frivillig arbeid og erfaring med ansvar, mennesker og drift i faktiske situasjoner."
     }
   },
   {
@@ -35,13 +35,13 @@
     "period": "2024–",
     "title": { "en": "Community and repeated operations", "no": "Fellesskap og gjentatt drift" },
     "text": {
-      "en": "Building Polaris through weekly activity, equipment, logistics, events, communication and practical team leadership.",
-      "no": "Bygging av Polaris gjennom ukentlig aktivitet, utstyr, logistikk, arrangementer, kommunikasjon og praktisk teamledelse."
+      "en": "Building Polaris through weekly activity, equipment, logistics, events, communication and activity leadership.",
+      "no": "Bygging av Polaris gjennom ukentlig aktivitet, utstyr, logistikk, arrangementer, kommunikasjon og aktivitetsledelse."
     }
   },
   {
     "period": "2025–",
-    "title": { "en": "Software, design and practical systems", "no": "Programvare, design og praktiske systemer" },
+    "title": { "en": "Software, design and working systems", "no": "Programvare, design og fungerende systemer" },
     "text": {
       "en": "A deliberate transition into computer science and software development through working products, testing and iterative review.",
       "no": "En bevisst overgang til informatikk og programvareutvikling gjennom fungerende produkter, testing og gjentatt gjennomgang."

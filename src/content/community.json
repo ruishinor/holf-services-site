@@ -35,12 +35,12 @@
     "year": "2026",
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
-      "en": "Participants working through a practical outdoor scenario",
-      "no": "Deltakere arbeider med et praktisk utendørsscenario"
+      "en": "Participants working through an outdoor team scenario",
+      "no": "Deltakere arbeider med et utendørs teamscenario"
     },
     "text": {
-      "en": "The Community Asset Capability Test asks whether people can carry their part and remain useful when a team becomes tired.",
-      "no": "Community Asset Capability Test spør om mennesker kan bære sin del og fortsatt være nyttige når teamet blir slitent."
+      "en": "The Community Asset Capability Test asks whether people can carry their part and still contribute when a team becomes tired.",
+      "no": "Community Asset Capability Test spør om mennesker kan bære sin del og fortsatt bidra når teamet blir slitent."
     },
     "link": "https://polarisruckingcrew.com/cact/"
   },
@@ -69,8 +69,8 @@
       "no": "Utlånssekker med Polaris-merker"
     },
     "text": {
-      "en": "Patches, tags, clothing and practical equipment designed to support belonging, recognition and lower barriers to participation.",
-      "no": "Merker, tags, klær og praktisk utstyr utviklet for tilhørighet, gjenkjennelse og lavere terskel for deltakelse."
+      "en": "Patches, tags, clothing and loaner equipment designed to support recognition and lower barriers to participation.",
+      "no": "Merker, tags, klær og utlånsutstyr utviklet for gjenkjennelse og lavere terskel for deltakelse."
     },
     "link": "https://polarisruckingcrew.com/"
   }

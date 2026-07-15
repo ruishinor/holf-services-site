@@ -15,6 +15,7 @@
     "test:content": "node tests/site-content.test.mjs",
     "media:check": "node scripts/check-media.mjs",
     "articles:sync": "node scripts/sync-article-images.mjs",
+    "articles:verify": "node scripts/verify-article-sources.mjs",
     "test:e2e": "node scripts/run-e2e.mjs",
     "test:e2e:matrix": "node scripts/run-e2e.mjs --matrix",
     "media:advise": "node scripts/advise-media.mjs"
