@@ -37,6 +37,38 @@ test.describe('mobile controls', () => {
     await expect(toggle).toBeFocused();
   });
 
+  test('close button, backdrop and focus trap behave consistently', async ({ page }) => {
+    await page.goto('/en/');
+    const toggle = page.locator('[data-menu-toggle]');
+    await openDrawer(page);
+    await expect(page.locator('[data-mobile-drawer] .brand')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.locator('[data-mobile-drawer] .mobile-nav-links a').last()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-mobile-drawer] .brand')).toBeFocused();
+    await page.locator('[data-menu-close]').click();
+    await expect(toggle).toBeFocused();
+    await page.setViewportSize({ width: 768, height: 800 });
+    await openDrawer(page);
+    await page.locator('[data-menu-backdrop]').click({ position: { x: 4, y: 4 } });
+    await expect(page.locator('[data-mobile-drawer]')).toBeHidden();
+  });
+
+  test('every localized mobile navigation link closes the drawer', async ({ page }) => {
+    for (const [home, routes] of [
+      ['/en/', ['/en/', '/en/projects/', '/en/community/', '/en/background/', '/en/articles/', '/en/contact/']],
+      ['/no/', ['/no/', '/no/prosjekter/', '/no/fellesskap/', '/no/bakgrunn/', '/no/artikler/', '/no/kontakt/']]
+    ]) {
+      for (const route of routes) {
+        await page.goto(home);
+        await openDrawer(page);
+        await page.locator(`[data-mobile-drawer] .mobile-nav-links a[href="${route}"]`).click();
+        await expect(page).toHaveURL(new RegExp(`${route.replaceAll('/', '\\/')}$`));
+        await expect(page.locator('[data-mobile-drawer]')).toBeHidden();
+      }
+    }
+  });
+
   test('mobile hero shows portrait and profile before the proposition', async ({ page }) => {
     await page.goto('/no/');
     const visual = await page.locator('.hero-visual').boundingBox();
@@ -58,6 +90,28 @@ test('theme persists on privacy, reload and browser history', async ({ page }) =
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'classic');
   await page.goBack();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'classic');
+});
+
+test('all themes persist through localized navigation sequences', async ({ page }) => {
+  for (const config of [
+    { home: '/en/', projects: '/en/projects/', privacy: '/en/privacy/', detail: '/en/projects/beredskap101/' },
+    { home: '/no/', projects: '/no/prosjekter/', privacy: '/no/personvern/', detail: '/no/prosjekter/beredskap101/' }
+  ]) {
+    for (const theme of ['light', 'dark', 'classic']) {
+      await page.goto(config.home);
+      await page.locator(`.desktop-control [data-theme-select="${theme}"]`).click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await page.goto(config.projects);
+      await page.reload();
+      await page.goto(config.privacy);
+      await page.goBack();
+      await page.goForward();
+      await page.goto(config.detail);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await page.locator('[data-history-back]').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    }
+  }
 });
 
 test('native back and deterministic previous fallback both work', async ({ page }) => {

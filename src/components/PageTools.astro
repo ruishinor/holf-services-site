@@ -4,15 +4,16 @@ interface Props {
   lang: 'en' | 'no';
   copy: SiteCopy;
   fallbackHref?: string;
+  fallbackLabel?: string;
   parentHref?: string;
   parentLabel?: string;
 }
-const { lang, copy, fallbackHref, parentHref, parentLabel } = Astro.props;
+const { lang, copy, fallbackHref, fallbackLabel, parentHref, parentLabel } = Astro.props;
 const homeHref = lang === 'no' ? '/no/' : '/en/';
 const fallback = fallbackHref || homeHref;
 ---
 <nav class="page-tools section-shell" aria-label={copy.ui.pageNavigation}>
-  <a href={fallback} data-history-back data-fallback={fallback}>← {copy.ui.previousPage}</a>
-  {parentHref && parentLabel && <a href={parentHref}>← {parentLabel}</a>}
+  <a href={fallback} data-history-back data-fallback={fallback}>← {fallbackLabel || copy.ui.previousPage}</a>
+  {parentHref && parentLabel && parentHref !== fallback && <a href={parentHref}>← {parentLabel}</a>}
   <a href={homeHref}>{copy.ui.home}</a>
 </nav>
