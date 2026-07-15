@@ -26,14 +26,41 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install browser matrix
+      - name: Scan tracked files for sensitive content
+        run: npm run security:scan
+
+      - name: Validate media registry and budgets
+        run: npm run media:check
+
+      - name: Validate content schemas
+        run: npm run content:schema
+
+      - name: Run static analysis and Astro diagnostics
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Run public content tests
+        run: npm run test:content
+
+      - name: Build production output
+        run: npm run build:site
+
+      - name: Validate static production output
+        run: npm run test:dist
+
+      - name: Install required browser matrix
         run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Validate source, media and build
-        run: npm run test && npm run build
-
-      - name: Validate interactions across browser engines and mobile emulation
+      - name: Validate browser behavior, accessibility, console and page errors
         run: npm run test:e2e:matrix
+
+      - name: Check public external links
+        run: npm run links:verify
+
+      - name: Enforce built-asset budgets
+        run: npm run budget:check
 
       - name: Retain browser failure evidence
         if: failure()

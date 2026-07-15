@@ -8,12 +8,12 @@ The repository contains no server-side application, database, CMS or client-side
 
 `1.3.0`
 
-This revision fixes the mobile navigation stacking defect, makes theme state consistent across routes, displays the active language code, preserves image composition by default, uses the articles' actual source images, and adds browser interaction tests.
+This revision completes the audited bilingual redesign: it reconciles public media and project naming, clarifies identity and contact paths, groups projects by maturity, hardens navigation and theme behavior, revises public copy, applies restrictive security and privacy defaults, and adds repeatable release verification.
 
 ## Requirements
 
 - Node.js 22.14.0 or newer
-- npm 11 or newer
+- npm 10.9.2 or newer
 - Git
 - A Chromium-family browser for local end-to-end tests
 
@@ -55,7 +55,7 @@ http://127.0.0.1:4321/no/
 
 ## Validation
 
-The full gate runs source tests, media validation, Astro type checking, a production build, static-output tests and Playwright interaction tests.
+The full local gate runs the release checks in order: tracked-file secret scanning, media validation, content-schema validation, Astro diagnostics, unit and content tests, a production build, static-output checks, Playwright behavior/accessibility/console checks, external-link verification and built-asset budgets.
 
 ```powershell
 npm run validate
@@ -66,10 +66,17 @@ Individual commands:
 ```powershell
 npm run test:unit
 npm run test:content
+npm run security:scan
+npm run content:schema
 npm run media:check
 npm run check
 npm run build
 npm run test:e2e
+npm run test:e2e:matrix
+npm run links:verify
+npm run budget:check
+npm run preview:verify -- DEPLOYMENT_ID
+npm run production:verify -- https://holf.services
 npm audit --audit-level=high
 ```
 
@@ -464,15 +471,9 @@ The breakpoint logic is in `src/styles/global.css`. Do not duplicate hero conten
 
 ## Environment variables
 
-Optional variables are documented in `.env.example`:
+The public site requires no runtime environment variables. It has no analytics, newsletter form, database, CMS or server-side application.
 
-```text
-PUBLIC_KIT_FORM_ACTION
-```
-
-Never commit `.env`, `.env.local` or other environment-specific values.
-
-The newsletter section is rendered only when `PUBLIC_KIT_FORM_ACTION` exists. It does not display an inactive error panel to visitors.
+Local deployment tools may create ignored `.env.local` and `.vercel/` state. Never commit those files or any other credentials. `npm run security:scan` rejects tracked environment files, provider state, private-key material and common token signatures.
 
 The public contact address, `info@holf.services`, is committed in `src/content/site.json` so it cannot disappear when deployment variables are absent.
 
@@ -492,7 +493,7 @@ Keep these behaviours when modifying the site:
 
 ## Manual acceptance checklist
 
-After `npm run validate`, verify on a real browser:
+After `npm run validate`, verify on current real browsers where available:
 
 - 320, 360 and 390 pixel mobile widths
 - 768 and 1024 pixel tablet widths
@@ -511,11 +512,13 @@ After `npm run validate`, verify on a real browser:
 - No horizontal overflow
 - No console errors
 
+CI provides Chromium, Firefox, WebKit desktop coverage and Pixel 7 Chromium emulation. WebKit is useful Safari-engine evidence, but it is not a substitute for a physical iPhone/iPad pass. Android emulation is not a substitute for a physical Android pass. Record these as limitations when physical devices are unavailable.
+
 ## Deployment
 
 The site is designed for Vercel.
 
-Required production gate:
+Required release gate:
 
 ```powershell
 npm ci
@@ -523,29 +526,13 @@ npm run validate
 npm audit --audit-level=high
 ```
 
-Push a feature branch and review the Vercel preview before merging.
+Push a feature branch, require hosted CI, deploy the exact tested commit to a protected Vercel preview, and run `npm run preview:verify -- DEPLOYMENT_ID`. Production is promoted only after the preview and pull-request acceptance record match that commit.
 
 ## Recovery and rollback
 
-Before a large replacement:
+The release-specific rollback record is in `docs/releases/v1.3.0.md`. It identifies the previous Vercel deployment, pre-redesign Git commit, domain owner, rollback triggers and verification commands.
 
-```powershell
-git status -sb
-git bundle create "$HOME\Documents\Repo Backups\holf-services-backup.bundle" --all
-git bundle verify "$HOME\Documents\Repo Backups\holf-services-backup.bundle"
-```
-
-Do not continue past a command that reports `STOP` or returns a failed validation result.
-
-To discard an uncommitted local experiment only after confirming the correct repository and branch:
-
-```powershell
-git restore --source=HEAD --staged --worktree .
-git clean -nd
-git clean -fd
-```
-
-Review the `git clean -nd` output before the destructive command.
+For application failures, restore the recorded previous Vercel deployment first, then investigate. For DNS failures, restore the recorded Cloudflare DNS values and verify resolution before changing application code. Do not rebuild the previous deployment during an incident when the immutable deployment is still available.
 
 ## Troubleshooting
 

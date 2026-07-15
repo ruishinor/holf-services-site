@@ -24,6 +24,9 @@ const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
 const astroConfig = await readText('astro.config.mjs');
 const contactPage = await readText('src/components/ContactPage.astro');
+const workflow = await readText('.github/workflows/validate.yml');
+const readme = await readText('README.md');
+const releaseRecord = await readText('docs/releases/v1.3.0.md');
 
 assert.equal(site.identity.name, 'Alexander Holf');
 assert.equal(site.identity.domain, 'holf.services');
@@ -151,6 +154,41 @@ for (const mediaPath of Object.values(site.media)) await access(join(root, 'publ
 
 assert.deepEqual(Object.keys(packageJson.dependencies).sort(), ['@astrojs/sitemap', 'astro']);
 assert.deepEqual(Object.keys(packageJson.devDependencies).sort(), ['@astrojs/check', '@axe-core/playwright', '@playwright/test', 'image-size', 'typescript']);
+for (const script of ['security:scan', 'content:schema', 'budget:check', 'preview:verify', 'production:verify']) {
+  assert.ok(packageJson.scripts[script], `Missing release script: ${script}`);
+}
+
+const validationOrder = [
+  'security:scan', 'media:check', 'content:schema', 'check', 'test:unit', 'test:content',
+  'build:site', 'test:dist', 'test:e2e', 'links:verify', 'budget:check'
+];
+let previousValidationIndex = -1;
+for (const command of validationOrder) {
+  const index = packageJson.scripts.validate.indexOf(`npm run ${command}`);
+  assert.ok(index > previousValidationIndex, `validate script runs ${command} out of release order`);
+  previousValidationIndex = index;
+}
+
+const workflowOrder = [
+  'Install dependencies', 'Scan tracked files for sensitive content', 'Validate media registry and budgets',
+  'Validate content schemas', 'Run static analysis and Astro diagnostics', 'Run unit tests',
+  'Run public content tests', 'Build production output', 'Validate static production output',
+  'Install required browser matrix', 'Validate browser behavior, accessibility, console and page errors',
+  'Check public external links', 'Enforce built-asset budgets'
+];
+let previousWorkflowIndex = -1;
+for (const step of workflowOrder) {
+  const index = workflow.indexOf(`name: ${step}`);
+  assert.ok(index > previousWorkflowIndex, `CI runs ${step} out of release order`);
+  previousWorkflowIndex = index;
+}
+assert.match(workflow, /actions\/checkout@v7/);
+assert.match(workflow, /actions\/setup-node@v6/);
+assert.match(workflow, /actions\/upload-artifact@v7/);
+assert.match(workflow, /if:\s*failure\(\)/);
+assert.doesNotMatch(readme, /PUBLIC_KIT_FORM_ACTION|newsletter section is rendered|\.env\.example/i);
+assert.match(releaseRecord, /dpl_FtYZmxmZ8DsakTdaFMYmXRUQqSta/);
+assert.match(releaseRecord, /ec10848/);
 
 assert.match(header, /\/en\/projects\//);
 assert.match(header, /\/no\/prosjekter\//);

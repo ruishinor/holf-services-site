@@ -18,6 +18,10 @@ const urls = new Set([
   ...writing.map((item) => item.url)
 ].filter(Boolean));
 
+const syntaxOnlyUrls = new Map([
+  ['https://www.linkedin.com/in/alexander-holf/', /^https:\/\/(?:www\.)?linkedin\.com\/in\/alexander-holf\/?$/]
+]);
+
 async function request(url, method = 'HEAD') {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20_000);
@@ -38,6 +42,15 @@ async function request(url, method = 'HEAD') {
 
 const results = [];
 for (const url of [...urls].sort()) {
+  const syntaxRule = syntaxOnlyUrls.get(url);
+  if (syntaxRule) {
+    results.push({
+      url,
+      result: 'syntax-only',
+      detail: syntaxRule.test(url) ? 'bounded profile URL validated; provider blocks automated availability checks' : 'invalid bounded profile URL'
+    });
+    continue;
+  }
   try {
     let response = await request(url);
     if (response.status === 405) response = await request(url, 'GET');
@@ -59,5 +72,10 @@ for (const url of [...urls].sort()) {
 for (const item of results) console.log(`${item.result.toUpperCase()} ${item.url}: ${item.detail}`);
 const broken = results.filter((item) => item.result === 'broken');
 const unavailable = results.filter((item) => item.result === 'unavailable');
+const invalidSyntaxOnly = results.filter((item) => item.result === 'syntax-only' && item.detail.startsWith('invalid'));
 if (broken.length) throw new Error(`${broken.length} public external link(s) returned 404 or 410.`);
-console.log(`External-link verification completed: ${results.length - unavailable.length}/${results.length} verified, ${unavailable.length} unavailable to automated checks, 0 confirmed broken. No files were changed.`);
+if (unavailable.length) throw new Error(`${unavailable.length} public external link(s) could not be verified.`);
+if (invalidSyntaxOnly.length) throw new Error(`${invalidSyntaxOnly.length} syntax-only link(s) failed their bounded URL rule.`);
+const live = results.filter((item) => item.result === 'verified').length;
+const syntaxOnly = results.filter((item) => item.result === 'syntax-only').length;
+console.log(`External-link validation passed: ${live} live links, ${syntaxOnly} bounded syntax-only anti-automation link, 0 unavailable or broken. No files were changed.`);
