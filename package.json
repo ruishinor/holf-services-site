@@ -16,6 +16,7 @@
     "media:check": "node scripts/check-media.mjs",
     "articles:sync": "node scripts/sync-article-images.mjs",
     "test:e2e": "node scripts/run-e2e.mjs",
+    "test:e2e:matrix": "node scripts/run-e2e.mjs --matrix",
     "media:advise": "node scripts/advise-media.mjs"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
+    "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.61.1",
     "image-size": "^2.0.2",
     "typescript": "6.0.3"

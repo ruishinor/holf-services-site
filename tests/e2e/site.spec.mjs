@@ -1,4 +1,28 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const browserSignals = new WeakMap();
+
+test.beforeEach(async ({ page }) => {
+  const signals = [];
+  browserSignals.set(page, signals);
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning') {
+      signals.push(`console ${message.type()}: ${message.text()}`);
+    }
+  });
+  page.on('pageerror', (error) => signals.push(`pageerror: ${error.message}`));
+  page.on('requestfailed', (request) => {
+    const url = new URL(request.url());
+    if (url.origin === 'http://127.0.0.1:4327') {
+      signals.push(`requestfailed: ${url.pathname} (${request.failure()?.errorText ?? 'unknown error'})`);
+    }
+  });
+});
+
+test.afterEach(async ({ page }) => {
+  expect(browserSignals.get(page) ?? [], 'browser console, page and local-resource signals').toEqual([]);
+});
 
 async function openDrawer(page) {
   await page.locator('[data-menu-toggle]').click();
@@ -81,6 +105,7 @@ test.describe('mobile controls', () => {
 });
 
 test('theme persists on privacy, reload and browser history', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/');
   await page.locator('.desktop-control [data-theme-select="classic"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'classic');
@@ -93,6 +118,7 @@ test('theme persists on privacy, reload and browser history', async ({ page }) =
 });
 
 test('all themes persist through localized navigation sequences', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   for (const config of [
     { home: '/en/', projects: '/en/projects/', privacy: '/en/privacy/', detail: '/en/projects/beredskap101/' },
     { home: '/no/', projects: '/no/prosjekter/', privacy: '/no/personvern/', detail: '/no/prosjekter/beredskap101/' }
@@ -115,6 +141,7 @@ test('all themes persist through localized navigation sequences', async ({ page 
 });
 
 test('native back and deterministic previous fallback both work', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/');
   await page.locator('a[href="/en/projects/"]').first().click();
   await page.locator('.project-card a').first().click();
@@ -198,8 +225,19 @@ for (const viewport of [
   { width: 320, height: 568 },
   { width: 360, height: 580 },
   { width: 390, height: 844 },
+  { width: 412, height: 915 },
+  { width: 679, height: 900 },
+  { width: 681, height: 900 },
   { width: 768, height: 1024 },
+  { width: 979, height: 900 },
+  { width: 981, height: 900 },
   { width: 1024, height: 768 },
+  { width: 1099, height: 900 },
+  { width: 1101, height: 900 },
+  { width: 1280, height: 800 },
+  { width: 1359, height: 900 },
+  { width: 1361, height: 900 },
+  { width: 1366, height: 768 },
   { width: 1440, height: 900 }
 ]) {
   test(`no horizontal overflow at ${viewport.width}x${viewport.height}`, async ({ page }) => {
@@ -209,6 +247,80 @@ for (const viewport of [
     expect(overflow).toBeLessThanOrEqual(1);
   });
 }
+
+test('desktop hero retains its explicit three-part composition', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/');
+  const [copy, visual, profile] = await Promise.all([
+    page.locator('.hero-copy').boundingBox(),
+    page.locator('.hero-visual').boundingBox(),
+    page.locator('.hero-profile').boundingBox()
+  ]);
+  expect(copy && visual && profile).toBeTruthy();
+  expect(copy.x).toBeLessThan(visual.x);
+  expect(visual.x).toBeLessThan(profile.x);
+  expect(Math.abs(copy.y - visual.y)).toBeLessThan(80);
+});
+
+test('long Norwegian headings stay inside their containers', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const route of ['/no/personvern/', '/no/prosjekter/drawn-by-sound/', '/no/fellesskap/']) {
+    await page.goto(route);
+    const violations = await page.locator('h1, h2, h3').evaluateAll((headings) => headings
+      .filter((heading) => {
+        const box = heading.getBoundingClientRect();
+        const parentBox = heading.parentElement?.getBoundingClientRect();
+        return parentBox && (box.left < parentBox.left - 1 || box.right > parentBox.right + 1);
+      })
+      .map((heading) => heading.textContent?.trim()));
+    expect(violations, route).toEqual([]);
+  }
+});
+
+test('keyboard users can skip navigation, open controls and follow the primary path', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/');
+  // WebKit's headless port does not expose Safari's system-level "highlight
+  // each item" preference, so link traversal cannot be enabled in this test.
+  if (browserName === 'webkit') await page.locator('.skip-link').focus();
+  else await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+
+  await page.locator('.language-menu summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.language-menu')).toHaveAttribute('open', '');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.language-menu')).not.toHaveAttribute('open', '');
+
+  const primary = page.locator('.hero-copy .button-primary');
+  await primary.focus();
+  await expect(primary).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/en\/contact\/$/);
+  await expect(page.locator('a[href="mailto:info@holf.services"]').first()).toBeVisible();
+});
+
+for (const route of ['/en/', '/en/projects/', '/en/projects/beredskap101/', '/en/contact/', '/en/privacy/', '/no/']) {
+  test(`automated accessibility scan passes on ${route}`, async ({ page }) => {
+    await page.goto(route);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations, route).toEqual([]);
+  });
+}
+
+test('automated accessibility scan passes with the mobile drawer open', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/en/');
+  await openDrawer(page);
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
 
 
 test('key mobile routes have no horizontal overflow', async ({ page }) => {

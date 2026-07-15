@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 import { existsSync } from 'node:fs';
 
 const executableCandidates = [
@@ -14,6 +14,7 @@ const browserUse = executablePath
   : process.platform === 'win32'
     ? { channel: 'chrome' }
     : {};
+const runBrowserMatrix = process.env.PLAYWRIGHT_BROWSER_MATRIX === '1';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -26,8 +27,14 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4327',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    ...browserUse
+    ...(runBrowserMatrix ? {} : browserUse)
   },
+  projects: runBrowserMatrix ? [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } }
+  ] : undefined,
   webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
     command: 'node ./node_modules/astro/bin/astro.mjs preview --host 127.0.0.1 --port 4327',
     url: 'http://127.0.0.1:4327/en/',

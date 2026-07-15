@@ -98,7 +98,7 @@ for (const item of writing) {
 for (const mediaPath of Object.values(site.media)) await access(join(root, 'public', mediaPath.replace(/^\//, '')));
 
 assert.deepEqual(Object.keys(packageJson.dependencies).sort(), ['@astrojs/sitemap', 'astro']);
-assert.deepEqual(Object.keys(packageJson.devDependencies).sort(), ['@astrojs/check', '@playwright/test', 'image-size', 'typescript']);
+assert.deepEqual(Object.keys(packageJson.devDependencies).sort(), ['@astrojs/check', '@axe-core/playwright', '@playwright/test', 'image-size', 'typescript']);
 
 assert.match(header, /\/en\/projects\//);
 assert.match(header, /\/no\/prosjekter\//);

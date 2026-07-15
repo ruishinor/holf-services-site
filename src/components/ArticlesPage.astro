@@ -17,7 +17,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="articles" alternateHref={alternateHref} />
-<main id="main-content" class="page-main">
+<main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
   <section class="page-hero section-shell">
     <p class="eyebrow">{copy.writing.eyebrow}</p>

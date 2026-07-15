@@ -11,7 +11,7 @@ const alternateHref = lang === 'no' ? '/en/privacy/' : '/no/personvern/';
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="privacy" alternateHref={alternateHref} />
-<main id="main-content" class="page-main privacy-page">
+<main id="main-content" class="page-main privacy-page" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
   <section class="page-hero section-shell">
     <p class="eyebrow">{copy.ui.privacy}</p>

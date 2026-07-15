@@ -2,7 +2,7 @@ name: Validate
 
 "on":
   push:
-    branches: [main]
+    branches: [main, 'stabilization/**']
   pull_request:
 
 permissions:
@@ -26,8 +26,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Install browser matrix
+        run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Validate source, media, build and interactions
-        run: npm run validate
+      - name: Validate source, media and build
+        run: npm run test && npm run build
+
+      - name: Validate interactions across browser engines and mobile emulation
+        run: npm run test:e2e:matrix

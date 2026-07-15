@@ -91,7 +91,9 @@ function closeMenu(restoreFocus = true) {
 
 function openMenu() {
   if (!drawer || !menuToggle) return;
-  lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : menuToggle;
+  // WebKit does not consistently focus buttons on pointer activation. The
+  // toggle is the only drawer trigger, so it is the deterministic return point.
+  lastFocused = menuToggle;
   drawer.hidden = false;
   if (backdrop) backdrop.hidden = false;
   menuToggle.setAttribute('aria-expanded', 'true');
@@ -166,6 +168,15 @@ document.querySelectorAll<HTMLDetailsElement>('[data-language-menu]').forEach((m
 document.addEventListener('click', (event) => {
   document.querySelectorAll<HTMLDetailsElement>('[data-language-menu][open]').forEach((menu) => {
     if (event.target instanceof Node && !menu.contains(event.target)) menu.removeAttribute('open');
+  });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll<HTMLDetailsElement>('[data-language-menu][open]').forEach((menu) => {
+    event.preventDefault();
+    menu.removeAttribute('open');
+    menu.querySelector<HTMLElement>('summary')?.focus();
   });
 });
 

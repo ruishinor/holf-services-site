@@ -6,6 +6,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const astroCli = fileURLToPath(new URL('../node_modules/astro/bin/astro.mjs', import.meta.url));
 const playwrightCli = fileURLToPath(new URL('../node_modules/@playwright/test/cli.js', import.meta.url));
 const previewUrl = 'http://127.0.0.1:4327/en/';
+const runBrowserMatrix = process.argv.includes('--matrix');
+const playwrightArgs = process.argv.slice(2).filter((argument) => argument !== '--matrix');
 
 const preview = spawn(process.execPath, [astroCli, 'preview', '--host', '127.0.0.1', '--port', '4327'], {
   cwd: root,
@@ -51,9 +53,13 @@ async function stopPreview() {
 let exitCode = 1;
 try {
   await waitForPreview();
-  const runner = spawn(process.execPath, [playwrightCli, 'test', ...process.argv.slice(2)], {
+  const runner = spawn(process.execPath, [playwrightCli, 'test', ...playwrightArgs], {
     cwd: root,
-    env: { ...process.env, PLAYWRIGHT_EXTERNAL_SERVER: '1' },
+    env: {
+      ...process.env,
+      PLAYWRIGHT_EXTERNAL_SERVER: '1',
+      ...(runBrowserMatrix ? { PLAYWRIGHT_BROWSER_MATRIX: '1' } : {})
+    },
     shell: false,
     stdio: 'inherit'
   });
