@@ -14,8 +14,12 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => signals.push(`pageerror: ${error.message}`));
   page.on('requestfailed', (request) => {
     const url = new URL(request.url());
-    if (url.origin === 'http://127.0.0.1:4327') {
-      signals.push(`requestfailed: ${url.pathname} (${request.failure()?.errorText ?? 'unknown error'})`);
+    const failure = request.failure()?.errorText ?? 'unknown error';
+    // Navigating away legitimately cancels in-flight resources. Keep every
+    // other same-origin failure visible, including DNS, connection and HTTP
+    // transport failures.
+    if (url.origin === 'http://127.0.0.1:4327' && !/ABORTED/i.test(failure)) {
+      signals.push(`requestfailed: ${url.pathname} (${failure})`);
     }
   });
 });
