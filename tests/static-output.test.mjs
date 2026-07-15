@@ -79,6 +79,7 @@ for (const path of htmlFiles) {
   assert.match(csp, /script-src 'self' 'sha256-/, `${name}: CSP does not hash inline scripts`);
   assert.match(csp, /style-src 'self'/, `${name}: CSP does not restrict styles`);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*\.kit\.com|https:\/\/\*/, `${name}: CSP is broader than required`);
+  assert.doesNotMatch(csp, /upgrade-insecure-requests/, `${name}: portable meta CSP must not upgrade the HTTP test preview`);
   assert.doesNotMatch(html, /<script[^>]+src="https?:\/\/|<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//i, `${name}: external script, style or font dependency`);
   assert.doesNotMatch(html, /\b(?:gtag|googletagmanager|google-analytics|plausible|segment|hotjar|app\.kit\.com)\b/i, `${name}: unintended analytics or newsletter integration`);
   for (const tag of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {

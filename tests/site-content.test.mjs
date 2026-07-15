@@ -196,6 +196,7 @@ assert.equal(headerValue('referrer-policy'), 'strict-origin-when-cross-origin');
 assert.match(headerValue('permissions-policy'), /camera=\(\).*microphone=\(\).*geolocation=\(\)/);
 assert.match(headerValue('strict-transport-security'), /max-age=31536000/);
 assert.match(headerValue('content-security-policy'), /frame-ancestors 'none'/);
+assert.match(headerValue('content-security-policy'), /upgrade-insecure-requests/);
 assert.doesNotMatch(headerValue('content-security-policy'), /unsafe-inline|unsafe-eval|\*\.kit\.com/);
 
 const sourceFiles = [];

@@ -21,8 +21,7 @@ export default defineConfig({
         "worker-src 'none'",
         "object-src 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
-        'upgrade-insecure-requests'
+        "form-action 'self'"
       ]
     }
   },
