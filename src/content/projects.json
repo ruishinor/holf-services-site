@@ -2,10 +2,12 @@
   {
     "slug": "beredskap101",
     "featured": true,
+    "group": "active",
+    "status": "in-development",
     "year": "2025–",
     "stage": {
-      "en": "Active private build",
-      "no": "Aktivt privat prosjekt"
+      "en": "In development",
+      "no": "Under utvikling"
     },
     "category": {
       "en": "Civil preparedness",
@@ -62,10 +64,12 @@
   {
     "slug": "polaris-rucking-crew",
     "featured": true,
+    "group": "active",
+    "status": "active",
     "year": "2024–",
     "stage": {
-      "en": "Live community",
-      "no": "Aktivt fellesskap"
+      "en": "Active",
+      "no": "Aktivt"
     },
     "category": {
       "en": "Community operations",
@@ -122,10 +126,12 @@
   {
     "slug": "polaris-events-and-scenarios",
     "featured": true,
+    "group": "active",
+    "status": "active",
     "year": "2025–",
     "stage": {
-      "en": "Live and developing",
-      "no": "Gjennomføres og utvikles"
+      "en": "Active",
+      "no": "Aktivt"
     },
     "category": {
       "en": "Events and scenario design",
@@ -178,10 +184,12 @@
   {
     "slug": "analysis-and-decision-tools",
     "featured": true,
+    "group": "tools",
+    "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Private working prototypes",
-      "no": "Private fungerende prototyper"
+      "en": "Working build",
+      "no": "Fungerende versjon"
     },
     "category": {
       "en": "Analysis support",
@@ -238,10 +246,12 @@
   {
     "slug": "rucking-revolution-and-ruckleader",
     "featured": true,
+    "group": "active",
+    "status": "active",
     "year": "2025–",
     "stage": {
-      "en": "Active platform and toolkit",
-      "no": "Aktiv plattform og verktøykasse"
+      "en": "Active",
+      "no": "Aktivt"
     },
     "category": {
       "en": "Learning and leader resources",
@@ -294,10 +304,12 @@
   {
     "slug": "geodesk-and-geoconfidence",
     "featured": true,
+    "group": "tools",
+    "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Active prototypes",
-      "no": "Aktive prototyper"
+      "en": "Working build",
+      "no": "Fungerende versjon"
     },
     "category": {
       "en": "Spatial tools",
@@ -350,10 +362,12 @@
   {
     "slug": "drawn-by-sound",
     "featured": false,
+    "group": "tools",
+    "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Working prototype",
-      "no": "Fungerende prototype"
+      "en": "Working build",
+      "no": "Fungerende versjon"
     },
     "category": {
       "en": "Creative software",
@@ -406,10 +420,12 @@
   {
     "slug": "swipeclean",
     "featured": false,
+    "group": "tools",
+    "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Android prototype",
-      "no": "Android-prototype"
+      "en": "Working build",
+      "no": "Fungerende versjon"
     },
     "category": {
       "en": "Mobile utility",
@@ -462,10 +478,12 @@
   {
     "slug": "memento-mori-journal",
     "featured": false,
+    "group": "concepts",
+    "status": "concept",
     "year": "2026–",
     "stage": {
-      "en": "Design prototype",
-      "no": "Designprototype"
+      "en": "Concept",
+      "no": "Konsept"
     },
     "category": {
       "en": "Reflective product",
@@ -518,10 +536,12 @@
   {
     "slug": "progresspal",
     "featured": false,
+    "group": "concepts",
+    "status": "concept",
     "year": "2026–",
     "stage": {
-      "en": "Early prototype",
-      "no": "Tidlig prototype"
+      "en": "Concept",
+      "no": "Konsept"
     },
     "category": {
       "en": "Personal progress",

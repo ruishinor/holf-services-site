@@ -121,6 +121,25 @@ test('contact and footer expose one deterministic professional path', async ({ p
   }
 });
 
+test('project groups have visible titles and intentional row composition', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/projects/');
+  for (const [group, count] of [['active', 4], ['tools', 4], ['concepts', 2]]) {
+    const section = page.locator('.project-group').filter({ has: page.locator(`#project-group-${group}`) });
+    const cards = section.locator('.project-card');
+    await expect(cards).toHaveCount(count);
+    for (let index = 0; index < count; index += 1) {
+      await expect(cards.nth(index).locator('h3')).toBeVisible();
+    }
+    for (let index = 0; index < count; index += 2) {
+      const first = await cards.nth(index).boundingBox();
+      const second = await cards.nth(index + 1).boundingBox();
+      expect(first && second).toBeTruthy();
+      expect(Math.abs(first.height - second.height), `${group} row ${index / 2 + 1}`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 for (const viewport of [
   { width: 320, height: 568 },
   { width: 360, height: 580 },

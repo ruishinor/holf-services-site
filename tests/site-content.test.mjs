@@ -42,6 +42,8 @@ assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && projec
 assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
 assert.match(projects.find((project) => project.slug === 'swipeclean').image, /swipeclean-concept\.svg$/);
 assert.equal(projects.filter((project) => project.featured).length, 6);
+assert.deepEqual(Object.keys(en.projectGroups), ['active', 'tools', 'concepts']);
+assert.deepEqual(Object.keys(no.projectGroups), Object.keys(en.projectGroups));
 assert.ok(community.length >= 4);
 assert.ok(background.length >= 4);
 assert.ok(writing.length >= 1);
@@ -52,12 +54,25 @@ const assertHttpsOrEmpty = (value, label) => {
 
 for (const [name, value] of Object.entries(site.links)) assertHttpsOrEmpty(value, `site.links.${name}`);
 
+const allowedProjectGroups = new Set(['active', 'tools', 'concepts']);
+const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'paused', 'archived']);
+const expectedGroupCounts = { active: 4, tools: 4, concepts: 2 };
+for (const [group, count] of Object.entries(expectedGroupCounts)) {
+  assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
+}
+assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'tools');
+
 for (const project of projects) {
   assert.ok(project.title && project.slug && project.image);
+  assert.ok(allowedProjectGroups.has(project.group), `${project.slug}: invalid public group`);
+  assert.ok(allowedProjectStatuses.has(project.status), `${project.slug}: invalid public status`);
   assert.ok(project.summary.en && project.summary.no);
   assertHttpsOrEmpty(project.url, `${project.slug}.url`);
   for (const key of ['problem', 'built', 'role', 'evidence', 'limits', 'next']) {
     assert.ok(project.details[key].en && project.details[key].no, `${project.slug}: missing ${key}`);
+  }
+  for (const banned of ['architecture', 'securityControls', 'internalRoadmap', 'privateRepository']) {
+    assert.ok(!(banned in project), `${project.slug}: public record contains banned internal field ${banned}`);
   }
   await access(join(root, 'public', project.image.replace(/^\//, '')));
 }

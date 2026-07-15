@@ -216,6 +216,20 @@
     "updated": "Last updated: 14 July 2026. Review this notice before launch and whenever services change."
   },
   "workIndexTitle": "Projects and current work.",
+  "projectGroups": {
+    "active": {
+      "title": "Active work and communities",
+      "intro": "Ongoing work with public activity, repeated use or an active delivery path."
+    },
+    "tools": {
+      "title": "Tools and software",
+      "intro": "Working builds and prototypes whose usefulness is still being tested."
+    },
+    "concepts": {
+      "title": "Concepts and experiments",
+      "intro": "Explorations with limited validation, shown for the problem and product thinking rather than proven outcomes."
+    }
+  },
   "projectNext": "More projects, concepts and experiments are listed in the full overview.",
   "publicSite": "Open public site",
   "principles": {

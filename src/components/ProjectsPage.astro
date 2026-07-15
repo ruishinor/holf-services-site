@@ -11,6 +11,11 @@ const homeHref = lang === 'no' ? '/no/' : '/en/';
 const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
 const alternateHref = lang === 'no' ? '/en/projects/' : '/no/prosjekter/';
 const projectHref = (slug: string) => `${projectsHref}${slug}/`;
+const groups = (['active', 'tools', 'concepts'] as const).map((id) => ({
+  id,
+  copy: copy.projectGroups[id],
+  projects: projects.filter((project) => project.group === id)
+}));
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
 <div id="top"></div>
@@ -22,10 +27,20 @@ const projectHref = (slug: string) => `${projectsHref}${slug}/`;
     <h1>{copy.pages.projects.title}</h1>
     <p>{copy.pages.projects.intro}</p>
   </section>
-  <section class="project-index-grid section-shell" aria-label={copy.pages.projects.title}>
-    {projects.map((project, index) => (
-      <ProjectCard lang={lang} copy={copy} project={project} href={projectHref(project.slug)} eager={index < 4} />
+  <div class="project-groups section-shell">
+    {groups.map((group, groupIndex) => (
+      <section class="project-group" aria-labelledby={`project-group-${group.id}`}>
+        <header>
+          <h2 id={`project-group-${group.id}`}>{group.copy.title}</h2>
+          <p>{group.copy.intro}</p>
+        </header>
+        <div class:list={['project-index-grid', `project-index-grid--${group.id}`]}>
+          {group.projects.map((project, index) => (
+            <ProjectCard lang={lang} copy={copy} project={project} href={projectHref(project.slug)} eager={groupIndex === 0 && index < 4} />
+          ))}
+        </div>
+      </section>
     ))}
-  </section>
+  </div>
 </main>
 <SiteFooter lang={lang} copy={copy} />

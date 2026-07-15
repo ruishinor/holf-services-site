@@ -16,11 +16,10 @@ const alternateHref = lang === 'no' ? `/en/projects/${project.slug}/` : `/no/pro
 const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
 const fields = [
   ['problem', copy.ui.problem],
-  ['built', copy.ui.built],
-  ['role', copy.ui.role],
   ['evidence', copy.ui.evidence],
-  ['limits', copy.ui.limits],
-  ['next', copy.ui.next]
+  ['role', copy.ui.role],
+  ['built', copy.ui.built],
+  ['limits', copy.ui.limits]
 ] as const;
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
@@ -51,9 +50,8 @@ const fields = [
       <ul>{project.tags.map((tag) => <li>{tag}</li>)}</ul>
     </aside>
     <div class="project-detail-list">
-      {fields.map(([key, label], index) => (
+      {fields.map(([key, label]) => (
         <article data-reveal>
-          <span>{String(index + 1).padStart(2, '0')}</span>
           <h2>{label}</h2>
           <p>{local(project.details[key])}</p>
         </article>

@@ -26,7 +26,7 @@ const title = 'displayTitle' in project && project.displayTitle ? local(project.
       />
     </div>
     <div class="project-card-copy">
-      <p class="project-card-category">{local(project.category)}</p>
+      <p class="project-card-category">{local(project.category)} · {local(project.stage)}</p>
       <h3>{title}</h3>
       <p class="project-summary">{local(project.summary)}</p>
       <span class="project-link"><span aria-hidden="true"></span>{copy.work.cta}<span aria-hidden="true">→</span></span>

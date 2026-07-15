@@ -216,6 +216,20 @@
     "updated": "Sist oppdatert: 14. juli 2026. Gå gjennom teksten før lansering og når tjenestene endres."
   },
   "workIndexTitle": "Prosjekter og arbeid som pågår.",
+  "projectGroups": {
+    "active": {
+      "title": "Aktivt arbeid og fellesskap",
+      "intro": "Løpende arbeid med offentlig aktivitet, gjentatt bruk eller en aktiv leveransevei."
+    },
+    "tools": {
+      "title": "Verktøy og programvare",
+      "intro": "Fungerende versjoner og prototyper der nytten fortsatt prøves ut."
+    },
+    "concepts": {
+      "title": "Konsepter og eksperimenter",
+      "intro": "Utforsking med begrenset validering, vist for problemforståelse og produkttenkning fremfor dokumenterte resultater."
+    }
+  },
   "projectNext": "Flere prosjekter, konsepter og eksperimenter ligger i den samlede oversikten.",
   "publicSite": "Åpne offentlig side",
   "principles": {
