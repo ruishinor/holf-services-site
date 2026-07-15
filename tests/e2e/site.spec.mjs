@@ -6,6 +6,12 @@ const browserSignals = new WeakMap();
 test.beforeEach(async ({ page }) => {
   const signals = [];
   browserSignals.set(page, signals);
+  await page.addInitScript(() => {
+    window.__holfCspViolations = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.__holfCspViolations.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'}`);
+    });
+  });
   page.on('console', (message) => {
     const automationLayoutWarning = message.type() === 'warning'
       && message.text().includes('Layout was forced before the page was fully loaded')
@@ -30,6 +36,8 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(async ({ page }) => {
   expect(browserSignals.get(page) ?? [], 'browser console, page and local-resource signals').toEqual([]);
+  const cspViolations = await page.evaluate(() => window.__holfCspViolations ?? []);
+  expect(cspViolations, 'Content Security Policy violations').toEqual([]);
 });
 
 async function openDrawer(page) {
@@ -208,6 +216,21 @@ test('contact and footer expose one deterministic professional path', async ({ p
     expect(layout.footerHeight, route).toBeLessThan(220);
     expect(layout.contactBandHeight, route).toBeLessThan(130);
   }
+});
+
+test('key pages load no third-party subresources', async ({ page }) => {
+  const externalSubresources = [];
+  page.on('request', (request) => {
+    if (request.isNavigationRequest()) return;
+    const url = new URL(request.url());
+    if (url.origin !== 'http://127.0.0.1:4327') {
+      externalSubresources.push(`${request.resourceType()}: ${url.origin}${url.pathname}`);
+    }
+  });
+  for (const route of ['/en/', '/en/projects/', '/en/projects/beredskap101/', '/en/contact/', '/en/privacy/', '/no/']) {
+    await page.goto(route);
+  }
+  expect(externalSubresources).toEqual([]);
 });
 
 test('project groups have visible titles and intentional row composition', async ({ page }) => {

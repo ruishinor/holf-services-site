@@ -6,17 +6,47 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
 const htmlFiles = [];
+const distFiles = [];
 
 async function collect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) await collect(path);
-    else if (extname(entry.name) === '.html') htmlFiles.push(path);
+    else {
+      distFiles.push(path);
+      if (extname(entry.name) === '.html') htmlFiles.push(path);
+    }
   }
 }
 await collect(dist);
 
 assert.ok(htmlFiles.length >= 36, `Expected at least 36 HTML pages, found ${htmlFiles.length}`);
+assert.equal(distFiles.filter((path) => extname(path) === '.map').length, 0, 'Production output contains source maps');
+
+function attribute(html, pattern, label) {
+  const value = html.match(pattern)?.[1];
+  assert.ok(value, label);
+  return value;
+}
+
+function jsonLd(html, pageName) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => {
+    try {
+      return JSON.parse(match[1]);
+    } catch (error) {
+      throw new Error(`${pageName}: invalid JSON-LD: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  });
+}
+
+function expectedCanonical(pageName) {
+  if (pageName === 'index.html') return 'https://holf.services/en/';
+  if (pageName === '404.html') return 'https://holf.services/404/';
+  return `https://holf.services/${pageName.replace(/index\.html$/, '')}`;
+}
+
+const localizedTitles = { en: new Set(), no: new Set() };
+const localizedDescriptions = { en: new Set(), no: new Set() };
 
 function localTarget(value) {
   if (!value?.startsWith('/') || value.startsWith('//')) return null;
@@ -42,11 +72,42 @@ for (const path of htmlFiles) {
   const html = await readFile(path, 'utf8');
   const name = relative(dist, path).replaceAll('\\', '/');
   assert.doesNotMatch(html, /href=""|src=""|>undefined<|\bundefined\b/, `${name}: empty or undefined output`);
-  assert.match(html, /<meta name="description" content="[^"]+"/, `${name}: missing description`);
-  assert.match(html, /<link rel="canonical" href="https:\/\/holf\.services\//, `${name}: missing canonical URL`);
+  const description = attribute(html, /<meta name="description" content="([^"]+)"/, `${name}: missing description`);
+  const canonical = attribute(html, /<link rel="canonical" href="([^"]+)"/, `${name}: missing canonical URL`);
+  assert.equal(canonical, expectedCanonical(name), `${name}: canonical does not match route`);
+  const csp = attribute(html, /<meta http-equiv="content-security-policy" content="([^"]+)"/, `${name}: missing Astro CSP`);
+  assert.match(csp, /script-src 'self' 'sha256-/, `${name}: CSP does not hash inline scripts`);
+  assert.match(csp, /style-src 'self'/, `${name}: CSP does not restrict styles`);
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*\.kit\.com|https:\/\/\*/, `${name}: CSP is broader than required`);
+  assert.doesNotMatch(html, /<script[^>]+src="https?:\/\/|<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//i, `${name}: external script, style or font dependency`);
+  assert.doesNotMatch(html, /\b(?:gtag|googletagmanager|google-analytics|plausible|segment|hotjar|app\.kit\.com)\b/i, `${name}: unintended analytics or newsletter integration`);
+  for (const tag of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+    assert.match(tag[0], /rel="[^"]*noopener[^"]*noreferrer[^"]*"/, `${name}: new-tab link lacks noopener noreferrer`);
+  }
+  for (const script of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    assert.ok(Buffer.byteLength(script[1], 'utf8') <= 30_000, `${name}: inline script exceeds 30 kB client budget`);
+  }
   if (name !== 'index.html') {
     assert.match(html, /data-default-theme="dark"/, `${name}: missing common theme default`);
+    assert.match(html, /<meta property="og:title" content="[^"]+"/, `${name}: missing Open Graph title`);
+    assert.match(html, /<meta property="og:description" content="[^"]+"/, `${name}: missing Open Graph description`);
+    assert.match(html, /<meta property="og:image" content="https:\/\/holf\.services\//, `${name}: missing Open Graph image`);
+    assert.match(html, /<meta property="og:image:alt" content="[^"]+"/, `${name}: missing Open Graph image alt text`);
+    assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/holf\.services\/en\/"/, `${name}: missing x-default language link`);
   }
+  if (name === '404.html') assert.match(html, /<meta name="robots" content="noindex, follow"/, '404 must not be indexed');
+  if (/^(?:en\/contact|no\/kontakt|en\/privacy|no\/personvern)\//.test(name)) {
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, `${name}: contact and privacy pages should remain discoverable`);
+  }
+  const locale = name.startsWith('en/') ? 'en' : name.startsWith('no/') ? 'no' : null;
+  if (locale) {
+    const title = attribute(html, /<title>([^<]+)<\/title>/, `${name}: missing title`);
+    assert.ok(!localizedTitles[locale].has(title), `${name}: duplicate ${locale} title: ${title}`);
+    assert.ok(!localizedDescriptions[locale].has(description), `${name}: duplicate ${locale} description`);
+    localizedTitles[locale].add(title);
+    localizedDescriptions[locale].add(description);
+  }
+  jsonLd(html, name);
   assert.doesNotMatch(html.toLowerCase(), /supply manifest|secured vault|active entries|mission control/, `${name}: banned copy`);
   assert.doesNotMatch(html.toLowerCase(), /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum/, `${name}: internal or placeholder copy`);
 
@@ -65,11 +126,22 @@ const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/i
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
 const enContact = await readFile(join(dist, 'en/contact/index.html'), 'utf8');
 const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
+const enPrivacy = await readFile(join(dist, 'en/privacy/index.html'), 'utf8');
+const noPrivacy = await readFile(join(dist, 'no/personvern/index.html'), 'utf8');
 
 assert.match(enHome, /<title>Alexander Holf — Tools, projects and community work<\/title>/);
 assert.match(noHome, /<title>Alexander Holf — Verktøy, prosjekter og fellesskapsarbeid<\/title>/);
 assert.match(enHome, /<meta name="description" content="Alexander Holf develops digital tools,[^"]+"/);
 assert.match(noHome, /<meta name="description" content="Alexander Holf utvikler digitale verktøy,[^"]+"/);
+
+const homeGraph = jsonLd(enHome, 'en/index.html')[0]['@graph'];
+const homeSchemaTypes = homeGraph.map((entry) => entry['@type']);
+assert.deepEqual(homeSchemaTypes, ['WebSite', 'Person', 'ProfilePage']);
+assert.equal(homeGraph.find((entry) => entry['@type'] === 'Person')['@id'], 'https://holf.services/#person');
+assert.equal(jsonLd(enProjects, 'en/projects/index.html')[0]['@type'], 'CollectionPage');
+assert.equal(jsonLd(enCase, 'en/projects/beredskap101/index.html')[0]['@type'], 'CreativeWork');
+assert.equal(jsonLd(enContact, 'en/contact/index.html').length, 0, 'Contact must not emit indiscriminate Person schema');
+assert.equal(jsonLd(enPrivacy, 'en/privacy/index.html').length, 0, 'Privacy must not emit indiscriminate Person schema');
 
 assert.match(enHome, /href="\/en\/projects\/"/);
 assert.match(noHome, /href="\/no\/prosjekter\/"/);
@@ -107,13 +179,24 @@ assert.match(noContact, /Konsulent- eller prosjektarbeid/);
 assert.match(enContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
 assert.match(noContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
 assert.doesNotMatch(enContact + noContact, /PUBLIC_CONTACT_EMAIL|business umbrella/i);
+assert.match(enPrivacy, /does not use analytics, advertising trackers or non-essential cookies/i);
+assert.match(enPrivacy, /holf-theme/);
+assert.match(enPrivacy, /does not currently provide newsletter signup or send information to Kit/i);
+assert.match(enPrivacy, /info@holf\.services/);
+assert.match(noPrivacy, /bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler/i);
+assert.match(noPrivacy, /holf-theme/);
+assert.match(noPrivacy, /tilbyr ikke påmelding til nyhetsbrev nå og sender ikke opplysninger til Kit/i);
+assert.match(noPrivacy, /info@holf\.services/);
 assert.match(enHome, /<span>EN<\/span>/);
 assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
 assert.doesNotMatch(enHome, /data-media-presentation="crop"/);
 
-await readFile(join(dist, 'sitemap-index.xml'), 'utf8');
-await readFile(join(dist, 'robots.txt'), 'utf8');
+const sitemap = await readFile(join(dist, 'sitemap-index.xml'), 'utf8');
+const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
+assert.match(sitemap, /https:\/\/holf\.services\/sitemap-0\.xml/);
+assert.match(robots, /User-agent:\s*\*/i);
+assert.match(robots, /Sitemap:\s*https:\/\/holf\.services\/sitemap-index\.xml/i);
 
 console.log(`Static-output validation passed: ${htmlFiles.length} HTML pages.`);

@@ -3,6 +3,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CommunityPage from '../../../components/CommunityPage.astro';
 import copy from '../../../content/copy.no.json';
 ---
-<BaseLayout lang="no" title="Fellesskap — Alexander Holf" description={copy.pages.community.intro} canonicalPath="/no/fellesskap/" alternatePath="/en/community/" alternateLang="en">
+<BaseLayout lang="no" title="Fellesskap — Alexander Holf" description={copy.pages.community.intro} canonicalPath="/no/fellesskap/" alternatePath="/en/community/" alternateLang="en" schemaKind="collection">
   <CommunityPage lang="no" copy={copy} />
 </BaseLayout>

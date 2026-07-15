@@ -14,10 +14,7 @@ const fallback = '/en/';
       (() => {
         let target = fallback;
         try {
-          const saved = localStorage.getItem('holf-language');
-          if (saved === 'nb' || saved === 'no') target = '/no/';
-          else if (saved === 'en') target = '/en/';
-          else if (/^(nb|nn|no)(-|$)/i.test(navigator.language)) target = '/no/';
+          if (/^(nb|nn|no)(-|$)/i.test(navigator.language)) target = '/no/';
         } catch {}
         location.replace(target);
       })();

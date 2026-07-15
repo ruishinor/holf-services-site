@@ -38,7 +38,7 @@ const fields = [
       <p>{local(project.summary)}</p>
       <div class="project-detail-actions">
         <span class="status-pill">{local(project.stage)}</span>
-        {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noreferrer">{copy.publicSite} ↗</a>}
+        {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer">{copy.publicSite} ↗</a>}
       </div>
     </div>
   </section>

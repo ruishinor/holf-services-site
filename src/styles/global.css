@@ -537,14 +537,6 @@ p { color: var(--muted); }
 .contact-areas ul { display: grid; gap: 0.55rem; margin: 0; padding-left: 1.2rem; }
 .contact-community { margin-top: 1.5rem; font-size: 0.9rem; }
 .contact-community a { font-weight: 750; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
-.newsletter { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; padding-block: 4rem; border-top: 1px solid var(--line); }
-.newsletter h2 { margin: 1rem 0; font-size: clamp(2rem, 3vw, 3.2rem); }
-.newsletter label { display: block; margin-bottom: 0.6rem; color: var(--text); font-weight: 750; }
-.newsletter-row { display: flex; gap: 0.7rem; }
-.newsletter input { min-width: 0; flex: 1; min-height: 48px; padding: 0.7rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
-.newsletter form > p { margin-top: 0.8rem; font-size: 0.74rem; }
-.newsletter form a { text-decoration: underline; }
-
 .project-detail-hero { display: grid; grid-template-columns: minmax(360px, 0.88fr) minmax(0, 1.12fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; padding-block: 2rem 4rem; border-bottom: 1px solid var(--line); }
 .project-detail-image { width: 100%; overflow: hidden; border-radius: var(--radius-sm); background: var(--bg-soft); }
 .project-detail-title h1 { margin: 1rem 0; }
@@ -634,7 +626,7 @@ p { color: var(--muted); }
   .preview-grid, .article-grid, .community-grid { grid-template-columns: 1fr; }
   .background-preview { grid-template-columns: 1fr; }
   .background-preview article + article { border-left: 0; border-top: 1px solid var(--line); }
-  .home-contact, .page-hero-split, .contact-page, .newsletter, .project-detail-hero { grid-template-columns: 1fr; }
+  .home-contact, .page-hero-split, .contact-page, .project-detail-hero { grid-template-columns: 1fr; }
   .page-hero-media, .project-detail-image { width: min(100%, 680px); justify-self: start; }
   .project-detail-body { grid-template-columns: 1fr; }
   .project-detail-body > aside { position: static; }
@@ -677,7 +669,6 @@ p { color: var(--muted); }
   .project-next { align-items: flex-start; flex-direction: column; }
   .privacy-grid article { grid-template-columns: 38px 1fr; gap: 0.7rem 1rem; }
   .privacy-grid article h2, .privacy-grid article p { grid-column: 2; }
-  .newsletter-row { flex-direction: column; }
   .contact-band > div { align-items: flex-start; flex-direction: column; gap: 0.45rem; }
   .site-footer { grid-template-columns: 1fr; }
   .site-footer nav { grid-column: auto; }

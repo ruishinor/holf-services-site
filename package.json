@@ -16,6 +16,10 @@
     "media:check": "node scripts/check-media.mjs",
     "articles:sync": "node scripts/sync-article-images.mjs",
     "articles:verify": "node scripts/verify-article-sources.mjs",
+    "links:verify": "node scripts/verify-external-links.mjs",
+    "preview:verify": "node scripts/verify-vercel-preview.mjs",
+    "production:verify": "node scripts/verify-production.mjs",
+    "performance:measure": "node scripts/measure-performance.mjs",
     "test:e2e": "node scripts/run-e2e.mjs",
     "test:e2e:matrix": "node scripts/run-e2e.mjs --matrix",
     "media:advise": "node scripts/advise-media.mjs"
@@ -32,6 +36,6 @@
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": ">=22.14.0"
+    "node": "22.x"
   }
 }

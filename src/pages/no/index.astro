@@ -3,6 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomePage from '../../components/HomePage.astro';
 import copy from '../../content/copy.no.json';
 ---
-<BaseLayout lang="no" title={copy.meta.title} description={copy.meta.description} canonicalPath="/no/" alternatePath="/en/" alternateLang="en">
+<BaseLayout lang="no" title={copy.meta.title} description={copy.meta.description} canonicalPath="/no/" alternatePath="/en/" alternateLang="en" ogType="profile" schemaKind="profile">
   <HomePage lang="no" copy={copy} />
 </BaseLayout>

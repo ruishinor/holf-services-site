@@ -3,6 +3,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArticlesPage from '../../../components/ArticlesPage.astro';
 import copy from '../../../content/copy.en.json';
 ---
-<BaseLayout lang="en" title="Articles — Alexander Holf" description={copy.pages.articles.intro} canonicalPath="/en/articles/" alternatePath="/no/artikler/" alternateLang="no">
+<BaseLayout lang="en" title="Articles — Alexander Holf" description={copy.pages.articles.intro} canonicalPath="/en/articles/" alternatePath="/no/artikler/" alternateLang="no" schemaKind="collection">
   <ArticlesPage lang="en" copy={copy} />
 </BaseLayout>

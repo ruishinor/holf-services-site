@@ -172,16 +172,6 @@
     "communityLink": "Polaris and community work",
     "imageAlt": "Alexander Holf standing by a canal in Oslo"
   },
-  "newsletter": {
-    "eyebrow": "Updates by email",
-    "title": "Occasional notes about tools, community projects, events and what I learn while building them.",
-    "intro": "No fixed schedule. No hype. Unsubscribe at any time.",
-    "emailLabel": "Email address",
-    "emailPlaceholder": "you@example.com",
-    "button": "Get updates",
-    "privacyPrefix": "By subscribing, you agree that your email address is processed for these updates. Read the",
-    "privacyLink": "privacy notice"
-  },
   "footer": {
     "contactLabel": "Professional contact",
     "contactPrompt": "Relevant role, project or collaboration?",
@@ -191,23 +181,27 @@
   },
   "privacy": {
     "title": "Privacy notice",
-    "intro": "This is a simple portfolio site. It is designed to work without advertising trackers or non-essential cookies.",
+    "intro": "Holf Services operates this portfolio site. The site does not use analytics, advertising trackers or non-essential cookies.",
     "sections": [
       {
-        "title": "Site hosting",
-        "text": "The site is hosted by Vercel and uses Cloudflare for domain and DNS services. Technical logs may be processed for security, reliability and delivery."
+        "title": "Hosting and technical logs",
+        "text": "The site is hosted by Vercel and uses Cloudflare for DNS and delivery. These providers may process IP addresses, request details and technical logs to deliver and protect the site under their own terms."
       },
       {
-        "title": "Newsletter",
-        "text": "If newsletter signup is activated, the email address you submit is sent to Kit and used only to send the updates described on the form. You can unsubscribe through any newsletter email."
+        "title": "Theme preference",
+        "text": "When you choose a colour theme, the site stores that choice in local storage on your device under the name holf-theme. It is used only to restore the selected theme and can be removed through your browser settings."
+      },
+      {
+        "title": "External links and newsletter",
+        "text": "Links to LinkedIn, GitHub, Polaris and other external sites leave holf.services. Those services process visits under their own terms. This site does not currently provide newsletter signup or send information to Kit."
       },
       {
         "title": "Contact",
-        "text": "When you contact Alexander through LinkedIn or email, the relevant service processes your message under its own terms. Messages are retained only as long as needed for the conversation or related work."
+        "text": "Messages sent to info@holf.services are processed by the email service used by Holf Services. LinkedIn processes messages sent there under its own terms. Messages are retained only as long as needed for the conversation or related work."
       },
       {
-        "title": "Your rights",
-        "text": "You may ask what personal information is held about you, request correction or deletion, or withdraw newsletter consent. Use the public contact route on this site."
+        "title": "Operator and privacy requests",
+        "text": "Holf Services operates this site. For privacy questions or requests concerning personal information held by Holf Services, email info@holf.services. Rights and available remedies depend on the law that applies."
       }
     ],
     "updated": "Last updated: 15 July 2026."

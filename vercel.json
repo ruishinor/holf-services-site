@@ -3,8 +3,10 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/en/work", "destination": "/en/projects/", "permanent": true },
+    { "source": "/en/work/", "destination": "/en/projects/", "permanent": true },
     { "source": "/en/work/:path*", "destination": "/en/projects/:path*", "permanent": true },
     { "source": "/no/arbeid", "destination": "/no/prosjekter/", "permanent": true },
+    { "source": "/no/arbeid/", "destination": "/no/prosjekter/", "permanent": true },
     { "source": "/no/arbeid/:path*", "destination": "/no/prosjekter/:path*", "permanent": true },
     { "source": "/en/projects/vibratoflow", "destination": "/en/projects/drawn-by-sound/", "permanent": true },
     { "source": "/en/projects/vibratoflow/", "destination": "/en/projects/drawn-by-sound/", "permanent": true },
@@ -18,8 +20,8 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://app.kit.com https://*.kit.com; form-action 'self' https://app.kit.com https://*.kit.com; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" }
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "Content-Security-Policy", "value": "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" }
       ]
     },
     {

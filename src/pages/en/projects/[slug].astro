@@ -10,6 +10,6 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const displayTitle = project.displayTitle?.en || project.title;
 ---
-<BaseLayout lang="en" title={`${displayTitle} — Alexander Holf`} description={project.summary.en} canonicalPath={`/en/projects/${project.slug}/`} alternatePath={`/no/prosjekter/${project.slug}/`} alternateLang="no" ogType="article" ogImage={project.image}>
+<BaseLayout lang="en" title={`${displayTitle} — Alexander Holf`} description={project.summary.en} canonicalPath={`/en/projects/${project.slug}/`} alternatePath={`/no/prosjekter/${project.slug}/`} alternateLang="no" ogType="article" ogImage={project.image} ogImageAlt={project.imageAlt.en} schemaKind="creative" schemaName={displayTitle}>
   <ProjectDetail lang="en" copy={copy} project={project} />
 </BaseLayout>

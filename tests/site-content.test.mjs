@@ -22,6 +22,8 @@ const header = await readText('src/components/SiteHeader.astro');
 const homePage = await readText('src/components/HomePage.astro');
 const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
+const astroConfig = await readText('astro.config.mjs');
+const contactPage = await readText('src/components/ContactPage.astro');
 
 assert.equal(site.identity.name, 'Alexander Holf');
 assert.equal(site.identity.domain, 'holf.services');
@@ -159,6 +161,12 @@ assert.doesNotMatch(header, /href={`?#/);
 assert.doesNotMatch(homePage, /href="#(?:work|community|background|writing|contact)"/);
 assert.match(homePage, /presentation="natural"/);
 assert.match(baseLayout, /data-default-theme/);
+assert.match(baseLayout, /schemaKind === 'profile'/);
+assert.match(baseLayout, /schemaKind === 'collection'/);
+assert.match(baseLayout, /schemaKind === 'creative'/);
+assert.match(astroConfig, /security:\s*{\s*csp:/s);
+assert.match(astroConfig, /syntaxHighlight:\s*false/);
+assert.match(astroConfig, /inlineStylesheets:\s*'never'/);
 assert.match(siteScript, /window\.addEventListener\('pageshow'/);
 assert.match(siteScript, /window\.addEventListener\('storage'/);
 assert.match(css, /--accent:\s*#8b1c1c/i);
@@ -171,17 +179,24 @@ assert.match(css, /\.project-card > a[^}]*height:\s*100%/s);
 assert.match(css, /\.media-image--natural[^}]*height:\s*auto/s);
 assert.doesNotMatch(css, /object-position:\s*50%/i);
 assert.doesNotMatch(css, /project-card[^}]*[\s\S]{0,500}transform:\s*scale\(/i);
+assert.doesNotMatch(css, /\.newsletter\b/);
+assert.doesNotMatch(contactPage, /PUBLIC_KIT_FORM_ACTION|app\.kit\.com|<form\b/i);
 
 const redirectSources = vercel.redirects.map((item) => item.source);
 assert.ok(redirectSources.includes('/en/work/:path*'));
 assert.ok(redirectSources.includes('/no/arbeid/:path*'));
+assert.ok(redirectSources.includes('/en/work/'));
+assert.ok(redirectSources.includes('/no/arbeid/'));
 assert.ok(redirectSources.includes('/en/projects/vibratoflow/'));
 assert.ok(redirectSources.includes('/no/prosjekter/vibratoflow/'));
-
-const envExample = await readText('.env.example');
-assert.doesNotMatch(envExample, /gemini|google[_-]?genai|api[_-]?key/i);
-assert.match(envExample, /PUBLIC_KIT_FORM_ACTION/);
-assert.doesNotMatch(envExample, /PUBLIC_CONTACT_EMAIL/);
+const globalHeaders = vercel.headers.find((entry) => entry.source === '/(.*)')?.headers ?? [];
+const headerValue = (key) => globalHeaders.find((headerEntry) => headerEntry.key.toLowerCase() === key)?.value ?? '';
+assert.equal(headerValue('x-content-type-options'), 'nosniff');
+assert.equal(headerValue('referrer-policy'), 'strict-origin-when-cross-origin');
+assert.match(headerValue('permissions-policy'), /camera=\(\).*microphone=\(\).*geolocation=\(\)/);
+assert.match(headerValue('strict-transport-security'), /max-age=31536000/);
+assert.match(headerValue('content-security-policy'), /frame-ancestors 'none'/);
+assert.doesNotMatch(headerValue('content-security-policy'), /unsafe-inline|unsafe-eval|\*\.kit\.com/);
 
 const sourceFiles = [];
 async function collectFiles(directory) {
@@ -196,6 +211,7 @@ await collectFiles(join(root, 'src'));
 const sourceText = (await Promise.all(sourceFiles.map((path) => readFile(path, 'utf8')))).join('\n');
 assert.doesNotMatch(sourceText, /@google\/genai|MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API|Google AI Studio/i);
 assert.doesNotMatch(sourceText, /Foundational layers, not a separate identity|Grunnlag, ikke en separat identitet/i);
+assert.doesNotMatch(sourceText, /PUBLIC_KIT_FORM_ACTION|holf-language/);
 
 function collectStringValues(value, output = []) {
   if (typeof value === 'string') output.push(value);
@@ -212,6 +228,12 @@ assert.equal(no.footer.contactPrompt, 'Aktuell rolle, prosjekt eller samarbeid?'
 assert.ok(!publicCopy.includes('business umbrella'));
 assert.ok(!publicCopy.includes('virksomheten bak dette nettstedet'));
 assert.doesNotMatch(publicCopy, /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum|\btodo\b|\btbd\b/);
+assert.match(en.privacy.intro, /does not use analytics/i);
+assert.match(no.privacy.intro, /bruker ikke analyseverktøy/i);
+assert.ok(en.privacy.sections.some((section) => section.text.includes('holf-theme')));
+assert.ok(no.privacy.sections.some((section) => section.text.includes('holf-theme')));
+assert.ok(en.privacy.sections.some((section) => section.text.includes('info@holf.services')));
+assert.ok(no.privacy.sections.some((section) => section.text.includes('info@holf.services')));
 for (const phrase of [
   'supply manifest', 'secured vault', 'active entries', 'field equipment',
   'equipment configured', 'supply inventory', 'deallocated', 'tactical stack',

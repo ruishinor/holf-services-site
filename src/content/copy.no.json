@@ -172,16 +172,6 @@
     "communityLink": "Polaris og fellesskapsarbeidet",
     "imageAlt": "Alexander Holf står ved en kanal i Oslo"
   },
-  "newsletter": {
-    "eyebrow": "Oppdateringer på e-post",
-    "title": "E-poster av og til om verktøy, fellesskapsprosjekter, arrangementer og det jeg lærer underveis.",
-    "intro": "Ingen fast publiseringsplan. Ingen reklameprat. Du kan melde deg av når som helst.",
-    "emailLabel": "E-postadresse",
-    "emailPlaceholder": "deg@eksempel.no",
-    "button": "Få oppdateringer",
-    "privacyPrefix": "Når du melder deg på, godtar du at e-postadressen behandles for disse oppdateringene. Les",
-    "privacyLink": "personvernerklæringen"
-  },
   "footer": {
     "contactLabel": "Faglig kontakt",
     "contactPrompt": "Aktuell rolle, prosjekt eller samarbeid?",
@@ -191,23 +181,27 @@
   },
   "privacy": {
     "title": "Personvernerklæring",
-    "intro": "Dette er en enkel porteføljeside. Den er laget for å fungere uten reklamesporing eller unødvendige informasjonskapsler.",
+    "intro": "Holf Services driver denne porteføljesiden. Nettstedet bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler.",
     "sections": [
       {
-        "title": "Drift av nettstedet",
-        "text": "Nettstedet driftes hos Vercel og bruker Cloudflare for domene og DNS. Tekniske logger kan behandles for sikkerhet, stabilitet og levering."
+        "title": "Drift og tekniske logger",
+        "text": "Nettstedet driftes hos Vercel og bruker Cloudflare for DNS og levering. Disse leverandørene kan behandle IP-adresser, forespørselsdata og tekniske logger for å levere og beskytte nettstedet etter sine egne vilkår."
       },
       {
-        "title": "Nyhetsbrev",
-        "text": "Dersom påmelding aktiveres, sendes e-postadressen du oppgir til Kit og brukes bare til oppdateringene som beskrives i skjemaet. Du kan melde deg av gjennom hver e-post."
+        "title": "Temavalg",
+        "text": "Når du velger et fargetema, lagrer nettstedet valget lokalt på enheten din under navnet holf-theme. Opplysningen brukes bare til å gjenopprette valgt tema og kan fjernes i nettleserinnstillingene."
+      },
+      {
+        "title": "Eksterne lenker og nyhetsbrev",
+        "text": "Lenker til LinkedIn, GitHub, Polaris og andre eksterne nettsteder fører ut av holf.services. Disse tjenestene behandler besøk etter sine egne vilkår. Nettstedet tilbyr ikke påmelding til nyhetsbrev nå og sender ikke opplysninger til Kit."
       },
       {
         "title": "Kontakt",
-        "text": "Når du tar kontakt gjennom LinkedIn eller e-post, behandler den aktuelle tjenesten meldingen etter sine egne vilkår. Meldinger beholdes bare så lenge de trengs for samtalen eller tilknyttet arbeid."
+        "text": "Meldinger sendt til info@holf.services behandles av e-posttjenesten Holf Services bruker. LinkedIn behandler meldinger sendt der etter sine egne vilkår. Meldinger beholdes bare så lenge de trengs for samtalen eller tilknyttet arbeid."
       },
       {
-        "title": "Dine rettigheter",
-        "text": "Du kan be om innsyn i personopplysninger, be om retting eller sletting, eller trekke tilbake samtykke til oppdateringer. Bruk den offentlige kontaktveien på nettstedet."
+        "title": "Drift og personvernforespørsler",
+        "text": "Holf Services driver nettstedet. Send spørsmål eller forespørsler om personopplysninger som Holf Services har, til info@holf.services. Rettigheter og tilgjengelige klagemuligheter avhenger av lovgivningen som gjelder."
       }
     ],
     "updated": "Sist oppdatert: 15. juli 2026."

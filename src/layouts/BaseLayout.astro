@@ -11,6 +11,10 @@ interface Props {
   alternateLang: 'en' | 'no';
   ogType?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  schemaKind?: 'profile' | 'collection' | 'creative';
+  schemaName?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -21,26 +25,75 @@ const {
   alternatePath,
   alternateLang,
   ogType = 'website',
-  ogImage = site.media.ogImage
+  ogImage = site.media.ogImage,
+  ogImageAlt = site.identity.name,
+  schemaKind,
+  schemaName,
+  noindex = false
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, Astro.site);
 const alternate = new URL(alternatePath, Astro.site);
 const defaultTheme = site.theme.default;
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.identity.name,
-  url: new URL(lang === 'no' ? '/no/' : '/en/', Astro.site).toString(),
-  image: new URL(site.media.heroPortrait, Astro.site).toString(),
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Oslo',
-    addressCountry: 'NO'
-  },
-  sameAs: [site.links.linkedin, site.links.github, site.links.polaris],
-  email: `mailto:${site.identity.email}`
-};
+const language = lang === 'no' ? 'nb' : 'en';
+const profileUrl = new URL('/en/', Astro.site).toString();
+const siteUrl = new URL('/', Astro.site).toString();
+const personId = `${siteUrl}#person`;
+const websiteId = `${siteUrl}#website`;
+const personReference = { '@type': 'Person', '@id': personId, name: site.identity.name, url: profileUrl };
+const websiteReference = { '@type': 'WebSite', '@id': websiteId, name: site.identity.name, url: siteUrl };
+
+const structuredData = schemaKind === 'profile'
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          ...websiteReference,
+          alternateName: site.identity.business,
+          inLanguage: ['en', 'nb']
+        },
+        {
+          ...personReference,
+          image: new URL(site.media.heroPortrait, Astro.site).toString(),
+          address: { '@type': 'PostalAddress', addressLocality: 'Oslo', addressCountry: 'NO' },
+          sameAs: [site.links.linkedin, site.links.github, site.links.polaris]
+        },
+        {
+          '@type': 'ProfilePage',
+          '@id': `${canonical.toString()}#webpage`,
+          url: canonical.toString(),
+          name: title,
+          description,
+          inLanguage: language,
+          isPartOf: { '@id': websiteId },
+          mainEntity: { '@id': personId }
+        }
+      ]
+    }
+  : schemaKind === 'collection'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${canonical.toString()}#webpage`,
+        url: canonical.toString(),
+        name: title,
+        description,
+        inLanguage: language,
+        isPartOf: websiteReference
+      }
+    : schemaKind === 'creative'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          '@id': `${canonical.toString()}#work`,
+          url: canonical.toString(),
+          name: schemaName ?? title,
+          description,
+          inLanguage: language,
+          image: new URL(ogImage, Astro.site).toString(),
+          creator: personReference
+        }
+      : null;
 ---
 <!doctype html>
 <html
@@ -54,6 +107,7 @@ const structuredData = {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#0f1820" data-theme-color />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
@@ -66,12 +120,15 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'no' ? 'en_GB' : 'nb_NO'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <script is:inline>
       (() => {
         const root = document.documentElement;
