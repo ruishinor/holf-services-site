@@ -7,6 +7,10 @@ test.beforeEach(async ({ page }) => {
   const signals = [];
   browserSignals.set(page, signals);
   page.on('console', (message) => {
+    const automationLayoutWarning = message.type() === 'warning'
+      && message.text().includes('Layout was forced before the page was fully loaded')
+      && message.text().includes('debugger eval code');
+    if (automationLayoutWarning) return;
     if (message.type() === 'error' || message.type() === 'warning') {
       signals.push(`console ${message.type()}: ${message.text()}`);
     }
