@@ -170,10 +170,62 @@ test('native back and deterministic previous fallback both work', async ({ page 
   await expect(page).toHaveURL(/\/en\/projects\/$/);
 });
 
-test('images preserve their content without implicit crop', async ({ page }) => {
+test('images preserve content unless an explicit focal crop is configured', async ({ page }) => {
   await page.goto('/en/');
-  await expect(page.locator('[data-media-presentation="crop"]')).toHaveCount(0);
-  const naturalImages = page.locator('[data-media-presentation="natural"]');
+
+  const cropped = page.locator('[data-media-presentation="crop"]');
+  await expect(cropped).toHaveCount(6);
+
+  const beredskapCrop = page.locator(
+    'img[src="/media/projects/beredskap101.webp"][data-media-presentation="crop"][data-media-focal-point="50% 42%"]'
+  );
+  await expect(beredskapCrop).toHaveCount(1);
+  expect(await beredskapCrop.getAttribute('style')).toBeNull();
+  await expect(beredskapCrop).toHaveCSS('object-fit', 'cover');
+  await expect(beredskapCrop).toHaveCSS('object-position', '50% 42%');
+
+  const projectCardImages = page.locator('.project-card [data-media-presentation="crop"]');
+  await expect(projectCardImages).toHaveCount(6);
+  for (let index = 0; index < await projectCardImages.count(); index += 1) {
+    await expect(projectCardImages.nth(index)).toHaveCSS('object-fit', 'cover');
+  }
+  await expect(
+    page.locator('img[src="/media/community/polaris-sunset.webp"][data-media-focal-point="50% 35%"]')
+  ).toHaveCount(1);
+  await expect(
+    page.locator('img[src="/media/community/polaris-sunset.webp"][data-media-focal-point="50% 65%"]')
+  ).toHaveCount(1);
+
+  const cropLayout = await beredskapCrop.evaluate((node) => {
+    const frame = node.parentElement;
+    if (!(frame instanceof HTMLElement)) {
+      throw new Error('Configured crop is missing its media frame');
+    }
+
+    const imageRect = node.getBoundingClientRect();
+    const frameRect = frame.getBoundingClientRect();
+    const style = getComputedStyle(node);
+
+    return {
+      imageWidth: imageRect.width,
+      imageHeight: imageRect.height,
+      frameWidth: frameRect.width,
+      frameHeight: frameRect.height,
+      imageTop: imageRect.top,
+      imageLeft: imageRect.left,
+      frameTop: frameRect.top,
+      frameLeft: frameRect.left,
+      insetTop: Number.parseFloat(style.top),
+      insetLeft: Number.parseFloat(style.left)
+    };
+  });
+
+  expect(Math.abs(cropLayout.imageWidth - (cropLayout.frameWidth - (2 * cropLayout.insetLeft)))).toBeLessThan(1);
+  expect(Math.abs(cropLayout.imageHeight - (cropLayout.frameHeight - (2 * cropLayout.insetTop)))).toBeLessThan(1);
+  expect(Math.abs(cropLayout.imageTop - (cropLayout.frameTop + cropLayout.insetTop))).toBeLessThan(1);
+  expect(Math.abs(cropLayout.imageLeft - (cropLayout.frameLeft + cropLayout.insetLeft))).toBeLessThan(1);
+
+  const naturalImages = page.locator('[data-media-presentation="natural"]:visible');
   const count = await naturalImages.count();
   expect(count).toBeGreaterThan(0);
   for (let index = 0; index < count; index += 1) {
@@ -192,10 +244,85 @@ test('images preserve their content without implicit crop', async ({ page }) => 
     }));
     expect(Math.abs(ratios.natural - ratios.rendered)).toBeLessThan(0.03);
   }
-  const contained = page.locator('[data-media-presentation="contain"]');
-  for (let index = 0; index < await contained.count(); index += 1) {
-    await expect(contained.nth(index)).toHaveCSS('object-fit', 'contain');
+
+});
+
+
+test('contained community media stays inside its fixed frame on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 580 });
+
+  const checks = [
+    {
+      route: '/en/',
+      frame: '.preview-card-media:not(.preview-card-media-wide)',
+      image: '.preview-card-media:not(.preview-card-media-wide) .media-image--contain'
+    },
+    {
+      route: '/en/community/',
+      frame: '.community-card-media',
+      image: '.community-card-media .media-image--contain'
+    }
+  ];
+
+  for (const check of checks) {
+    await page.goto(check.route);
+
+    const frame = page.locator(check.frame).first();
+    const image = page.locator(check.image).first();
+
+    await expect(frame).toBeVisible();
+    await expect(image).toBeVisible();
+    await expect(image).toHaveCSS('object-fit', 'contain');
+
+    const layout = await image.evaluate((node) => {
+      const frameNode = node.parentElement;
+      if (!(frameNode instanceof HTMLElement)) {
+        throw new Error('Contained image is missing its media frame');
+      }
+
+      const imageRect = node.getBoundingClientRect();
+      const frameRect = frameNode.getBoundingClientRect();
+      const style = getComputedStyle(node);
+
+      return {
+        imageWidth: imageRect.width,
+        imageHeight: imageRect.height,
+        frameWidth: frameRect.width,
+        frameHeight: frameRect.height,
+        imageTop: imageRect.top,
+        imageLeft: imageRect.left,
+        frameTop: frameRect.top,
+        frameLeft: frameRect.left,
+        insetTop: Number.parseFloat(style.top),
+        insetLeft: Number.parseFloat(style.left),
+        frameScrollHeight: frameNode.scrollHeight,
+        frameClientHeight: frameNode.clientHeight,
+        frameScrollWidth: frameNode.scrollWidth,
+        frameClientWidth: frameNode.clientWidth
+      };
+    });
+
+    expect(Math.abs(layout.imageWidth - (layout.frameWidth - (2 * layout.insetLeft))), check.route).toBeLessThan(1);
+    expect(Math.abs(layout.imageHeight - (layout.frameHeight - (2 * layout.insetTop))), check.route).toBeLessThan(1);
+    expect(Math.abs(layout.imageTop - (layout.frameTop + layout.insetTop)), check.route).toBeLessThan(1);
+    expect(Math.abs(layout.imageLeft - (layout.frameLeft + layout.insetLeft)), check.route).toBeLessThan(1);
+    expect(layout.frameScrollHeight - layout.frameClientHeight, check.route).toBeLessThanOrEqual(1);
+    expect(layout.frameScrollWidth - layout.frameClientWidth, check.route).toBeLessThanOrEqual(1);
   }
+});
+
+test('public event-page links are equal on mobile and status is not duplicated in the hero', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/en/projects/polaris-events-and-scenarios/');
+
+  await expect(page.locator('.project-detail-title .status-pill')).toHaveCount(0);
+  await expect(page.locator('.project-detail-actions-label')).toHaveText('Public event pages');
+  const links = page.locator('.project-detail-action-links .button');
+  await expect(links).toHaveCount(2);
+  const boxes = await links.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
+  expect(Math.abs(boxes[0] - boxes[1])).toBeLessThan(1);
+  await expect(links.nth(0)).toHaveText(/Visit The Polaris Way event page/);
+  await expect(links.nth(1)).toHaveText(/Visit the CACT event page/);
 });
 
 test('contact and footer expose one deterministic professional path', async ({ page }) => {

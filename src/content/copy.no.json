@@ -45,7 +45,7 @@
     "backWork": "Tilbake til alle prosjekter",
     "status": "Status nå",
     "problem": "Behov",
-    "built": "Dette bygget jeg",
+    "built": "Dette er det jeg har utviklet",
     "role": "Min rolle",
     "evidence": "Dette finnes nå",
     "limits": "Begrensninger",
@@ -71,7 +71,8 @@
     "viewDetails": "Se mer",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "currentLanguage": "Aktivt språk"
+    "currentLanguage": "Aktivt språk",
+    "publicEventPages": "Offentlige arrangementssider"
   },
   "hero": {
     "eyebrow": "Beredskap · koordinering · programvare",
@@ -222,7 +223,7 @@
     }
   },
   "projectNext": "Flere prosjekter, konsepter og eksperimenter ligger i den samlede oversikten.",
-  "publicSite": "Åpne offentlig side",
+  "publicSite": "Besøk offentlig side",
   "principles": {
     "items": [
       {

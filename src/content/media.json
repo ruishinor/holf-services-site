@@ -39,14 +39,24 @@
     "height": 651,
     "presentation": "natural"
   },
-  "/media/brand/holf-mark.webp": {
-    "width": 441,
-    "height": 133,
+  "/media/brand/holf-services-logo-for-dark-background.svg": {
+    "width": 831,
+    "height": 276,
     "presentation": "natural"
   },
-  "/media/brand/holf-services-lockup.webp": {
-    "width": 880,
-    "height": 325,
+  "/media/brand/holf-services-logo-for-light-background.svg": {
+    "width": 831,
+    "height": 276,
+    "presentation": "natural"
+  },
+  "/media/brand/holf-services-mark-for-dark-background.svg": {
+    "width": 512,
+    "height": 512,
+    "presentation": "natural"
+  },
+  "/media/brand/holf-services-mark-for-light-background.svg": {
+    "width": 512,
+    "height": 512,
     "presentation": "natural"
   },
   "/media/community/cabin-reflection.webp": {
@@ -94,6 +104,11 @@
     "height": 726,
     "presentation": "natural"
   },
+  "/media/projects/drawn-by-sound.webp": {
+    "width": 760,
+    "height": 547,
+    "presentation": "natural"
+  },
   "/media/projects/geodesk.webp": {
     "width": 1280,
     "height": 800,
@@ -107,11 +122,6 @@
   "/media/projects/swipeclean-concept.svg": {
     "width": 1280,
     "height": 800,
-    "presentation": "natural"
-  },
-  "/media/projects/drawn-by-sound.webp": {
-    "width": 760,
-    "height": 547,
     "presentation": "natural"
   }
 }

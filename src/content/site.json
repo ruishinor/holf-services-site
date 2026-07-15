@@ -17,8 +17,10 @@
   "media": {
     "heroPortrait": "/media/hero/alexander-holf-portrait.webp",
     "heroBridge": "/media/hero/alexander-holf-bridge.webp",
-    "brandMark": "/favicon.svg",
-    "brandLockup": "/media/brand/holf-services-lockup.webp",
+    "brandMarkLight": "/media/brand/holf-services-mark-for-light-background.svg",
+    "brandMarkDark": "/media/brand/holf-services-mark-for-dark-background.svg",
+    "brandLockupLight": "/media/brand/holf-services-logo-for-light-background.svg",
+    "brandLockupDark": "/media/brand/holf-services-logo-for-dark-background.svg",
     "ogImage": "/media/og/og-default.jpg"
   },
   "theme": {

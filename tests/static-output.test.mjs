@@ -2,11 +2,21 @@ import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MEDIA_FOCAL_POINTS } from '../src/lib/media-display.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
 const htmlFiles = [];
 const distFiles = [];
+const globalCss = await readFile(join(root, 'src/styles/global.css'), 'utf8');
+const manifest = JSON.parse(await readFile(join(root, 'public/site.webmanifest'), 'utf8'));
+
+for (const focalPoint of MEDIA_FOCAL_POINTS) {
+  assert.ok(
+    globalCss.includes(`[data-media-focal-point='${focalPoint}']`),
+    `global.css is missing the focal-point preset: ${focalPoint}`
+  );
+}
 
 async function collect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -72,6 +82,7 @@ for (const path of htmlFiles) {
   const html = await readFile(path, 'utf8');
   const name = relative(dist, path).replaceAll('\\', '/');
   assert.doesNotMatch(html, /href=""|src=""|>undefined<|\bundefined\b/, `${name}: empty or undefined output`);
+  assert.doesNotMatch(html, /<img\b[^>]*\sstyle=/i, `${name}: image output contains a CSP-incompatible inline style`);
   const description = attribute(html, /<meta name="description" content="([^"]+)"/, `${name}: missing description`);
   const canonical = attribute(html, /<link rel="canonical" href="([^"]+)"/, `${name}: missing canonical URL`);
   assert.equal(canonical, expectedCanonical(name), `${name}: canonical does not match route`);
@@ -122,6 +133,8 @@ const enProjects = await readFile(join(dist, 'en/projects/index.html'), 'utf8');
 const noProjects = await readFile(join(dist, 'no/prosjekter/index.html'), 'utf8');
 const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');
 const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'), 'utf8');
+const enPolarisEvents = await readFile(join(dist, 'en/projects/polaris-events-and-scenarios/index.html'), 'utf8');
+const noPolarisEvents = await readFile(join(dist, 'no/prosjekter/polaris-events-and-scenarios/index.html'), 'utf8');
 const enDrawnBySound = await readFile(join(dist, 'en/projects/drawn-by-sound/index.html'), 'utf8');
 const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/index.html'), 'utf8');
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
@@ -167,6 +180,25 @@ assert.equal((enCasePageTools.match(/data-history-back/g) ?? []).length, 1);
 assert.equal((enCasePageTools.match(/Back to all projects/g) ?? []).length, 1);
 assert.equal((enCasePageTools.match(/href="\/en\/projects\/"/g) ?? []).length, 1);
 assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101\.webp"/);
+assert.match(
+  enHome,
+  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 42%")[^>]*>/,
+  'Beredskap101 home card must use its explicit focal crop'
+);
+assert.match(
+  enProjects,
+  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 42%")[^>]*>/,
+  'Beredskap101 project-index card must use its explicit focal crop'
+);
+assert.match(
+  enCase,
+  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101\.webp")(?=[^>]*data-media-presentation="natural")[^>]*>/,
+  'Beredskap101 detail image must preserve its natural composition'
+);
+assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-way\/"[^>]*>\s*Visit The Polaris Way event page ↗\s*<\/a>/);
+assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/cact\/"[^>]*>\s*Visit the CACT event page ↗\s*<\/a>/);
+assert.match(noPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-way\/"[^>]*>\s*Besøk arrangementssiden for The Polaris Way ↗\s*<\/a>/);
+assert.match(noPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/cact\/"[^>]*>\s*Besøk arrangementssiden for CACT ↗\s*<\/a>/);
 assert.match(enArticles, /class="article-card-media"/);
 assert.match(enArticles, /media\/articles\/some-things-are-heavier-than-a-rucksack\.png/);
 assert.match(enArticles, /media\/articles\/what-i-mean-when-i-say-tie-your-shoes\.png/);
@@ -192,7 +224,24 @@ assert.match(enHome, /<span>EN<\/span>/);
 assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
-assert.doesNotMatch(enHome, /data-media-presentation="crop"/);
+assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 6, 'Every featured home project must use an explicit crop');
+assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 10, 'Every project-index card must use an explicit crop');
+
+assert.match(enHome, /href="\/favicon-holf-services\.svg"/);
+assert.match(enHome, /href="\/favicon\.ico"/);
+assert.match(enHome, /href="\/apple-touch-icon\.png"/);
+assert.match(enHome, /src="\/media\/brand\/holf-services-mark-for-dark-background\.svg"/);
+assert.match(enHome, /src="\/media\/brand\/holf-services-mark-for-light-background\.svg"/);
+assert.match(enHome, /src="\/media\/brand\/holf-services-logo-for-dark-background\.svg"/);
+assert.match(enHome, /src="\/media\/brand\/holf-services-logo-for-light-background\.svg"/);
+assert.doesNotMatch(enPolarisEvents + noPolarisEvents, /class="status-pill"/);
+assert.match(enPolarisEvents, /Public event pages/);
+assert.match(noPolarisEvents, /Offentlige arrangementssider/);
+assert.match(noPolarisEvents, /<h1>Polaris-arrangementer og scenarioer<\/h1>/);
+assert.match(noPolarisEvents, /Dette er det jeg har utviklet/);
+assert.equal(manifest.icons[0].src, '/favicon-holf-services.svg');
+assert.ok(manifest.icons.some((icon) => icon.src === '/icon-192.png'));
+assert.ok(manifest.icons.some((icon) => icon.src === '/icon-512.png'));
 
 const sitemap = await readFile(join(dist, 'sitemap-index.xml'), 'utf8');
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');

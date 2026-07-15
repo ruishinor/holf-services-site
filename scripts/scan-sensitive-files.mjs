@@ -45,7 +45,13 @@ for (const file of candidateFiles) {
     if (rule.pattern.test(normalized)) findings.push(`${normalized}: ${rule.label}`);
   }
 
-  const bytes = await readFile(join(root, file));
+  let bytes;
+  try {
+    bytes = await readFile(join(root, file));
+  } catch (error) {
+    if (error?.code === 'ENOENT') continue;
+    throw error;
+  }
   if (bytes.includes(0)) continue;
   const source = bytes.toString('utf8');
   for (const rule of secretPatterns) {
