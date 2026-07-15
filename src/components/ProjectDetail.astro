@@ -7,6 +7,15 @@ import MediaImage from './MediaImage.astro';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 type Project = (typeof projects)[number];
+type Presentation = 'natural' | 'contain' | 'crop';
+type ImageDisplay = {
+  card?: { presentation?: Presentation; focalPoint?: string };
+  detail?: { presentation?: Presentation; focalPoint?: string };
+};
+type ExternalLink = {
+  label: Record<'en' | 'no', string>;
+  url: string;
+};
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; project: Project; }
 const { lang, copy, project } = Astro.props;
 const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
@@ -14,6 +23,12 @@ const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
 const homeHref = lang === 'no' ? '/no/' : '/en/';
 const alternateHref = lang === 'no' ? `/en/projects/${project.slug}/` : `/no/prosjekter/${project.slug}/`;
 const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
+const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
+const detailDisplay = imageDisplay?.detail;
+const externalLinks = ('links' in project && Array.isArray(project.links) ? project.links : []) as ExternalLink[];
+const tagsByLanguage = ('tagsByLanguage' in project ? project.tagsByLanguage : undefined) as Record<'en' | 'no', string[]> | undefined;
+const tags = tagsByLanguage?.[lang] ?? project.tags;
+const hasProjectLinks = Boolean(project.url || externalLinks.length > 0);
 const fields = [
   ['problem', copy.ui.problem],
   ['evidence', copy.ui.evidence],
@@ -30,16 +45,31 @@ const fields = [
 
   <section class="project-detail-hero section-shell">
     <figure class="project-detail-image" data-reveal>
-      <MediaImage src={project.image} alt={local(project.imageAlt)} presentation="natural" loading="eager" />
+      <MediaImage
+        src={project.image}
+        alt={local(project.imageAlt)}
+        presentation={detailDisplay?.presentation ?? 'natural'}
+        focalPoint={detailDisplay?.focalPoint}
+        loading="eager"
+      />
     </figure>
     <div class="project-detail-title" data-reveal>
       <p class="eyebrow">{local(project.category)} · {project.year}</p>
       <h1>{title}</h1>
       <p>{local(project.summary)}</p>
-      <div class="project-detail-actions">
-        <span class="status-pill">{local(project.stage)}</span>
-        {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer">{copy.publicSite} ↗</a>}
-      </div>
+      {hasProjectLinks && (
+        <div class="project-detail-actions">
+          {externalLinks.length > 0 && <p class="project-detail-actions-label">{copy.ui.publicEventPages}</p>}
+          <div class="project-detail-action-links">
+            {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer">{copy.publicSite} ↗</a>}
+            {externalLinks.map((link) => (
+              <a class="button button-secondary" href={link.url} target="_blank" rel="noopener noreferrer">
+                {local(link.label)} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 
@@ -47,7 +77,7 @@ const fields = [
     <aside data-reveal>
       <span>{copy.ui.status}</span>
       <strong>{local(project.stage)}</strong>
-      <ul>{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+      <ul>{tags.map((tag) => <li>{tag}</li>)}</ul>
     </aside>
     <div class="project-detail-list">
       {fields.map(([key, label]) => (

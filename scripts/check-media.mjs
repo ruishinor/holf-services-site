@@ -4,6 +4,12 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import { join, extname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imageSize } from 'image-size';
+import {
+  MEDIA_FOCAL_POINTS,
+  MEDIA_IMAGE_CONTEXTS,
+  MEDIA_PRESENTATIONS,
+  isMediaFocalPoint
+} from '../src/lib/media-display.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = async (path) => JSON.parse(await readFile(join(root, path), 'utf8'));
@@ -13,7 +19,8 @@ const site = await readJson('src/content/site.json');
 const projects = await readJson('src/content/projects.json');
 const community = await readJson('src/content/community.json');
 const writing = await readJson('src/content/writing.json');
-const allowedPresentations = new Set(['natural', 'contain', 'crop']);
+const allowedPresentations = new Set(MEDIA_PRESENTATIONS);
+const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
 const registeredKeys = [...mediaSource.matchAll(/^\s{2}"([^"]+)":\s*\{/gm)].map((match) => match[1]);
 assert.equal(new Set(registeredKeys).size, registeredKeys.length, 'Media registry contains duplicate public identifiers');
 
@@ -25,8 +32,13 @@ for (const [src, entry] of Object.entries(media)) {
   assert.ok(src.startsWith('/media/'), `Media key must start with /media/: ${src}`);
   assert.ok(Number.isInteger(entry.width) && entry.width > 0, `${src}: invalid width`);
   assert.ok(Number.isInteger(entry.height) && entry.height > 0, `${src}: invalid height`);
-  assert.ok(allowedPresentations.has(entry.presentation ?? 'natural'), `${src}: invalid presentation`);
-  if (entry.presentation === 'crop') assert.ok(entry.focalPoint, `${src}: crop requires focalPoint`);
+  const presentation = entry.presentation ?? 'natural';
+  assert.ok(allowedPresentations.has(presentation), `${src}: invalid presentation`);
+  if (presentation === 'crop') {
+    assert.ok(isMediaFocalPoint(entry.focalPoint), `${src}: crop requires a supported focalPoint (${MEDIA_FOCAL_POINTS.join(', ')})`);
+  } else {
+    assert.ok(!entry.focalPoint, `${src}: focalPoint is only valid with crop presentation`);
+  }
 
   const path = join(root, 'public', src.replace(/^\//, ''));
   await access(path);
@@ -71,7 +83,28 @@ const requireRegistered = (src, label) => assert.ok(media[src], `${label}: media
 for (const src of Object.values(site.media)) {
   if (src.startsWith('/media/')) requireRegistered(src, 'site.media');
 }
-for (const project of projects) requireRegistered(project.image, project.slug);
+for (const project of projects) {
+  requireRegistered(project.image, project.slug);
+  const imageDisplay = project.imageDisplay ?? {};
+  assert.equal(imageDisplay.card?.presentation, 'crop', `${project.slug}: card presentation must be crop`);
+  assert.ok(isMediaFocalPoint(imageDisplay.card?.focalPoint), `${project.slug}: card crop requires an explicit supported focalPoint`);
+  assert.equal(imageDisplay.detail?.presentation, 'natural', `${project.slug}: detail presentation must preserve the uncropped source`);
+  assert.ok(!imageDisplay.detail?.focalPoint, `${project.slug}: natural detail images must not define a focalPoint`);
+  for (const context of Object.keys(imageDisplay)) {
+    assert.ok(allowedImageContexts.has(context), `${project.slug}: invalid image display context ${context}`);
+    const display = imageDisplay[context];
+    const presentation = display.presentation ?? 'natural';
+    assert.ok(allowedPresentations.has(presentation), `${project.slug}.${context}: invalid image presentation`);
+    if (presentation === 'crop') {
+      assert.ok(
+        isMediaFocalPoint(display.focalPoint),
+        `${project.slug}.${context}: crop requires a supported focalPoint (${MEDIA_FOCAL_POINTS.join(', ')})`
+      );
+    } else {
+      assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid with crop presentation`);
+    }
+  }
+}
 const drawnBySound = projects.find((project) => project.slug === 'drawn-by-sound');
 assert.equal(drawnBySound?.title, 'Drawn by Sound', 'Drawn by Sound public project is missing');
 assert.equal(drawnBySound?.image, '/media/projects/drawn-by-sound.webp');
@@ -109,4 +142,4 @@ for (const path of componentFiles) {
 assert.equal(warnings.length, 0, `Media advisory limits exceeded:\n${warnings.join('\n')}`);
 assert.doesNotMatch(JSON.stringify({ media, projects }), /vibratoflow/i, 'Old VibratoFlow public references remain');
 
-console.log(`Media validation passed: ${Object.keys(media).length} registered images, no implicit crops, duplicates or budget warnings.`);
+console.log(`Media validation passed: ${Object.keys(media).length} registered images, contextual crops are explicit, and no duplicates or budget warnings were found.`);

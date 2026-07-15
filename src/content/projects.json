@@ -23,6 +23,15 @@
       "en": "Evening street scene with overhead lights",
       "no": "Gatebilde om kvelden med lys over gaten"
     },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 42%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
     "url": "",
     "tags": [
       "Preparedness",
@@ -113,6 +122,15 @@
     "displayTitle": {
       "en": "Polaris Rucking Crew",
       "no": "Polaris Rucking Crew"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 35%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
     }
   },
   {
@@ -126,20 +144,36 @@
       "no": "Aktivt"
     },
     "category": {
-      "en": "Events and scenario design",
-      "no": "Arrangement og scenarioutvikling"
+      "en": "Community events and scenario development",
+      "no": "Fellesskapsarrangementer og scenarioutvikling"
     },
     "title": "Polaris events and scenarios",
     "summary": {
-      "en": "Event concepts, written scenarios, physical material and team experiences including Hjerterom, CACT and The Polaris Way.",
-      "no": "Arrangementskonsepter, skrevne scenarioer, fysisk materiell og teamopplevelser som Hjerterom, CACT og The Polaris Way."
+      "en": "I design and run civilian community events with routes, tasks and shared responsibility. The work includes Hjerterom, CACT and The Polaris Way.",
+      "no": "Jeg utvikler og gjennomfører sivile fellesskapsarrangementer med ruter, oppgaver og delt ansvar. Arbeidet omfatter Hjerterom, CACT og The Polaris Way."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
       "en": "Polaris participants regroup during an outdoor team scenario",
       "no": "Polaris-deltakere samler seg under et utendørs teamscenario"
     },
-    "url": "https://polarisruckingcrew.com/polaris-way/",
+    "url": "",
+    "links": [
+      {
+        "label": {
+          "en": "Visit The Polaris Way event page",
+          "no": "Besøk arrangementssiden for The Polaris Way"
+        },
+        "url": "https://polarisruckingcrew.com/polaris-way/"
+      },
+      {
+        "label": {
+          "en": "Visit the CACT event page",
+          "no": "Besøk arrangementssiden for CACT"
+        },
+        "url": "https://polarisruckingcrew.com/cact/"
+      }
+    ],
     "tags": [
       "Events",
       "Scenario design",
@@ -148,25 +182,62 @@
     ],
     "details": {
       "problem": {
-        "en": "Ordinary weekly activity does not always create enough time or pressure to test planning, teamwork and responsibility in a deeper way.",
-        "no": "Vanlig ukentlig aktivitet gir ikke alltid nok tid eller belastning til å prøve planlegging, samarbeid og ansvar på et dypere nivå."
+        "en": "Weekly activities build continuity and belonging. Larger events create more time together, tougher challenges and clearer responsibility within the team, and give people a chance to experience what they can do for one another.",
+        "no": "Ukentlige aktiviteter bygger kontinuitet og tilhørighet. Større arrangementer gir mer tid sammen, tøffere utfordringer og tydeligere ansvar i laget, og gir folk mulighet til å oppleve hva de kan få til for hverandre."
       },
       "built": {
-        "en": "Civilian event formats with routes, tasks, participant information, physical materials and a shared gathering afterwards.",
-        "no": "Sivile arrangementsformater med ruter, oppgaver, deltakerinformasjon, fysisk materiell og en felles samling etterpå."
+        "en": "Procedures and repeatable event formats with routes, tasks, participant briefs, safety plans, event materials and a shared gathering afterwards.",
+        "no": "Prosedyrer og formater for arrangementer som kan brukes gjentatte ganger, med ruter, oppgaver, deltakerinformasjon, sikkerhetsplaner, arrangementsmateriell og en felles samling etterpå."
       },
       "role": {
-        "en": "Concept development, scenario writing, safety and logistics planning, visual material, facilitation and review.",
-        "no": "Konseptutvikling, scenarioskriving, sikkerhets- og logistikkplanlegging, visuelt materiell, gjennomføring og evaluering."
+        "en": "I develop the concepts, write the scenarios, plan safety and logistics, prepare participant information and event materials, lead the events and review them afterwards.",
+        "no": "Jeg utvikler konseptene, skriver scenarioene, planlegger sikkerhet og logistikk, lager deltakerinformasjon og arrangementsmateriell, leder arrangementene og evaluerer dem etterpå."
       },
       "evidence": {
-        "en": "Public event descriptions, completed community gatherings and repeated use of the material in live activities.",
-        "no": "Offentlige arrangementsbeskrivelser, gjennomførte fellesskapssamlinger og gjentatt bruk av materialet i aktiviteter."
+        "en": "CACT and The Polaris Way have public event pages. The events are run regularly, depending on interest.",
+        "no": "CACT og The Polaris Way har egne offentlige arrangementssider. Arrangementene gjennomføres jevnlig, avhengig av interesse."
       },
       "limits": {
         "en": "These are community events, not certified exercises or professional emergency training.",
         "no": "Dette er fellesskapsarrangementer, ikke sertifiserte øvelser eller profesjonell beredskapsopplæring."
       }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 65%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "displayTitle": {
+      "en": "Polaris events and scenarios",
+      "no": "Polaris-arrangementer og scenarioer"
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Events",
+        "Scenario development",
+        "Logistics",
+        "Collaboration",
+        "Teamwork",
+        "Team development",
+        "Community",
+        "Adversity",
+        "Challenges",
+        "Empowerment"
+      ],
+      "no": [
+        "Arrangementer",
+        "Scenarioutvikling",
+        "Logistikk",
+        "Samarbeid",
+        "Lagarbeid",
+        "Fellesskap",
+        "Utfordringer",
+        "Mestring"
+      ]
     }
   },
   {
@@ -225,6 +296,15 @@
     "displayTitle": {
       "en": "Analysis & tools",
       "no": "Analyse & verktøy"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
     }
   },
   {
@@ -278,6 +358,15 @@
       "limits": {
         "en": "The platform is broad and needs tighter prioritisation to avoid becoming a collection of unrelated material.",
         "no": "Plattformen er bred og trenger tydeligere prioritering for ikke å bli en samling løst sammenknyttet materiale."
+      }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
       }
     }
   },
@@ -333,6 +422,15 @@
         "en": "The tools are not official mapping systems and still depend on careful source handling.",
         "no": "Verktøyene er ikke offisielle kartsystemer og er fortsatt avhengige av forsiktig kildehåndtering."
       }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
     }
   },
   {
@@ -386,6 +484,15 @@
       "limits": {
         "en": "Browser and device support still varies, especially around real-time audio and graphics capability.",
         "no": "Nettleser- og enhetsstøtte varierer fortsatt, særlig for sanntids lyd og grafikk."
+      }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
       }
     }
   },
@@ -441,6 +548,15 @@
         "en": "It remains a prototype and deletion safety needs exhaustive testing before broader use.",
         "no": "Det er fortsatt en prototype, og sikker sletting må testes grundig før bredere bruk."
       }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
     }
   },
   {
@@ -495,6 +611,15 @@
         "en": "The concept is deliberately niche and requires careful handling around mental health and user expectations.",
         "no": "Konseptet er bevisst smalt og krever forsiktig håndtering av psykisk helse og brukerforventninger."
       }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
     }
   },
   {
@@ -548,6 +673,15 @@
       "limits": {
         "en": "The concept overlaps with many existing tools and needs a sharper reason to exist.",
         "no": "Konseptet overlapper med mange eksisterende verktøy og trenger en tydeligere grunn til å eksistere."
+      }
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
       }
     }
   }

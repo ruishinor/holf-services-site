@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  MEDIA_FOCAL_POINTS,
+  MEDIA_IMAGE_CONTEXTS,
+  MEDIA_PRESENTATIONS,
+  isMediaFocalPoint
+} from '../src/lib/media-display.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = async (path) => JSON.parse(await readFile(join(root, path), 'utf8'));
@@ -19,6 +25,8 @@ const packageJson = await readJson('package.json');
 const vercel = await readJson('vercel.json');
 const css = await readText('src/styles/global.css');
 const header = await readText('src/components/SiteHeader.astro');
+const footer = await readText('src/components/SiteFooter.astro');
+const manifest = await readJson('public/site.webmanifest');
 const homePage = await readText('src/components/HomePage.astro');
 const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
@@ -93,11 +101,47 @@ for (const [name, value] of Object.entries(site.links)) assertHttpsOrEmpty(value
 
 const allowedProjectGroups = new Set(['active', 'tools', 'concepts']);
 const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'paused', 'archived']);
+const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
+const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
 const expectedGroupCounts = { active: 4, tools: 4, concepts: 2 };
 for (const [group, count] of Object.entries(expectedGroupCounts)) {
   assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
 }
 assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'tools');
+const beredskap101 = projects.find((project) => project.slug === 'beredskap101');
+assert.deepEqual(beredskap101.imageDisplay, {
+  card: { presentation: 'crop', focalPoint: '50% 42%' },
+  detail: { presentation: 'natural' }
+});
+assert.ok(projects.every((project) => project.imageDisplay?.card?.presentation === 'crop'), 'Every project card must use a controlled crop');
+assert.ok(projects.every((project) => isMediaFocalPoint(project.imageDisplay?.card?.focalPoint)), 'Every project card must define a supported focal point');
+assert.ok(projects.every((project) => project.imageDisplay?.detail?.presentation === 'natural'), 'Every project detail image must preserve its source composition');
+const polarisEvents = projects.find((project) => project.slug === 'polaris-events-and-scenarios');
+assert.equal(polarisEvents.url, '');
+assert.equal(polarisEvents.displayTitle.no, 'Polaris-arrangementer og scenarioer');
+assert.equal(polarisEvents.category.no, 'Fellesskapsarrangementer og scenarioutvikling');
+assert.deepEqual(polarisEvents.links, [
+  {
+    label: { en: 'Visit The Polaris Way event page', no: 'Besøk arrangementssiden for The Polaris Way' },
+    url: 'https://polarisruckingcrew.com/polaris-way/'
+  },
+  {
+    label: { en: 'Visit the CACT event page', no: 'Besøk arrangementssiden for CACT' },
+    url: 'https://polarisruckingcrew.com/cact/'
+  }
+]);
+assert.ok(polarisEvents.tagsByLanguage.en.includes('Teamwork'));
+assert.ok(polarisEvents.tagsByLanguage.en.includes('Empowerment'));
+assert.ok(polarisEvents.tagsByLanguage.no.includes('Lagarbeid'));
+assert.ok(polarisEvents.tagsByLanguage.no.includes('Mestring'));
+assert.match(polarisEvents.summary.en, /civilian community events with routes, tasks and shared responsibility/);
+assert.match(polarisEvents.summary.no, /sivile fellesskapsarrangementer med ruter, oppgaver og delt ansvar/);
+assert.match(polarisEvents.details.problem.en, /^Weekly activities build continuity and belonging\./);
+assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter bygger kontinuitet og tilhørighet\./);
+assert.match(polarisEvents.details.evidence.en, /public event pages.*run regularly, depending on interest/i);
+assert.match(polarisEvents.details.evidence.no, /offentlige arrangementssider.*gjennomføres jevnlig, avhengig av interesse/i);
+assert.match(polarisEvents.details.built.en, /^Procedures and repeatable event formats/);
+assert.match(polarisEvents.details.built.no, /^Prosedyrer og formater for arrangementer som kan brukes gjentatte ganger/);
 
 const disclosureLevels = new Set(disclosure.levels);
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map((project) => project.slug).sort());
@@ -115,6 +159,37 @@ for (const project of projects) {
   assert.ok(project.summary.en && project.summary.no);
   assert.ok(project.imageAlt.en && project.imageAlt.no, `${project.slug}: missing bilingual image alt text`);
   assertHttpsOrEmpty(project.url, `${project.slug}.url`);
+  const imageDisplay = project.imageDisplay ?? {};
+  assert.equal(imageDisplay.card?.presentation, 'crop', `${project.slug}: card presentation must be crop`);
+  assert.ok(isMediaFocalPoint(imageDisplay.card?.focalPoint), `${project.slug}: card crop requires an explicit supported focalPoint`);
+  assert.equal(imageDisplay.detail?.presentation, 'natural', `${project.slug}: detail presentation must preserve the uncropped source`);
+  assert.ok(!imageDisplay.detail?.focalPoint, `${project.slug}: natural detail images must not define a focalPoint`);
+  for (const context of Object.keys(imageDisplay)) {
+    assert.ok(allowedImageContexts.has(context), `${project.slug}: invalid image display context ${context}`);
+    const display = imageDisplay[context];
+    const presentation = display.presentation ?? 'natural';
+    assert.ok(allowedImagePresentations.has(presentation), `${project.slug}.${context}: invalid image presentation`);
+    if (presentation === 'crop') {
+      assert.ok(
+        isMediaFocalPoint(display.focalPoint),
+        `${project.slug}.${context}: crop requires a supported focalPoint (${MEDIA_FOCAL_POINTS.join(', ')})`
+      );
+    } else {
+      assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid for crop presentation`);
+    }
+  }
+  if (project.tagsByLanguage) {
+    assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
+    assert.ok(project.tagsByLanguage.en.length > 0 && project.tagsByLanguage.no.length > 0, `${project.slug}: localized tag lists must not be empty`);
+  }
+  if (project.links) {
+    assert.equal(project.url, '', `${project.slug}: use either url or links, not both`);
+    assert.ok(project.links.length > 0, `${project.slug}: links must not be empty`);
+    for (const [index, link] of project.links.entries()) {
+      assert.ok(link.label.en && link.label.no, `${project.slug}.links[${index}]: bilingual label is required`);
+      assertHttpsOrEmpty(link.url, `${project.slug}.links[${index}].url`);
+    }
+  }
   for (const key of ['problem', 'built', 'role', 'evidence', 'limits']) {
     assert.ok(project.details[key].en && project.details[key].no, `${project.slug}: missing ${key}`);
   }
@@ -193,6 +268,17 @@ assert.match(releaseRecord, /ec10848/);
 assert.match(header, /\/en\/projects\//);
 assert.match(header, /\/no\/prosjekter\//);
 assert.match(header, /data-mobile-drawer/);
+assert.match(header, /site\.media\.brandMarkDark/);
+assert.match(header, /site\.media\.brandMarkLight/);
+assert.doesNotMatch(header, /<span>A<\/span><span>H<\/span>/);
+assert.match(footer, /site\.media\.brandLockupDark/);
+assert.match(footer, /site\.media\.brandLockupLight/);
+assert.equal(manifest.icons[0].src, '/favicon-holf-services.svg');
+assert.ok(manifest.icons.some((icon) => icon.src === '/icon-192.png' && icon.sizes === '192x192'));
+assert.ok(manifest.icons.some((icon) => icon.src === '/icon-512.png' && icon.sizes === '512x512'));
+assert.match(baseLayout, /href="\/favicon-holf-services\.svg"/);
+assert.match(baseLayout, /href="\/favicon\.ico"/);
+assert.match(baseLayout, /href="\/apple-touch-icon\.png"/);
 assert.match(header, /currentLanguageCode/);
 assert.doesNotMatch(header, /copy\.alternateLanguageCode/);
 assert.doesNotMatch(header, /href={`?#/);
@@ -215,7 +301,19 @@ assert.match(css, /\.mobile-drawer[^}]*z-index:\s*310/s);
 assert.match(css, /grid-template-areas:\s*'visual'\s*'profile'\s*'copy'/s);
 assert.match(css, /\.project-card > a[^}]*height:\s*100%/s);
 assert.match(css, /\.media-image--natural[^}]*height:\s*auto/s);
-assert.doesNotMatch(css, /object-position:\s*50%/i);
+assert.doesNotMatch(
+  css,
+  /\.media-image--crop\s*\{[^}]*object-position:/i,
+  'Crop focal positions must be selected by an explicit data-media-focal-point rule'
+);
+for (const focalPoint of MEDIA_FOCAL_POINTS) {
+  assert.ok(
+    css.includes(
+      `.media-image--crop[data-media-focal-point='${focalPoint}'] { object-position: ${focalPoint}; }`
+    ),
+    `global.css is missing the exact focal-point mapping: ${focalPoint}`
+  );
+}
 assert.doesNotMatch(css, /project-card[^}]*[\s\S]{0,500}transform:\s*scale\(/i);
 assert.doesNotMatch(css, /\.newsletter\b/);
 assert.doesNotMatch(contactPage, /PUBLIC_KIT_FORM_ACTION|app\.kit\.com|<form\b/i);

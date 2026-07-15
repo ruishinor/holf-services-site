@@ -1,5 +1,9 @@
 ---
 import mediaRegistry from '../content/media.json';
+import {
+  MEDIA_FOCAL_POINTS,
+  isMediaFocalPoint
+} from '../lib/media-display.mjs';
 
 type Presentation = 'natural' | 'contain' | 'crop';
 type RegistryEntry = {
@@ -14,6 +18,7 @@ interface Props {
   alt: string;
   class?: string;
   presentation?: Presentation;
+  focalPoint?: string;
   loading?: 'eager' | 'lazy';
   decoding?: 'sync' | 'async' | 'auto';
   fetchpriority?: 'high' | 'low' | 'auto';
@@ -24,6 +29,7 @@ const {
   alt,
   class: className,
   presentation,
+  focalPoint,
   loading = 'lazy',
   decoding = 'async',
   fetchpriority = 'auto'
@@ -31,11 +37,27 @@ const {
 
 const entry = (mediaRegistry as Record<string, RegistryEntry>)[src];
 if (!entry) throw new Error(`Media is not registered in src/content/media.json: ${src}`);
+
 const resolvedPresentation = presentation ?? entry.presentation ?? 'natural';
-if (resolvedPresentation === 'crop' && !entry.focalPoint) {
-  throw new Error(`Crop presentation requires an explicit focalPoint in media.json: ${src}`);
+const resolvedFocalPoint = focalPoint ?? entry.focalPoint;
+let focalPointAttribute: string | undefined;
+
+if (resolvedPresentation === 'crop') {
+  if (!resolvedFocalPoint) {
+    throw new Error(`Crop presentation requires an explicit focalPoint: ${src}`);
+  }
+
+  if (!isMediaFocalPoint(resolvedFocalPoint)) {
+    throw new Error(
+      `Unsupported crop focalPoint for ${src}: ${resolvedFocalPoint}. ` +
+      `Supported values: ${MEDIA_FOCAL_POINTS.join(', ')}`
+    );
+  }
+
+  focalPointAttribute = resolvedFocalPoint;
+} else if (resolvedFocalPoint) {
+  throw new Error(`focalPoint is only valid with crop presentation: ${src}`);
 }
-const style = resolvedPresentation === 'crop' ? `object-position: ${entry.focalPoint}` : undefined;
 ---
 <img
   src={src}
@@ -47,5 +69,5 @@ const style = resolvedPresentation === 'crop' ? `object-position: ${entry.focalP
   fetchpriority={fetchpriority}
   class:list={['media-image', `media-image--${resolvedPresentation}`, className]}
   data-media-presentation={resolvedPresentation}
-  style={style}
+  data-media-focal-point={focalPointAttribute}
 />

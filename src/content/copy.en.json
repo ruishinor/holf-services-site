@@ -45,7 +45,7 @@
     "backWork": "Back to all projects",
     "status": "Current state",
     "problem": "Need",
-    "built": "What I built",
+    "built": "This is what I have built",
     "role": "My role",
     "evidence": "What exists now",
     "limits": "Limits",
@@ -71,7 +71,8 @@
     "viewDetails": "View details",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "currentLanguage": "Current language"
+    "currentLanguage": "Current language",
+    "publicEventPages": "Public event pages"
   },
   "hero": {
     "eyebrow": "Preparedness · coordination · software",
@@ -222,7 +223,7 @@
     }
   },
   "projectNext": "More projects, concepts and experiments are listed in the full overview.",
-  "publicSite": "Open public site",
+  "publicSite": "Visit public site",
   "principles": {
     "items": [
       {

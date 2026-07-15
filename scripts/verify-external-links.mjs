@@ -13,7 +13,10 @@ const [site, projects, community, writing] = await Promise.all([
 
 const urls = new Set([
   ...Object.values(site.links),
-  ...projects.map((project) => project.url),
+  ...projects.flatMap((project) => [
+    project.url,
+    ...(project.links ?? []).map((link) => link.url)
+  ]),
   ...community.map((item) => item.link),
   ...writing.map((item) => item.url)
 ].filter(Boolean));

@@ -4,6 +4,11 @@ import MediaImage from './MediaImage.astro';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 type Project = (typeof projects)[number];
+type Presentation = 'natural' | 'contain' | 'crop';
+type ImageDisplay = {
+  card?: { presentation?: Presentation; focalPoint?: string };
+  detail?: { presentation?: Presentation; focalPoint?: string };
+};
 interface Props {
   lang: 'en' | 'no';
   copy: SiteCopy;
@@ -14,6 +19,8 @@ interface Props {
 const { lang, copy, project, href, eager = false } = Astro.props;
 const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
 const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
+const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
+const cardDisplay = imageDisplay?.card;
 ---
 <article class="project-card" data-reveal>
   <a href={href} aria-label={`${copy.work.cta}: ${title}`}>
@@ -21,7 +28,8 @@ const title = 'displayTitle' in project && project.displayTitle ? local(project.
       <MediaImage
         src={project.image}
         alt={local(project.imageAlt)}
-        presentation="contain"
+        presentation={cardDisplay?.presentation ?? 'crop'}
+        focalPoint={cardDisplay?.focalPoint ?? '50% 50%'}
         loading={eager ? 'eager' : 'lazy'}
       />
     </div>
