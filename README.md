@@ -468,12 +468,13 @@ Optional variables are documented in `.env.example`:
 
 ```text
 PUBLIC_KIT_FORM_ACTION
-PUBLIC_CONTACT_EMAIL
 ```
 
 Never commit `.env`, `.env.local` or other environment-specific values.
 
 The newsletter section is rendered only when `PUBLIC_KIT_FORM_ACTION` exists. It does not display an inactive error panel to visitors.
+
+The public contact address, `info@holf.services`, is committed in `src/content/site.json` so it cannot disappear when deployment variables are absent.
 
 ## Accessibility requirements
 

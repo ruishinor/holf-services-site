@@ -173,7 +173,3 @@ window.addEventListener('pageshow', () => {
   resolveTheme();
   closeMenu(false);
 });
-
-document.querySelectorAll<HTMLElement>('[data-year]').forEach((node) => {
-  node.textContent = String(new Date().getFullYear());
-});

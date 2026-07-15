@@ -62,6 +62,8 @@ const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'
 const enDrawnBySound = await readFile(join(dist, 'en/projects/drawn-by-sound/index.html'), 'utf8');
 const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/index.html'), 'utf8');
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
+const enContact = await readFile(join(dist, 'en/contact/index.html'), 'utf8');
+const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
 
 assert.match(enHome, /href="\/en\/projects\/"/);
 assert.match(noHome, /href="\/no\/prosjekter\/"/);
@@ -79,6 +81,15 @@ assert.match(enArticles, /class="article-card-media"/);
 assert.match(enArticles, /media\/articles\/some-things-are-heavier-than-a-rucksack\.png/);
 assert.match(enArticles, /media\/articles\/what-i-mean-when-i-say-tie-your-shoes\.png/);
 assert.match(enArticles, /media\/articles\/urban-rucking-the-city-already-is-your-trail\.png/);
+for (const html of [enHome, noHome, enCase, noCase]) {
+  assert.match(html, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
+  assert.match(html, /class="contact-band"/);
+}
+assert.match(enContact, /Consulting or project work/);
+assert.match(noContact, /Konsulent- eller prosjektarbeid/);
+assert.match(enContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
+assert.match(noContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
+assert.doesNotMatch(enContact + noContact, /PUBLIC_CONTACT_EMAIL|business umbrella/i);
 assert.match(enHome, /<span>EN<\/span>/);
 assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);

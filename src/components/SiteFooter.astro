@@ -6,14 +6,17 @@ const { lang, copy } = Astro.props;
 const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
 const homeHref = lang === 'no' ? '/no/' : '/en/';
 ---
+<section class="contact-band" aria-label={copy.footer.contactLabel}>
+  <div class="section-shell">
+    <p>{copy.footer.contactPrompt}</p>
+    <a href={`mailto:${site.identity.email}`}>{site.identity.email}</a>
+  </div>
+</section>
 <footer class="site-footer section-shell">
   <div>
     <a class="footer-name" href={homeHref}>{site.identity.name}</a>
-    <p>{copy.footer.line}</p>
-  </div>
-  <div>
-    <span>{copy.footer.businessLine}</span>
-    <span>© <span data-year></span> {site.identity.copyright}</span>
+    <p>{copy.footer.personalSite}</p>
+    <p>© 2026 {site.identity.copyright} · {copy.footer.location}</p>
   </div>
   <nav aria-label={copy.ui.footerNavigation}>
     <a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>

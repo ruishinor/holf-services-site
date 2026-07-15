@@ -24,6 +24,7 @@ const siteScript = await readText('src/scripts/site.ts');
 
 assert.equal(site.identity.name, 'Alexander Holf');
 assert.equal(site.identity.domain, 'holf.services');
+assert.equal(site.identity.email, 'info@holf.services');
 assert.equal(site.theme.default, 'dark');
 assert.equal(site.theme.accent.toUpperCase(), '#8B1C1C');
 assert.equal(packageJson.version, '1.3.0');
@@ -115,7 +116,7 @@ assert.ok(redirectSources.includes('/no/prosjekter/vibratoflow/'));
 const envExample = await readText('.env.example');
 assert.doesNotMatch(envExample, /gemini|google[_-]?genai|api[_-]?key/i);
 assert.match(envExample, /PUBLIC_KIT_FORM_ACTION/);
-assert.match(envExample, /PUBLIC_CONTACT_EMAIL/);
+assert.doesNotMatch(envExample, /PUBLIC_CONTACT_EMAIL/);
 
 const sourceFiles = [];
 async function collectFiles(directory) {
@@ -132,6 +133,12 @@ assert.doesNotMatch(sourceText, /@google\/genai|MAJOR_CAPABILITY_SERVER_SIDE_GEM
 assert.doesNotMatch(sourceText, /Foundational layers, not a separate identity|Grunnlag, ikke en separat identitet/i);
 
 const publicCopy = JSON.stringify({ en, no, projects, community, background, writing }).toLowerCase();
+assert.equal(en.hero.primary, 'Discuss work or collaboration');
+assert.equal(no.hero.primary, 'Snakk om arbeid eller samarbeid');
+assert.equal(en.footer.contactPrompt, 'Relevant role, project or collaboration?');
+assert.equal(no.footer.contactPrompt, 'Aktuell rolle, prosjekt eller samarbeid?');
+assert.ok(!publicCopy.includes('business umbrella'));
+assert.ok(!publicCopy.includes('virksomheten bak dette nettstedet'));
 for (const phrase of [
   'supply manifest', 'secured vault', 'active entries', 'field equipment',
   'equipment configured', 'supply inventory', 'deallocated', 'tactical stack',

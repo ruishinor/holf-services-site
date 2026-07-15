@@ -26,7 +26,6 @@ const {
 
 const canonical = new URL(canonicalPath, Astro.site);
 const alternate = new URL(alternatePath, Astro.site);
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
 const defaultTheme = site.theme.default;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -40,7 +39,7 @@ const structuredData = {
     addressCountry: 'NO'
   },
   sameAs: [site.links.linkedin, site.links.github, site.links.polaris],
-  email: contactEmail || undefined
+  email: `mailto:${site.identity.email}`
 };
 ---
 <!doctype html>

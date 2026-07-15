@@ -101,6 +101,26 @@ test('images preserve their content without implicit crop', async ({ page }) => 
   }
 });
 
+test('contact and footer expose one deterministic professional path', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const route of ['/en/contact/', '/no/kontakt/']) {
+    await page.goto(route);
+    const emailLinks = page.locator('a[href="mailto:info@holf.services"]');
+    await expect(emailLinks).toHaveCount(2);
+    await expect(emailLinks.first()).toHaveText('info@holf.services');
+    await emailLinks.first().focus();
+    await expect(emailLinks.first()).toBeFocused();
+    const layout = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      footerHeight: document.querySelector('.site-footer')?.getBoundingClientRect().height ?? Infinity,
+      contactBandHeight: document.querySelector('.contact-band')?.getBoundingClientRect().height ?? Infinity
+    }));
+    expect(layout.overflow, route).toBeLessThanOrEqual(1);
+    expect(layout.footerHeight, route).toBeLessThan(220);
+    expect(layout.contactBandHeight, route).toBeLessThan(130);
+  }
+});
+
 for (const viewport of [
   { width: 320, height: 568 },
   { width: 360, height: 580 },

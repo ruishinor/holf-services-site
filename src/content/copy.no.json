@@ -77,8 +77,8 @@
   "hero": {
     "eyebrow": "Praktiske verktøy · fellesskap · teknologi",
     "intro": "Min bakgrunn fra beredskap, samfunnssikkerhet, koordinering og frivillighet former hvordan jeg bygger verktøy, prosjekter, fellesskap og arrangementer som gjør hverdagen enklere, og samfunnet tryggere.",
-    "primary": "Se prosjekter",
-    "secondary": "Om bakgrunn",
+    "primary": "Snakk om arbeid eller samarbeid",
+    "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Oslo",
     "locationLabel": "Holder til i",
     "locationValue": "Oslo. Arbeider i Norge og digitalt.",
@@ -95,7 +95,7 @@
     "title": "Jeg bygger praktiske verktøy, nyttige løsninger og sterkere fellesskap.",
     "titleLead": "Jeg bygger praktiske verktøy, nyttige løsninger",
     "titleAccent": "og sterkere fellesskap.",
-    "tertiary": "Ta kontakt",
+    "tertiary": "Bli med i Polaris",
     "sideIntro": "Bygger verktøy, prosjekter og fellesskap for et mer robust og handlingsklart samfunn.",
     "sideItems": [
       "Beredskap & samfunnssikkerhet",
@@ -160,12 +160,18 @@
   },
   "contact": {
     "eyebrow": "Kontakt",
-    "title": "La oss snakke om nyttig arbeid.",
-    "intro": "Jeg er åpen for relevante stillinger, prosjektarbeid og samarbeid der praktisk vurderingsevne, tydelig kommunikasjon, fellesskapstenkning eller digital gjennomføring er nyttig.",
-    "primary": "Kontakt meg på LinkedIn",
+    "title": "Snakk om arbeid eller samarbeid.",
+    "intro": "Ta kontakt på e-post om en relevant rolle, et prosjekt eller samarbeid. Holf Services er den juridiske virksomheten som driver dette personlige nettstedet og kan ta imot konsulent- eller prosjektarbeid.",
+    "areasTitle": "Aktuelle områder",
+    "areas": [
+      "Konsulent- eller prosjektarbeid",
+      "Faglig samarbeid",
+      "Relevant stilling"
+    ],
+    "primary": "LinkedIn",
     "secondary": "Se GitHub",
-    "email": "Send e-post",
-    "availability": "Holder til i Oslo. Åpen for arbeid i Norge og digitalt, avhengig av rollen og de praktiske rammene.",
+    "communityPrefix": "For å delta i fellesskapet, se",
+    "communityLink": "Polaris og fellesskapsarbeidet",
     "imageAlt": "Alexander Holf står ved en kanal i Oslo"
   },
   "newsletter": {
@@ -180,8 +186,10 @@
     "inactive": "Listen er ikke åpnet ennå. Legg inn en Kit-adresse for å aktivere den."
   },
   "footer": {
-    "line": "Praktisk arbeid formet av faktisk bruk.",
-    "businessLine": "Holf Services er virksomheten bak dette nettstedet.",
+    "contactLabel": "Faglig kontakt",
+    "contactPrompt": "Aktuell rolle, prosjekt eller samarbeid?",
+    "personalSite": "Alexander Holfs personlige nettsted. Drevet av Holf Services.",
+    "location": "Oslo, Norge",
     "top": "Til toppen"
   },
   "privacy": {
@@ -244,8 +252,8 @@
       "intro": "Artiklene springer ut av gjentatt arbeid: å drive aktiviteter, bygge team, håndtere ubehag og lære hva mennesker faktisk trenger."
     },
     "contact": {
-      "title": "La oss snakke om nyttig arbeid.",
-      "intro": "Jeg er åpen for relevante stillinger, prosjektarbeid og samarbeid der praktisk vurderingsevne, tydelig kommunikasjon, fellesskapstenkning eller digital gjennomføring er nyttig."
+      "title": "Snakk om arbeid eller samarbeid.",
+      "intro": "Ta kontakt på e-post om en relevant rolle, et prosjekt eller samarbeid. Holf Services er den juridiske virksomheten som driver dette personlige nettstedet og kan ta imot konsulent- eller prosjektarbeid."
     }
   }
 }

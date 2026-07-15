@@ -77,8 +77,8 @@
   "hero": {
     "eyebrow": "Practical tools · community · technology",
     "intro": "My background in emergency management, societal safety, coordination and volunteering shapes how I build tools, projects, communities and events that make everyday life easier and society better prepared.",
-    "primary": "See projects",
-    "secondary": "My background",
+    "primary": "Discuss work or collaboration",
+    "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Oslo",
     "locationLabel": "Based in",
     "locationValue": "Oslo. Working across Norway and online.",
@@ -95,7 +95,7 @@
     "title": "I build practical tools, useful solutions and stronger communities.",
     "titleLead": "I build practical tools, useful solutions",
     "titleAccent": "and stronger communities.",
-    "tertiary": "Contact me",
+    "tertiary": "Join Polaris",
     "sideIntro": "Building tools, projects and communities for a more resilient and action-ready society.",
     "sideItems": [
       "Emergency management & societal safety",
@@ -160,12 +160,18 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Let us talk about useful work.",
-    "intro": "I am open to relevant roles, project work and collaborations where practical judgment, clear communication, community thinking or digital implementation are useful.",
-    "primary": "Contact me on LinkedIn",
+    "title": "Discuss work or collaboration.",
+    "intro": "For a relevant role, project or collaboration, email me directly. Holf Services is the legal entity that operates this personal website and can accept consulting or project work.",
+    "areasTitle": "Relevant areas",
+    "areas": [
+      "Consulting or project work",
+      "Professional collaboration",
+      "Relevant employment"
+    ],
+    "primary": "LinkedIn",
     "secondary": "View GitHub",
-    "email": "Send an email",
-    "availability": "Based in Oslo. Open to work across Norway and remotely, subject to the role and practical requirements.",
+    "communityPrefix": "For community participation, see",
+    "communityLink": "Polaris and community work",
     "imageAlt": "Alexander Holf standing by a canal in Oslo"
   },
   "newsletter": {
@@ -180,8 +186,10 @@
     "inactive": "The list is not open yet. Add a Kit form endpoint to activate it."
   },
   "footer": {
-    "line": "Practical work shaped by real use.",
-    "businessLine": "Holf Services is the business umbrella for this site.",
+    "contactLabel": "Professional contact",
+    "contactPrompt": "Relevant role, project or collaboration?",
+    "personalSite": "Alexander Holf’s personal site. Operated by Holf Services.",
+    "location": "Oslo, Norway",
     "top": "Back to top"
   },
   "privacy": {
@@ -244,8 +252,8 @@
       "intro": "The articles come from repeated work: running activities, building teams, handling discomfort and learning what people need in practice."
     },
     "contact": {
-      "title": "Let us talk about useful work.",
-      "intro": "I am open to relevant roles, project work and collaborations where practical judgment, clear communication, community thinking or digital implementation are useful."
+      "title": "Discuss work or collaboration.",
+      "intro": "For a relevant role, project or collaboration, email me directly. Holf Services is the legal entity that operates this personal website and can accept consulting or project work."
     }
   }
 }
