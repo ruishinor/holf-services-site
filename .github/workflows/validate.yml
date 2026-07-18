@@ -2,11 +2,15 @@ name: Validate
 
 "on":
   push:
-    branches: [main, 'stabilization/**']
+    branches: [main, 'stabilization/**', 'cx/**']
   pull_request:
 
 permissions:
   contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
