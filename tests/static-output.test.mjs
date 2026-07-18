@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -90,6 +91,17 @@ for (const path of htmlFiles) {
   assert.match(csp, /script-src 'self' 'sha256-/, `${name}: CSP does not hash inline scripts`);
   assert.match(csp, /style-src 'self'/, `${name}: CSP does not restrict styles`);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*\.kit\.com|https:\/\/\*/, `${name}: CSP is broader than required`);
+  const cspScriptHashes = new Set([...csp.matchAll(/'sha256-([^']+)'/g)].map((match) => match[1]));
+  const cspMetaIndex = html.search(/<meta http-equiv="content-security-policy"/i);
+  for (const script of html.matchAll(/<script(?![^>]*\bsrc=)(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    const isJsonLd = /type="application\/ld\+json"/.test(script[0]);
+    const digest = createHash('sha256').update(script[1], 'utf8').digest('base64');
+    if (isJsonLd) {
+      assert.ok(script.index < cspMetaIndex, `${name}: JSON-LD must stay before the CSP meta so the meta policy never governs it`);
+    } else {
+      assert.ok(cspScriptHashes.has(digest), `${name}: executable inline script is not covered by the CSP hash list`);
+    }
+  }
   assert.doesNotMatch(csp, /upgrade-insecure-requests/, `${name}: portable meta CSP must not upgrade the HTTP test preview`);
   assert.doesNotMatch(html, /<script[^>]+src="https?:\/\/|<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//i, `${name}: external script, style or font dependency`);
   assert.doesNotMatch(html, /<meta\b[^>]*name="generator"/i, `${name}: generator metadata exposes build provenance`);

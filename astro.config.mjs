@@ -22,7 +22,15 @@ export default defineConfig({
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'"
-      ]
+      ],
+      scriptDirective: {
+        hashes: [
+          // Theme boot script inlined by BaseLayout.astro (identical on every page).
+          'sha256-GkkFASoOfuZiw2TNrdEbzMovrhk0TgxPzpxsoLCLNDE=',
+          // Language-detection redirect inlined by src/pages/index.astro.
+          'sha256-0KUdbY6guYrQKzBJ6UY2+J4TKaiL1Zc5j1ypbZBLLZs='
+        ]
+      }
     }
   },
   build: {
