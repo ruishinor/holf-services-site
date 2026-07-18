@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor, local } from '../lib/i18n';
 import projects from '../content/projects.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -18,11 +19,9 @@ type ExternalLink = {
 };
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; project: Project; }
 const { lang, copy, project } = Astro.props;
-const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
 const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const alternateHref = lang === 'no' ? `/en/projects/${project.slug}/` : `/no/prosjekter/${project.slug}/`;
-const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
+const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle, lang) : project.title;
 const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
 const detailDisplay = imageDisplay?.detail;
 const externalLinks = ('links' in project && Array.isArray(project.links) ? project.links : []) as ExternalLink[];
@@ -47,16 +46,16 @@ const fields = [
     <figure class="project-detail-image" data-reveal>
       <MediaImage
         src={project.image}
-        alt={local(project.imageAlt)}
+        alt={local(project.imageAlt, lang)}
         presentation={detailDisplay?.presentation ?? 'natural'}
         focalPoint={detailDisplay?.focalPoint}
         loading="eager"
       />
     </figure>
     <div class="project-detail-title" data-reveal>
-      <p class="eyebrow">{local(project.category)} · {project.year}</p>
+      <p class="eyebrow">{local(project.category, lang)} · {project.year}</p>
       <h1>{title}</h1>
-      <p>{local(project.summary)}</p>
+      <p>{local(project.summary, lang)}</p>
       {hasProjectLinks && (
         <div class="project-detail-actions">
           {externalLinks.length > 0 && <p class="project-detail-actions-label">{copy.ui.publicEventPages}</p>}
@@ -64,7 +63,7 @@ const fields = [
             {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer">{copy.publicSite} ↗</a>}
             {externalLinks.map((link) => (
               <a class="button button-secondary" href={link.url} target="_blank" rel="noopener noreferrer">
-                {local(link.label)} ↗
+                {local(link.label, lang)} ↗
               </a>
             ))}
           </div>
@@ -76,14 +75,14 @@ const fields = [
   <section class="project-detail-body section-shell">
     <aside data-reveal>
       <span>{copy.ui.status}</span>
-      <strong>{local(project.stage)}</strong>
+      <strong>{local(project.stage, lang)}</strong>
       <ul>{tags.map((tag) => <li>{tag}</li>)}</ul>
     </aside>
     <div class="project-detail-list">
       {fields.map(([key, label]) => (
         <article data-reveal>
           <h2>{label}</h2>
-          <p>{local(project.details[key])}</p>
+          <p>{local(project.details[key], lang)}</p>
         </article>
       ))}
     </div>
@@ -93,7 +92,7 @@ const fields = [
     <p>{copy.projectNext}</p>
     <div class="button-row">
       <a class="button button-primary" href={projectsHref}>{copy.ui.allWork}</a>
-      <a class="button button-secondary" href={homeHref}>{copy.ui.home}</a>
+      <a class="button button-secondary" href={homeHrefFor(lang)}>{copy.ui.home}</a>
     </div>
   </section>
 </main>

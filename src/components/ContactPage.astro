@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor } from '../lib/i18n';
 import site from '../content/site.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -7,7 +8,6 @@ import PageTools from './PageTools.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const communityHref = lang === 'no' ? '/no/fellesskap/' : '/en/community/';
 const alternateHref = lang === 'no' ? '/en/contact/' : '/no/kontakt/';
 ---
@@ -15,7 +15,7 @@ const alternateHref = lang === 'no' ? '/en/contact/' : '/no/kontakt/';
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="contact" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
-  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="contact-page section-shell" data-reveal>
     <div class="contact-copy">
       <p class="eyebrow">{copy.contact.eyebrow}</p>

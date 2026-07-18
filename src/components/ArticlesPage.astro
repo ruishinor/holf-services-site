@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor } from '../lib/i18n';
 import site from '../content/site.json';
 import writingItems from '../content/writing.json';
 import SiteHeader from './SiteHeader.astro';
@@ -8,7 +9,6 @@ import ArticleCard from './ArticleCard.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const alternateHref = lang === 'no' ? '/en/articles/' : '/no/artikler/';
 const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
   day: 'numeric', month: 'long', year: 'numeric'
@@ -18,7 +18,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="articles" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
-  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero section-shell">
     <p class="eyebrow">{copy.writing.eyebrow}</p>
     <h1>{copy.pages.articles.title}</h1>

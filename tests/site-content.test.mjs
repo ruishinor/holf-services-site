@@ -31,6 +31,7 @@ const homePage = await readText('src/components/HomePage.astro');
 const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
 const astroConfig = await readText('astro.config.mjs');
+const i18n = await readText('src/lib/i18n.ts');
 const contactPage = await readText('src/components/ContactPage.astro');
 const workflow = await readText('.github/workflows/validate.yml');
 const readme = await readText('README.md');
@@ -265,8 +266,9 @@ assert.doesNotMatch(readme, /PUBLIC_KIT_FORM_ACTION|newsletter section is render
 assert.match(releaseRecord, /dpl_FtYZmxmZ8DsakTdaFMYmXRUQqSta/);
 assert.match(releaseRecord, /ec10848/);
 
-assert.match(header, /\/en\/projects\//);
-assert.match(header, /\/no\/prosjekter\//);
+assert.match(header, /routesFor\(lang\)/);
+assert.match(i18n, /\/en\/projects\//);
+assert.match(i18n, /\/no\/prosjekter\//);
 assert.match(header, /data-mobile-drawer/);
 assert.match(header, /site\.media\.brandMarkDark/);
 assert.match(header, /site\.media\.brandMarkLight/);
