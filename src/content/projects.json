@@ -39,6 +39,20 @@
       "Public information",
       "UX"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "Preparedness",
+        "Python",
+        "Public information",
+        "UX"
+      ],
+      "no": [
+        "Beredskap",
+        "Python",
+        "Offentlig informasjon",
+        "UX"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Preparedness information is often fragmented, abstract or difficult to translate into household action.",
@@ -97,6 +111,20 @@
       "Operations",
       "Rucking"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "Community",
+        "Leadership",
+        "Operations",
+        "Rucking"
+      ],
+      "no": [
+        "Fellesskap",
+        "Ledelse",
+        "Drift",
+        "Rucking"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Many social and fitness spaces have high entry barriers, weak continuity or little room for people who do not fit a standard performance profile.",
@@ -234,7 +262,9 @@
         "Logistikk",
         "Samarbeid",
         "Lagarbeid",
+        "Teamutvikling",
         "Fellesskap",
+        "Motgang",
         "Utfordringer",
         "Mestring"
       ]
@@ -271,6 +301,20 @@
       "Python",
       "Local data"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "OSINT",
+        "TypeScript",
+        "Python",
+        "Local data"
+      ],
+      "no": [
+        "OSINT",
+        "TypeScript",
+        "Python",
+        "Lokale data"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Analytical work can lose source meaning, confidence, chronology and relationship type when information is forced into generic notes or attractive but weak diagrams.",
@@ -338,6 +382,20 @@
       "Content",
       "Leader resources"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "Education",
+        "Rucking",
+        "Content",
+        "Leader resources"
+      ],
+      "no": [
+        "Opplæring",
+        "Rucking",
+        "Innhold",
+        "Lederressurser"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Rucking information is often commercial, performance-led or shaped by military aesthetics that do not fit ordinary civilian users.",
@@ -401,6 +459,20 @@
       "Python",
       "Data quality"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "Geospatial",
+        "Django",
+        "Python",
+        "Data quality"
+      ],
+      "no": [
+        "Geodata",
+        "Django",
+        "Python",
+        "Datakvalitet"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Coordinates and place data are easy to copy incorrectly, mix across formats or present with more certainty than the source supports.",
@@ -464,6 +536,20 @@
       "Audio",
       "Accessibility"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "TypeScript",
+        "WebGL",
+        "Audio",
+        "Accessibility"
+      ],
+      "no": [
+        "TypeScript",
+        "WebGL",
+        "Lyd",
+        "Tilgjengelighet"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Audio visualisers often prioritise spectacle over understandable controls, mobile reliability and accessible interaction.",
@@ -527,6 +613,20 @@
       "On-device",
       "Privacy"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "Kotlin",
+        "Android",
+        "On-device",
+        "Privacy"
+      ],
+      "no": [
+        "Kotlin",
+        "Android",
+        "På enheten",
+        "Personvern"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Large photo libraries are hard to review, and cloud-based cleaning services may introduce unnecessary privacy concerns.",
@@ -590,6 +690,20 @@
       "Reflection",
       "Private by default"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "TypeScript",
+        "Product design",
+        "Reflection",
+        "Private by default"
+      ],
+      "no": [
+        "TypeScript",
+        "Produktdesign",
+        "Refleksjon",
+        "Privat som standard"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Many self-improvement products become generic, moralising or falsely intelligent.",
@@ -653,6 +767,20 @@
       "Reflection",
       "Prototype"
     ],
+    "tagsByLanguage": {
+      "en": [
+        "TypeScript",
+        "Productivity",
+        "Reflection",
+        "Prototype"
+      ],
+      "no": [
+        "TypeScript",
+        "Produktivitet",
+        "Refleksjon",
+        "Prototype"
+      ]
+    },
     "details": {
       "problem": {
         "en": "Productivity tools can reward activity volume without showing whether meaningful work is moving forward.",

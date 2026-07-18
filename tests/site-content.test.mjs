@@ -178,10 +178,10 @@ for (const project of projects) {
       assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid for crop presentation`);
     }
   }
-  if (project.tagsByLanguage) {
-    assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
-    assert.ok(project.tagsByLanguage.en.length > 0 && project.tagsByLanguage.no.length > 0, `${project.slug}: localized tag lists must not be empty`);
-  }
+  assert.ok(project.tagsByLanguage, `${project.slug}: localized tags are required`);
+  assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
+  assert.ok(project.tagsByLanguage.en.length > 0, `${project.slug}: localized tag lists must not be empty`);
+  assert.equal(project.tagsByLanguage.no.length, project.tagsByLanguage.en.length, `${project.slug}: Norwegian tags must mirror the English list in order and length`);
   if (project.links) {
     assert.equal(project.url, '', `${project.slug}: use either url or links, not both`);
     assert.ok(project.links.length > 0, `${project.slug}: links must not be empty`);
