@@ -420,6 +420,26 @@ test('desktop hero retains its explicit three-part composition', async ({ page }
   expect(Math.abs(copy.y - visual.y)).toBeLessThan(80);
 });
 
+test('intermediate hero profile gives its list the full profile width', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/no/');
+  const metrics = await page.evaluate(() => {
+    const profile = document.querySelector('.hero-profile').getBoundingClientRect();
+    const list = document.querySelector('.profile-list').getBoundingClientRect();
+    const overflowingItems = [...document.querySelectorAll('.profile-list li')]
+      .filter((item) => item.scrollWidth - item.clientWidth > 1)
+      .map((item) => item.textContent.trim());
+    return {
+      profile: { x: profile.x, width: profile.width },
+      list: { x: list.x, width: list.width },
+      overflowingItems
+    };
+  });
+  expect(Math.abs(metrics.profile.x - metrics.list.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(metrics.profile.width - metrics.list.width)).toBeLessThanOrEqual(1);
+  expect(metrics.overflowingItems).toEqual([]);
+});
+
 test('long Norwegian headings stay inside their containers', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   for (const route of ['/no/personvern/', '/no/prosjekter/drawn-by-sound/', '/no/fellesskap/']) {
