@@ -1,11 +1,11 @@
 ---
+import { homeHrefFor } from '../lib/i18n';
 import site from '../content/site.json';
 import MediaImage from './MediaImage.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 ---
 <section class="contact-band" aria-label={copy.footer.contactLabel}>
   <div class="section-shell">
@@ -15,14 +15,14 @@ const homeHref = lang === 'no' ? '/no/' : '/en/';
 </section>
 <footer class="site-footer section-shell">
   <div>
-    <a class="footer-brand" href={homeHref} aria-label={`${site.identity.business} — ${copy.ui.backHome}`}>
+    <a class="footer-brand" href={homeHrefFor(lang)} aria-label={`${site.identity.business} — ${copy.ui.backHome}`}>
       <span class="footer-brand-symbol" aria-hidden="true">
         <MediaImage src={site.media.brandLockupDark} alt="" class="brand-asset brand-asset--dark" presentation="natural" />
         <MediaImage src={site.media.brandLockupLight} alt="" class="brand-asset brand-asset--light" presentation="natural" />
       </span>
     </a>
     <p>{copy.footer.personalSite}</p>
-    <p>© 2026 {site.identity.copyright} · {copy.footer.location}</p>
+    <p>© {new Date().getFullYear()} {site.identity.copyright} · {copy.footer.location}</p>
   </div>
   <nav aria-label={copy.ui.footerNavigation}>
     <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
