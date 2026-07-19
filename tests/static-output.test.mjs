@@ -143,9 +143,9 @@ const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
 const enPrivacy = await readFile(join(dist, 'en/privacy/index.html'), 'utf8');
 const noPrivacy = await readFile(join(dist, 'no/personvern/index.html'), 'utf8');
 
-assert.match(enHome, /<title>Alexander Holf — Tools, projects and community work<\/title>/);
+assert.match(enHome, /<title>Alexander Holf — Practical tools, projects and community work<\/title>/);
 assert.match(noHome, /<title>Alexander Holf — Verktøy, prosjekter og fellesskapsarbeid<\/title>/);
-assert.match(enHome, /<meta name="description" content="Alexander Holf develops digital tools,[^"]+"/);
+assert.match(enHome, /<meta name="description" content="Alexander Holf builds practical digital tools and systems,[^"]+"/);
 assert.match(noHome, /<meta name="description" content="Alexander Holf utvikler digitale verktøy,[^"]+"/);
 
 const homeGraph = jsonLd(enHome, 'en/index.html')[0]['@graph'];
@@ -207,14 +207,14 @@ for (const html of [enHome, noHome, enCase, noCase]) {
   assert.match(html, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
   assert.match(html, /class="contact-band"/);
 }
-assert.match(enContact, /Consulting or project work/);
+assert.match(enContact, /Consulting and project work/);
 assert.match(noContact, /Konsulent- eller prosjektarbeid/);
 assert.match(enContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
 assert.match(noContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
 assert.doesNotMatch(enContact + noContact, /PUBLIC_CONTACT_EMAIL|business umbrella/i);
 assert.match(enPrivacy, /does not use analytics, advertising trackers or non-essential cookies/i);
 assert.match(enPrivacy, /holf-theme/);
-assert.match(enPrivacy, /does not currently provide newsletter signup or send information to Kit/i);
+assert.match(enPrivacy, /does not currently include a newsletter signup or send visitor information to any newsletter provider/i);
 assert.match(enPrivacy, /info@holf\.services/);
 assert.match(noPrivacy, /bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler/i);
 assert.match(noPrivacy, /holf-theme/);
