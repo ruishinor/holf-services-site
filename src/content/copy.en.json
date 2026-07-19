@@ -5,7 +5,7 @@
   "alternateLanguageHref": "/no/",
   "meta": {
     "title": "Alexander Holf — Practical tools, projects and community work",
-    "description": "Alexander Holf builds practical digital tools and systems, runs the non-profit Polaris Rucking Crew and works with software and design, analysis, preparedness and coordination from Oslo and Lillestrøm in Norway."
+    "description": "I do creative design, build software solutions and utility apps, and run the non-profit Polaris Rucking Crew."
   },
   "nav": [
     {
@@ -68,6 +68,7 @@
     "viewBackground": "View background",
     "allArticles": "See all articles",
     "openContact": "Open contact page",
+    "emailContact": "Send email",
     "viewDetails": "View details",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
@@ -75,8 +76,8 @@
     "publicEventPages": "Public event pages"
   },
   "hero": {
-    "eyebrow": "Websites · Systems & tools · Brand identity · Processes",
-    "intro": "Holf Services is a small, independent company that creates useful, well-designed solutions built for real conditions. My background includes operational support, emergency management, open-source intelligence, software development, design, community building and team development.\n\nI build websites, tools, brands and processes that people can understand, use and maintain - even when information is incomplete, resources are limited or time is short. Most projects are small to medium in scope and developed with real constraints in mind: Time, energy, money and attention.",
+    "eyebrow": "Websites & logos · Systems & tools · Brand identity",
+    "intro": "Holf Services is a small, independent company that does creative design (websites, logos, merch), software solutions (utility apps). Most projects are small to medium in scope and developed with real constraints in mind:\nTime, energy, money and attention.\n",
     "primary": "Discuss a project",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Nydalen, Oslo",
@@ -87,30 +88,29 @@
       "Websites and digital tools",
       "Brands and visual identity",
       "Processes and operational systems",
-      "Analysis and open-source intelligence",
+      "Analysis and information retrieval (OSINT)",
       "Community and team development"
     ],
     "currentLabel": "Currently",
-    "currentValue": "Developing practical websites, tools and systems while running Polaris Rucking Crew in Oslo.",
-    "title": "Less friction. Better structure. A result that does what it was supposed to do.",
-    "titleAccent": "does what it was supposed to do.",
+    "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
+    "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
     "sideIntro": "Current work includes technical development, civilian preparedness tools, analysis software and weekly Polaris activities in Oslo.",
     "sideItems": [
-      "Emergency management & analysis",
+      "Preparedness & analysis",
       "Coordination & operations",
       "Technology, systems & tools",
       "Volunteering & community"
     ],
     "titleLines": [
-      "Less friction. Easier understanding.",
-      "The solution you want, realized in a way that works."
+      "From vague ideas",
+      "to functioning solutions."
     ]
   },
   "areas": {
-    "eyebrow": "How I work",
+    "eyebrow": "How I work and my process",
     "title": "Tools, activities and information people can act on.",
-    "intro": "Most projects start with a clear problem: A visual identity needs to be more consistent, a team needs better structure, or an activity needs to be safer and easier to repeat.",
+    "intro": "Most projects start with a clear problem: A visual identity needs to be more consistent, a team needs better structure, or a client wants a technical solution to a real life problem.",
     "items": [
       {
         "number": "01",
@@ -119,20 +119,20 @@
       },
       {
         "number": "02",
-        "title": "Community and events",
-        "text": "Activities, events, equipment, routines and logistics developed through the ongoing work of Polaris Rucking Crew."
+        "title": "Websites and graphic design",
+        "text": "Websites, interfaces, brands and visual material - e.g., logos, patches and other branding items."
       },
       {
         "number": "03",
-        "title": "Websites and design",
-        "text": "Websites, interfaces, brands and visual material designed to be working products rather than presentation exercises."
+        "title": "Community and events",
+        "text": "Activities, events, equipment, merch, routines and logistics developed through the ongoing work of Polaris Rucking Crew."
       }
     ]
   },
   "work": {
     "eyebrow": "Selected projects",
     "title": "Projects, tools and ongoing work.",
-    "intro": "The projects include active community work, public websites, working software and early concepts. Each project page explains what exists, what I contributed and what still needs further work or testing.",
+    "intro": "The projects include active community work, websites, working software and early concepts. Each project page explains what is already in place, what I have contributed, and what still requires further work or testing.",
     "cta": "View project"
   },
   "community": {
@@ -146,8 +146,8 @@
   "background": {
     "eyebrow": "Background",
     "title": "Preparedness, coordination, security and volunteer work.",
-    "intro": "My background shapes how I understand problems, how I prioritize work, perform adversarial analysis and build systems that people can use under pressure.",
-    "caption": "Experience that continues to shape my work.",
+    "intro": "My background influences how I understand problems, how I prioritize work, carry out adversarial analysis and, ultimately, how I build systems that people can use under pressure or while tired.",
+    "caption": "Taking a step back can be the best way forward.",
     "imageAlt": "Silhouette of Alexander standing inside an Alaska cabin, behind a wooden table, with a wooden chair on each side, looking out across the green forest"
   },
   "writing": {
@@ -159,8 +159,8 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Have a relevant project, role or idea?",
-    "intro": "Contact me directly to discuss projects, professional collaboration or relevant employment. Holf Services is the business through which I accept consulting and project work.",
+    "title": "Have a relevant project, role or idea in mind?",
+    "intro": "Contact me directly for a non-binding conversation about projects, professional collaboration or relevant employment. Holf Services is the business through which I accept consulting and project work.",
     "areasTitle": "Relevant enquiries include",
     "areas": [
       "Consulting and project work",
@@ -175,8 +175,8 @@
   },
   "footer": {
     "contactLabel": "Professional contact",
-    "contactPrompt": "Relevant role, project or collaboration?",
-    "personalSite": "Alexander Holf’s personal site. Operated by Holf Services.",
+    "contactPrompt": "Relevant role, project or collaboration in mind?",
+    "personalSite": "This is a portfolio page for Alexander Holf, run by Holf Services.",
     "location": "Oslo, Norway",
     "top": "Back to top"
   },
@@ -194,7 +194,7 @@
       },
       {
         "title": "External links",
-        "text": "Links to LinkedIn, GitHub, Polaris and other websites take you away from holf.services. Those services process visits according to their own privacy terms. This website does not currently include a newsletter signup or send visitor information to any newsletter provider."
+        "text": "Links to LinkedIn, GitHub, Polaris and other websites take you away from holf.services. Those services process visits according to their own privacy terms."
       },
       {
         "title": "Email and messages",
@@ -227,23 +227,23 @@
   "principles": {
     "items": [
       {
-        "title": "Clear and usable",
+        "title": "Intuitive and easy to use",
         "text": "People should be able to understand what they see and know what to do next."
       },
       {
         "title": "Honest about limitations",
-        "text": "Evidence, assumptions, uncertainty and unfinished work should be clearly separated."
+        "text": "The work produced should clearly communicate its constraints and potential issues."
       },
       {
-        "title": "Built for participation",
-        "text": "The work should reduce unnecessary barriers and make it easier for people to contribute."
+        "title": "Accessible and inclusive",
+        "text": "The work produced should be usable by people with different abilities, devices and levels of experience."
       }
     ]
   },
   "pages": {
     "projects": {
       "title": "Projects, tools and ongoing work.",
-      "intro": "The projects include active community work, public websites, working software and early concepts. Each project page explains what exists, what I contributed and what still needs further work or testing."
+      "intro": "The projects include active community work, websites, logo designs, utility apps, and early concepts. Each project page explains what exists, what I contributed and what still needs further work or testing."
     },
     "community": {
       "title": "Community work built through repeated weekly practice.",
@@ -258,7 +258,7 @@
       "intro": "These articles draw on the experience of running activities, developing teams, working through discomfort and learning what helps people take part and keep showing up."
     },
     "contact": {
-      "title": "Have a relevant project, role or idea?",
+      "title": "Have a relevant project, role or idea in mind?",
       "intro": "Contact me directly to discuss project work, professional collaboration or relevant employment. Holf Services is the business through which I accept consulting and project work."
     }
   }

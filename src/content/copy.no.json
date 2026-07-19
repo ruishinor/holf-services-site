@@ -1,11 +1,11 @@
 {
   "languageName": "Norsk bokmål",
   "languageCode": "NO",
-  "alternateLanguageCode": "NO",
+  "alternateLanguageCode": "EN",
   "alternateLanguageHref": "/en/",
   "meta": {
-    "title": "Alexander Holf — Verktøy, prosjekter og fellesskapsarbeid",
-    "description": "Alexander Holf utvikler digitale verktøy, driver Polaris Rucking Crew og arbeider med beredskap, koordinering og programvare fra Oslo."
+    "title": "Alexander Holf — Praktiske verktøy, prosjekter og fellesskapsarbeid",
+    "description": "Jeg utarbeider nettsider, design og digitale verktøy, og leder den ideelle organisasjonen Polaris Rucking Crew."
   },
   "nav": [
     {
@@ -34,11 +34,11 @@
     }
   ],
   "ui": {
-    "skip": "Hopp til innholdet",
+    "skip": "Hopp til hovedinnholdet",
     "theme": "Bytt fargetema",
-    "menu": "Hovednavigasjon",
+    "menu": "Hovedmeny",
     "language": "Bytt til engelsk",
-    "openExternal": "Åpnes i ny fane",
+    "openExternal": "Åpnes i en ny fane",
     "details": "Se mer om prosjektet",
     "allWork": "Se alle prosjekter",
     "backHome": "Tilbake til forsiden",
@@ -50,7 +50,7 @@
     "evidence": "Dette finnes nå",
     "limits": "Begrensninger",
     "privacy": "Personvern",
-    "notFoundTitle": "Denne siden finnes ikke.",
+    "notFoundTitle": "Fant ikke siden.",
     "notFoundText": "Adressen kan være feil, eller siden kan ha blitt flyttet.",
     "themeLight": "Lys",
     "themeDark": "Mørk",
@@ -62,204 +62,204 @@
     "previousPage": "Forrige side",
     "home": "Forside",
     "pageNavigation": "Sidenavigasjon",
-    "footerNavigation": "Bunnnavigasjon",
+    "footerNavigation": "Navigasjon nederst på siden",
     "sectionPreviews": "Forhåndsvisning av fellesskap og bakgrunn",
     "viewCommunity": "Se fellesskapsarbeidet",
     "viewBackground": "Se bakgrunnen",
     "allArticles": "Se alle artikler",
     "openContact": "Åpne kontaktsiden",
+    "emailContact": "Send e-post",
     "viewDetails": "Se mer",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "currentLanguage": "Aktivt språk",
+    "currentLanguage": "Valgt språk",
     "publicEventPages": "Offentlige arrangementssider"
   },
   "hero": {
-    "eyebrow": "Beredskap · koordinering · programvare",
-    "intro": "Jeg arbeider med beredskap, koordinering, frivillighet og programvare. Denne bakgrunnen former verktøyene jeg utvikler, aktivitetene jeg driver og måten jeg strukturerer vanskelig informasjon på.",
-    "primary": "Snakk om arbeid eller samarbeid",
+    "eyebrow": "Nettsider og logoer · Systemer og verktøy · Visuell identitet",
+    "intro": "Holf Services er et lite, selvstendig selskap som jobber med kreativt design (nettsider, logoer og profileringsprodukter) og programvareløsninger (praktiske apper). De fleste prosjektene er små eller mellomstore og utvikles med reelle begrensninger i bakhodet:\nTid, energi, penger og hvor mye oppmerksomhet du har kapasitet til å bruke selv.\n",
+    "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
-    "imageAlt": "Alexander Holf står på en bro i Oslo",
+    "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
     "locationLabel": "Holder til i",
-    "locationValue": "Oslo. Arbeider i Norge og digitalt.",
+    "locationValue": "Oslo/Lillestrøm. Jobber i hele Norge og på nett.",
     "focusLabel": "Arbeidsområder",
     "focusItems": [
-      "Digitale verktøy",
-      "Fellesskap og teamutvikling",
-      "Arrangementer og scenarioer",
-      "Nettsider og visuelt arbeid",
-      "Analyse og OSINT"
+      "Nettsider og digitale verktøy",
+      "Merkevarer og visuell identitet",
+      "Prosesser og praktiske systemer",
+      "Analyse og informasjonsinnhenting",
+      "Fellesskap og utvikling av team"
     ],
-    "currentLabel": "Arbeider nå med",
-    "currentValue": "Utvikler verktøy for sivil beredskap og analyse, og driver Polaris Rucking Crew.",
-    "title": "Jeg gjør vanskelig informasjon om til tydelige verktøy og arbeidsflyter.",
-    "titleAccent": "og arbeidsflyter.",
-    "tertiary": "Bli med i Polaris",
-    "sideIntro": "Nå arbeider jeg med verktøy for sivil beredskap og analyse, og med ukentlige Polaris-aktiviteter i Oslo.",
+    "currentLabel": "Akkurat nå",
+    "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
+    "title": "Fra uklare ideer til løsninger som fungerer.",
+    "tertiary": "Om Holf Services",
+    "sideIntro": "Jeg har for tiden fokus på utvikling av programvareløsninger, oppdrag innen grafisk og digitale design, og ukentlige Polaris-aktiviteter i Oslo.",
     "sideItems": [
-      "Beredskap & samfunnssikkerhet",
-      "Koordinering & drift",
-      "Teknologi & verktøy",
-      "Frivillighet & fellesskap"
+      "Beredskap og analyse",
+      "Koordinering og drift",
+      "Teknologi, systemer og verktøy",
+      "Frivillighet og fellesskap"
     ],
     "titleLines": [
-      "Jeg gjør vanskelig informasjon",
-      "om til tydelige verktøy"
+      "Fra uklare ideer",
+      "til løsninger som fungerer."
     ]
   },
   "areas": {
-    "eyebrow": "Slik arbeider jeg",
-    "title": "Verktøy, aktiviteter og informasjon folk kan handle ut fra.",
-    "intro": "Arbeidet starter med en bestemt hindring: informasjon som er vanskelig å bruke, et team som trenger struktur, eller en aktivitet som må gjennomføres trygt mer enn én gang.",
+    "eyebrow": "Hvordan jeg jobber og arbeidsprosessen min",
+    "title": "Verktøy, aktiviteter og informasjon folk kan bruke.",
+    "intro": "De fleste prosjekter starter med et tydelig problem: En visuell identitet må bli mer helhetlig eller tydeligere, et team trenger bedre struktur, eller en kunde ønsker en teknologisk løsning på et reelt problem.",
     "items": [
       {
         "number": "01",
         "title": "Verktøy og systemer",
-        "text": "Digitale produkter og analyseverktøy som bevarer kilder, usikkerhet og begrunnelsen bak en beslutning."
+        "text": "Programvare, analyseverktøy og praktiske systemer som hjelper folk med å organisere informasjon, forstå usikkerhet og ta bedre beslutninger."
       },
       {
         "number": "02",
-        "title": "Fellesskap og arrangementer",
-        "text": "Polaris-aktiviteter, arrangementsmateriell, utstyr og logistikk utviklet gjennom ukentlig gjennomføring."
+        "title": "Nettsider og grafisk design",
+        "text": "Nettsider, brukergrensesnitt, merkevarer og visuelt materiell - f.eks. logoer, patcher og andre profileringsartikler."
       },
       {
         "number": "03",
-        "title": "Digital utvikling og design",
-        "text": "Nettsider, grensesnitt og visuelt materiell utviklet som fungerende produkter, ikke presentasjonsøvelser."
+        "title": "Fellesskap og arrangementer",
+        "text": "Aktiviteter, arrangementer, utstyr, klær og profilprodukter, rutiner og logistikk utviklet gjennom det løpende arbeidet med Polaris Rucking Crew."
       }
     ]
   },
   "work": {
     "eyebrow": "Utvalgte prosjekter",
-    "title": "Utvalgte prosjekter og arbeid som pågår.",
-    "intro": "Prosjektene spenner fra løpende fellesskapsdrift til fungerende programvareprototyper. Hver side beskriver status, mitt bidrag og kjente begrensninger.",
-    "cta": "Les om prosjektet"
+    "title": "Prosjekter, verktøy og pågående arbeid.",
+    "intro": "Prosjektene omfatter å motvirke isolasjon og utenforskap med fellesskap; nettsider og kunnskapsplattformer; fungerende programvare og tidlige konsepter. På hver prosjektside blir det redegjort for hva som allerede er på plass, hva jeg har gjort og hva som fortsatt krever videre arbeid eller testing.",
+    "cta": "Se prosjektet"
   },
   "community": {
     "eyebrow": "Fellesskap og arrangementer",
-    "title": "Polaris er stedet fellesskapsarbeidet prøves hver uke.",
-    "intro": "Polaris Rucking Crew er et ukentlig sivilt fellesskap i Oslo. Arbeidet omfatter faste aktiviteter, arrangementer, utstyr, kommunikasjon, logistikk og delt ansvar.",
-    "imageAlt": "Deltakere i Polaris arbeider med en team- og førstehjelpsøvelse utendørs",
-    "quote": "Fellesskap er det mennesker gjør for hverandre, igjen og igjen.",
-    "cta": "Besøk Polaris"
+    "title": "Polaris bygges gjennom ukentlige aktiviteter, uke etter uke.",
+    "intro": "Polaris Rucking Crew er et gratis, sivilt ruckingfellesskap i Oslo. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar.",
+    "imageAlt": "Deltakere i Polaris gjennomfører en team- og førstehjelpsøvelse utendørs",
+    "quote": "Fellesskap bygges gjennom det folk gjør for og med hverandre, igjen og igjen.",
+    "cta": "Besøk nettsiden til Polaris Rucking Crew"
   },
   "background": {
     "eyebrow": "Bakgrunn",
     "title": "Beredskap, koordinering, sikkerhet og frivillig arbeid.",
-    "intro": "Erfaringen former hvordan jeg vurderer behov, organiserer arbeid, kommuniserer under press og synliggjør ansvar.",
-    "caption": "Erfaring som fortsatt former måten jeg arbeider på.",
-    "imageAlt": "Silhuett ved et bord med utsikt over et grønt landskap"
+    "intro": "Bakgrunnen min påvirker hvordan jeg forstår problemer, prioriterer arbeid, gjør kritiske analyser og bygger systemer som folk kan bruke under press eller når de er slitne.",
+    "caption": "Noen ganger er det beste steget framover å ta et skritt tilbake.",
+    "imageAlt": "Silhuett av Alexander inne i en hytte i Alaska, bak et trebord med en stol på hver side, mens han ser ut mot den grønne skogen"
   },
   "writing": {
     "eyebrow": "Artikler",
-    "title": "Artikler om rucking, fellesskap og aktivitetsledelse.",
-    "intro": "Artiklene springer ut av gjentatt arbeid: å drive aktiviteter, bygge team, håndtere ubehag og lære hva mennesker faktisk trenger.",
-    "cta": "Les artikkelen",
-    "all": "Se Polaris-bloggen"
+    "title": "Artikler om rucking, fellesskap og teamledelse.",
+    "intro": "Artiklene bygger på erfaring med å drive aktiviteter, utvikle team, stå i ubehag og lære hva som hjelper folk med å delta og fortsette å møte opp.",
+    "cta": "Les artikler",
+    "all": "Se alle Polaris-artikler"
   },
   "contact": {
     "eyebrow": "Kontakt",
-    "title": "Snakk om arbeid eller samarbeid.",
-    "intro": "Ta kontakt på e-post om en relevant rolle, et prosjekt eller samarbeid. Holf Services er den juridiske virksomheten som driver dette personlige nettstedet og kan ta imot konsulent- eller prosjektarbeid.",
-    "areasTitle": "Aktuelle områder",
+    "title": "Har du et relevant prosjekt, en rolle eller en idé?",
+    "intro": "Kontakt meg direkte for en uforpliktende samtale om prosjektoppdrag, faglig samarbeid eller relevante jobbmuligheter. Holf Services er selskapet jeg driver gjennom når jeg påtar meg konsulentoppdrag og prosjektoppdrag.",
+    "areasTitle": "Aktuelle henvendelser",
     "areas": [
-      "Konsulent- eller prosjektarbeid",
+      "Konsulent- og prosjektarbeid",
       "Faglig samarbeid",
-      "Relevant stilling"
+      "Relevant arbeid"
     ],
-    "primary": "LinkedIn",
-    "secondary": "Se GitHub",
-    "communityPrefix": "For å delta i fellesskapet, se",
-    "communityLink": "Polaris og fellesskapsarbeidet",
+    "primary": "Kontakt meg på LinkedIn",
+    "secondary": "Se GitHub-profilen",
+    "communityPrefix": "For å delta i fellesskapsaktiviteter, besøk",
+    "communityLink": "Polaris Rucking Crew",
     "imageAlt": "Alexander Holf står ved en kanal i Oslo"
   },
   "footer": {
     "contactLabel": "Faglig kontakt",
-    "contactPrompt": "Aktuell rolle, prosjekt eller samarbeid?",
-    "personalSite": "Alexander Holfs personlige nettsted. Drevet av Holf Services.",
+    "contactPrompt": "Har du en aktuell rolle, et prosjekt eller samarbeid i tankene?",
+    "personalSite": "Dette er en porteføljeside for Alexander Holf, drevet av Holf Services.",
     "location": "Oslo, Norge",
     "top": "Til toppen"
   },
   "privacy": {
     "title": "Personvernerklæring",
-    "intro": "Holf Services driver denne porteføljesiden. Nettstedet bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler.",
+    "intro": "Nettstedet bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler. Det samler ikke inn personopplysninger med mindre du tar direkte kontakt. Delene nedenfor forklarer de tekniske og personvernrelaterte sidene ved nettstedet.",
     "sections": [
       {
-        "title": "Drift og tekniske logger",
-        "text": "Nettstedet driftes hos Vercel og bruker Cloudflare for DNS og levering. Disse leverandørene kan behandle IP-adresser, forespørselsdata og tekniske logger for å levere og beskytte nettstedet etter sine egne vilkår."
+        "title": "Hosting og tekniske logger",
+        "text": "Nettstedet driftes av Vercel og bruker Cloudflare til DNS og levering av innhold. Disse leverandørene kan behandle IP-adresser, informasjon om forespørsler og tekniske logger når de leverer og beskytter nettstedet."
       },
       {
-        "title": "Temavalg",
-        "text": "Når du velger et fargetema, lagrer nettstedet valget lokalt på enheten din under navnet holf-theme. Opplysningen brukes bare til å gjenopprette valgt tema og kan fjernes i nettleserinnstillingene."
+        "title": "Valg av tema",
+        "text": "Når du velger et fargetema, lagrer nettstedet valget i nettleseren din under navnet holf-theme. Innstillingen brukes bare til å vise det valgte temaet neste gang. Du kan fjerne den i nettleserinnstillingene."
       },
       {
-        "title": "Eksterne lenker og nyhetsbrev",
-        "text": "Lenker til LinkedIn, GitHub, Polaris og andre eksterne nettsteder fører ut av holf.services. Disse tjenestene behandler besøk etter sine egne vilkår. Nettstedet tilbyr ikke påmelding til nyhetsbrev nå og sender ikke opplysninger til Kit."
+        "title": "Eksterne lenker",
+        "text": "Lenker til LinkedIn, GitHub, Polaris og andre nettsteder tar deg bort fra holf.services. Disse tjenestene behandler besøk etter sine egne personvernvilkår."
       },
       {
-        "title": "Kontakt",
-        "text": "Meldinger sendt til info@holf.services behandles av e-posttjenesten Holf Services bruker. LinkedIn behandler meldinger sendt der etter sine egne vilkår. Meldinger beholdes bare så lenge de trengs for samtalen eller tilknyttet arbeid."
+        "title": "E-post og meldinger",
+        "text": "Meldinger som sendes til info@holf.services, behandles av e-postleverandøren Holf Services bruker. Meldinger som sendes via LinkedIn, behandles av LinkedIn. Meldinger beholdes bare så lenge de trengs for samtalen, prosjektet eller relevante juridiske og administrative behov."
       },
       {
-        "title": "Drift og personvernforespørsler",
-        "text": "Holf Services driver nettstedet. Send spørsmål eller forespørsler om personopplysninger som Holf Services har, til info@holf.services. Rettigheter og tilgjengelige klagemuligheter avhenger av lovgivningen som gjelder."
+        "title": "Spørsmål om personvern",
+        "text": "Har du spørsmål om personvern eller personopplysninger som Holf Services har lagret, kan du sende e-post til info@holf.services. Rettighetene dine avhenger av personvernlovgivningen som gjelder i situasjonen."
       }
     ],
-    "updated": "Sist oppdatert: 15. juli 2026."
+    "updated": "Sist oppdatert: 19. juli 2026."
   },
   "workIndexTitle": "Prosjekter og arbeid som pågår.",
   "projectGroups": {
     "active": {
       "title": "Aktivt arbeid og fellesskap",
-      "intro": "Løpende arbeid med offentlig aktivitet, gjentatt bruk eller en aktiv leveransevei."
+      "intro": "Prosjekter som er aktive, vedlikeholdes eller leveres nå."
     },
     "tools": {
       "title": "Verktøy og programvare",
-      "intro": "Fungerende versjoner og prototyper med begrenset ekstern validering."
+      "intro": "Fungerende verktøy og prototyper som fortsatt utvikles, testes eller forbedres."
     },
     "concepts": {
       "title": "Konsepter og eksperimenter",
-      "intro": "Utforsking med begrenset validering, vist for problemforståelse og produkttenkning fremfor dokumenterte resultater."
+      "intro": "Tidlige ideer som brukes til å utforske et problem, teste en løsning eller utvikle et mulig produkt."
     }
   },
-  "projectNext": "Flere prosjekter, konsepter og eksperimenter ligger i den samlede oversikten.",
-  "publicSite": "Besøk offentlig side",
+  "projectNext": "Den fullstendige prosjektoversikten inneholder flere verktøy, konsepter og eksperimenter.",
+  "publicSite": "Besøk nettsiden",
   "principles": {
     "items": [
       {
-        "title": "Tydelig nok til å brukes",
-        "text": "Informasjon og kontroller skal gjøre neste beslutning enklere."
+        "title": "Intuitivt og enkelt å bruke",
+        "text": "Folk skal kunne forstå det de ser og vite hva de skal gjøre videre."
       },
       {
-        "title": "Påstander avgrenses",
-        "text": "Dokumentasjon, antakelser og kjente begrensninger skal kunne skilles fra hverandre."
+        "title": "Ærlig om begrensninger",
+        "text": "Arbeidet skal tydelig vise hvilke begrensninger og mulige problemer som finnes."
       },
       {
-        "title": "Deltakelse betyr noe",
-        "text": "Tilgjengelighet, delt ansvar og lave terskler former arbeidet."
+        "title": "Tilgjengelig og inkluderende",
+        "text": "Arbeidet skal kunne brukes av folk med ulike funksjonsevner, enheter og erfaringsnivåer."
       }
     ]
   },
   "pages": {
     "projects": {
-      "title": "Prosjekter og arbeid som pågår.",
-      "intro": "Prosjektene spenner fra løpende fellesskapsdrift til fungerende programvareprototyper. Hver side beskriver status, mitt bidrag og kjente begrensninger."
+      "title": "Prosjekter, verktøy og arbeid som pågår.",
+      "intro": "Prosjektene omfatter aktivt fellesskapsarbeid, nettsider, logodesign, praktiske apper og tidlige konsepter. Hver prosjektside forklarer hva som finnes, hva jeg har bidratt med, og hva som fortsatt må utvikles eller testes."
     },
     "community": {
-      "title": "Fellesskapsarbeid bygget gjennom gjentatt aktivitet.",
-      "intro": "Polaris Rucking Crew er et ukentlig sivilt fellesskap i Oslo. Arbeidet omfatter faste aktiviteter, arrangementer, utstyr, kommunikasjon, logistikk og delt ansvar."
+      "title": "Fellesskapsarbeid bygget gjennom ukentlige aktiviteter.",
+      "intro": "Polaris Rucking Crew er et gratis, sivilt ruckingfellesskap i Oslo. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, innkjøp av utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar."
     },
     "background": {
-      "title": "Beredskap, koordinering, sikkerhet og frivillig arbeid.",
-      "intro": "Erfaringen former hvordan jeg vurderer behov, organiserer arbeid, kommuniserer under press og synliggjør ansvar."
+      "title": "Erfaring fra beredskap, analyse, drift og frivillig arbeid.",
+      "intro": "Denne delen av bakgrunnen min påvirker hvordan jeg forstår problemer, prioriterer arbeid, gjør kritiske analyser og bygger systemer som folk kan bruke under press."
     },
     "articles": {
-      "title": "Artikler om rucking, fellesskap og aktivitetsledelse.",
-      "intro": "Artiklene springer ut av gjentatt arbeid: å drive aktiviteter, bygge team, håndtere ubehag og lære hva mennesker faktisk trenger."
+      "title": "Artikler om rucking, fellesskap og praktisk ledelse.",
+      "intro": "Artiklene bygger på erfaring med å drive aktiviteter, utvikle team, stå i ubehag og lære hva som hjelper folk med å delta og fortsette å møte opp."
     },
     "contact": {
-      "title": "Snakk om arbeid eller samarbeid.",
-      "intro": "Ta kontakt på e-post om en relevant rolle, et prosjekt eller samarbeid. Holf Services er den juridiske virksomheten som driver dette personlige nettstedet og kan ta imot konsulent- eller prosjektarbeid."
+      "title": "Har du et relevant prosjekt, en rolle eller en idé?",
+      "intro": "Ta kontakt for å snakke om prosjektarbeid, faglig samarbeid eller relevant arbeid. Holf Services er virksomheten jeg bruker til konsulent- og prosjektarbeid."
     }
   }
 }
