@@ -699,7 +699,7 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
     gap: 2rem;
     padding-block: 2.5rem 3.5rem;
   }
-  .hero-visual { width: min(100%, 620px); justify-self: start; }
+  .hero-visual { width: min(100%, clamp(230px, 68vw, 560px)); justify-self: center; }
   .hero-profile { display: block; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .profile-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .principles-shell { width: min(calc(100% - 3rem), 840px); grid-template-columns: 1fr; }
