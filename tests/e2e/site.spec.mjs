@@ -429,7 +429,7 @@ for (const viewport of [
 }
 
 test('desktop hero retains its explicit three-part composition', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/en/');
   const [copy, visual, profile] = await Promise.all([
     page.locator('.hero-copy').boundingBox(),
@@ -443,7 +443,7 @@ test('desktop hero retains its explicit three-part composition', async ({ page }
 });
 
 test('intermediate hero profile gives its list the full profile width', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({ width: 1100, height: 900 });
   await page.goto('/no/');
   const metrics = await page.evaluate(() => {
     const profile = document.querySelector('.hero-profile').getBoundingClientRect();

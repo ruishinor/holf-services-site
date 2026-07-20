@@ -660,6 +660,9 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .brand { font-size: 1.35rem; }
   .nav-links { gap: 1.45rem; }
   .theme-switch { min-width: 210px; grid-template-columns: repeat(3, minmax(58px, 1fr)); }
+}
+
+@media (max-width: 1200px) {
   .hero-shell { width: min(calc(100% - 4rem), 1220px); grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.8fr); grid-template-areas: 'copy visual' 'profile profile'; gap: 2.5rem; padding-block: 3rem; }
   .hero-profile { display: grid; grid-template-columns: 160px 1fr 1.5fr; gap: 2rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
   .profile-rule { margin-top: 0.5rem; }
