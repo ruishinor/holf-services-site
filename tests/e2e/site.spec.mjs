@@ -28,7 +28,13 @@ test.beforeEach(async ({ page }) => {
     // Navigating away legitimately cancels in-flight resources. Keep every
     // other same-origin failure visible, including DNS, connection and HTTP
     // transport failures.
-    if (url.origin === 'http://127.0.0.1:4327' && !/ABORTED/i.test(failure)) {
+    const navigationCancellation =
+      /(?:ABORTED|Load request cancelled)/i.test(failure);
+
+    if (
+      url.origin === 'http://127.0.0.1:4327' &&
+      !navigationCancellation
+    ) {
       signals.push(`requestfailed: ${url.pathname} (${failure})`);
     }
   });
