@@ -80,12 +80,12 @@ assertNoEmptyStrings(en, 'copy.en');
 assertNoEmptyStrings(no, 'copy.no');
 assert.notEqual(en.meta.title, no.meta.title);
 assert.notEqual(en.meta.description, no.meta.description);
-assert.equal(en.hero.title, 'I turn difficult information into clear tools and workflows.');
-assert.equal(no.hero.title, 'Jeg gjør vanskelig informasjon om til tydelige verktøy og arbeidsflyter.');
-assert.equal(`${en.hero.titleLines.join(' ')} ${en.hero.titleAccent}`, en.hero.title);
-assert.equal(`${no.hero.titleLines.join(' ')} ${no.hero.titleAccent}`, no.hero.title);
-assert.equal(en.footer.personalSite, 'Alexander Holf’s personal site. Operated by Holf Services.');
-assert.equal(no.footer.personalSite, 'Alexander Holfs personlige nettsted. Drevet av Holf Services.');
+assert.equal(en.hero.title, 'From vague ideas to functioning solutions.');
+assert.equal(no.hero.title, 'Fra uklare ideer til løsninger som fungerer.');
+assert.equal(en.hero.titleLines.join(' '), en.hero.title);
+assert.equal(no.hero.titleLines.join(' '), no.hero.title);
+assert.equal(en.footer.personalSite, 'This is a portfolio page for Alexander Holf, run by Holf Services.');
+assert.equal(no.footer.personalSite, 'Dette er en porteføljeside for Alexander Holf, drevet av Holf Services.');
 
 const assertHttpsOrEmpty = (value, label) => {
   if (value === '') return;
@@ -130,10 +130,30 @@ assert.deepEqual(polarisEvents.links, [
     url: 'https://polarisruckingcrew.com/cact/'
   }
 ]);
-assert.ok(polarisEvents.tagsByLanguage.en.includes('Teamwork'));
-assert.ok(polarisEvents.tagsByLanguage.en.includes('Empowerment'));
-assert.ok(polarisEvents.tagsByLanguage.no.includes('Lagarbeid'));
-assert.ok(polarisEvents.tagsByLanguage.no.includes('Mestring'));
+assert.deepEqual(polarisEvents.tagsByLanguage.en, [
+  'Events',
+  'Scenario development',
+  'Logistics',
+  'Collaboration',
+  'Teamwork',
+  'Team development',
+  'Community',
+  'Adversity',
+  'Consistent effort',
+  'Empowerment'
+]);
+
+assert.deepEqual(polarisEvents.tagsByLanguage.no, [
+  'Arrangementer',
+  'Scenarioutvikling',
+  'Logistikk',
+  'Samarbeid',
+  'Teamutvikling',
+  'Fellesskap',
+  'Motgang',
+  'Ærlig innsats',
+  'Mestring'
+]);
 assert.match(polarisEvents.summary.en, /civilian community events with routes, tasks and shared responsibility/);
 assert.match(polarisEvents.summary.no, /sivile fellesskapsarrangementer med ruter, oppgaver og delt ansvar/);
 assert.match(polarisEvents.details.problem.en, /^Weekly activities build continuity and belonging\./);
@@ -358,10 +378,10 @@ function collectStringValues(value, output = []) {
 }
 
 const publicCopy = collectStringValues({ en, no, projects, community, background, writing }).join('\n').toLowerCase();
-assert.equal(en.hero.primary, 'Discuss work or collaboration');
-assert.equal(no.hero.primary, 'Snakk om arbeid eller samarbeid');
-assert.equal(en.footer.contactPrompt, 'Relevant role, project or collaboration?');
-assert.equal(no.footer.contactPrompt, 'Aktuell rolle, prosjekt eller samarbeid?');
+assert.equal(en.hero.primary, 'Discuss a project');
+assert.equal(no.hero.primary, 'Ta kontakt');
+assert.equal(en.footer.contactPrompt, 'Relevant role, project or collaboration in mind?');
+assert.equal(no.footer.contactPrompt, 'Har du en aktuell rolle, et prosjekt eller samarbeid i tankene?');
 assert.ok(!publicCopy.includes('business umbrella'));
 assert.ok(!publicCopy.includes('virksomheten bak dette nettstedet'));
 assert.doesNotMatch(publicCopy, /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum|\btodo\b|\btbd\b/);

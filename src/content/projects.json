@@ -82,8 +82,8 @@
     },
     "title": "Polaris Rucking Crew",
     "summary": {
-      "en": "A free weekly civilian rucking activity in Oslo built around continuity, inclusion and shared responsibility.",
-      "no": "En gratis ukentlig sivil ruckingaktivitet i Oslo bygget rundt kontinuitet, inkludering og delt ansvar."
+      "en": "A free rucking community in Oslo that meets every week, is open to everyone and is built around consistent effort, inclusion and shared responsibility.",
+      "no": "En gratis ruckinggruppe i Oslo som møtes hver uke, er åpen for alle og bygger på jevn innsats, inkludering og delt ansvar."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -225,7 +225,7 @@
         "Team development",
         "Community",
         "Adversity",
-        "Challenges",
+        "Consistent effort",
         "Empowerment"
       ],
       "no": [
@@ -233,9 +233,10 @@
         "Scenarioutvikling",
         "Logistikk",
         "Samarbeid",
-        "Lagarbeid",
+        "Teamutvikling",
         "Fellesskap",
-        "Utfordringer",
+        "Motgang",
+        "Ærlig innsats",
         "Mestring"
       ]
     }

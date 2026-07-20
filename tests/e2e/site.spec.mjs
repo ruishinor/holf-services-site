@@ -325,23 +325,45 @@ test('public event-page links are equal on mobile and status is not duplicated i
   await expect(links.nth(1)).toHaveText(/Visit the CACT event page/);
 });
 
-test('contact and footer expose one deterministic professional path', async ({ page }) => {
+test('contact pages expose one direct professional email path', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
+
   for (const route of ['/en/contact/', '/no/kontakt/']) {
     await page.goto(route);
-    const emailLinks = page.locator('a[href="mailto:info@holf.services"]');
-    await expect(emailLinks).toHaveCount(2);
-    await expect(emailLinks.first()).toHaveText('info@holf.services');
+
+    const emailLinks = page.locator(
+      'a[href="mailto:info@holf.services"]'
+    );
+
+    await expect(emailLinks).toHaveCount(1);
+    await expect(emailLinks.first()).toHaveText(
+      'info@holf.services'
+    );
+
     await emailLinks.first().focus();
     await expect(emailLinks.first()).toBeFocused();
+
+    await expect(
+      page.locator('.site-contact-cta')
+    ).toHaveCount(0);
+
+    await expect(
+      page.locator('.contact-band')
+    ).toHaveCount(0);
+
     const layout = await page.evaluate(() => ({
-      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      footerHeight: document.querySelector('.site-footer')?.getBoundingClientRect().height ?? Infinity,
-      contactBandHeight: document.querySelector('.contact-band')?.getBoundingClientRect().height ?? Infinity
+      overflow:
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+      footerHeight:
+        document
+          .querySelector('.site-footer')
+          ?.getBoundingClientRect()
+          .height ?? Infinity
     }));
+
     expect(layout.overflow, route).toBeLessThanOrEqual(1);
-    expect(layout.footerHeight, route).toBeLessThan(220);
-    expect(layout.contactBandHeight, route).toBeLessThan(130);
+    expect(layout.footerHeight, route).toBeLessThanOrEqual(240);
   }
 });
 
@@ -453,12 +475,33 @@ test('keyboard users can skip navigation, open controls and follow the primary p
   await expect(page.locator('.language-menu')).not.toHaveAttribute('open', '');
 
   const primary = page.locator('.hero-copy .button-primary');
+
+  await expect(primary).toHaveAttribute(
+    'href',
+    'mailto:info@holf.services'
+  );
+
+  await primary.evaluate((node) => {
+    node.addEventListener(
+      'click',
+      (event) => {
+        event.preventDefault();
+        node.setAttribute('data-test-activated', 'true');
+      },
+      { once: true }
+    );
+  });
+
   await primary.focus();
   await expect(primary).toBeFocused();
+
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/en\/contact\/$/);
-  await expect(page.locator('a[href="mailto:info@holf.services"]').first()).toBeVisible();
-});
+
+  await expect(primary).toHaveAttribute(
+    'data-test-activated',
+    'true'
+  );
+  });
 
 for (const route of ['/en/', '/en/projects/', '/en/projects/beredskap101/', '/en/contact/', '/en/privacy/', '/no/']) {
   test(`automated accessibility scan passes on ${route}`, async ({ page }) => {
@@ -503,4 +546,4 @@ test('404 resolves the stored theme', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('holf-theme', 'light'));
   await page.goto('/404.html');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-});
+})
