@@ -255,7 +255,7 @@ for (const script of ['security:scan', 'content:schema', 'budget:check', 'previe
 
 const validationOrder = [
   'security:scan', 'media:check', 'content:schema', 'check', 'test:unit', 'test:content',
-  'build:site', 'test:dist', 'test:e2e', 'links:verify', 'budget:check'
+  'build:site', 'test:dist', 'test:e2e', 'budget:check'
 ];
 let previousValidationIndex = -1;
 for (const command of validationOrder) {
@@ -269,7 +269,7 @@ const workflowOrder = [
   'Validate content schemas', 'Run static analysis and Astro diagnostics', 'Run unit tests',
   'Run public content tests', 'Build production output', 'Validate static production output',
   'Install required browser matrix', 'Validate browser behavior, accessibility, console and page errors',
-  'Check public external links', 'Enforce built-asset budgets'
+  'Enforce built-asset budgets', 'Check public external links'
 ];
 let previousWorkflowIndex = -1;
 for (const step of workflowOrder) {
@@ -277,6 +277,22 @@ for (const step of workflowOrder) {
   assert.ok(index > previousWorkflowIndex, `CI runs ${step} out of release order`);
   previousWorkflowIndex = index;
 }
+const externalLinkStep =
+  workflow.match(
+    /- name: Check public external links[\s\S]*?(?=\n\s*-\s+name:|\n\s*$)/
+  )?.[0] ?? '';
+
+assert.match(
+  externalLinkStep,
+  /continue-on-error:\s*true/,
+  'External availability monitoring must not block deterministic validation'
+);
+
+assert.match(
+  externalLinkStep,
+  /run:\s*npm run links:verify/,
+  'External availability monitoring must retain the live link checker'
+);
 assert.match(workflow, /actions\/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7/);
 assert.match(workflow, /actions\/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6/);
 assert.match(workflow, /actions\/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7/);

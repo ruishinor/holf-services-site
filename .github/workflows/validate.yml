@@ -60,11 +60,12 @@ jobs:
       - name: Validate browser behavior, accessibility, console and page errors
         run: npm run test:e2e:matrix
 
-      - name: Check public external links
-        run: npm run links:verify
-
       - name: Enforce built-asset budgets
         run: npm run budget:check
+
+      - name: Check public external links
+        continue-on-error: true
+        run: npm run links:verify
 
       - name: Retain browser failure evidence
         if: failure()
