@@ -655,7 +655,59 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 .not-found .button { justify-self: center; margin-top: 1rem; }
 [data-reveal] { opacity: 1; transform: none; }
 
-@media (max-width: 1360px) {
+@media (min-width: 1201px) {
+  /*
+   * Reproduce the approved physical density of the site at
+   * 90% browser zoom while retaining native 100% browser zoom.
+   * Viewport-based hero heading sizes intentionally remain
+   * unchanged.
+   */
+  :root { --header-h: 72px; }
+
+  html { font-size: 90%; }
+  body { font-size: 1rem; }
+
+  .brand-symbol {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-links a { min-height: 43.2px; }
+
+  .language-menu summary {
+    min-width: 64.8px;
+    height: 39.6px;
+  }
+
+  .language-menu summary svg { width: 13.5px; }
+
+  .theme-switch {
+    grid-template-columns: repeat(3, minmax(57.6px, 1fr));
+    min-width: 208.8px;
+    height: 39.6px;
+  }
+
+  .button { min-height: 43.2px; }
+
+  .hero-shell {
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(288px, 0.8fr)
+      minmax(216px, 0.48fr);
+  }
+
+  .profile-location svg,
+  .profile-list svg {
+    width: 18px;
+  }
+
+  .principles article {
+    grid-template-columns: 37.8px 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
   .site-header { grid-template-columns: minmax(220px, 1fr) auto minmax(290px, 1fr); gap: 1rem; }
   .brand { font-size: 1.35rem; }
   .nav-links { gap: 1.45rem; }

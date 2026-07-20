@@ -431,6 +431,9 @@ for (const viewport of [
   { width: 1024, height: 768 },
   { width: 1099, height: 900 },
   { width: 1101, height: 900 },
+  { width: 1199, height: 900 },
+  { width: 1200, height: 900 },
+  { width: 1201, height: 900 },
   { width: 1280, height: 800 },
   { width: 1359, height: 900 },
   { width: 1361, height: 900 },
@@ -444,6 +447,121 @@ for (const viewport of [
     expect(overflow).toBeLessThanOrEqual(1);
   });
 }
+
+test('native desktop reproduces the approved production density', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 722 });
+
+  const expectedPrinciplesTop = {
+    '/en/': 661.56,
+    '/no/': 694.97
+  };
+
+  for (const route of ['/en/', '/no/']) {
+    await page.goto(route);
+
+    const metrics = await page.evaluate(() => {
+      const box = (selector) => {
+        const rect =
+          document.querySelector(selector)
+            .getBoundingClientRect();
+
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height
+        };
+      };
+
+      const buttons = [
+        ...document.querySelectorAll(
+          '.hero-copy .button'
+        )
+      ].map((button) => {
+        const rect = button.getBoundingClientRect();
+
+        return {
+          y: rect.y,
+          height: rect.height
+        };
+      });
+
+      return {
+        bodyFontSize:
+          parseFloat(getComputedStyle(document.body).fontSize),
+
+        headingFontSize:
+          parseFloat(
+            getComputedStyle(
+              document.querySelector('.hero-copy h1')
+            ).fontSize
+          ),
+
+        header: box('.site-header'),
+        shell: box('.hero-shell'),
+        copy: box('.hero-copy'),
+        portrait: box('.hero-visual'),
+        profile: box('.hero-profile'),
+        principles: box('.principles'),
+        buttons
+      };
+    });
+
+    expect(metrics.bodyFontSize, route)
+      .toBeCloseTo(14.4, 1);
+
+    expect(metrics.headingFontSize, route)
+      .toBeCloseTo(54.4, 1);
+
+    expect(metrics.header.height, route)
+      .toBeCloseTo(72, 1);
+
+    expect(metrics.shell.x, route)
+      .toBeCloseTo(43.2, 1);
+
+    expect(metrics.shell.width, route)
+      .toBeCloseTo(1193.6, 1);
+
+    expect(metrics.copy.width, route)
+      .toBeCloseTo(491.8, 0);
+
+    expect(metrics.portrait.width, route)
+      .toBeCloseTo(374.8, 0);
+
+    expect(metrics.profile.width, route)
+      .toBeCloseTo(224.8, 0);
+
+    expect(metrics.buttons).toHaveLength(3);
+
+    for (const button of metrics.buttons) {
+      expect(button.height, route)
+        .toBeCloseTo(43.2, 1);
+    }
+
+    expect(
+      Math.abs(
+        metrics.buttons[0].y -
+        metrics.buttons[1].y
+      ),
+      route
+    ).toBeLessThanOrEqual(1);
+
+    expect(
+      metrics.buttons[2].y,
+      `${route}: third CTA must retain the approved second row`
+    ).toBeGreaterThan(metrics.buttons[0].y + 45);
+
+    expect(
+      metrics.principles.y,
+      route
+    ).toBeCloseTo(expectedPrinciplesTop[route], -1);
+
+    expect(
+      metrics.principles.y,
+      `${route}: principles should enter the initial viewport`
+    ).toBeLessThan(722);
+  }
+});
 
 test('desktop hero retains its explicit three-part composition', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
