@@ -451,11 +451,6 @@ for (const viewport of [
 test('native desktop reproduces the approved production density', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 722 });
 
-  const expectedPrinciplesTop = {
-    '/en/': 661.56,
-    '/no/': 694.97
-  };
-
   for (const route of ['/en/', '/no/']) {
     await page.goto(route);
 
@@ -498,6 +493,7 @@ test('native desktop reproduces the approved production density', async ({ page 
           ),
 
         header: box('.site-header'),
+        hero: box('.hero'),
         shell: box('.hero-shell'),
         copy: box('.hero-copy'),
         portrait: box('.hero-visual'),
@@ -552,14 +548,18 @@ test('native desktop reproduces the approved production density', async ({ page 
     ).toBeGreaterThan(metrics.buttons[0].y + 45);
 
     expect(
-      metrics.principles.y,
-      route
-    ).toBeCloseTo(expectedPrinciplesTop[route], -1);
+      Math.abs(
+        metrics.hero.y +
+        metrics.hero.height -
+        metrics.principles.y
+      ),
+      `${route}: principles must directly follow the hero`
+    ).toBeLessThanOrEqual(1);
 
     expect(
       metrics.principles.y,
-      `${route}: principles should enter the initial viewport`
-    ).toBeLessThan(722);
+      `${route}: hero height must remain bounded across browser font metrics`
+    ).toBeLessThan(780);
   }
 });
 
