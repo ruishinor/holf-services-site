@@ -1,18 +1,18 @@
 ---
+import { homeHrefFor } from '../lib/i18n';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const alternateHref = lang === 'no' ? '/en/privacy/' : '/no/personvern/';
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="privacy" alternateHref={alternateHref} />
 <main id="main-content" class="page-main privacy-page" tabindex="-1">
-  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero section-shell">
     <p class="eyebrow">{copy.ui.privacy}</p>
     <h1>{copy.privacy.title}</h1>

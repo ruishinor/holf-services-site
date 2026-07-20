@@ -1,4 +1,5 @@
 ---
+import { local, routesFor } from '../lib/i18n';
 import site from '../content/site.json';
 import projects from '../content/projects.json';
 import communityItems from '../content/community.json';
@@ -24,17 +25,8 @@ const featuredOrder = [
 const featuredProjects = featuredOrder
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is (typeof projects)[number] => Boolean(project));
-const routes = lang === 'no'
-  ? {
-      projects: '/no/prosjekter/', community: '/no/fellesskap/',
-      background: '/no/bakgrunn/', articles: '/no/artikler/', contact: '/no/kontakt/'
-    }
-  : {
-      projects: '/en/projects/', community: '/en/community/',
-      background: '/en/background/', articles: '/en/articles/', contact: '/en/contact/'
-    };
+const routes = routesFor(lang);
 const projectHref = (slug: string) => `${routes.projects}${slug}/`;
-const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
 const communityLead = communityItems[0]!;
 const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
   day: 'numeric', month: 'long', year: 'numeric'
@@ -141,7 +133,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
     <div class="preview-grid">
       <article class="preview-card" data-reveal>
         <div class="preview-card-media">
-          <MediaImage src={communityLead.image} alt={local(communityLead.imageAlt)} presentation="contain" />
+          <MediaImage src={communityLead.image} alt={local(communityLead.imageAlt, lang)} presentation="contain" />
         </div>
         <div>
           <p class="eyebrow">{copy.community.eyebrow}</p>
@@ -164,7 +156,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
     </div>
     <div class="background-preview" data-reveal>
       {backgroundItems.slice(-3).map((item) => (
-        <article><time>{item.period}</time><h3>{local(item.title)}</h3><p>{local(item.text)}</p></article>
+        <article><time>{item.period}</time><h3>{local(item.title, lang)}</h3><p>{local(item.text, lang)}</p></article>
       ))}
     </div>
   </section>

@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor, local } from '../lib/i18n';
 import site from '../content/site.json';
 import communityItems from '../content/community.json';
 import SiteHeader from './SiteHeader.astro';
@@ -9,15 +10,13 @@ import MediaImage from './MediaImage.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const alternateHref = lang === 'no' ? '/en/community/' : '/no/fellesskap/';
-const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="community" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
-  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero page-hero-split section-shell">
     <div>
       <p class="eyebrow">{copy.community.eyebrow}</p>
@@ -36,7 +35,7 @@ const local = (value: Record<'en' | 'no', string>): string => value[lang] || val
         <div class="community-card-media">
           <MediaImage
             src={item.image}
-            alt={local(item.imageAlt)}
+            alt={local(item.imageAlt, lang)}
             presentation="contain"
             loading={index > 1 ? 'lazy' : 'eager'}
           />
@@ -44,7 +43,7 @@ const local = (value: Record<'en' | 'no', string>): string => value[lang] || val
         <div>
           <div class="item-meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{item.year}</span></div>
           <h2>{item.title}</h2>
-          <p>{local(item.text)}</p>
+          <p>{local(item.text, lang)}</p>
           {item.link && <a class="text-link" href={item.link} target="_blank" rel="noopener noreferrer">{copy.ui.viewDetails} ↗</a>}
         </div>
       </article>

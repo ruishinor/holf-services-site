@@ -1,7 +1,6 @@
 {
   "languageName": "Norsk bokmål",
   "languageCode": "NO",
-  "alternateLanguageCode": "EN",
   "alternateLanguageHref": "/en/",
   "meta": {
     "title": "Alexander Holf — Praktiske verktøy, prosjekter og fellesskapsarbeid",
@@ -38,8 +37,6 @@
     "theme": "Bytt fargetema",
     "menu": "Hovedmeny",
     "language": "Bytt til engelsk",
-    "openExternal": "Åpnes i en ny fane",
-    "details": "Se mer om prosjektet",
     "allWork": "Se alle prosjekter",
     "backHome": "Tilbake til forsiden",
     "backWork": "Tilbake til alle prosjekter",
@@ -72,7 +69,6 @@
     "viewDetails": "Se mer",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "currentLanguage": "Valgt språk",
     "publicEventPages": "Offentlige arrangementssider"
   },
   "hero": {
@@ -207,7 +203,6 @@
     ],
     "updated": "Sist oppdatert: 19. juli 2026."
   },
-  "workIndexTitle": "Prosjekter og arbeid som pågår.",
   "projectGroups": {
     "active": {
       "title": "Aktivt arbeid og fellesskap",
