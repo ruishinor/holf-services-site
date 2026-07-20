@@ -89,7 +89,7 @@ The browser suite covers:
 - Native Back and deterministic Previous fallback
 - Mobile hero order
 - Image presentation rules
-- Horizontal overflow at 320, 360, 390, 768, 1024 and 1440 pixels
+- Horizontal overflow at 17 viewport widths from 320 to 1440 pixels, including breakpoint edges
 - Stored theme handling on the 404 page
 
 ## Route map
@@ -133,13 +133,23 @@ src/
   scripts/site.ts   Theme, mobile drawer and history enhancement
   styles/global.css Design tokens, layout and responsive behaviour
 scripts/
-  check-media.mjs         Media registry and dimension validation
-  sync-article-images.mjs Manual article image synchronisation
-  advise-media.mjs        Aspect-ratio and presentation guidance
-  lib/article-image.mjs   Source-page featured-image parser
+  check-media.mjs              Media registry and dimension validation
+  sync-article-images.mjs      Manual article image synchronisation
+  advise-media.mjs             Aspect-ratio and presentation guidance
+  scan-sensitive-files.mjs     Blocks secrets and sensitive files from the repo
+  check-asset-budgets.mjs      Enforces the dist size budget
+  run-e2e.mjs                  Browser-suite runner with preview lifecycle
+  verify-article-sources.mjs   Re-checks article source pages and images
+  verify-external-links.mjs    Validates outbound links over the network
+  verify-vercel-preview.mjs    Verifies the deployed preview build
+  verify-production.mjs        Verifies the production deployment
+  measure-performance.mjs      Captures performance timings
+  capture-release-evidence.mjs Stores release verification evidence
+  lib/article-image.mjs        Source-page featured-image parser
 tests/
   unit.test.mjs
   site-content.test.mjs
+  content-schema.test.mjs
   static-output.test.mjs
   e2e/site.spec.mjs
 public/media/       Version-controlled local media
@@ -166,6 +176,12 @@ Project descriptions:
 ```text
 src/content/projects.json
 ```
+
+Project tags are localized through `tagsByLanguage`. The `en` list mirrors the canonical `tags`
+list (or its extended cloud where one exists) and `no` provides the Norwegian equivalents in the
+same order and length. Language-neutral proper nouns (technologies, product names) stay identical
+across languages; generic concepts are translated. `npm run content:schema` and
+`npm run test:content` enforce the policy.
 
 Community entries:
 
@@ -317,7 +333,7 @@ Shows the full image inside a controlled card frame. Empty space is allowed. Thi
 
 ### `crop`
 
-Fills a frame and removes part of the image. It is prohibited unless the registry entry has an explicit `focalPoint` and the crop has been reviewed. No current production image uses `crop`.
+Fills a frame and removes part of the image. It is allowed only with an explicit, reviewed `focalPoint` set on the usage context (for example `imageDisplay.card` in `src/content/projects.json`) — never silently. Every project card uses `crop` this way.
 
 All components must use:
 
@@ -325,7 +341,7 @@ All components must use:
 src/components/MediaImage.astro
 ```
 
-Do not add raw `<img>` elements to other components. `npm run media:check` enforces this rule and verifies registered dimensions against the actual files.
+Do not add raw `<img>` elements to other components. `npm run media:check` scans `src/components` for violations and verifies registered dimensions against the actual files.
 
 ## Adding an image
 
@@ -360,7 +376,7 @@ This repository does not include a WordPress-style browser CMS. Adding a full me
 
 ## Project images
 
-Project cards use a 16:10 frame with `contain`, so the complete uploaded image is visible. Project detail pages use `natural` and show the full source composition.
+Project cards use a 16:10 frame with `crop` and a reviewed focal point, so the frame is always filled from the intended part of the image. Project detail pages use `natural` and show the full source composition.
 
 To change a project image:
 
@@ -381,7 +397,7 @@ Example:
     "src": "/media/articles/example.png",
     "sourcePage": "https://example.org/article/",
     "sourceImage": "https://example.org/uploads/featured.png",
-    "retrievedAt": "2026-07-14",
+    "lastVerified": "2026-07-14",
     "presentation": "contain",
     "alt": {
       "en": "Specific English description",

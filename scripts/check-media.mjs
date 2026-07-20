@@ -43,6 +43,10 @@ for (const [src, entry] of Object.entries(media)) {
   const path = join(root, 'public', src.replace(/^\//, ''));
   await access(path);
   const bytes = await readFile(path);
+  assert.ok(
+    !bytes.includes(Buffer.from('XML:com.adobe.xmp')),
+    `${src}: public PNG contains an XMP metadata chunk that requires explicit review`
+  );
   const relativePath = relative(join(root, 'public'), path).split(sep).join('/');
   registeredFiles.add(relativePath);
   const actual = imageSize(bytes);

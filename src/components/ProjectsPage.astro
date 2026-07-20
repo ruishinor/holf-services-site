@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor } from '../lib/i18n';
 import projects from '../content/projects.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -7,7 +8,6 @@ import ProjectCard from './ProjectCard.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
 const alternateHref = lang === 'no' ? '/en/projects/' : '/no/prosjekter/';
 const projectHref = (slug: string) => `${projectsHref}${slug}/`;
@@ -21,7 +21,7 @@ const groups = (['active', 'tools', 'concepts'] as const).map((id) => ({
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="projects" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
-  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero section-shell">
     <p class="eyebrow">{copy.work.eyebrow}</p>
     <h1>{copy.pages.projects.title}</h1>

@@ -31,6 +31,7 @@ const homePage = await readText('src/components/HomePage.astro');
 const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
 const astroConfig = await readText('astro.config.mjs');
+const i18n = await readText('src/lib/i18n.ts');
 const contactPage = await readText('src/components/ContactPage.astro');
 const workflow = await readText('.github/workflows/validate.yml');
 const readme = await readText('README.md');
@@ -198,10 +199,9 @@ for (const project of projects) {
       assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid for crop presentation`);
     }
   }
-  if (project.tagsByLanguage) {
-    assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
-    assert.ok(project.tagsByLanguage.en.length > 0 && project.tagsByLanguage.no.length > 0, `${project.slug}: localized tag lists must not be empty`);
-  }
+  assert.ok(project.tagsByLanguage, `${project.slug}: localized tags are required`);
+  assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
+  assert.ok(project.tagsByLanguage.en.length > 0 && project.tagsByLanguage.no.length > 0, `${project.slug}: localized tag lists must not be empty`);
   if (project.links) {
     assert.equal(project.url, '', `${project.slug}: use either url or links, not both`);
     assert.ok(project.links.length > 0, `${project.slug}: links must not be empty`);
@@ -277,16 +277,17 @@ for (const step of workflowOrder) {
   assert.ok(index > previousWorkflowIndex, `CI runs ${step} out of release order`);
   previousWorkflowIndex = index;
 }
-assert.match(workflow, /actions\/checkout@v7/);
-assert.match(workflow, /actions\/setup-node@v6/);
-assert.match(workflow, /actions\/upload-artifact@v7/);
+assert.match(workflow, /actions\/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7/);
+assert.match(workflow, /actions\/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6/);
+assert.match(workflow, /actions\/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7/);
 assert.match(workflow, /if:\s*failure\(\)/);
 assert.doesNotMatch(readme, /PUBLIC_KIT_FORM_ACTION|newsletter section is rendered|\.env\.example/i);
 assert.match(releaseRecord, /dpl_FtYZmxmZ8DsakTdaFMYmXRUQqSta/);
 assert.match(releaseRecord, /ec10848/);
 
-assert.match(header, /\/en\/projects\//);
-assert.match(header, /\/no\/prosjekter\//);
+assert.match(header, /routesFor\(lang\)/);
+assert.match(i18n, /\/en\/projects\//);
+assert.match(i18n, /\/no\/prosjekter\//);
 assert.match(header, /data-mobile-drawer/);
 assert.match(header, /site\.media\.brandMarkDark/);
 assert.match(header, /site\.media\.brandMarkLight/);

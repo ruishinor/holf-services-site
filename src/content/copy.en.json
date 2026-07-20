@@ -1,7 +1,6 @@
 {
   "languageName": "English",
   "languageCode": "EN",
-  "alternateLanguageCode": "EN",
   "alternateLanguageHref": "/no/",
   "meta": {
     "title": "Alexander Holf — Practical tools, projects and community work",
@@ -38,8 +37,6 @@
     "theme": "Change colour theme",
     "menu": "Main navigation",
     "language": "Switch to Norwegian",
-    "openExternal": "Opens in a new tab",
-    "details": "View case details",
     "allWork": "See all projects",
     "backHome": "Back to the homepage",
     "backWork": "Back to all projects",
@@ -72,7 +69,6 @@
     "viewDetails": "View details",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "currentLanguage": "Current language",
     "publicEventPages": "Public event pages"
   },
   "hero": {
@@ -207,7 +203,6 @@
     ],
     "updated": "Last updated: 19 July 2026."
   },
-  "workIndexTitle": "Projects and current work.",
   "projectGroups": {
     "active": {
       "title": "Active work and communities",

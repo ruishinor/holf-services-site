@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor, local } from '../lib/i18n';
 import backgroundItems from '../content/background.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -8,15 +9,13 @@ import MediaImage from './MediaImage.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const alternateHref = lang === 'no' ? '/en/background/' : '/no/bakgrunn/';
-const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
 ---
 <a class="skip-link" href="#main-content">{copy.ui.skip}</a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="background" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
-  <PageTools lang={lang} copy={copy} fallbackHref={homeHref} />
+  <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero page-hero-split section-shell">
     <div>
       <p class="eyebrow">{copy.background.eyebrow}</p>
@@ -33,7 +32,7 @@ const local = (value: Record<'en' | 'no', string>): string => value[lang] || val
       <article data-reveal>
         <span>{String(index + 1).padStart(2, '0')}</span>
         <time>{item.period}</time>
-        <div><h2>{local(item.title)}</h2><p>{local(item.text)}</p></div>
+        <div><h2>{local(item.title, lang)}</h2><p>{local(item.text, lang)}</p></div>
       </article>
     ))}
   </section>

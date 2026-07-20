@@ -1,4 +1,5 @@
 ---
+import { homeHrefFor, routesFor } from '../lib/i18n';
 import site from '../content/site.json';
 import MediaImage from './MediaImage.astro';
 
@@ -13,26 +14,9 @@ interface Props {
 }
 
 const { lang, copy, currentPage = 'none', alternateHref } = Astro.props;
-const homeHref = lang === 'no' ? '/no/' : '/en/';
 const currentHref = Astro.url.pathname;
 const currentLanguageCode = lang === 'no' ? 'NO' : 'EN';
-const routes = lang === 'no'
-  ? {
-      home: '/no/',
-      projects: '/no/prosjekter/',
-      community: '/no/fellesskap/',
-      background: '/no/bakgrunn/',
-      articles: '/no/artikler/',
-      contact: '/no/kontakt/'
-    }
-  : {
-      home: '/en/',
-      projects: '/en/projects/',
-      community: '/en/community/',
-      background: '/en/background/',
-      articles: '/en/articles/',
-      contact: '/en/contact/'
-    };
+const routes = routesFor(lang);
 const languageLinks = [
   {
     code: 'EN',
@@ -51,7 +35,7 @@ const languageLinks = [
 ];
 ---
 <header class="site-header" data-site-header>
-  <a class="brand" href={homeHref} aria-label={copy.ui.backHome}>
+  <a class="brand" href={homeHrefFor(lang)} aria-label={copy.ui.backHome}>
     <span class="brand-symbol" aria-hidden="true">
       <MediaImage
         src={site.media.brandMarkDark}
@@ -139,7 +123,7 @@ const languageLinks = [
   data-mobile-drawer
 >
   <div class="mobile-drawer-header">
-    <a class="brand" href={homeHref} aria-label={copy.ui.backHome}>
+    <a class="brand" href={homeHrefFor(lang)} aria-label={copy.ui.backHome}>
       <span class="brand-symbol" aria-hidden="true">
         <MediaImage
           src={site.media.brandMarkDark}

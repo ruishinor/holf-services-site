@@ -64,6 +64,20 @@
     "displayTitle": {
       "en": "Beredskap101",
       "no": "Beredskap101"
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Preparedness",
+        "Python",
+        "Public information",
+        "UX"
+      ],
+      "no": [
+        "Beredskap",
+        "Python",
+        "Offentlig informasjon",
+        "UX"
+      ]
     }
   },
   {
@@ -131,6 +145,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Community",
+        "Leadership",
+        "Operations",
+        "Rucking"
+      ],
+      "no": [
+        "Fellesskap",
+        "Ledelse",
+        "Drift",
+        "Rucking"
+      ]
     }
   },
   {
@@ -306,6 +334,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "OSINT",
+        "TypeScript",
+        "Python",
+        "Local data"
+      ],
+      "no": [
+        "OSINT",
+        "TypeScript",
+        "Python",
+        "Lokale data"
+      ]
     }
   },
   {
@@ -369,6 +411,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Education",
+        "Rucking",
+        "Content",
+        "Leader resources"
+      ],
+      "no": [
+        "Opplæring",
+        "Rucking",
+        "Innhold",
+        "Lederressurser"
+      ]
     }
   },
   {
@@ -432,6 +488,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Geospatial",
+        "Django",
+        "Python",
+        "Data quality"
+      ],
+      "no": [
+        "Geodata",
+        "Django",
+        "Python",
+        "Datakvalitet"
+      ]
     }
   },
   {
@@ -495,6 +565,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "TypeScript",
+        "WebGL",
+        "Audio",
+        "Accessibility"
+      ],
+      "no": [
+        "TypeScript",
+        "WebGL",
+        "Lyd",
+        "Tilgjengelighet"
+      ]
     }
   },
   {
@@ -558,6 +642,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Kotlin",
+        "Android",
+        "On-device",
+        "Privacy"
+      ],
+      "no": [
+        "Kotlin",
+        "Android",
+        "På enheten",
+        "Personvern"
+      ]
     }
   },
   {
@@ -621,6 +719,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "TypeScript",
+        "Product design",
+        "Reflection",
+        "Private by default"
+      ],
+      "no": [
+        "TypeScript",
+        "Produktdesign",
+        "Refleksjon",
+        "Privat som standard"
+      ]
     }
   },
   {
@@ -684,6 +796,20 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "TypeScript",
+        "Productivity",
+        "Reflection",
+        "Prototype"
+      ],
+      "no": [
+        "TypeScript",
+        "Produktivitet",
+        "Refleksjon",
+        "Prototype"
+      ]
     }
   }
 ]

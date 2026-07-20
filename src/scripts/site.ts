@@ -1,7 +1,6 @@
 type Theme = 'light' | 'dark' | 'classic';
 
 const root = document.documentElement;
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const themeColours: Record<Theme, string> = {
   light: '#eef2f4',
   dark: '#0f1820',

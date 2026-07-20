@@ -1,4 +1,5 @@
 ---
+import { local } from '../lib/i18n';
 import projects from '../content/projects.json';
 import MediaImage from './MediaImage.astro';
 
@@ -17,8 +18,7 @@ interface Props {
   eager?: boolean;
 }
 const { lang, copy, project, href, eager = false } = Astro.props;
-const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
-const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle) : project.title;
+const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle, lang) : project.title;
 const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
 const cardDisplay = imageDisplay?.card;
 ---
@@ -27,16 +27,16 @@ const cardDisplay = imageDisplay?.card;
     <div class="project-card-media">
       <MediaImage
         src={project.image}
-        alt={local(project.imageAlt)}
+        alt={local(project.imageAlt, lang)}
         presentation={cardDisplay?.presentation ?? 'crop'}
         focalPoint={cardDisplay?.focalPoint ?? '50% 50%'}
         loading={eager ? 'eager' : 'lazy'}
       />
     </div>
     <div class="project-card-copy">
-      <p class="project-card-category">{local(project.category)} · {local(project.stage)}</p>
+      <p class="project-card-category">{local(project.category, lang)} · {local(project.stage, lang)}</p>
       <h3>{title}</h3>
-      <p class="project-summary">{local(project.summary)}</p>
+      <p class="project-summary">{local(project.summary, lang)}</p>
       <span class="project-link"><span aria-hidden="true"></span>{copy.work.cta}<span aria-hidden="true">→</span></span>
     </div>
   </a>

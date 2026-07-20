@@ -1,4 +1,5 @@
 ---
+import { local } from '../lib/i18n';
 import MediaImage from './MediaImage.astro';
 
 type SiteCopy = typeof import('../content/copy.en.json');
@@ -11,7 +12,6 @@ interface Props {
   dateFormatter: Intl.DateTimeFormat;
 }
 const { lang, copy, item, index, dateFormatter } = Astro.props;
-const local = (value: Record<'en' | 'no', string>): string => value[lang] || value.en;
 ---
 <article class="article-card" data-reveal>
   {item.featuredImage && (
@@ -24,7 +24,7 @@ const local = (value: Record<'en' | 'no', string>): string => value[lang] || val
     >
       <MediaImage
         src={item.featuredImage.src}
-        alt={local(item.featuredImage.alt)}
+        alt={local(item.featuredImage.alt, lang)}
         presentation={item.featuredImage.presentation as 'natural' | 'contain' | 'crop'}
         loading={index > 0 ? 'lazy' : 'eager'}
       />
@@ -36,7 +36,7 @@ const local = (value: Record<'en' | 'no', string>): string => value[lang] || val
       <time datetime={item.date}>{dateFormatter.format(new Date(`${item.date}T12:00:00Z`))}</time>
     </div>
     <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
-    <p>{local(item.excerpt)}</p>
+    <p>{local(item.excerpt, lang)}</p>
     <a class="text-link" href={item.url} target="_blank" rel="noopener noreferrer">{copy.writing.cta} ↗</a>
   </div>
 </article>
