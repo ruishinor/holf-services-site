@@ -109,12 +109,29 @@ test.describe('mobile controls', () => {
     }
   });
 
-  test('mobile hero shows portrait and profile before the proposition', async ({ page }) => {
+  test('mobile hero shows a centered, proportionate portrait and profile before the proposition', async ({ page }) => {
     await page.goto('/no/');
+
+    const shell = await page.locator('.hero-shell').boundingBox();
     const visual = await page.locator('.hero-visual').boundingBox();
     const profile = await page.locator('.hero-profile').boundingBox();
     const copy = await page.locator('.hero-copy').boundingBox();
-    expect(visual && profile && copy).toBeTruthy();
+
+    expect(shell && visual && profile && copy).toBeTruthy();
+
+    const portraitRatio =
+      visual.width / shell.width;
+
+    const shellCenter =
+      shell.x + (shell.width / 2);
+
+    const visualCenter =
+      visual.x + (visual.width / 2);
+
+    expect(portraitRatio).toBeGreaterThan(0.72);
+    expect(portraitRatio).toBeLessThan(0.77);
+    expect(Math.abs(shellCenter - visualCenter)).toBeLessThanOrEqual(1);
+
     expect(visual.y).toBeLessThan(profile.y);
     expect(profile.y).toBeLessThan(copy.y);
   });
@@ -414,6 +431,9 @@ for (const viewport of [
   { width: 1024, height: 768 },
   { width: 1099, height: 900 },
   { width: 1101, height: 900 },
+  { width: 1199, height: 900 },
+  { width: 1200, height: 900 },
+  { width: 1201, height: 900 },
   { width: 1280, height: 800 },
   { width: 1359, height: 900 },
   { width: 1361, height: 900 },
@@ -428,8 +448,123 @@ for (const viewport of [
   });
 }
 
+test('native desktop reproduces the approved production density', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 722 });
+
+  for (const route of ['/en/', '/no/']) {
+    await page.goto(route);
+
+    const metrics = await page.evaluate(() => {
+      const box = (selector) => {
+        const rect =
+          document.querySelector(selector)
+            .getBoundingClientRect();
+
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height
+        };
+      };
+
+      const buttons = [
+        ...document.querySelectorAll(
+          '.hero-copy .button'
+        )
+      ].map((button) => {
+        const rect = button.getBoundingClientRect();
+
+        return {
+          y: rect.y,
+          height: rect.height
+        };
+      });
+
+      return {
+        bodyFontSize:
+          parseFloat(getComputedStyle(document.body).fontSize),
+
+        headingFontSize:
+          parseFloat(
+            getComputedStyle(
+              document.querySelector('.hero-copy h1')
+            ).fontSize
+          ),
+
+        header: box('.site-header'),
+        hero: box('.hero'),
+        shell: box('.hero-shell'),
+        copy: box('.hero-copy'),
+        portrait: box('.hero-visual'),
+        profile: box('.hero-profile'),
+        principles: box('.principles'),
+        buttons
+      };
+    });
+
+    expect(metrics.bodyFontSize, route)
+      .toBeCloseTo(14.4, 1);
+
+    expect(metrics.headingFontSize, route)
+      .toBeCloseTo(54.4, 1);
+
+    expect(metrics.header.height, route)
+      .toBeCloseTo(72, 1);
+
+    expect(metrics.shell.x, route)
+      .toBeCloseTo(43.2, 1);
+
+    expect(metrics.shell.width, route)
+      .toBeCloseTo(1193.6, 1);
+
+    expect(metrics.copy.width, route)
+      .toBeCloseTo(491.8, 0);
+
+    expect(metrics.portrait.width, route)
+      .toBeCloseTo(374.8, 0);
+
+    expect(metrics.profile.width, route)
+      .toBeCloseTo(224.8, 0);
+
+    expect(metrics.buttons).toHaveLength(3);
+
+    for (const button of metrics.buttons) {
+      expect(button.height, route)
+        .toBeCloseTo(43.2, 1);
+    }
+
+    expect(
+      Math.abs(
+        metrics.buttons[0].y -
+        metrics.buttons[1].y
+      ),
+      route
+    ).toBeLessThanOrEqual(1);
+
+    expect(
+      metrics.buttons[2].y,
+      `${route}: third CTA must retain the approved second row`
+    ).toBeGreaterThan(metrics.buttons[0].y + 45);
+
+    expect(
+      Math.abs(
+        metrics.hero.y +
+        metrics.hero.height -
+        metrics.principles.y
+      ),
+      `${route}: principles must directly follow the hero`
+    ).toBeLessThanOrEqual(1);
+
+    expect(
+      metrics.principles.y,
+      `${route}: hero height must remain bounded across browser font metrics`
+    ).toBeLessThan(780);
+  }
+});
+
 test('desktop hero retains its explicit three-part composition', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/en/');
   const [copy, visual, profile] = await Promise.all([
     page.locator('.hero-copy').boundingBox(),
@@ -443,7 +578,7 @@ test('desktop hero retains its explicit three-part composition', async ({ page }
 });
 
 test('intermediate hero profile gives its list the full profile width', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({ width: 1100, height: 900 });
   await page.goto('/no/');
   const metrics = await page.evaluate(() => {
     const profile = document.querySelector('.hero-profile').getBoundingClientRect();
