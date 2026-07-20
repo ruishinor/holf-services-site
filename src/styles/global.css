@@ -551,6 +551,7 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   line-height: 1.65;
 }
 .page-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr); gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+.community-hero { align-items: start; }
 .page-hero-split blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--text); font-size: 1.1rem; font-weight: 760; }
 .page-hero-media { width: 100%; }
 .page-hero-media-portrait { width: min(100%, 520px); justify-self: end; }
