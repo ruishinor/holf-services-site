@@ -168,12 +168,12 @@ assert.match(
 
 assert.match(
   enHome,
-  /<meta name="description" content="I do creative design, build software solutions and utility apps, and run the non-profit Polaris Rucking Crew\.">/
+  /<meta name="description" content="I design websites and visual identities, build practical digital tools, and run the non-profit Polaris Rucking Crew\.">/
 );
 
 assert.match(
   noHome,
-  /<meta name="description" content="Jeg utarbeider nettsider, design og digitale verktøy, og leder den ideelle organisasjonen Polaris Rucking Crew\.">/
+  /<meta name="description" content="Jeg designer nettsider og visuelle identiteter, bygger praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew\.">/
 );
 
 const homeGraph = jsonLd(enHome, 'en/index.html')[0]['@graph'];
@@ -249,7 +249,7 @@ assert.match(noContact, /Konsulent- og prosjektarbeid/);
 assert.match(enContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
 assert.match(noContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
 assert.doesNotMatch(enContact + noContact, /PUBLIC_CONTACT_EMAIL|business umbrella/i);
-assert.match(enPrivacy, /does not use analytics, advertising trackers or non-essential cookies/i);
+assert.match(enPrivacy, /Holf Services runs this portfolio site. It uses no analytics, advertising trackers or non-essential cookies, and it receives personal information only when you contact me. Below, you can see what the site and its service providers may handle./i);
 assert.match(enPrivacy, /holf-theme/);
 assert.match(enPrivacy, /info@holf\.services/);
 assert.match(noPrivacy, /bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler/i);

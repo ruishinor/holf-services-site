@@ -120,7 +120,7 @@ assert.ok(projects.every((project) => project.imageDisplay?.detail?.presentation
 const polarisEvents = projects.find((project) => project.slug === 'polaris-events-and-scenarios');
 assert.equal(polarisEvents.url, '');
 assert.equal(polarisEvents.displayTitle.no, 'Polaris-arrangementer og scenarioer');
-assert.equal(polarisEvents.category.no, 'Fellesskapsarrangementer og scenarioutvikling');
+assert.equal(polarisEvents.category.no, 'Fellesskapsarrangementer og teamøvelser');
 assert.deepEqual(polarisEvents.links, [
   {
     label: { en: 'Visit The Polaris Way event page', no: 'Besøk arrangementssiden for The Polaris Way' },
@@ -157,12 +157,12 @@ assert.deepEqual(polarisEvents.tagsByLanguage.no, [
 ]);
 assert.match(polarisEvents.summary.en, /civilian community events with routes, tasks and shared responsibility/);
 assert.match(polarisEvents.summary.no, /sivile fellesskapsarrangementer med ruter, oppgaver og delt ansvar/);
-assert.match(polarisEvents.details.problem.en, /^Weekly activities build continuity and belonging\./);
-assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter bygger kontinuitet og tilhørighet\./);
-assert.match(polarisEvents.details.evidence.en, /public event pages.*run regularly, depending on interest/i);
-assert.match(polarisEvents.details.evidence.no, /offentlige arrangementssider.*gjennomføres jevnlig, avhengig av interesse/i);
-assert.match(polarisEvents.details.built.en, /^Procedures and repeatable event formats/);
-assert.match(polarisEvents.details.built.no, /^Prosedyrer og formater for arrangementer som kan brukes gjentatte ganger/);
+assert.match(polarisEvents.details.problem.en, /^Weekly activities help people get to know one another. Longer events give the team more time, harder tasks and a real chance to see how they support each other when tired\./);
+assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter gjør at folk blir kjent. Lengre arrangementer gir laget mer tid, tøffere oppgaver og en reell mulighet til å se hvordan de støtter hverandre når de er slitne\./);
+assert.match(polarisEvents.details.evidence.en, /CACT and The Polaris Way have public event pages. We run them again when enough people want to take part and can commit to the effort\./);
+assert.match(polarisEvents.details.evidence.no, /CACT og The Polaris Way har offentlige arrangementssider. Vi arrangerer dem på nytt når nok folk ønsker å delta\./);
+assert.match(polarisEvents.details.built.en, /^I created event plans that can be used again, including routes, tasks, participant information, safety plans, materials and a gathering afterwards\./);
+assert.match(polarisEvents.details.built.no, /Jeg har laget arrangementsplaner som kan brukes på nytt, med ruter, oppgaver, deltakerinformasjon, sikkerhetsplaner, materiell og en felles samling etterpå\./);
 
 const disclosureLevels = new Set(disclosure.levels);
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map((project) => project.slug).sort());
@@ -397,12 +397,12 @@ function collectStringValues(value, output = []) {
 const publicCopy = collectStringValues({ en, no, projects, community, background, writing }).join('\n').toLowerCase();
 assert.equal(en.hero.primary, 'Discuss a project');
 assert.equal(no.hero.primary, 'Ta kontakt');
-assert.equal(en.footer.contactPrompt, 'Relevant role, project or collaboration in mind?');
-assert.equal(no.footer.contactPrompt, 'Har du en aktuell rolle, et prosjekt eller samarbeid i tankene?');
+assert.equal(en.footer.contactPrompt, 'Have a project, collaboration or role in mind?');
+assert.equal(no.footer.contactPrompt, 'Har du et prosjekt, et samarbeid eller en rolle i tankene?');
 assert.ok(!publicCopy.includes('business umbrella'));
 assert.ok(!publicCopy.includes('virksomheten bak dette nettstedet'));
 assert.doesNotMatch(publicCopy, /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum|\btodo\b|\btbd\b/);
-assert.match(en.privacy.intro, /does not use analytics/i);
+assert.match(en.privacy.intro, /Holf Services runs this portfolio site. It uses no analytics, advertising trackers or non-essential cookies, and it receives personal information only when you contact me. Below, you can see what the site and its service providers may handle./i);
 assert.match(no.privacy.intro, /bruker ikke analyseverktøy/i);
 assert.ok(en.privacy.sections.some((section) => section.text.includes('holf-theme')));
 assert.ok(no.privacy.sections.some((section) => section.text.includes('holf-theme')));
