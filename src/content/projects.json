@@ -15,8 +15,8 @@
     },
     "title": "Beredskap101",
     "summary": {
-      "en": "A civilian preparedness project that turns broad guidance into clearer household decisions.",
-      "no": "Et sivilt beredskapsprosjekt som gjør omfattende råd tydeligere og lettere å bruke."
+      "en": "A preparedness project that helps households turn broad advice into practical choices.",
+      "no": "Et beredskapsprosjekt som hjelper husholdninger med å gjøre omfattende råd om til praktiske valg."
     },
     "image": "/media/projects/beredskap101.webp",
     "imageAlt": {
@@ -45,20 +45,20 @@
         "no": "Beredskapsinformasjon er ofte spredt, abstrakt eller vanskelig å omsette til handling hjemme."
       },
       "built": {
-        "en": "A growing set of household preparedness tools and content structures, written in plain language and organised around specific decisions.",
-        "no": "Et voksende sett med verktøy og innholdsstrukturer for egenberedskap, skrevet i klart språk og organisert rundt bestemte valg."
+        "en": "I have built household preparedness tools and plain-language guidance, organised around the choices people need to make.",
+        "no": "Jeg har bygget verktøy for egenberedskap og skrevet veiledning i klart språk, ordnet etter valgene folk må ta."
       },
       "role": {
-        "en": "Concept, domain framing, content design, interface review and implementation work.",
-        "no": "Konsept, faglig innramming, innholdsdesign, grensesnittvurdering og utviklingsarbeid."
+        "en": "I defined the problem, shaped the preparedness content, reviewed the interface and helped build the software.",
+        "no": "Jeg avgrenset problemet, utformet beredskapsinnholdet, vurderte grensesnittet og bidro i utviklingen."
       },
       "evidence": {
-        "en": "Working software and documented validation exist. Public impact has not yet been established.",
-        "no": "Fungerende programvare og dokumentert validering finnes. Offentlig effekt er ikke dokumentert ennå."
+        "en": "The software works and the tests are documented. It has not yet been used widely enough to show a public benefit.",
+        "no": "Programvaren fungerer, og testene er dokumentert. Den er ennå ikke brukt bredt nok til å vise en offentlig nytte."
       },
       "limits": {
-        "en": "The project is still under development and should not be treated as official emergency guidance.",
-        "no": "Prosjektet er fortsatt under utvikling og skal ikke behandles som offisiell beredskapsveiledning."
+        "en": "The project is still being developed. It is not official emergency guidance.",
+        "no": "Prosjektet er fortsatt under utvikling. Det er ikke offisiell beredskapsveiledning."
       }
     },
     "displayTitle": {
@@ -91,8 +91,8 @@
       "no": "Aktivt"
     },
     "category": {
-      "en": "Community operations",
-      "no": "Fellesskapsdrift"
+      "en": "Weekly community activities",
+      "no": "Ukentlige fellesskapsaktiviteter"
     },
     "title": "Polaris Rucking Crew",
     "summary": {
@@ -113,24 +113,24 @@
     ],
     "details": {
       "problem": {
-        "en": "Many social and fitness spaces have high entry barriers, weak continuity or little room for people who do not fit a standard performance profile.",
-        "no": "Mange sosiale treningsmiljøer har høye terskler, svak kontinuitet eller lite rom for mennesker som ikke passer inn i en standard prestasjonsprofil."
+        "en": "Many social and fitness groups are hard to join, meet irregularly or leave little room for people who are not typical athletes.",
+        "no": "Mange sosiale treningsgrupper er vanskelige å bli med i, møtes ujevnt eller har lite rom for folk som ikke er typiske idrettsutøvere."
       },
       "built": {
-        "en": "A free weekly activity, loaner equipment, event formats, communication routines and a civilian team culture that is repeated in practice.",
-        "no": "En gratis ukentlig aktivitet, utlånsutstyr, arrangementsformater, kommunikasjonsrutiner og en sivil teamkultur som gjentas i praksis."
+        "en": "Polaris meets every week, lends out equipment and runs larger events. Clear communication and shared routines help members build the culture together.",
+        "no": "Polaris møtes hver uke, låner ut utstyr og arrangerer større aktiviteter. Tydelig kommunikasjon og felles rutiner gjør at medlemmene bygger kulturen sammen."
       },
       "role": {
-        "en": "Founder and activity leader. Planning, facilitation, logistics, communication, equipment, digital infrastructure and community development.",
-        "no": "Grunnlegger og aktivitetsleder. Planlegging, gjennomføring, logistikk, kommunikasjon, utstyr, digital infrastruktur og fellesskapsutvikling."
+        "en": "I founded Polaris and lead its activities. I plan the sessions, handle logistics, communication, equipment and digital tools, and help the community develop.",
+        "no": "Jeg grunnla Polaris og leder aktivitetene. Jeg planlegger øktene, håndterer logistikk, kommunikasjon, utstyr og digitale verktøy og bidrar til å utvikle fellesskapet."
       },
       "evidence": {
-        "en": "Weekly activity since December 2024, documented participant feedback, public event pages and an established volunteer association.",
-        "no": "Ukentlig aktivitet siden desember 2024, dokumenterte deltakertilbakemeldinger, offentlige arrangementssider og etablert frivillig forening."
+        "en": "The group has met weekly since December 2024. Participant feedback and event pages are public, and Polaris is registered as a volunteer association.",
+        "no": "Gruppen har møttes ukentlig siden desember 2024. Deltakertilbakemeldinger og arrangementssider er offentlige, og Polaris er registrert som frivillig forening."
       },
       "limits": {
-        "en": "The work depends heavily on continued volunteer effort and has limited financial capacity.",
-        "no": "Arbeidet er sterkt avhengig av fortsatt frivillig innsats og har begrenset økonomisk kapasitet."
+        "en": "Polaris depends on volunteers continuing to contribute, and the budget is small.",
+        "no": "Polaris er avhengig av at frivillige fortsetter å bidra, og budsjettet er lite."
       }
     },
     "displayTitle": {
@@ -172,8 +172,8 @@
       "no": "Aktivt"
     },
     "category": {
-      "en": "Community events and scenario development",
-      "no": "Fellesskapsarrangementer og scenarioutvikling"
+      "en": "Community events and team scenarios",
+      "no": "Fellesskapsarrangementer og teamøvelser"
     },
     "title": "Polaris events and scenarios",
     "summary": {
@@ -210,20 +210,20 @@
     ],
     "details": {
       "problem": {
-        "en": "Weekly activities build continuity and belonging. Larger events create more time together, tougher challenges and clearer responsibility within the team, and give people a chance to experience what they can do for one another.",
-        "no": "Ukentlige aktiviteter bygger kontinuitet og tilhørighet. Større arrangementer gir mer tid sammen, tøffere utfordringer og tydeligere ansvar i laget, og gir folk mulighet til å oppleve hva de kan få til for hverandre."
+        "en": "Weekly activities help people get to know one another. Longer events give the team more time, harder tasks and a real chance to see how they support each other when tired.",
+        "no": "Ukentlige aktiviteter gjør at folk blir kjent. Lengre arrangementer gir laget mer tid, tøffere oppgaver og en reell mulighet til å se hvordan de støtter hverandre når de er slitne."
       },
       "built": {
-        "en": "Procedures and repeatable event formats with routes, tasks, participant briefs, safety plans, event materials and a shared gathering afterwards.",
-        "no": "Prosedyrer og formater for arrangementer som kan brukes gjentatte ganger, med ruter, oppgaver, deltakerinformasjon, sikkerhetsplaner, arrangementsmateriell og en felles samling etterpå."
+        "en": "I created event plans that can be used again, including routes, tasks, participant information, safety plans, materials and a gathering afterwards.",
+        "no": "Jeg har laget arrangementsplaner som kan brukes på nytt, med ruter, oppgaver, deltakerinformasjon, sikkerhetsplaner, materiell og en felles samling etterpå."
       },
       "role": {
         "en": "I develop the concepts, write the scenarios, plan safety and logistics, prepare participant information and event materials, lead the events and review them afterwards.",
         "no": "Jeg utvikler konseptene, skriver scenarioene, planlegger sikkerhet og logistikk, lager deltakerinformasjon og arrangementsmateriell, leder arrangementene og evaluerer dem etterpå."
       },
       "evidence": {
-        "en": "CACT and The Polaris Way have public event pages. The events are run regularly, depending on interest.",
-        "no": "CACT og The Polaris Way har egne offentlige arrangementssider. Arrangementene gjennomføres jevnlig, avhengig av interesse."
+        "en": "CACT and The Polaris Way have public event pages. We run them again when enough people want to take part.",
+        "no": "CACT og The Polaris Way har offentlige arrangementssider. Vi arrangerer dem på nytt når nok folk ønsker å delta."
       },
       "limits": {
         "en": "These are community events, not certified exercises or professional emergency training.",
@@ -276,17 +276,17 @@
     "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Working build",
-      "no": "Fungerende versjon"
+      "en": "Working prototype",
+      "no": "Fungerende prototype"
     },
     "category": {
-      "en": "Analysis support",
-      "no": "Analysestøtte"
+      "en": "Tools for structured analysis",
+      "no": "Verktøy for strukturert analyse"
     },
     "title": "Analysis and decision tools",
     "summary": {
-      "en": "A related family of tools that store data locally and support case development, timelines, spatial context and ownership or influence analysis.",
-      "no": "En familie av verktøy som lagrer data lokalt og støtter saksutvikling, tidslinjer, geografisk kontekst og analyse av eierskap eller påvirkning."
+      "en": "A set of local-first tools for building cases, following timelines, mapping places and examining ownership or influence.",
+      "no": "Et sett med verktøy som lagrer data lokalt og hjelper med å bygge saker, følge tidslinjer, kartlegge steder og undersøke eierskap eller påvirkning."
     },
     "image": "/media/projects/analysis-tools.webp",
     "imageAlt": {
@@ -302,24 +302,24 @@
     ],
     "details": {
       "problem": {
-        "en": "Analytical work can lose source meaning, confidence, chronology and relationship type when information is forced into generic notes or attractive but weak diagrams.",
-        "no": "Analysearbeid kan miste kildebetydning, sikkerhet, kronologi og relasjonstype når informasjon presses inn i generelle notater eller pene, men svake diagrammer."
+        "en": "Generic notes and polished diagrams can hide what a source actually says, how certain it is, when events happened and what kind of relationship exists.",
+        "no": "Generelle notater og pene diagrammer kan skjule hva en kilde faktisk sier, hvor sikker informasjonen er, når hendelser skjedde og hva slags relasjon som finnes."
       },
       "built": {
-        "en": "Target Development Caseboard, Target Timeline, VISTA, SCION and an ownership, control and influence mapper, demonstrated with made-up data.",
-        "no": "Target Development Caseboard, Target Timeline, VISTA, SCION og et verktøy for eierskap, kontroll og påvirkning, demonstrert med oppdiktede data."
+        "en": "I built Target Development Caseboard, Target Timeline, VISTA, SCION and a mapper for ownership, control and influence. The demonstrations use fictional data.",
+        "no": "Jeg har bygget Target Development Caseboard, Target Timeline, VISTA, SCION og et kartleggingsverktøy for eierskap, kontroll og påvirkning. Demonstrasjonene bruker oppdiktede data."
       },
       "role": {
-        "en": "Problem framing, information model, interface direction, implementation review, testing and security-focused remediation.",
-        "no": "Problemforståelse, informasjonsmodell, grensesnittretning, gjennomgang av utvikling, testing og sikkerhetsrettet forbedring."
+        "en": "I defined the problems and information structure, guided the interfaces, reviewed the code, tested the tools and fixed security issues.",
+        "no": "Jeg avgrenset problemene og informasjonsstrukturen, ga retning til grensesnittene, gjennomgikk koden, testet verktøyene og rettet sikkerhetsproblemer."
       },
       "evidence": {
-        "en": "Runnable local builds, automated tests and documented checks exist. Value in real work outside controlled examples is not yet proven.",
-        "no": "Kjørbare lokale løsninger, automatiserte tester og dokumenterte kontroller finnes. Nytten i reelt arbeid utenfor kontrollerte eksempler er ikke bevist ennå."
+        "en": "The tools run locally and have automated tests and documented checks. They have not yet proved useful in real work beyond the test examples.",
+        "no": "Verktøyene kjører lokalt og har automatiserte tester og dokumenterte kontroller. Det er ennå ikke vist at de er nyttige i reelt arbeid utenfor testeksemplene."
       },
       "limits": {
-        "en": "Private prototypes, not connected to live intelligence systems and not suitable for sensitive data without further governance and security work.",
-        "no": "Private prototyper, ikke koblet til operative etterretningssystemer og ikke egnet for sensitiv informasjon uten videre styring og sikkerhetsarbeid."
+        "en": "These are private prototypes. They are not connected to live intelligence systems and must not hold sensitive data until stronger rules and security controls are in place.",
+        "no": "Dette er private prototyper. De er ikke koblet til operative etterretningssystemer og må ikke brukes til sensitiv informasjon før tydeligere regler og sterkere sikkerhet er på plass."
       }
     },
     "displayTitle": {
@@ -361,13 +361,13 @@
       "no": "Aktivt"
     },
     "category": {
-      "en": "Learning and leader resources",
-      "no": "Læring og lederressurser"
+      "en": "Rucking guides and leader resources",
+      "no": "Ruckingguider og lederressurser"
     },
     "title": "Rucking Revolution and RuckLeader",
     "summary": {
-      "en": "A civilian knowledge platform and leader resources for safer, more inclusive rucking activities.",
-      "no": "En sivil kunnskapsplattform og lederressurser for tryggere og mer inkluderende ruckingaktiviteter."
+      "en": "Practical rucking guides and leader tools for safer, more inclusive activities.",
+      "no": "Praktiske ruckingguider og lederverktøy for tryggere og mer inkluderende aktiviteter."
     },
     "image": "/media/projects/rucking-revolution.webp",
     "imageAlt": {
@@ -387,20 +387,20 @@
         "no": "Informasjon om rucking er ofte kommersiell, prestasjonsstyrt eller preget av militær estetikk som ikke passer vanlige sivile brukere."
       },
       "built": {
-        "en": "A knowledge platform, leader-toolkit concepts and activity material for leaders and participants.",
-        "no": "En kunnskapsplattform, konsepter for lederverktøy og aktivitetsmateriell for ledere og deltakere."
+        "en": "I built a public guide to rucking, drafted tools for activity leaders and created material for leaders and participants.",
+        "no": "Jeg har bygget en offentlig guide til rucking, laget utkast til lederverktøy og utviklet materiell for ledere og deltakere."
       },
       "role": {
-        "en": "Strategy, content, experience design, visual direction and implementation.",
-        "no": "Strategi, innhold, brukeropplevelse, visuell retning og utvikling."
+        "en": "I set the direction, wrote the content, designed the experience and visual identity, and built the site and tools.",
+        "no": "Jeg satte retningen, skrev innholdet, utformet brukeropplevelsen og den visuelle identiteten og bygget nettstedet og verktøyene."
       },
       "evidence": {
-        "en": "A live website and working private tools exist. Audience growth and learning outcomes are still being established.",
-        "no": "Et offentlig nettsted og fungerende private verktøy finnes. Publikum og læringsutbytte er fortsatt under utvikling."
+        "en": "The website is public, and the private tools work. There is not yet enough use to judge audience growth or what people learn from them.",
+        "no": "Nettstedet er offentlig, og de private verktøyene fungerer. Bruken er ennå for begrenset til å vurdere publikumsvekst eller hva folk lærer av dem."
       },
       "limits": {
-        "en": "The platform is broad and needs tighter prioritisation to avoid becoming a collection of unrelated material.",
-        "no": "Plattformen er bred og trenger tydeligere prioritering for ikke å bli en samling løst sammenknyttet materiale."
+        "en": "The site covers a lot. It needs a clearer focus so it does not become a loose collection of material.",
+        "no": "Nettstedet dekker mye. Det trenger et tydeligere fokus for ikke å bli en løs samling av materiale."
       }
     },
     "imageDisplay": {
@@ -434,17 +434,17 @@
     "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Working build",
-      "no": "Fungerende versjon"
+      "en": "Working prototype",
+      "no": "Fungerende prototype"
     },
     "category": {
-      "en": "Spatial tools",
-      "no": "Geografiske verktøy"
+      "en": "Location and mapping tools",
+      "no": "Steds- og kartverktøy"
     },
     "title": "GeoDesk and GeoConfidence",
     "summary": {
-      "en": "Tools for handling locations, coordinates, spatial records and uncertainty more carefully.",
-      "no": "Verktøy for mer kontrollert arbeid med steder, koordinater, geografiske opplysninger og usikkerhet i data."
+      "en": "Tools for checking locations and coordinates while keeping uncertainty visible.",
+      "no": "Verktøy for å kontrollere steder og koordinater uten å skjule usikkerheten i dataene."
     },
     "image": "/media/projects/geodesk.webp",
     "imageAlt": {
@@ -464,16 +464,16 @@
         "no": "Koordinater og stedsdata kan lett kopieres feil, blandes mellom formater eller presenteres med større sikkerhet enn kilden støtter."
       },
       "built": {
-        "en": "A Django-based workspace for spatial records and a command-line tool for coordinate conversion that keeps uncertainty visible.",
-        "no": "Et Django-basert arbeidsrom for geografiske opplysninger og et kommandolinjeverktøy for koordinatkonvertering som synliggjør usikkerhet."
+        "en": "I built a Django workspace for storing and reviewing location records, plus a command-line tool that converts coordinates without hiding their uncertainty.",
+        "no": "Jeg har bygget et Django-arbeidsrom for å lagre og kontrollere stedsopplysninger, og et kommandolinjeverktøy som konverterer koordinater uten å skjule usikkerheten."
       },
       "role": {
-        "en": "Concept, domain requirements, data model direction, implementation review and validation.",
-        "no": "Konsept, faglige krav, retning for datamodell, gjennomgang av utvikling og validering."
+        "en": "I defined what the tools needed to do, shaped the data model, reviewed the code and tested the results.",
+        "no": "Jeg definerte hva verktøyene måtte gjøre, utformet datamodellen, gjennomgikk koden og testet resultatene."
       },
       "evidence": {
-        "en": "Automated tests and local workflows exist. External user validation remains limited.",
-        "no": "Automatiserte tester og lokale arbeidsflyter finnes. Ekstern brukertesting er fortsatt begrenset."
+        "en": "The local workflows have automated tests. Only a small number of people outside the project have tried them.",
+        "no": "De lokale arbeidsflytene har automatiserte tester. Bare et lite antall personer utenfor prosjektet har prøvd dem."
       },
       "limits": {
         "en": "The tools are not official mapping systems and still depend on careful source handling.",
@@ -520,8 +520,8 @@
     },
     "title": "Drawn by Sound",
     "summary": {
-      "en": "A real-time browser audio visualiser with microphone, file and demo sources, designed for clear control and responsive use.",
-      "no": "En sanntids lydvisualisering i nettleseren med mikrofon, fil og demo, utviklet for tydelig kontroll og responsiv bruk."
+      "en": "A browser-based audio visualiser that reacts live to a microphone, an audio file or a built-in demo and is easy to control on different screen sizes.",
+      "no": "En lydvisualisering i nettleseren som reagerer direkte på mikrofon, lydfil eller innebygd demo og er enkel å styre på ulike skjermstørrelser."
     },
     "image": "/media/projects/drawn-by-sound.webp",
     "imageAlt": {
@@ -541,20 +541,20 @@
         "no": "Lydvisualiseringer prioriterer ofte effekt fremfor forståelige kontroller, mobil stabilitet og tilgjengelig bruk."
       },
       "built": {
-        "en": "A responsive WebGL visualiser with multiple audio sources, presets, customisation and diagnostic controls.",
-        "no": "En responsiv WebGL-visualisering med flere lydkilder, forhåndsvalg, tilpasning og diagnostiske kontroller."
+        "en": "I built a WebGL visualiser with several ways to play audio, ready-made styles, custom settings and tools for checking how it is working.",
+        "no": "Jeg har bygget en WebGL-visualisering med flere måter å spille av lyd på, ferdige stiler, egne innstillinger og verktøy for å kontrollere hvordan den fungerer."
       },
       "role": {
-        "en": "Product direction, interface review, accessibility requirements, testing and iterative remediation.",
-        "no": "Produktretning, grensesnittgjennomgang, krav til tilgjengelighet, testing og trinnvis forbedring."
+        "en": "I set the product direction, reviewed the interface, defined accessibility requirements, tested the visualiser and fixed problems in several rounds.",
+        "no": "Jeg satte retningen for produktet, vurderte grensesnittet, definerte krav til tilgjengelighet, testet visualiseringen og rettet problemer i flere runder."
       },
       "evidence": {
-        "en": "Automated unit and browser tests plus verified mobile microphone and file workflows.",
-        "no": "Automatiserte enhets- og nettlesertester samt verifiserte arbeidsflyter for mikrofon og filer på mobil."
+        "en": "Automated tests cover the code and browser behaviour. I also tested microphone and file use on a mobile device.",
+        "no": "Automatiserte tester dekker koden og oppførselen i nettleseren. Jeg har også testet mikrofon og filer på en mobil enhet."
       },
       "limits": {
-        "en": "Browser and device support still varies, especially around real-time audio and graphics capability.",
-        "no": "Nettleser- og enhetsstøtte varierer fortsatt, særlig for sanntids lyd og grafikk."
+        "en": "Results still vary by browser and device, especially when processing live audio and graphics.",
+        "no": "Resultatet varierer fortsatt mellom nettlesere og enheter, særlig ved behandling av lyd og grafikk i sanntid."
       }
     },
     "imageDisplay": {
@@ -597,8 +597,8 @@
     },
     "title": "SwipeClean",
     "summary": {
-      "en": "An Android prototype for reviewing photo libraries on the device through a simple swipe workflow.",
-      "no": "En Android-prototype for å gå gjennom bildebibliotek på enheten med en enkel sveipeflyt."
+      "en": "An Android prototype for sorting photos with simple keep-or-remove swipes, without uploading them.",
+      "no": "En Android-prototype for å sortere bilder med enkle sveip for å beholde eller fjerne, uten å laste dem opp."
     },
     "image": "/media/projects/swipeclean-concept.svg",
     "imageAlt": {
@@ -618,20 +618,20 @@
         "no": "Store bildebibliotek er tunge å gå gjennom, og skybaserte ryddetjenester kan gi unødvendige personvernutfordringer."
       },
       "built": {
-        "en": "A native Android prototype focused on local media review and explicit deletion decisions.",
-        "no": "En lokal Android-prototype for gjennomgang av medier og tydelige slettevalg."
+        "en": "I built an Android prototype that keeps photos on the phone and asks the user to confirm what should be deleted.",
+        "no": "Jeg har bygget en Android-prototype som beholder bildene på telefonen og ber brukeren bekrefte hva som skal slettes."
       },
       "role": {
-        "en": "Product framing, interaction requirements, implementation review and device validation.",
-        "no": "Produktinnramming, interaksjonskrav, gjennomgang av utvikling og validering på enhet."
+        "en": "I defined the product and its interactions, reviewed the code and tested it on a physical device.",
+        "no": "Jeg definerte produktet og hvordan det skulle brukes, gjennomgikk koden og testet det på en fysisk enhet."
       },
       "evidence": {
         "en": "The application has been built and tested on a physical Android device.",
         "no": "Applikasjonen er bygget og testet på en fysisk Android-enhet."
       },
       "limits": {
-        "en": "It remains a prototype and deletion safety needs exhaustive testing before broader use.",
-        "no": "Det er fortsatt en prototype, og sikker sletting må testes grundig før bredere bruk."
+        "en": "It is still a prototype. The safeguards against deleting the wrong photo need much more testing before other people use it.",
+        "no": "Det er fortsatt en prototype. Beskyttelsen mot å slette feil bilde må testes langt mer før andre tar det i bruk."
       }
     },
     "imageDisplay": {
@@ -669,13 +669,13 @@
       "no": "Konsept"
     },
     "category": {
-      "en": "Reflective product",
-      "no": "Refleksjonsverktøy"
+      "en": "Daily reflection",
+      "no": "Daglig refleksjon"
     },
     "title": "Memento Mori Journal",
     "summary": {
-      "en": "A daily reflection product using dark humour, mortality and structured prompts without fake AI claims or shaming.",
-      "no": "Et daglig refleksjonsverktøy som bruker mørk humor, dødelighet og strukturerte spørsmål uten falske KI-påstander eller skam."
+      "en": "A daily journal that uses dark humour and mortality to ask direct questions, without pretending AI understands the user or trying to shame them.",
+      "no": "En daglig journal som bruker mørk humor og dødelighet til å stille direkte spørsmål, uten å late som KI forstår brukeren eller forsøke å påføre skam."
     },
     "image": "/media/community/cabin-reflection.webp",
     "imageAlt": {
@@ -695,20 +695,20 @@
         "no": "Mange selvutviklingsprodukter blir generelle, moraliserende eller later som de er mer intelligente enn de er."
       },
       "built": {
-        "en": "A local journal concept built around a daily obituary, will, autopsy and dark but descriptive feedback.",
-        "no": "Et lokalt journalkonsept bygget rundt daglig nekrolog, testament, obduksjon og mørk, men beskrivende tilbakemelding."
+        "en": "The prototype keeps the journal local and uses a daily obituary, will and autopsy, followed by feedback that is dark but specific.",
+        "no": "Prototypen lagrer journalen lokalt og bruker en daglig nekrolog, et testament og en obduksjon, etterfulgt av mørke, men konkrete tilbakemeldinger."
       },
       "role": {
-        "en": "Concept, tone, interface direction, product constraints and iterative review.",
-        "no": "Konsept, tone, grensesnittretning, produktrammer og trinnvis gjennomgang."
+        "en": "I created the concept and tone, guided the interface, set clear limits for the product and reviewed it through several versions.",
+        "no": "Jeg utviklet konseptet og tonen, ga retning til grensesnittet, satte tydelige grenser for produktet og gjennomgikk flere versjoner."
       },
       "evidence": {
-        "en": "An interface prototype exists. Sustained use and reflection outcomes have not been tested.",
-        "no": "En grensesnittprototype finnes. Langvarig bruk og virkning på refleksjon er ikke testet."
+        "en": "The interface prototype works, but no one has used it long enough to show whether it supports useful reflection.",
+        "no": "Grensesnittprototypen fungerer, men ingen har brukt den lenge nok til å vise om den gir nyttig refleksjon."
       },
       "limits": {
-        "en": "The concept is deliberately niche and requires careful handling around mental health and user expectations.",
-        "no": "Konseptet er bevisst smalt og krever forsiktig håndtering av psykisk helse og brukerforventninger."
+        "en": "The idea is deliberately narrow. Its references to death and mental health need clear warnings and careful wording so users know what to expect.",
+        "no": "Ideen er bevisst smal. Henvisningene til død og psykisk helse trenger tydelige advarsler og varsomt språk, slik at brukerne vet hva de møter."
       }
     },
     "imageDisplay": {
@@ -751,8 +751,8 @@
     },
     "title": "ProgressPal",
     "summary": {
-      "en": "A small personal progress system focused on visible movement rather than inflated productivity metrics.",
-      "no": "Et lite system for personlig fremdrift med vekt på synlig bevegelse fremfor oppblåste produktivitetsmål."
+      "en": "A small tool for recording real progress instead of counting activity for its own sake.",
+      "no": "Et lite verktøy for å registrere faktisk fremdrift i stedet for å telle aktivitet for aktivitetens skyld."
     },
     "image": "/media/hero/alexander-holf-bridge.webp",
     "imageAlt": {
@@ -772,20 +772,20 @@
         "no": "Produktivitetsverktøy kan belønne mengden aktivitet uten å vise om meningsfullt arbeid faktisk går fremover."
       },
       "built": {
-        "en": "An early interface for recording visible progress and keeping attention on the next defined action.",
-        "no": "Et tidlig grensesnitt for å registrere synlig fremdrift og holde oppmerksomheten på neste definerte handling."
+        "en": "I built an early interface where a user records what moved forward and chooses the next concrete step.",
+        "no": "Jeg har bygget et tidlig grensesnitt der brukeren registrerer hva som gikk fremover og velger neste konkrete steg."
       },
       "role": {
-        "en": "Concept, product framing and prototype direction.",
-        "no": "Konsept, produktinnramming og prototyperetning."
+        "en": "I developed the idea, defined what the product should do and guided the prototype.",
+        "no": "Jeg utviklet ideen, definerte hva produktet skulle gjøre og ga retning til prototypen."
       },
       "evidence": {
-        "en": "An early interface prototype exists. Sustained use has not been tested.",
-        "no": "En tidlig grensesnittprototype finnes. Langvarig bruk er ikke testet."
+        "en": "The early interface works, but no one has tested it over a longer period.",
+        "no": "Det tidlige grensesnittet fungerer, men ingen har testet det over lengre tid."
       },
       "limits": {
-        "en": "The concept overlaps with many existing tools and needs a sharper reason to exist.",
-        "no": "Konseptet overlapper med mange eksisterende verktøy og trenger en tydeligere grunn til å eksistere."
+        "en": "Many existing tools do something similar, so this one still needs a clear advantage.",
+        "no": "Mange eksisterende verktøy gjør noe lignende, så dette trenger fortsatt en tydelig fordel."
       }
     },
     "imageDisplay": {

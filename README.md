@@ -8,7 +8,7 @@ The repository contains no server-side application, database, CMS or client-side
 
 `1.3.0`
 
-This revision completes the audited bilingual redesign: it reconciles public media and project naming, clarifies identity and contact paths, groups projects by maturity, hardens navigation and theme behavior, revises public copy, applies restrictive security and privacy defaults, and adds repeatable release verification.
+Version 1.3.0 completes the bilingual redesign. It aligns project names and media, makes the owner and contact routes clearer, groups projects by maturity, improves navigation and theme handling, updates the public copy, strengthens the default security and privacy settings, and adds repeatable release checks.
 
 ## Requirements
 
@@ -55,7 +55,7 @@ http://127.0.0.1:4321/no/
 
 ## Validation
 
-The full local gate runs the release checks in order: tracked-file secret scanning, media validation, content-schema validation, Astro diagnostics, unit and content tests, a production build, static-output checks, Playwright behavior/accessibility/console checks, external-link verification and built-asset budgets.
+`npm run validate` runs every local release check in order. It scans tracked files for secrets, checks media and content schemas, runs Astro diagnostics and tests, builds the site, checks the generated files, tests browser behaviour and accessibility with Playwright, verifies external links, and checks asset-size limits.
 
 ```powershell
 npm run validate
@@ -177,9 +177,9 @@ Project descriptions:
 src/content/projects.json
 ```
 
-Project tags are localized through `tagsByLanguage`. The `en` list mirrors the canonical `tags`
-list (or its extended cloud where one exists) and `no` provides the Norwegian equivalents in the
-same order and length. Language-neutral proper nouns (technologies, product names) stay identical
+Project tags are translated in `tagsByLanguage`. The English list must match the main `tags` list,
+including any extra tags used by that project. The Norwegian list must contain the matching
+translations in the same order. Language-neutral proper nouns (technologies, product names) stay identical
 across languages; generic concepts are translated. `npm run content:schema` and
 `npm run test:content` enforce the policy.
 
@@ -372,7 +372,7 @@ natural
 
 If the source and slot ratios differ, the tool instructs you to use `contain`, `natural`, or prepare a separate reviewed derivative. It never silently crops or overwrites the original.
 
-This repository does not include a WordPress-style browser CMS. Adding a full media administration interface would introduce a server, authentication, storage and deployment requirements beyond this static site's scope. The implemented guardrail provides the relevant decision before publication without adding that infrastructure.
+This repository does not include a WordPress-style browser CMS. Adding a full media administration interface would introduce a server, authentication, storage and deployment requirements beyond this static site's scope. The existing image checks tell contributors how an image should be presented before it is published, without requiring a CMS or its supporting services.
 
 ## Project images
 
@@ -422,7 +422,7 @@ The command:
 - Validates that the response is an image
 - Replaces local files only after every article succeeds
 
-If the source site's image changes, the command stops without partially replacing the local set. Review the article and update `writing.json` deliberately.
+If a source image has changed, the command stops before replacing any local images. Check the article, confirm the new image and then update `writing.json`.
 
 The production build never fetches external article pages.
 
@@ -528,7 +528,7 @@ After `npm run validate`, verify on current real browsers where available:
 - No horizontal overflow
 - No console errors
 
-CI provides Chromium, Firefox, WebKit desktop coverage and Pixel 7 Chromium emulation. WebKit is useful Safari-engine evidence, but it is not a substitute for a physical iPhone/iPad pass. Android emulation is not a substitute for a physical Android pass. Record these as limitations when physical devices are unavailable.
+CI provides Chromium, Firefox, WebKit desktop coverage and Pixel 7 Chromium emulation. WebKit tests the Safari engine, but the site still needs checking on a real iPhone or iPad. Android emulation also does not replace testing on a real Android device. If those devices are unavailable, note that the checks were not completed.
 
 ## Deployment
 

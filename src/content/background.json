@@ -3,48 +3,48 @@
     "period": "2010–2017",
     "title": { "en": "Security work and volunteering", "no": "Sikkerhetsarbeid og frivillighet" },
     "text": {
-      "en": "Front-line security roles, long-term volunteer work and experience with responsibility, people and operations in live environments.",
-      "no": "Operative sikkerhetsroller, langvarig frivillig arbeid og erfaring med ansvar, mennesker og drift i faktiske situasjoner."
+      "en": "I worked in front-line security and volunteered over several years, taking responsibility for people and day-to-day operations in real situations.",
+      "no": "Jeg jobbet operativt med sikkerhet og var frivillig over flere år, med ansvar for mennesker og daglig drift i reelle situasjoner."
     }
   },
   {
     "period": "2016–2017",
     "title": { "en": "International volunteer response", "no": "Internasjonal frivillig innsats" },
     "text": {
-      "en": "Volunteer and team-lead work with Dråpen i Havet, alongside Red Cross-related first-aid and instructional experience.",
-      "no": "Frivillig- og teamlederarbeid med Dråpen i Havet, sammen med førstehjelps- og instruktørerfaring knyttet til Røde Kors."
+      "en": "I volunteered and led teams with Dråpen i Havet, and gained experience in first aid and instruction through work connected with the Red Cross.",
+      "no": "Jeg var frivillig og teamleder i Dråpen i Havet og fikk erfaring med førstehjelp og instruksjon gjennom arbeid knyttet til Røde Kors."
     }
   },
   {
     "period": "2017–2022",
     "title": { "en": "Emergency management and societal safety", "no": "Beredskap og samfunnssikkerhet" },
     "text": {
-      "en": "Formal study across international emergency management, crisis management and societal safety, with emphasis on risk, coordination and resilience.",
-      "no": "Utdanning innen internasjonal beredskap, kriseledelse og samfunnssikkerhet, med vekt på risiko, samvirke og motstandskraft."
+      "en": "I studied international emergency management, crisis management and societal safety, with a focus on risk, coordination and resilience.",
+      "no": "Jeg studerte internasjonal beredskap, kriseledelse og samfunnssikkerhet, med vekt på risiko, samvirke og motstandskraft."
     }
   },
   {
     "period": "2020–2022",
     "title": { "en": "Analysis and public-sector coordination", "no": "Analyse og offentlig samordning" },
     "text": {
-      "en": "OSINT research, regional preparedness work, pandemic support, situation reporting and inter-agency coordination.",
-      "no": "OSINT-arbeid, regional beredskap, pandemistøtte, situasjonsrapportering og samordning mellom aktører."
+      "en": "I worked with OSINT research, regional preparedness, pandemic support, situation reports and coordination between agencies.",
+      "no": "Jeg jobbet med OSINT, regional beredskap, støtte under pandemien, situasjonsrapporter og samordning mellom aktører."
     }
   },
   {
     "period": "2024–",
-    "title": { "en": "Community and repeated operations", "no": "Fellesskap og gjentatt drift" },
+    "title": { "en": "Building a weekly community", "no": "Å bygge et ukentlig fellesskap" },
     "text": {
-      "en": "Building Polaris through weekly activity, equipment, logistics, events, communication and activity leadership.",
-      "no": "Bygging av Polaris gjennom ukentlig aktivitet, utstyr, logistikk, arrangementer, kommunikasjon og aktivitetsledelse."
+      "en": "I build Polaris week by week by leading activities and handling events, communication, equipment and logistics.",
+      "no": "Jeg bygger Polaris uke for uke ved å lede aktiviteter og håndtere arrangementer, kommunikasjon, utstyr og logistikk."
     }
   },
   {
     "period": "2025–",
-    "title": { "en": "Software, design and working systems", "no": "Programvare, design og fungerende systemer" },
+    "title": { "en": "Moving into software and design", "no": "Overgang til programvare og design" },
     "text": {
-      "en": "A deliberate transition into computer science and software development through working products, testing and iterative review.",
-      "no": "En bevisst overgang til informatikk og programvareutvikling gjennom fungerende produkter, testing og gjentatt gjennomgang."
+      "en": "I moved into computer science and software development by building products, testing them and improving them over time.",
+      "no": "Jeg gikk over til informatikk og programvareutvikling ved å bygge produkter, teste dem og forbedre dem over tid."
     }
   }
 ]

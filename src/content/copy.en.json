@@ -4,7 +4,7 @@
   "alternateLanguageHref": "/no/",
   "meta": {
     "title": "Alexander Holf — Practical tools, projects and community work",
-    "description": "I do creative design, build software solutions and utility apps, and run the non-profit Polaris Rucking Crew."
+    "description": "I design websites and visual identities, build practical digital tools, and run the non-profit Polaris Rucking Crew."
   },
   "nav": [
     {
@@ -72,8 +72,8 @@
     "publicEventPages": "Public event pages"
   },
   "hero": {
-    "eyebrow": "Websites & logos · Systems & tools · Brand identity",
-    "intro": "Holf Services is a small, independent company that does creative design (websites, logos, merch), software solutions (utility apps). Most projects are small to medium in scope and developed with real constraints in mind:\nTime, energy, money and attention.\n",
+    "eyebrow": "Websites and visual identity · Practical digital tools",
+    "intro": "Holf Services is my small, independent company. I design websites, logos and merchandise, and build practical apps. I usually work on small or medium-sized projects where time, energy, money and attention are limited.",
     "primary": "Discuss a project",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Nydalen, Oslo",
@@ -91,7 +91,7 @@
     "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
     "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
-    "sideIntro": "Current work includes technical development, civilian preparedness tools, analysis software and weekly Polaris activities in Oslo.",
+    "sideIntro": "Right now I am building preparedness and analysis tools, developing software, and running weekly Polaris activities in Oslo.",
     "sideItems": [
       "Preparedness & analysis",
       "Coordination & operations",
@@ -104,36 +104,36 @@
     ]
   },
   "areas": {
-    "eyebrow": "How I work and my process",
-    "title": "Tools, activities and information people can act on.",
-    "intro": "Most projects start with a clear problem: A visual identity needs to be more consistent, a team needs better structure, or a client wants a technical solution to a real life problem.",
+    "eyebrow": "How I work",
+    "title": "Practical work that helps people understand, decide and take part.",
+    "intro": "Most projects start with something that is not working well: an inconsistent visual identity, a team without enough structure, or a task that a useful digital tool could make easier.",
     "items": [
       {
         "number": "01",
         "title": "Tools and systems",
-        "text": "Software, analysis tools and practical systems that help people organise information, understand uncertainty and make better decisions."
+        "text": "Software and analysis tools that keep information organised, show where the uncertainty lies and make the next decision easier to understand."
       },
       {
         "number": "02",
         "title": "Websites and graphic design",
-        "text": "Websites, interfaces, brands and visual material - e.g., logos, patches and other branding items."
+        "text": "Websites, interfaces and visual identities, including logos, patches and other materials people actually use."
       },
       {
         "number": "03",
         "title": "Community and events",
-        "text": "Activities, events, equipment, merch, routines and logistics developed through the ongoing work of Polaris Rucking Crew."
+        "text": "Through Polaris Rucking Crew, I plan activities and events and handle the equipment, clothing, routines and logistics that keep them running."
       }
     ]
   },
   "work": {
     "eyebrow": "Selected projects",
     "title": "Projects, tools and ongoing work.",
-    "intro": "The projects include active community work, websites, working software and early concepts. Each project page explains what is already in place, what I have contributed, and what still requires further work or testing.",
+    "intro": "The work ranges from community projects and websites to working software and early ideas. Each project page shows what I made, what works today and what still needs work or testing.",
     "cta": "View project"
   },
   "community": {
     "eyebrow": "Community and events",
-    "title": "Polaris is built through weekly practice and repeated activity.",
+    "title": "Polaris grows because people keep showing up each week.",
     "intro": "Polaris Rucking Crew is a free civilian rucking community in Oslo. I plan and run weekly activities, events, communication, equipment, safety and logistics, while members share roles and responsibility.",
     "imageAlt": "Polaris participants completing a team and first-aid scenario outdoors.",
     "quote": "Community is built through what people repeatedly do for and with each other.",
@@ -141,22 +141,22 @@
   },
   "background": {
     "eyebrow": "Background",
-    "title": "Preparedness, coordination, security and volunteer work.",
-    "intro": "My background influences how I understand problems, how I prioritize work, carry out adversarial analysis and, ultimately, how I build systems that people can use under pressure or while tired.",
+    "title": "Experience from preparedness, security, analysis and volunteer work.",
+    "intro": "My background taught me to question assumptions, set priorities and build tools that still make sense when people are under pressure or tired.",
     "caption": "Taking a step back can be the best way forward.",
     "imageAlt": "Silhouette of Alexander standing inside an Alaska cabin, behind a wooden table, with a wooden chair on each side, looking out across the green forest"
   },
   "writing": {
     "eyebrow": "Articles",
     "title": "Articles about rucking, community and team leadership.",
-    "intro": "These articles draw on the experience of running activities, developing teams, working through discomfort and learning what helps people take part and keep showing up.",
+    "intro": "I write about what I have learned from leading activities and teams: discomfort, participation and why people choose to come back.",
     "cta": "Read articles",
     "all": "View all Polaris articles"
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Have a relevant project, role or idea in mind?",
-    "intro": "Contact me directly for a non-binding conversation about projects, professional collaboration or relevant employment. Holf Services is the business through which I accept consulting and project work.",
+    "intro": "Get in touch if you want to discuss a project, a professional collaboration or a role that fits my experience. I take on consulting and project work through Holf Services.",
     "areasTitle": "Relevant enquiries include",
     "areas": [
       "Consulting and project work",
@@ -171,18 +171,18 @@
   },
   "footer": {
     "contactLabel": "Professional contact",
-    "contactPrompt": "Relevant role, project or collaboration in mind?",
+    "contactPrompt": "Have a project, collaboration or role in mind?",
     "personalSite": "This is a portfolio page for Alexander Holf, run by Holf Services.",
     "location": "Oslo, Norway",
     "top": "Back to top"
   },
   "privacy": {
     "title": "Privacy notice",
-    "intro": "Holf Services operates this portfolio website. The site does not use analytics, advertising trackers or non-essential cookies. It does not collect personal information except when you contact me directly. The following sections describe the technical and privacy aspects of the site.",
+    "intro": "Holf Services runs this portfolio site. It uses no analytics, advertising trackers or non-essential cookies, and it receives personal information only when you contact me. Below, you can see what the site and its service providers may handle.",
     "sections": [
       {
         "title": "Hosting and technical logs",
-        "text": "The website is hosted by Vercel and uses Cloudflare for DNS and content delivery. These providers may process IP addresses, request information and technical logs when delivering and protecting the website."
+        "text": "Vercel hosts the site, and Cloudflare handles its domain lookup and content delivery. To show and protect the site, they may process your IP address, details about the page request and technical logs."
       },
       {
         "title": "Theme preference",
@@ -194,7 +194,7 @@
       },
       {
         "title": "Email and messages",
-        "text": "Messages sent to info@holf.services are processed by the email provider used by Holf Services. Messages sent through LinkedIn are processed by LinkedIn. Messages are kept only for as long as they are needed for the conversation, project or related legal and administrative needs."
+        "text": "The email provider for Holf Services handles messages sent to info@holf.services, while LinkedIn handles messages sent there. I keep messages only as long as the conversation or project requires, or as long as legal or administrative duties require."
       },
       {
         "title": "Privacy requests",
@@ -206,15 +206,15 @@
   "projectGroups": {
     "active": {
       "title": "Active work and communities",
-      "intro": "Ongoing projects that are currently active, maintained or delivered."
+      "intro": "Projects I run, maintain or deliver now."
     },
     "tools": {
       "title": "Tools and software",
-      "intro": "Working tools and prototypes that are still being developed, tested or improved."
+      "intro": "Tools you can run today, although they are not finished."
     },
     "concepts": {
       "title": "Concepts and experiments",
-      "intro": "Early ideas used to explore a problem, test an approach or develop a possible product."
+      "intro": "Ideas and experiments that may or may not become products."
     }
   },
   "projectNext": "The full project overview includes more tools, concepts and experiments.",
@@ -227,34 +227,34 @@
       },
       {
         "title": "Honest about limitations",
-        "text": "The work produced should clearly communicate its constraints and potential issues."
+        "text": "I explain what the work cannot do and where problems may still arise."
       },
       {
         "title": "Accessible and inclusive",
-        "text": "The work produced should be usable by people with different abilities, devices and levels of experience."
+        "text": "I design for people with different abilities, devices and levels of experience."
       }
     ]
   },
   "pages": {
     "projects": {
       "title": "Projects, tools and ongoing work.",
-      "intro": "The projects include active community work, websites, logo designs, utility apps, and early concepts. Each project page explains what exists, what I contributed and what still needs further work or testing."
+      "intro": "The work ranges from community projects and websites to working software and early ideas. Each project page shows what I made, what works today and what still needs work or testing."
     },
     "community": {
       "title": "Community work built through repeated weekly practice.",
       "intro": "Polaris Rucking Crew is a free civilian rucking community in Oslo. I plan and run weekly activities, events, communication, equipment procurement, safety and logistics, while members share roles and responsibility."
     },
     "background": {
-      "title": "Experience from preparedness, analysis, operations and volunteer work.",
-      "intro": "This part of my background shapes how I understand problems, how I prioritize work, perform adversarial analysis and build systems that people can use under pressure."
+      "title": "Experience from preparedness, security, analysis and volunteer work.",
+      "intro": "My background taught me to question assumptions, set priorities and build tools that still make sense when people are under pressure or tired."
     },
     "articles": {
       "title": "Articles about rucking, community and practical leadership.",
-      "intro": "These articles draw on the experience of running activities, developing teams, working through discomfort and learning what helps people take part and keep showing up."
+      "intro": "I write about what I have learned from leading activities and teams: discomfort, participation and why people choose to come back."
     },
     "contact": {
       "title": "Have a relevant project, role or idea in mind?",
-      "intro": "Contact me directly to discuss project work, professional collaboration or relevant employment. Holf Services is the business through which I accept consulting and project work."
+      "intro": "Get in touch if you want to discuss a project, a professional collaboration or a role that fits my experience. I take on consulting and project work through Holf Services."
     }
   }
 }
