@@ -73,7 +73,7 @@
   },
   "hero": {
     "eyebrow": "Websites and branding · Practical digital tools",
-    "intro": "Holf Services is my small, independent business where I design websites, logos and brand products, as well as developing practical software tools. I usually work on small or medium-sized projects where time, energy, money and attention are limited. My pitch is that if what you care about is X, you shouldnt have to spend time and energy on Y and Z. My promise is to make it easier for you to focus on what matters - leaving you with more time and energy for what you do best and actually want to spend time doing.",
+    "intro": "Holf Services is my small, independent business. I design websites, logos and branded products, and develop practical software tools for small and medium-sized projects.\n\nI usually work on small or medium-sized projects where time, energy, money and attention are limited.\n\nMy sales pitch to you is that if what you care about is X, you shouldn't have to spend time and energy on Y and Z.\n\nMy promise is to make it easier for you to focus on what matters - leaving you with more time and energy for what you do best and actually want to spend time doing.",
     "primary": "Discuss a project",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Nydalen, Oslo",
@@ -91,7 +91,7 @@
     "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
     "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
-    "sideIntro": "Most of the consultancy assignments I take on these days involve creative work and graphic design – everything from logos to websites. My personal projects largely revolve around the development of systems and tools related to societal safety and analysis, and in my spare time I focus on developing the non-profit Polaris Rucking Crew and our weekly activities.",
+    "sideIntro": "Most of my consultancy work involves websites, logos and graphic design. My own projects focus on practical systems for preparedness and analysis, while Polaris Rucking Crew is my main community project.",
     "sideItems": [
       "Preparedness & analysis",
       "Coordination & operations",
@@ -237,14 +237,14 @@
   "pages": {
     "projects": {
       "title": "Projects, tools and ongoing work.",
-      "intro": "Selected work and personal projects across software, websites, preparedness, analysis, visual design, rucking, community development."
+      "intro": "Selected projects across software, websites, preparedness, analysis, visual design, rucking and community development. Each project page shows what exists, what works and what still needs development or testing."
     },
     "community": {
       "title": "Community and belonging built through effort and repeated weekly practice.",
-      "intro": "Polaris Rucking Crew and related work focused on honest effort, inclusion, fitness and bonding through adversity, "
+      "intro": "Polaris Rucking Crew and related work focused on honest effort, inclusion, fitness and bonding through adversity."
     },
     "background": {
-      "title": "Experience from preparedness and emergency management, open source intelligence research and volunteer work.",
+      "title": "Experience across preparedness, security, analysis and volunteer work.",
       "intro": "A simplified overview of some of the studies, roles and practical experiences that shape how I approach analysis, coordination and development."
     },
     "articles": {

@@ -45,7 +45,11 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
           {copy.hero.titleLines.map((line) => <span>{line}</span>)}
           <span class="hero-title-accent" aria-hidden="true"></span>
         </h1>
-        <p class="hero-intro">{copy.hero.intro}</p>
+        <div class="hero-intro">
+          {copy.hero.intro
+            .split(/\n{2,}/)
+            .map((paragraph) => <p>{paragraph}</p>)}
+        </div>
         <div class="button-row">
           <a class="button button-primary" href="mailto:info@holf.services">
             {copy.hero.primary}<span aria-hidden="true">→</span>

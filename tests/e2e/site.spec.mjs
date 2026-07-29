@@ -115,7 +115,7 @@ test.describe('mobile controls', () => {
     }
   });
 
-  test('mobile hero shows a centered, proportionate portrait and profile before the proposition', async ({ page }) => {
+  test('mobile hero shows the proposition before a centered, proportionate portrait and profile', async ({ page }) => {
     await page.goto('/no/');
 
     const shell = await page.locator('.hero-shell').boundingBox();
@@ -138,8 +138,8 @@ test.describe('mobile controls', () => {
     expect(portraitRatio).toBeLessThan(0.77);
     expect(Math.abs(shellCenter - visualCenter)).toBeLessThanOrEqual(1);
 
+    expect(copy.y).toBeLessThan(visual.y);
     expect(visual.y).toBeLessThan(profile.y);
-    expect(profile.y).toBeLessThan(copy.y);
   });
 });
 

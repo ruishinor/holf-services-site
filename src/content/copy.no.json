@@ -73,7 +73,7 @@
   },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
-    "intro": "Holf Services er enkeltpersonforetaket mitt der jeg designer nettsider, logoer og merkevareprodukter, samt utvikler praktiske programvareverktøy. Jeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset. Mitt budskap er at hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z. Mitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe – slik at du får mer tid og energi til det du gjør best og faktisk ønsker å bruke tid på.",
+    "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z.\n\nMitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
     "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
@@ -91,7 +91,7 @@
     "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
     "title": "Fra uklare ideer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
-    "sideIntro": "De fleste konsulentoppdrag jeg tar på meg nå for tiden går i kreativt arbeid og grafisk design – alt fra logoer til nettsider. Mine personlige prosjekter dreier seg i stor grad om utvikling av systemer og verktøy knyttet til samfunnssikkerhet og analyse, og på fritiden har jeg fokus på utviklingen av Polaris Rucking Crew som en non-profit og våre ukentlige aktiviteter.",
+    "sideIntro": "De fleste konsulentoppdragene mine går i kreativt arbeid: nettsider, logoer og grafisk design. Egne prosjekter handler særlig om praktiske systemer og verktøy for beredskap og analyse, samt fokus på utvikling av Polaris Rucking Crew som en ideell organisasjon.",
     "sideItems": [
       "Beredskap og analyse",
       "Koordinering og drift",
@@ -238,7 +238,7 @@
   "pages": {
     "projects": {
       "title": "Prosjekter, verktøy og arbeid som pågår.",
-      "intro": "Arbeidet spenner fra fellesskapsprosjekter og nettsider til fungerende programvare og tidlige ideer. Hver prosjektside viser hva jeg har laget, hva som fungerer i dag og hva som fortsatt må utvikles eller testes."
+      "intro": "Utvalgte prosjekter innen programvare, nettsider, beredskap, analyse, visuell design, rucking og fellesskapsutvikling. Hver prosjektside viser hva jeg har laget, hva som fungerer og hva som fortsatt må utvikles eller testes."
     },
     "community": {
       "title": "Fellesskapsarbeid bygget gjennom ukentlige aktiviteter.",

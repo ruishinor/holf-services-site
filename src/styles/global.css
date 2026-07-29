@@ -434,7 +434,9 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .hero-copy h1 > span { display: block; }
 .hero-title-accent::after { content: ''; display: block; width: 5.5rem; height: 0.42rem; margin-top: 0.55rem; background: var(--accent); }
 .hero-copy h1 > span:first-child { color: #ba2626; }
-.hero-intro { max-width: 620px; margin-bottom: 1.8rem; font-size: 1.04rem; }
+.hero-intro { max-width: 62ch; margin-bottom: 1.8rem; }
+.hero-intro p { margin: 0; font-size: 1.04rem; line-height: 1.65; }
+.hero-intro p + p { margin-top: 0.9rem; }
 .hero-visual { grid-area: visual; align-self: center; }
 .hero-image-wrap { width: 100%; overflow: hidden; border-radius: var(--radius); background: var(--bg-soft); }
 .hero-profile { grid-area: profile; align-self: center; }
@@ -483,7 +485,7 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .project-card-copy { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
 .project-card-category { margin-bottom: 0.65rem; color: #d9dfe3; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 760; letter-spacing: 0.08em; text-transform: uppercase; }
 .project-card h3 { margin: 0 0 0.65rem; color: #ffffff; font-size: 1.35rem; }
-.project-summary { margin-bottom: 1.2rem; color: rgba(255, 255, 255, 0.86); font-size: 0.88rem; }
+.project-summary { margin-bottom: 1.2rem; color: rgba(255, 255, 255, 0.86); font-size: 1rem; line-height: 1.6; }
 .project-link { display: inline-flex; align-items: center; gap: 0.7rem; margin-top: auto; color: #ffffff; font-size: 0.82rem; font-weight: 800; }
 .project-link > span:first-child { width: 1.2rem; height: 2px; background: var(--accent); }
 
@@ -550,7 +552,9 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   font-size: 1.08rem;
   line-height: 1.65;
 }
-.page-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr); gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+.page-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr); gap: clamp(3rem, 8vw, 8rem); align-items: start; }
+.page-hero-split h1 { font-size: clamp(2.75rem, 3.5vw, 4.1rem); }
+.page-hero-split > div > p:not(.eyebrow) { max-width: 68ch; font-size: 1.05rem; line-height: 1.65; }
 .community-hero { align-items: start; }
 .page-hero-split blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--text); font-size: 1.1rem; font-weight: 760; }
 .page-hero-media { width: 100%; }
@@ -623,7 +627,9 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 .project-detail-list { border-top: 1px solid var(--line); }
 .project-detail-list article { display: grid; grid-template-columns: minmax(180px, 0.4fr) minmax(0, 1fr); gap: 1.8rem; padding: 1.8rem 0; border-bottom: 1px solid var(--line); }
 .project-detail-list h2 { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.75rem); }
-.project-detail-list p { max-width: 720px; margin: 0; }
+.project-detail-copy { max-width: 68ch; }
+.project-detail-copy p { margin: 0; }
+.project-detail-copy p + p { margin-top: 1rem; }
 .project-next { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 4rem; padding-block: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .project-next p { max-width: 680px; margin: 0; }
 
@@ -696,6 +702,7 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
       minmax(0, 1.05fr)
       minmax(288px, 0.8fr)
       minmax(216px, 0.48fr);
+    padding-block: 2rem;
   }
 
   .profile-location svg,
@@ -780,7 +787,7 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .hero-copy h1 { font-size: clamp(2.45rem, 11.5vw, 3.45rem); }
   h2 { font-size: clamp(1.75rem, 8.5vw, 2.45rem); }
   h3 { font-size: clamp(1.12rem, 5.5vw, 1.45rem); }
-  .hero-intro { font-size: 0.96rem; }
+  .hero-intro p { font-size: 0.96rem; }
   .button-row { flex-direction: column; align-items: stretch; }
   .button-row .button { width: 100%; }
   .profile-list { grid-template-columns: 1fr; }

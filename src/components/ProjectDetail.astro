@@ -82,7 +82,11 @@ const fields = [
       {fields.map(([key, label]) => (
         <article data-reveal>
           <h2>{label}</h2>
-          <p>{local(project.details[key], lang)}</p>
+          <div class="project-detail-copy">
+            {local(project.details[key], lang)
+              .split(/\n{2,}/)
+              .map((paragraph) => <p>{paragraph}</p>)}
+          </div>
         </article>
       ))}
     </div>
