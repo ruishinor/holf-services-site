@@ -5,7 +5,7 @@
     "polaris-rucking-crew": { "summary": "public", "details": "public", "implementation": "not-applicable" },
     "polaris-events-and-scenarios": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
     "analysis-and-decision-tools": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
-    "rucking-revolution-and-ruckleader": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
+    "rucking-revolution": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
     "geodesk-and-geoconfidence": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
     "drawn-by-sound": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
     "swipeclean": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },

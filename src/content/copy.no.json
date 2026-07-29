@@ -91,7 +91,7 @@
     "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
     "title": "Fra uklare ideer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
-    "sideIntro": "Akkurat nå utvikler jeg programvare, beredskaps- og analyseverktøy, tar designoppdrag og driver ukentlige Polaris-aktiviteter i Oslo.",
+    "sideIntro": "De fleste konsulentoppdrag jeg tar på meg nå for tiden går i kreativt arbeid og grafisk design – alt fra logoer til nettsider. Mine personlige prosjekter dreier seg i stor grad om utvikling av systemer og verktøy knyttet til samfunnssikkerhet og analyse, og på fritiden har jeg fokus på utviklingen av Polaris Rucking Crew og våre ukentlige aktiviteter.",
     "sideItems": [
       "Beredskap og analyse",
       "Koordinering og drift",
@@ -128,7 +128,7 @@
   "work": {
     "eyebrow": "Utvalgte prosjekter",
     "title": "Prosjekter, verktøy og pågående arbeid.",
-    "intro": "Arbeidet spenner fra fellesskapsprosjekter og nettsider til fungerende programvare og tidlige ideer. Hver prosjektside viser hva jeg har laget, hva som fungerer i dag og hva som fortsatt må utvikles eller testes.",
+    "intro": "Pågående arbeid og prosjekter spenner fra tiltak for å bygge fellesskap til nettsider og logoer, til fungerende programvare og tidlig-fase konseptutvikling. Hver prosjektside viser hva jeg har laget, hva som fungerer i dag og hva som fortsatt må utvikles eller testes.",
     "cta": "Se prosjektet"
   },
   "community": {
@@ -136,7 +136,7 @@
     "title": "Polaris vokser fordi folk fortsetter å møte opp hver uke.",
     "intro": "Polaris Rucking Crew er et gratis, sivilt ruckingfellesskap i Oslo. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar.",
     "imageAlt": "Deltakere i Polaris gjennomfører en team- og førstehjelpsøvelse utendørs",
-    "quote": "Fellesskap bygges gjennom det folk gjør for og med hverandre, igjen og igjen.",
+    "quote": "Fellesskap bygges gjennom motgang, ærlig innsats og gjensidig støtte.",
     "cta": "Besøk nettsiden til Polaris Rucking Crew"
   },
   "background": {
@@ -206,18 +206,18 @@
   "projectGroups": {
     "active": {
       "title": "Aktivt arbeid og fellesskap",
-      "intro": "Prosjekter jeg driver, vedlikeholder eller leverer nå."
+      "intro": "Prosjekter og fellesskap som er aktive nå, med pågående arbeid og utvikling."
     },
     "tools": {
       "title": "Verktøy og programvare",
-      "intro": "Verktøy som kan brukes i dag, men som ikke er ferdige."
+      "intro": "Praktiske verktøy og programvare som jeg har bygget, eller som er i utvikling."
     },
     "concepts": {
       "title": "Konsepter og eksperimenter",
-      "intro": "Ideer og forsøk som kanskje blir til produkter."
+      "intro": "Ideer og konsepter som er i tidlige utviklingsfaser, eller som jeg ennå ikke har hatt tid til å utvikle videre. Noen bare for utforsking, noen for å teste idéer, og noen for å se om de kan være nyttige for andre."
     }
   },
-  "projectNext": "Den fullstendige prosjektoversikten inneholder flere verktøy, konsepter og eksperimenter.",
+  "projectNext": "Den fullstendige prosjektoversikten inneholder flere verktøy, konsepter og eksperimenter som ikke nødvendigvis er listet her.",
   "publicSite": "Besøk nettsiden",
   "principles": {
     "items": [
