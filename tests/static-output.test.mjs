@@ -168,12 +168,12 @@ assert.match(
 
 assert.match(
   enHome,
-  /<meta name="description" content="I design websites and visual identities, build practical digital tools, and run the non-profit Polaris Rucking Crew\.">/
+  /<meta name="description" content="I design websites, logos and brand products, build practical software tools, and run the non-profit Polaris Rucking Crew\.">/
 );
 
 assert.match(
   noHome,
-  /<meta name="description" content="Jeg designer nettsider og visuelle identiteter, bygger praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew\.">/
+  /<meta name="description" content="Jeg designer nettsider, logoer og merkevareprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew\.">/
 );
 
 const homeGraph = jsonLd(enHome, 'en/index.html')[0]['@graph'];
@@ -270,8 +270,8 @@ assert.match(enHome, /src="\/media\/brand\/holf-services-mark-for-light-backgrou
 assert.match(enHome, /src="\/media\/brand\/holf-services-logo-for-dark-background\.svg"/);
 assert.match(enHome, /src="\/media\/brand\/holf-services-logo-for-light-background\.svg"/);
 assert.doesNotMatch(enPolarisEvents + noPolarisEvents, /class="status-pill"/);
-assert.match(enPolarisEvents, /Public event pages/);
-assert.match(noPolarisEvents, /Offentlige arrangementssider/);
+assert.match(enPolarisEvents, /Event pages/);
+assert.match(noPolarisEvents, /Arrangementssider/);
 assert.match(noPolarisEvents, /<h1>Polaris-arrangementer og scenarioer<\/h1>/);
 assert.match(noPolarisEvents, /Dette er det jeg har utviklet/);
 assert.equal(manifest.icons[0].src, '/favicon-holf-services.svg');

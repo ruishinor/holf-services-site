@@ -4,7 +4,7 @@
   "alternateLanguageHref": "/en/",
   "meta": {
     "title": "Alexander Holf — Praktiske verktøy, prosjekter og fellesskapsarbeid",
-    "description": "Jeg designer nettsider og visuelle identiteter, bygger praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew."
+    "description": "Jeg designer nettsider, logoer og merkevareprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew."
   },
   "nav": [
     {
@@ -69,11 +69,11 @@
     "viewDetails": "Se mer",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "publicEventPages": "Offentlige arrangementssider"
+    "publicEventPages": "Arrangementssider"
   },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
-    "intro": "Holf Services er det lille, selvstendige selskapet mitt. Jeg designer nettsider, logoer og profilprodukter og bygger praktiske apper. Jeg jobber som regel med små og mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.",
+    "intro": "Holf Services er enkeltpersonforetaket mitt der jeg designer nettsider, logoer og merkevareprodukter, samt utvikler praktiske programvareverktøy. Jeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset. Mitt budskap er at hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z. Mitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe – slik at du får mer tid og energi til det du gjør best og faktisk ønsker å bruke tid på.",
     "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
@@ -91,7 +91,7 @@
     "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
     "title": "Fra uklare ideer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
-    "sideIntro": "De fleste konsulentoppdrag jeg tar på meg nå for tiden går i kreativt arbeid og grafisk design – alt fra logoer til nettsider. Mine personlige prosjekter dreier seg i stor grad om utvikling av systemer og verktøy knyttet til samfunnssikkerhet og analyse, og på fritiden har jeg fokus på utviklingen av Polaris Rucking Crew og våre ukentlige aktiviteter.",
+    "sideIntro": "De fleste konsulentoppdrag jeg tar på meg nå for tiden går i kreativt arbeid og grafisk design – alt fra logoer til nettsider. Mine personlige prosjekter dreier seg i stor grad om utvikling av systemer og verktøy knyttet til samfunnssikkerhet og analyse, og på fritiden har jeg fokus på utviklingen av Polaris Rucking Crew som en non-profit og våre ukentlige aktiviteter.",
     "sideItems": [
       "Beredskap og analyse",
       "Koordinering og drift",
@@ -111,32 +111,32 @@
       {
         "number": "01",
         "title": "Verktøy og systemer",
-        "text": "Programvare og analyseverktøy som holder orden på informasjonen, viser hvor usikkerheten ligger og gjør neste valg lettere å forstå."
+        "text": "Programvare, prototyper og strukturerte arbeidsflyter for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking. Jeg utvikler verktøy både for meg selv og for andre."
       },
       {
         "number": "02",
         "title": "Nettsider og grafisk design",
-        "text": "Nettsider, brukergrensesnitt og visuelle identiteter, blant annet logoer, merker og annet materiell som faktisk skal brukes."
+        "text": "Nettsider, programvaregrensesnitt, logoer, patcher, merch og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
       },
       {
         "number": "03",
         "title": "Fellesskap og arrangementer",
-        "text": "Gjennom Polaris Rucking Crew planlegger jeg aktiviteter og arrangementer og håndterer utstyr, klær, rutiner og logistikk som får dem til å fungere."
+        "text": "Planlegging og gjennomføring av ukentlige aktiviteter, arrangementer og samfunnsprosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
       }
     ]
   },
   "work": {
     "eyebrow": "Utvalgte prosjekter",
     "title": "Prosjekter, verktøy og pågående arbeid.",
-    "intro": "Pågående arbeid og prosjekter spenner fra tiltak for å bygge fellesskap til nettsider og logoer, til fungerende programvare og tidlig-fase konseptutvikling. Hver prosjektside viser hva jeg har laget, hva som fungerer i dag og hva som fortsatt må utvikles eller testes.",
+    "intro": "Pågående arbeid og utvalgte prosjekter, alt fra tiltak for å bygge fellesskap og tilhørighet, til nettsider og logoer, til fungerende programvareverktøy og tidlig-fase konseptutvikling.",
     "cta": "Se prosjektet"
   },
   "community": {
     "eyebrow": "Fellesskap og arrangementer",
-    "title": "Polaris vokser fordi folk fortsetter å møte opp hver uke.",
-    "intro": "Polaris Rucking Crew er et gratis, sivilt ruckingfellesskap i Oslo. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar.",
+    "title": "Endring starter med folk som stiller opp, og fellesskap vokser gjennom felles innsats.",
+    "intro": "Polaris Rucking Crew er et lavterskel aktivitetstilbud som har rucking som sosial trening som hovedfokus. Fellesskapet har fokus på ærlig innsats, inkludering, fysisk og psykisk helse, og meningsdanning gjennom delte utfordringer.",
     "imageAlt": "Deltakere i Polaris gjennomfører en team- og førstehjelpsøvelse utendørs",
-    "quote": "Fellesskap bygges gjennom motgang, ærlig innsats og gjensidig støtte.",
+    "quote": "Et fellesskap bygget på delte utfordringer, ærlig innsats og gjensidig støtte.",
     "cta": "Besøk nettsiden til Polaris Rucking Crew"
   },
   "background": {

@@ -4,7 +4,7 @@
   "alternateLanguageHref": "/no/",
   "meta": {
     "title": "Alexander Holf — Practical tools, projects and community work",
-    "description": "I design websites and visual identities, build practical digital tools, and run the non-profit Polaris Rucking Crew."
+    "description": "I design websites, logos and brand products, build practical software tools, and run the non-profit Polaris Rucking Crew."
   },
   "nav": [
     {
@@ -69,11 +69,11 @@
     "viewDetails": "View details",
     "languageEnglish": "English",
     "languageNorwegian": "Norsk",
-    "publicEventPages": "Public event pages"
+    "publicEventPages": "Event pages"
   },
   "hero": {
-    "eyebrow": "Websites and visual identity · Practical digital tools",
-    "intro": "Holf Services is my small, independent business. I design websites, logos and brand merchandise, and build practical digital tools. I usually work on small or medium-sized projects where time, energy, money and attention are limited.",
+    "eyebrow": "Websites and branding · Practical digital tools",
+    "intro": "Holf Services is my small, independent business where I design websites, logos and brand products, as well as developing practical software tools. I usually work on small or medium-sized projects where time, energy, money and attention are limited. My pitch is that if what you care about is X, you shouldnt have to spend time and energy on Y and Z. My promise is to make it easier for you to focus on what matters - leaving you with more time and energy for what you do best and actually want to spend time doing.",
     "primary": "Discuss a project",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Nydalen, Oslo",
@@ -91,7 +91,7 @@
     "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
     "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
-    "sideIntro": "Most of the consultancy assignments I take on these days involve creative work and graphic design – everything from logos to websites. My personal projects largely revolve around the development of systems and tools related to societal safety and analysis, and in my spare time I focus on developing Polaris Rucking Crew and our weekly activities.",
+    "sideIntro": "Most of the consultancy assignments I take on these days involve creative work and graphic design – everything from logos to websites. My personal projects largely revolve around the development of systems and tools related to societal safety and analysis, and in my spare time I focus on developing the non-profit Polaris Rucking Crew and our weekly activities.",
     "sideItems": [
       "Preparedness & analysis",
       "Coordination & operations",
@@ -111,17 +111,17 @@
       {
         "number": "01",
         "title": "Tools and systems",
-        "text": "Software, prototypes and structured workflows for organising information, examining problems and supporting practical decisions."
+        "text": "Software, prototypes and structured workflows for organising information, examining problems and supporting decision-making. I build tools for myself and for others."
       },
       {
         "number": "02",
         "title": "Websites and visual design",
-        "text": "Websites, interfaces, logos, patches, merch and other visual materials designed for a clear purpose and real use."
+        "text": "Websites, software interfaces, logos, patches, brand merch and other visual materials made for a specific purpose and audience."
       },
       {
         "number": "03",
         "title": "Community and events",
-        "text": "Planning and running weekly activities, events and community projects, including communication, equipment, safety, routines and logistics."
+        "text": "Planning and running weekly activities, events and community projects, including communication, safety, procedures and logistics relating to these, as well as the development and procurement of relevant equipment and promotional items."
       }
     ]
   },
@@ -133,8 +133,8 @@
   },
   "community": {
     "eyebrow": "Community and events",
-    "title": "Change begins with people who keep showing up, and community grows through shared effort.",
-    "intro": "Polaris Rucking Crew is a free civilian rucking community in Oslo. I plan and run weekly activities, events, communication, equipment, safety and logistics, while members share roles and responsibility in activities.",
+    "title": "Great change begins with people who keep showing up, and community grows through shared effort.",
+    "intro": "Polaris Rucking Crew is a community in Oslo centered around rucking as social fitness. The community emphasises honest effort, inclusion, physical and mental health, and creating meaning through shared adversity.",
     "imageAlt": "Polaris participants completing a team and first-aid scenario outdoors.",
     "quote": "Community built through doing difficult things together.",
     "cta": "Visit The Polaris Rucking Crew website"
@@ -237,11 +237,11 @@
   "pages": {
     "projects": {
       "title": "Projects, tools and ongoing work.",
-      "intro": "Selected work showing how I turn difficult information, practical needs and early ideas into usable tools, resources and systems."
+      "intro": "Selected work and personal projects across software, websites, preparedness, analysis, visual design, rucking, community development."
     },
     "community": {
-      "title": "Community work built through repeated weekly practice.",
-      "intro": "Polaris Rucking Crew and related work focused on honest effort, bonding through adversity, inclusion and fitness."
+      "title": "Community and belonging built through effort and repeated weekly practice.",
+      "intro": "Polaris Rucking Crew and related work focused on honest effort, inclusion, fitness and bonding through adversity, "
     },
     "background": {
       "title": "Experience from preparedness and emergency management, open source intelligence research and volunteer work.",

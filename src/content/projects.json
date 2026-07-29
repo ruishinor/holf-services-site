@@ -2,7 +2,7 @@
   {
     "slug": "beredskap101",
     "featured": true,
-    "group": "Active Project",
+    "group": "active",
     "status": "in-development",
     "year": "2025–",
     "stage": {
@@ -10,7 +10,7 @@
       "no": "Under utvikling"
     },
     "category": {
-      "en": "Civil preparedness",
+      "en": "Preparedness",
       "no": "Egenberedskap"
     },
     "title": "Beredskap101",
@@ -69,13 +69,11 @@
       "en": [
         "Preparedness",
         "Python",
-        "Public information",
         "UX"
       ],
       "no": [
         "Beredskap",
         "Python",
-        "Offentlig informasjon",
         "UX"
       ]
     }
@@ -83,8 +81,8 @@
   {
     "slug": "polaris-rucking-crew",
     "featured": true,
-    "group": "Active Project",
-    "status": "Active Project",
+    "group": "active",
+    "status": "active",
     "year": "2024–",
     "stage": {
       "en": "Active Project",
@@ -164,8 +162,8 @@
   {
     "slug": "polaris-events-and-scenarios",
     "featured": true,
-    "group": "Active Project",
-    "status": "Active Project",
+    "group": "active",
+    "status": "active",
     "year": "2025–",
     "stage": {
       "en": "Active Project",
@@ -177,8 +175,8 @@
     },
     "title": "Polaris events and scenarios",
     "summary": {
-      "en": "I develop and organise events for the civilian rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges. Examples of such events include The Polaris Way, Community Asset Capability Test (CACT) and Hjerterom.",
-      "no": "Jeg utvikler og organiserer arrangementer for det sivile rucking-miljøet, med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer. Eksempler på slike arrangementer er blant annet The Polaris Way, Community Asset Capability Test og Hjerterom."
+      "en": "Development and organisation of events for the civilian rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges.",
+      "no": "Utvikling og organisering av arrangementer for det sivile rucking-miljøet, med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -214,20 +212,20 @@
         "no": "Ukentlige aktiviteter er der folk blir kjent med hverandre, bygger tillit og lærer hva Polaris verdsetter i praksis. De etablerer normer, tankesett og felles forventninger til atferd som former hvordan vi samhandler, oppmuntrer, hjelper og støtter hverandre. Lengre arrangementer bygger på dette grunnlaget ved å gi teamet mer tid sammen, mer krevende oppgaver og en tydeligere forståelse av hvordan deltakerne reagerer når tretthet setter inn og det å gjøre mindre blir det enklere valget. Slike arrangementer skaper situasjoner der folk må trå til for sine lagkamerater, bidra til teamets fremgang gjennom hver evolusjon og sette gruppens behov foran sin egen komfort. Det som starter som en gruppe individer vil til slutt bli et team."
       },
       "built": {
-        "en": "I have developed scenarios and created event plans that can be used again, including routes, tasks, participant information, safety plans, materials and closing ceremonies.",
-        "no": "Jeg har utviklet scenarioer og laget arrangementsplaner som kan brukes på nytt, med ruter, oppgaver, deltakerinformasjon, sikkerhetsplaner, materiell og avslutningsseremonier."
+        "en": "Created reusable event formats with routes, team tasks, participant information, safety and logistics plans, equipment lists and ways to close and reflect on the experience together.",
+        "no": "Utviklet arrangementsopplegg som kan brukes igjen, med ruter, teamoppgaver, deltakerinformasjon, planer for sikkerhet og logistikk, utstyrslister og måter å avslutte og reflektere over opplevelsen sammen."
       },
       "role": {
-        "en": "I develop the concepts, write up the scenarios, plan safety and logistics, prepare participant information and event materials, promote the events, lead them and review them afterwards.",
-        "no": "Jeg utvikler konseptene og scenarioene, planlegger sikkerhet og logistikk, lager deltakerinformasjon og arrangementsmateriell, promoterer arrangementene, leder dem og evaluerer dem etterpå."
+        "en": "I develop the concepts and scenarios, plan routes, safety and logistics, prepare participant information and event materials, promote the events, lead them on the day itself and evaluate them afterwards.",
+        "no": "Jeg utvikler konseptene og scenarioene, planlegger ruter, sikkerhet og logistikk, utarbeider deltakerinformasjon og arrangementsmateriell, promoterer arrangementene, leder dem på selve dagen og evaluerer dem i etterkant."
       },
       "evidence": {
-        "en": "CACT and The Polaris Way have public event pages. The Polaris Way is a annual testing ground. The CACT is run upon request or when enough people want to take part and can commit to the effort.",
-        "no": "CACT og The Polaris Way har offentlige arrangementssider. The Polaris Way er en årlig mulighet til å teste seg selv. CACT arrangeres på forespørsel eller når nok folk ønsker å delta og kan forplikte seg til arrangementet."
+        "en": "The CACT and The Polaris Way have public event pages that explain what participants can expect. The Polaris Way is a scheduled annual testing ground. The CACT is arranged when there is enough interest or when enough people want to take part and can commit to the effort.",
+        "no": "CACT og The Polaris Way har åpne arrangementssider som forklarer hva deltakerne kan forvente. The Polaris Way er en årlig mulighet til å teste seg selv. CACT arrangeres på forespørsel eller når det er nok interesse eller når nok folk ønsker å delta og kan forplikte seg til arrangementet."
       },
       "limits": {
-        "en": "These are community activities, not certified exercises or professional training in specialist fields. Where we use scenarios, activities or evolutions, they are informed by practical, real-world experience. This includes, but is not limited to, personal experience with search and rescue, wilderness survival and other relevant activities.",
-        "no": "Dette er fellesskapsaktiviteter, ikke sertifiserte øvelser eller profesjonell opplæring innen spesialiserte fagområder. Der vi bruker scenarioer, aktiviteter eller evolusjoner, er de informert av både akademisk kunnskap og praktisk erfaring fra virkelige situasjoner. Dette inkluderer, men er ikke begrenset til, personlig erfaring innenfor søk og redning, villmarksoverlevelse og andre relevante aktiviteter."
+        "en": "These are community activities, not certified exercises or professional training in specialist fields. Scenarios, activities and evolutions draw on academic knowledge and practical experience from preparedness, event work, endurance activities, search and rescue, wilderness survival and related areas, but they are simplified and adapted for civilian participants.",
+        "no": "Dette er fellesskapsaktiviteter, ikke sertifiserte øvelser eller profesjonell opplæring innen spesialiserte fagområder. Scenarioer, aktiviteter og evolusjoner bygger på akademisk kunnskap og praktisk erfaring fra blant annet beredskap, arrangementsarbeid, utholdenhetsaktiviteter, søk og redning og villmarksoverlevelse, men er forenklet og tilpasset sivile deltakere."
       }
     },
     "imageDisplay": {
@@ -253,7 +251,7 @@
         "Team development",
         "Community",
         "Adversity",
-        "Consistent effort",
+        "Honest effort",
         "Empowerment"
       ],
       "no": [
@@ -265,6 +263,7 @@
         "Fellesskap",
         "Motgang",
         "Ærlig innsats",
+        "Delte utfordringer",
         "Mestring"
       ]
     }
@@ -353,8 +352,8 @@
   {
     "slug": "rucking-revolution",
     "featured": true,
-    "group": "Active Project",
-    "status": "Active Project",
+    "group": "active",
+    "status": "active",
     "year": "2025–",
     "stage": {
       "en": "Active Project",
@@ -692,7 +691,7 @@
     "details": {
       "problem": {
         "en": "Many self-improvement products become generic, moralising or falsely intelligent.",
-        "no": "Mange selvutviklingsprodukter blir generelle, moraliserende eller later som de er mer intelligente enn de er."
+        "no": "Selvhjelp-produktker har en tendens til å bli generelle, moraliserende eller late som de er mer intelligente enn de er."
       },
       "built": {
         "en": "The prototype keeps the journal local and uses a daily obituary, will and autopsy, followed by feedback that is dark but specific.",

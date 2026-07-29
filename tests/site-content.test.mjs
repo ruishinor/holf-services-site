@@ -140,7 +140,7 @@ assert.deepEqual(polarisEvents.tagsByLanguage.en, [
   'Team development',
   'Community',
   'Adversity',
-  'Consistent effort',
+  'Honest effort',
   'Empowerment'
 ]);
 
@@ -153,16 +153,17 @@ assert.deepEqual(polarisEvents.tagsByLanguage.no, [
   'Fellesskap',
   'Motgang',
   'Ærlig innsats',
+  'Delte utfordringer',
   'Mestring'
 ]);
-assert.match(polarisEvents.summary.en, /civilian community events with routes, tasks and shared responsibility/);
-assert.match(polarisEvents.summary.no, /sivile fellesskapsarrangementer med ruter, oppgaver og delt ansvar/);
-assert.match(polarisEvents.details.problem.en, /^Weekly activities help people get to know one another. Longer events give the team more time, harder tasks and a opportunity to see how they support each other and work together when tired\./);
-assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter gjør at folk blir kjent. Lengre arrangementer gir laget mer tid, tøffere oppgaver og en mulighet til å se hvordan de støtter hverandre og arbeider sammen når de er slitne\./);
-assert.match(polarisEvents.details.evidence.en, /CACT and The Polaris Way have public event pages. We run them again when enough people want to take part and can commit to the effort\./);
-assert.match(polarisEvents.details.evidence.no, /CACT og The Polaris Way har offentlige arrangementssider. Vi arrangerer dem på nytt når nok folk ønsker å delta\./);
-assert.match(polarisEvents.details.built.en, /^I created event plans that can be used again, including routes, tasks, participant information, safety plans, materials and a gathering afterwards\./);
-assert.match(polarisEvents.details.built.no, /Jeg har laget arrangementsplaner som kan brukes på nytt, med ruter, oppgaver, deltakerinformasjon, sikkerhetsplaner, materiell og en felles samling etterpå\./);
+assert.match(polarisEvents.summary.en, /Development and organisation of events for the civilian rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges\./);
+assert.match(polarisEvents.summary.no, /Utvikling og organisering av arrangementer for det sivile rucking-miljøet, med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer\./);
+assert.match(polarisEvents.details.problem.en, /^Weekly activities are where people get to know one another, build trust and learn what Polaris values in practice. They establish habits, mindsets and shared expectations in terms of behaviour that shape the way we interact, encourage, assist and support each other. Longer events build on that foundation by giving the team more time together, more demanding tasks and a clearer sense of how participants respond when fatigue sets in and doing less becomes the easier choice. Such events create situations where people must step up for their team members, contribute to the team’s progress through each evolution and put the needs of the group before their own comfort. What starts as a group of individuals will eventually become a team\./);
+assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter er der folk blir kjent med hverandre, bygger tillit og lærer hva Polaris verdsetter i praksis. De etablerer normer, tankesett og felles forventninger til atferd som former hvordan vi samhandler, oppmuntrer, hjelper og støtter hverandre. Lengre arrangementer bygger på dette grunnlaget ved å gi teamet mer tid sammen, mer krevende oppgaver og en tydeligere forståelse av hvordan deltakerne reagerer når tretthet setter inn og det å gjøre mindre blir det enklere valget. Slike arrangementer skaper situasjoner der folk må trå til for sine lagkamerater, bidra til teamets fremgang gjennom hver evolusjon og sette gruppens behov foran sin egen komfort. Det som starter som en gruppe individer vil til slutt bli et team\./);
+assert.match(polarisEvents.details.evidence.en, /The CACT and The Polaris Way have public event pages that explain what participants can expect. The Polaris Way is a scheduled annual testing ground. The CACT is arranged when there is enough interest or when enough people want to take part and can commit to the effort\./);
+assert.match(polarisEvents.details.evidence.no, /CACT og The Polaris Way har åpne arrangementssider som forklarer hva deltakerne kan forvente. The Polaris Way er en årlig mulighet til å teste seg selv. CACT arrangeres på forespørsel eller når det er nok interesse eller når nok folk ønsker å delta og kan forplikte seg til arrangementet\./);
+assert.match(polarisEvents.details.built.en, /^Created reusable event formats with routes, team tasks, participant information, safety and logistics plans, equipment lists and ways to close and reflect on the experience together\./);
+assert.match(polarisEvents.details.built.no, /Utviklet arrangementsopplegg som kan brukes igjen, med ruter, teamoppgaver, deltakerinformasjon, planer for sikkerhet og logistikk, utstyrslister og måter å avslutte og reflektere over opplevelsen sammen\./);
 
 const disclosureLevels = new Set(disclosure.levels);
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map((project) => project.slug).sort());

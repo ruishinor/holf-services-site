@@ -339,7 +339,7 @@ test('public event-page links are equal on mobile and status is not duplicated i
   await page.goto('/en/projects/polaris-events-and-scenarios/');
 
   await expect(page.locator('.project-detail-title .status-pill')).toHaveCount(0);
-  await expect(page.locator('.project-detail-actions-label')).toHaveText('Public event pages');
+  await expect(page.locator('.project-detail-actions-label')).toHaveText('Event pages');
   const links = page.locator('.project-detail-action-links .button');
   await expect(links).toHaveCount(2);
   const boxes = await links.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
