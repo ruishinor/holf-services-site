@@ -3,16 +3,16 @@
     "period": "2010–2017",
     "title": { "en": "Security work and volunteering", "no": "Sikkerhetsarbeid og frivillighet" },
     "text": {
-      "en": "I worked in front-line security and volunteered over several years, taking responsibility for people and day-to-day operations in real situations.",
-      "no": "Jeg jobbet operativt med sikkerhet og var frivillig over flere år, med ansvar for mennesker og daglig drift i reelle situasjoner."
+      "en": "I worked in various security roles - from plain clothes to uniform - and volunteered over several years, taking responsibility for people and day-to-day operations.",
+      "no": "Jobbet operativt med sikkerhet i ulike roller - i sivile klær og i uniform - og var frivillig over flere år, med ansvar for mennesker og daglig drift."
     }
   },
   {
     "period": "2016–2017",
-    "title": { "en": "International volunteer response", "no": "Internasjonal frivillig innsats" },
+    "title": { "en": "Volunteering", "no": "Frivillighet" },
     "text": {
-      "en": "I volunteered and led teams with Dråpen i Havet, and gained experience in first aid and instruction through work connected with the Red Cross.",
-      "no": "Jeg var frivillig og teamleder i Dråpen i Havet og fikk erfaring med førstehjelp og instruksjon gjennom arbeid knyttet til Røde Kors."
+      "en": "Certified instructor and qualified in search and rescue through the Red Cross. Volunteered and led a team at a refugee camp in Greece with Dråpen i Havet.",
+      "no": "Sertifisert instruktur og kvalifisert innen søk og redning gjennom Røde Kors. Frivillig og teamleder på en flyktningsleir i Hellas med Dråpen i Havet."
     }
   },
   {
@@ -20,31 +20,31 @@
     "title": { "en": "Emergency management and societal safety", "no": "Beredskap og samfunnssikkerhet" },
     "text": {
       "en": "I studied international emergency management, crisis management and societal safety, with a focus on risk, coordination and resilience.",
-      "no": "Jeg studerte internasjonal beredskap, kriseledelse og samfunnssikkerhet, med vekt på risiko, samvirke og motstandskraft."
+      "no": "Studerte internasjonal beredskap, kriseledelse og samfunnssikkerhet, med vekt på risiko, samvirke og motstandskraft."
     }
   },
   {
     "period": "2020–2022",
     "title": { "en": "Analysis and public-sector coordination", "no": "Analyse og offentlig samordning" },
     "text": {
-      "en": "I worked with OSINT research, regional preparedness, pandemic support, situation reports and coordination between agencies.",
-      "no": "Jeg jobbet med OSINT, regional beredskap, støtte under pandemien, situasjonsrapporter og samordning mellom aktører."
+      "en": "I worked with defense research (OSINT), regional preparedness and emergency management pandemic support, situation reports and coordination between agencies.",
+      "no": "Jeg jobbet med OSINT, regional beredskap, støtte under pandemien, situasjonsrapporter og samvirke mellom aktører."
     }
   },
   {
     "period": "2024–",
-    "title": { "en": "Building a weekly community", "no": "Å bygge et ukentlig fellesskap" },
+    "title": { "en": "Building a community", "no": "Å bygge et fellesskap" },
     "text": {
-      "en": "I build Polaris week by week by leading activities and handling events, communication, equipment and logistics.",
-      "no": "Jeg bygger Polaris uke for uke ved å lede aktiviteter og håndtere arrangementer, kommunikasjon, utstyr og logistikk."
+      "en": "The Polaris Rucking Crew is built week by week by leading activities and continuously developing the participants, the organization, and the community.",
+      "no": "Polaris Rucking Crew bygges uke for uke ved å lede aktiviteter og kontinuerlig utvikle deltakerne, organisasjonen og fellesskapet."
     }
   },
   {
     "period": "2025–",
-    "title": { "en": "Moving into software and design", "no": "Overgang til programvare og design" },
+    "title": { "en": "Creative exploration in software and design", "no": "Kreativ utforskning innen programvare og design" },
     "text": {
-      "en": "I moved into computer science and software development by building products, testing them and improving them over time.",
-      "no": "Jeg gikk over til informatikk og programvareutvikling ved å bygge produkter, teste dem og forbedre dem over tid."
+      "en": "Pursuing computer science and software development as a hobby by learning, building, testing and improving over time.",
+      "no": "Utforsker på hobby-basis informatikk og programvareutvikling  ved å lære, bygge, teste og forbedre over tid."
     }
   }
 ]

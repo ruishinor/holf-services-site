@@ -157,8 +157,8 @@ assert.deepEqual(polarisEvents.tagsByLanguage.no, [
 ]);
 assert.match(polarisEvents.summary.en, /civilian community events with routes, tasks and shared responsibility/);
 assert.match(polarisEvents.summary.no, /sivile fellesskapsarrangementer med ruter, oppgaver og delt ansvar/);
-assert.match(polarisEvents.details.problem.en, /^Weekly activities help people get to know one another. Longer events give the team more time, harder tasks and a real chance to see how they support each other when tired\./);
-assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter gjør at folk blir kjent. Lengre arrangementer gir laget mer tid, tøffere oppgaver og en reell mulighet til å se hvordan de støtter hverandre når de er slitne\./);
+assert.match(polarisEvents.details.problem.en, /^Weekly activities help people get to know one another. Longer events give the team more time, harder tasks and a opportunity to see how they support each other and work together when tired\./);
+assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter gjør at folk blir kjent. Lengre arrangementer gir laget mer tid, tøffere oppgaver og en mulighet til å se hvordan de støtter hverandre og arbeider sammen når de er slitne\./);
 assert.match(polarisEvents.details.evidence.en, /CACT and The Polaris Way have public event pages. We run them again when enough people want to take part and can commit to the effort\./);
 assert.match(polarisEvents.details.evidence.no, /CACT og The Polaris Way har offentlige arrangementssider. Vi arrangerer dem på nytt når nok folk ønsker å delta\./);
 assert.match(polarisEvents.details.built.en, /^I created event plans that can be used again, including routes, tasks, participant information, safety plans, materials and a gathering afterwards\./);
