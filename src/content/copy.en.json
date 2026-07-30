@@ -73,7 +73,7 @@
   },
   "hero": {
     "eyebrow": "Websites and branding · Practical digital tools",
-    "intro": "Holf Services is my small, independent business. I design websites, logos and branded products, and develop practical software tools for small and medium-sized projects.\n\nI usually work on small or medium-sized projects where time, energy, money and attention are limited.\n\nMy sales pitch to you is that if what you care about is X, you shouldn't have to spend time and energy on Y and Z.\n\nMy promise is to make it easier for you to focus on what matters - leaving you with more time and energy for what you do best and actually want to spend time doing.",
+    "intro": "Holf Services is my small, independent business. I design websites, logos and branded products, and develop practical software tools for small and medium-sized projects.\n\nI usually work on small or medium-sized projects where time, energy, money and attention are limited.\n\nMy sales pitch to you is that **if what you care about is X, you shouldn't have to spend time and energy on Y and Z.**\n\n**My promise is to make it easier for you to focus on what matters** - leaving you with more time and energy for what you do best and actually want to spend time doing.",
     "primary": "Discuss a project",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Nydalen, Oslo",
@@ -84,7 +84,7 @@
       "Websites and digital tools",
       "Brands and visual identity",
       "Processes and operational systems",
-      "Analysis and information retrieval (OSINT)",
+      "Analysis and decision-making support (OSINT)",
       "Community and team development"
     ],
     "currentLabel": "Currently",

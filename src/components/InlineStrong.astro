@@ -1,0 +1,20 @@
+---
+import { parseInlineStrong } from '../lib/inline-strong.mjs';
+
+interface Props {
+  text: string;
+}
+
+type Segment = {
+  text: string;
+  strong: boolean;
+};
+
+const { text } = Astro.props;
+const segments = parseInlineStrong(text) as Segment[];
+---
+{segments.map((segment) => (
+  segment.strong
+    ? <strong class="inline-strong">{segment.text}</strong>
+    : segment.text
+))}

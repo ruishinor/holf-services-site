@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import copy from '../content/copy.en.json';
+import InlineStrong from '../components/InlineStrong.astro';
 ---
 <BaseLayout lang="en" title="Page not found — Alexander Holf" description={copy.ui.notFoundText} canonicalPath="/404/" alternatePath="/no/" alternateLang="no" noindex={true}>
   <main class="not-found section-shell">
     <p class="eyebrow">404</p>
-    <h1>{copy.ui.notFoundTitle}</h1>
-    <p>{copy.ui.notFoundText}</p>
-    <a class="button button-primary" href="/en/">{copy.ui.backHome}</a>
+    <h1><InlineStrong text={copy.ui.notFoundTitle} /></h1>
+    <p><InlineStrong text={copy.ui.notFoundText} /></p>
+    <a class="button button-primary" href="/en/"><InlineStrong text={copy.ui.backHome} /></a>
   </main>
 </BaseLayout>

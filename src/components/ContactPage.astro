@@ -4,6 +4,7 @@ import site from '../content/site.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
+import InlineStrong from './InlineStrong.astro';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
@@ -11,26 +12,26 @@ const { lang, copy } = Astro.props;
 const communityHref = lang === 'no' ? '/no/fellesskap/' : '/en/community/';
 const alternateHref = lang === 'no' ? '/en/contact/' : '/no/kontakt/';
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="contact" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="contact-page section-shell" data-reveal>
     <div class="contact-copy">
-      <p class="eyebrow">{copy.contact.eyebrow}</p>
-      <h1>{copy.pages.contact.title}</h1>
-      <p>{copy.pages.contact.intro}</p>
+      <p class="eyebrow"><InlineStrong text={copy.contact.eyebrow} /></p>
+      <h1><InlineStrong text={copy.pages.contact.title} /></h1>
+      <p><InlineStrong text={copy.pages.contact.intro} /></p>
       <a class="contact-email" href={`mailto:${site.identity.email}`}>{site.identity.email}</a>
       <div class="contact-areas">
-        <h2>{copy.contact.areasTitle}</h2>
-        <ul>{copy.contact.areas.map((area) => <li>{area}</li>)}</ul>
+        <h2><InlineStrong text={copy.contact.areasTitle} /></h2>
+        <ul>{copy.contact.areas.map((area) => <li><InlineStrong text={area} /></li>)}</ul>
       </div>
       <div class="button-row">
-        <a class="button button-primary" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">{copy.contact.primary} ↗</a>
-        <a class="button button-secondary" href={site.links.github} target="_blank" rel="noopener noreferrer">{copy.contact.secondary} ↗</a>
+        <a class="button button-primary" href={site.links.linkedin} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.contact.primary} /> ↗</a>
+        <a class="button button-secondary" href={site.links.github} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.contact.secondary} /> ↗</a>
       </div>
-      <p class="contact-community">{copy.contact.communityPrefix} <a href={communityHref}>{copy.contact.communityLink}</a>.</p>
+      <p class="contact-community"><InlineStrong text={copy.contact.communityPrefix} /> <a href={communityHref}><InlineStrong text={copy.contact.communityLink} /></a>.</p>
     </div>
   </section>
 </main>

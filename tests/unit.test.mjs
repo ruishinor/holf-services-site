@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { assertHttpsUrl, extractFeaturedImageUrl, sameUrl } from '../scripts/lib/article-image.mjs';
+import { parseInlineStrong, stripInlineStrong } from '../src/lib/inline-strong.mjs';
 
 const page = 'https://example.org/article/';
 assert.equal(
@@ -24,4 +25,28 @@ assert.throws(() => assertHttpsUrl('http://example.org/a', 'test'), /HTTPS/);
 assert.ok(sameUrl('https://example.org/a/', 'https://example.org/a'));
 assert.ok(!sameUrl('https://example.org/a', 'https://example.org/b'));
 
-console.log('Unit validation passed: article image parser and URL guards.');
+assert.deepEqual(parseInlineStrong('Plain text'), [
+  { text: 'Plain text', strong: false }
+]);
+assert.deepEqual(parseInlineStrong('Before **important** after'), [
+  { text: 'Before ', strong: false },
+  { text: 'important', strong: true },
+  { text: ' after', strong: false }
+]);
+assert.deepEqual(parseInlineStrong('**One** and **two**'), [
+  { text: 'One', strong: true },
+  { text: ' and ', strong: false },
+  { text: 'two', strong: true }
+]);
+assert.deepEqual(parseInlineStrong('Unmatched **marker'), [
+  { text: 'Unmatched **marker', strong: false }
+]);
+assert.deepEqual(parseInlineStrong('Empty **** marker'), [
+  { text: 'Empty ', strong: false },
+  { text: '****', strong: false },
+  { text: ' marker', strong: false }
+]);
+assert.equal(stripInlineStrong('Before **important** after'), 'Before important after');
+assert.equal(stripInlineStrong('Unmatched **marker'), 'Unmatched **marker');
+
+console.log('Unit validation passed: article image parser, URL guards and inline strong parser.');

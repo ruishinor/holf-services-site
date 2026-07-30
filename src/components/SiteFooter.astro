@@ -2,6 +2,8 @@
 import { homeHrefFor } from '../lib/i18n';
 import site from '../content/site.json';
 import MediaImage from './MediaImage.astro';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 
@@ -22,14 +24,14 @@ const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
     data-reveal
   >
     <div>
-      <p class="eyebrow">{copy.contact.eyebrow}</p>
-      <h2 id="site-contact-title">{copy.pages.contact.title}</h2>
-      <p>{copy.pages.contact.intro}</p>
+      <p class="eyebrow"><InlineStrong text={copy.contact.eyebrow} /></p>
+      <h2 id="site-contact-title"><InlineStrong text={copy.pages.contact.title} /></h2>
+      <p><InlineStrong text={copy.pages.contact.intro} /></p>
       <a
         class="button button-primary"
         href={`mailto:${site.identity.email}`}
       >
-        {copy.ui.emailContact}
+        <InlineStrong text={copy.ui.emailContact} />
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -43,19 +45,19 @@ const privacyHref = lang === 'no' ? '/no/personvern/' : '/en/privacy/';
 
 <footer class="site-footer section-shell">
   <div>
-    <a class="footer-brand" href={homeHrefFor(lang)} aria-label={`${site.identity.business} — ${copy.ui.backHome}`}>
+    <a class="footer-brand" href={homeHrefFor(lang)} aria-label={`${site.identity.business} — ${stripInlineStrong(copy.ui.backHome)}`}>
       <span class="footer-brand-symbol" aria-hidden="true">
         <MediaImage src={site.media.brandLockupDark} alt="" class="brand-asset brand-asset--dark" presentation="natural" />
         <MediaImage src={site.media.brandLockupLight} alt="" class="brand-asset brand-asset--light" presentation="natural" />
       </span>
     </a>
-    <p>{copy.footer.personalSite}</p>
-    <p>© {new Date().getFullYear()} {site.identity.copyright} · {copy.footer.location}</p>
+    <p><InlineStrong text={copy.footer.personalSite} /></p>
+    <p>© {new Date().getFullYear()} {site.identity.copyright} · <InlineStrong text={copy.footer.location} /></p>
   </div>
-  <nav aria-label={copy.ui.footerNavigation}>
+  <nav aria-label={stripInlineStrong(copy.ui.footerNavigation)}>
     <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href={privacyHref}>{copy.ui.privacy}</a>
-    <a href="#top">{copy.footer.top} ↑</a>
+    <a href={privacyHref}><InlineStrong text={copy.ui.privacy} /></a>
+    <a href="#top"><InlineStrong text={copy.footer.top} /> ↑</a>
   </nav>
 </footer>

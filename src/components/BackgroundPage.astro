@@ -5,34 +5,36 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import MediaImage from './MediaImage.astro';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const alternateHref = lang === 'no' ? '/en/background/' : '/no/bakgrunn/';
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="background" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero page-hero-split section-shell">
     <div>
-      <p class="eyebrow">{copy.background.eyebrow}</p>
-      <h1>{copy.pages.background.title}</h1>
-      <p>{copy.pages.background.intro}</p>
+      <p class="eyebrow"><InlineStrong text={copy.background.eyebrow} /></p>
+      <h1><InlineStrong text={copy.pages.background.title} /></h1>
+      <p><InlineStrong text={copy.pages.background.intro} /></p>
     </div>
     <figure class="page-hero-media">
       <MediaImage src="/media/community/cabin-reflection.webp" alt={copy.background.imageAlt} presentation="natural" loading="eager" />
-      <figcaption>{copy.background.caption}</figcaption>
+      <figcaption><InlineStrong text={copy.background.caption} /></figcaption>
     </figure>
   </section>
-  <section class="timeline section-shell" aria-label={copy.pages.background.title}>
+  <section class="timeline section-shell" aria-label={stripInlineStrong(copy.pages.background.title)}>
     {backgroundItems.map((item, index) => (
       <article data-reveal>
         <span>{String(index + 1).padStart(2, '0')}</span>
         <time>{item.period}</time>
-        <div><h2>{local(item.title, lang)}</h2><p>{local(item.text, lang)}</p></div>
+        <div><h2><InlineStrong text={local(item.title, lang)} /></h2><p><InlineStrong text={local(item.text, lang)} /></p></div>
       </article>
     ))}
   </section>

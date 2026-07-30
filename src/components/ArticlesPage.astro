@@ -6,6 +6,8 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import ArticleCard from './ArticleCard.astro';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
@@ -14,23 +16,23 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
   day: 'numeric', month: 'long', year: 'numeric'
 });
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="articles" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero section-shell">
-    <p class="eyebrow">{copy.writing.eyebrow}</p>
-    <h1>{copy.pages.articles.title}</h1>
-    <p>{copy.pages.articles.intro}</p>
+    <p class="eyebrow"><InlineStrong text={copy.writing.eyebrow} /></p>
+    <h1><InlineStrong text={copy.pages.articles.title} /></h1>
+    <p><InlineStrong text={copy.pages.articles.intro} /></p>
   </section>
-  <section class="article-grid article-index section-shell" aria-label={copy.pages.articles.title}>
+  <section class="article-grid article-index section-shell" aria-label={stripInlineStrong(copy.pages.articles.title)}>
     {writingItems.map((item, index) => (
       <ArticleCard lang={lang} copy={copy} item={item} index={index} dateFormatter={dateFormatter} />
     ))}
   </section>
   <div class="page-cta section-shell">
-    <a class="button button-secondary" href={site.links.polarisBlog} target="_blank" rel="noopener noreferrer">{copy.writing.all} ↗</a>
+    <a class="button button-secondary" href={site.links.polarisBlog} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.writing.all} /> ↗</a>
   </div>
 </main>
 <SiteFooter lang={lang} copy={copy} />

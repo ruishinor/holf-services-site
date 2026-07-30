@@ -73,7 +73,7 @@
   },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
-    "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z.\n\nMitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
+    "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at **hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z.**\n\n**Mitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe for deg** – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
     "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
@@ -84,7 +84,7 @@
       "Nettsider og digitale verktøy",
       "Merkevarer og visuell identitet",
       "Prosesser og praktiske systemer",
-      "Analyse og informasjonsinnhenting",
+      "Analyse og beslutningsstøtte",
       "Fellesskap og utvikling av team"
     ],
     "currentLabel": "Akkurat nå",

@@ -5,6 +5,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import ProjectCard from './ProjectCard.astro';
+import InlineStrong from './InlineStrong.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
@@ -14,25 +15,30 @@ const projectHref = (slug: string) => `${projectsHref}${slug}/`;
 const groups = (['active', 'tools', 'concepts'] as const).map((id) => ({
   id,
   copy: copy.projectGroups[id],
-  projects: projects.filter((project) => project.group === id)
+  projects: projects.filter((project) => project.group === id &&
+    ![
+      'geodesk-and-geoconfidence',
+      'polaris-events-and-scenarios',
+    ].includes(project.slug)
+)
 }));
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="projects" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero section-shell">
-    <p class="eyebrow">{copy.work.eyebrow}</p>
-    <h1>{copy.pages.projects.title}</h1>
-    <p>{copy.pages.projects.intro}</p>
+    <p class="eyebrow"><InlineStrong text={copy.work.eyebrow} /></p>
+    <h1><InlineStrong text={copy.pages.projects.title} /></h1>
+    <p><InlineStrong text={copy.pages.projects.intro} /></p>
   </section>
   <div class="project-groups section-shell">
     {groups.map((group, groupIndex) => (
       <section class="project-group" aria-labelledby={`project-group-${group.id}`}>
         <header>
-          <h2 id={`project-group-${group.id}`}>{group.copy.title}</h2>
-          <p>{group.copy.intro}</p>
+          <h2 id={`project-group-${group.id}`}><InlineStrong text={group.copy.title} /></h2>
+          <p><InlineStrong text={group.copy.intro} /></p>
         </header>
         <div class:list={['project-index-grid', `project-index-grid--${group.id}`]}>
           {group.projects.map((project, index) => (

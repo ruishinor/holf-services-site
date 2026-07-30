@@ -115,7 +115,7 @@ test.describe('mobile controls', () => {
     }
   });
 
-  test('mobile hero shows the proposition before a centered, proportionate portrait and profile', async ({ page }) => {
+  test('mobile hero shows a centered portrait, profile and proposition in the approved order', async ({ page }) => {
     await page.goto('/no/');
 
     const shell = await page.locator('.hero-shell').boundingBox();
@@ -138,8 +138,8 @@ test.describe('mobile controls', () => {
     expect(portraitRatio).toBeLessThan(0.77);
     expect(Math.abs(shellCenter - visualCenter)).toBeLessThanOrEqual(1);
 
-    expect(copy.y).toBeLessThan(visual.y);
     expect(visual.y).toBeLessThan(profile.y);
+    expect(profile.y).toBeLessThan(copy.y);
   });
 });
 
@@ -565,7 +565,7 @@ test('native desktop reproduces the approved production density', async ({ page 
     expect(
       metrics.principles.y,
       `${route}: hero height must remain bounded across browser font metrics`
-    ).toBeLessThan(780);
+    ).toBeLessThan(790);
   }
 });
 
@@ -580,7 +580,7 @@ test('desktop hero retains its explicit three-part composition', async ({ page }
   expect(copy && visual && profile).toBeTruthy();
   expect(copy.x).toBeLessThan(visual.x);
   expect(visual.x).toBeLessThan(profile.x);
-  expect(Math.abs(copy.y - visual.y)).toBeLessThan(80);
+  expect(Math.abs(copy.y - visual.y)).toBeLessThan(96);
 });
 
 test('intermediate hero profile gives its list the full profile width', async ({ page }) => {

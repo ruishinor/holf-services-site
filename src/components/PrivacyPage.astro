@@ -3,30 +3,31 @@ import { homeHrefFor } from '../lib/i18n';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
+import InlineStrong from './InlineStrong.astro';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const alternateHref = lang === 'no' ? '/en/privacy/' : '/no/personvern/';
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="privacy" alternateHref={alternateHref} />
 <main id="main-content" class="page-main privacy-page" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero section-shell">
-    <p class="eyebrow">{copy.ui.privacy}</p>
-    <h1>{copy.privacy.title}</h1>
-    <p>{copy.privacy.intro}</p>
+    <p class="eyebrow"><InlineStrong text={copy.ui.privacy} /></p>
+    <h1><InlineStrong text={copy.privacy.title} /></h1>
+    <p><InlineStrong text={copy.privacy.intro} /></p>
   </section>
   <section class="privacy-grid section-shell">
     {copy.privacy.sections.map((section, index) => (
       <article data-reveal>
         <span>{String(index + 1).padStart(2, '0')}</span>
-        <h2>{section.title}</h2>
-        <p>{section.text}</p>
+        <h2><InlineStrong text={section.title} /></h2>
+        <p><InlineStrong text={section.text} /></p>
       </article>
     ))}
-    <p class="privacy-updated">{copy.privacy.updated}</p>
+    <p class="privacy-updated"><InlineStrong text={copy.privacy.updated} /></p>
   </section>
 </main>
 <SiteFooter lang={lang} copy={copy} />

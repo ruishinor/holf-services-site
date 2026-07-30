@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import site from '../content/site.json';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 interface Props {
   lang: 'en' | 'no';
@@ -32,6 +33,11 @@ const {
   noindex = false
 } = Astro.props;
 
+const resolvedTitle = stripInlineStrong(title);
+const resolvedDescription = stripInlineStrong(description);
+const resolvedOgImageAlt = stripInlineStrong(ogImageAlt);
+const resolvedSchemaName = schemaName ? stripInlineStrong(schemaName) : undefined;
+
 const canonical = new URL(canonicalPath, Astro.site);
 const alternate = new URL(alternatePath, Astro.site);
 const defaultTheme = site.theme.default;
@@ -62,8 +68,8 @@ const structuredData = schemaKind === 'profile'
           '@type': 'ProfilePage',
           '@id': `${canonical.toString()}#webpage`,
           url: canonical.toString(),
-          name: title,
-          description,
+          name: resolvedTitle,
+          description: resolvedDescription,
           inLanguage: language,
           isPartOf: { '@id': websiteId },
           mainEntity: { '@id': personId }
@@ -76,8 +82,8 @@ const structuredData = schemaKind === 'profile'
         '@type': 'CollectionPage',
         '@id': `${canonical.toString()}#webpage`,
         url: canonical.toString(),
-        name: title,
-        description,
+        name: resolvedTitle,
+        description: resolvedDescription,
         inLanguage: language,
         isPartOf: websiteReference
       }
@@ -87,8 +93,8 @@ const structuredData = schemaKind === 'profile'
           '@type': 'CreativeWork',
           '@id': `${canonical.toString()}#work`,
           url: canonical.toString(),
-          name: schemaName ?? title,
-          description,
+          name: resolvedSchemaName ?? resolvedTitle,
+          description: resolvedDescription,
           inLanguage: language,
           image: new URL(ogImage, Astro.site).toString(),
           creator: personReference
@@ -104,8 +110,8 @@ const structuredData = schemaKind === 'profile'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#0f1820" data-theme-color />
     <meta name="color-scheme" content="light dark" />
@@ -117,18 +123,18 @@ const structuredData = schemaKind === 'profile'
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:alt" content={resolvedOgImageAlt} />
     <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
     <meta property="og:locale:alternate" content={lang === 'no' ? 'en_GB' : 'nb_NO'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
-    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <meta name="twitter:image:alt" content={resolvedOgImageAlt} />
     {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <script is:inline>
       (() => {

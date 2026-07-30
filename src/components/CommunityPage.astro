@@ -6,32 +6,34 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import MediaImage from './MediaImage.astro';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const alternateHref = lang === 'no' ? '/en/community/' : '/no/fellesskap/';
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="community" alternateHref={alternateHref} />
 <main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero page-hero-split community-hero section-shell">
     <div class="community-hero-copy">
-      <p class="eyebrow">{copy.community.eyebrow}</p>
-      <h1>{copy.pages.community.title}</h1>
-      <p>{copy.pages.community.intro}</p>
-      <blockquote>{copy.community.quote}</blockquote>
+      <p class="eyebrow"><InlineStrong text={copy.community.eyebrow} /></p>
+      <h1><InlineStrong text={copy.pages.community.title} /></h1>
+      <p><InlineStrong text={copy.pages.community.intro} /></p>
+      <blockquote><InlineStrong text={copy.community.quote} /></blockquote>
     </div>
     <figure class="page-hero-media page-hero-media-portrait">
       <MediaImage src="/media/community/polaris-sunset.webp" alt={copy.community.imageAlt} presentation="natural" loading="eager" />
     </figure>
     <div class="community-hero-actions">
-      <a class="button button-primary" href={site.links.polaris} target="_blank" rel="noopener noreferrer">{copy.community.cta} ↗</a>
+      <a class="button button-primary" href={site.links.polaris} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.community.cta} /> ↗</a>
     </div>
   </section>
-  <section class="community-grid section-shell" aria-label={copy.pages.community.title}>
+  <section class="community-grid section-shell" aria-label={stripInlineStrong(copy.pages.community.title)}>
     {communityItems.map((item, index) => (
       <article class="community-card" data-reveal>
         <div class="community-card-media">
@@ -44,9 +46,9 @@ const alternateHref = lang === 'no' ? '/en/community/' : '/no/fellesskap/';
         </div>
         <div>
           <div class="item-meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{item.year}</span></div>
-          <h2>{item.title}</h2>
-          <p>{local(item.text, lang)}</p>
-          {item.link && <a class="text-link" href={item.link} target="_blank" rel="noopener noreferrer">{copy.ui.viewDetails} ↗</a>}
+          <h2><InlineStrong text={item.title} /></h2>
+          <p><InlineStrong text={local(item.text, lang)} /></p>
+          {item.link && <a class="text-link" href={item.link} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.ui.viewDetails} /> ↗</a>}
         </div>
       </article>
     ))}

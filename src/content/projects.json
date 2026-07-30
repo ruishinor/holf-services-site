@@ -161,7 +161,7 @@
   },
   {
     "slug": "polaris-events-and-scenarios",
-    "featured": true,
+    "featured": false,
     "group": "active",
     "status": "active",
     "year": "2025–",
@@ -170,8 +170,8 @@
       "no": "Aktivt prosjekt"
     },
     "category": {
-      "en": "Community events and team scenarios",
-      "no": "Lokale arrangementer og teamøvelser"
+      "en": "Community events",
+      "no": "Lokale arrangementer"
     },
     "title": "Polaris events and scenarios",
     "summary": {
@@ -282,7 +282,7 @@
       "en": "Tools for structured analysis",
       "no": "Verktøy for strukturert analyse"
     },
-    "title": "Analysis and decision tools",
+    "title": "Analysis and Decision-Making Support (OSINT)",
     "summary": {
       "en": "A collection of locally run tools for organising information, recreating and following timelines, mapping locations and examining relationships, ownership and influence.",
       "no": "En samling lokalt kjørte verktøy for å strukturere informasjon, gjenskape og følge tidslinjer, kartlegge steder og undersøke relasjoner, eierskap og innflytelse/påvirkning."
@@ -322,8 +322,8 @@
       }
     },
     "displayTitle": {
-      "en": "Analysis & tools",
-      "no": "Analyse & verktøy"
+      "en": "Analysis and Decision-Making Support (OSINT)",
+      "no": "Analyse og Beslutningsstøtte (OSINT)"
     },
     "imageDisplay": {
       "card": {
@@ -428,7 +428,7 @@
   },
   {
     "slug": "geodesk-and-geoconfidence",
-    "featured": true,
+    "featured": false,
     "group": "tools",
     "status": "in-development",
     "year": "2026–",

@@ -1,5 +1,7 @@
 ---
 import { homeHrefFor } from '../lib/i18n';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props {
   lang: 'en' | 'no';
@@ -12,8 +14,8 @@ interface Props {
 const { lang, copy, fallbackHref, fallbackLabel, parentHref, parentLabel } = Astro.props;
 const fallback = fallbackHref || homeHrefFor(lang);
 ---
-<nav class="page-tools section-shell" aria-label={copy.ui.pageNavigation}>
-  <a href={fallback} data-history-back>← {fallbackLabel || copy.ui.previousPage}</a>
-  {parentHref && parentLabel && parentHref !== fallback && <a href={parentHref}>← {parentLabel}</a>}
-  <a href={homeHrefFor(lang)}>{copy.ui.home}</a>
+<nav class="page-tools section-shell" aria-label={stripInlineStrong(copy.ui.pageNavigation)}>
+  <a href={fallback} data-history-back>← <InlineStrong text={fallbackLabel || copy.ui.previousPage} /></a>
+  {parentHref && parentLabel && parentHref !== fallback && <a href={parentHref}>← <InlineStrong text={parentLabel} /></a>}
+  <a href={homeHrefFor(lang)}><InlineStrong text={copy.ui.home} /></a>
 </nav>

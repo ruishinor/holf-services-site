@@ -120,7 +120,7 @@ assert.ok(projects.every((project) => project.imageDisplay?.detail?.presentation
 const polarisEvents = projects.find((project) => project.slug === 'polaris-events-and-scenarios');
 assert.equal(polarisEvents.url, '');
 assert.equal(polarisEvents.displayTitle.no, 'Polaris-arrangementer og scenarioer');
-assert.equal(polarisEvents.category.no, 'Fellesskapsarrangementer og teamøvelser');
+assert.equal(polarisEvents.category.no, 'Lokale arrangementer');
 assert.deepEqual(polarisEvents.links, [
   {
     label: { en: 'Visit The Polaris Way event page', no: 'Besøk arrangementssiden for The Polaris Way' },

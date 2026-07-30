@@ -2,6 +2,8 @@
 import { local } from '../lib/i18n';
 import projects from '../content/projects.json';
 import MediaImage from './MediaImage.astro';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 type Project = (typeof projects)[number];
@@ -23,7 +25,7 @@ const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefin
 const cardDisplay = imageDisplay?.card;
 ---
 <article class="project-card" data-reveal>
-  <a href={href} aria-label={`${copy.work.cta}: ${title}`}>
+  <a href={href} aria-label={`${stripInlineStrong(copy.work.cta)}: ${stripInlineStrong(title)}`}>
     <div class="project-card-media">
       <MediaImage
         src={project.image}
@@ -34,10 +36,10 @@ const cardDisplay = imageDisplay?.card;
       />
     </div>
     <div class="project-card-copy">
-      <p class="project-card-category">{local(project.category, lang)} · {local(project.stage, lang)}</p>
-      <h3>{title}</h3>
-      <p class="project-summary">{local(project.summary, lang)}</p>
-      <span class="project-link"><span aria-hidden="true"></span>{copy.work.cta}<span aria-hidden="true">→</span></span>
+      <p class="project-card-category"><InlineStrong text={`${local(project.category, lang)} · ${local(project.stage, lang)}`} /></p>
+      <h3><InlineStrong text={title} /></h3>
+      <p class="project-summary"><InlineStrong text={local(project.summary, lang)} /></p>
+      <span class="project-link"><span aria-hidden="true"></span><InlineStrong text={copy.work.cta} /><span aria-hidden="true">→</span></span>
     </div>
   </a>
 </article>

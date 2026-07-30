@@ -5,6 +5,8 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import MediaImage from './MediaImage.astro';
+import InlineStrong from './InlineStrong.astro';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 type Project = (typeof projects)[number];
@@ -36,7 +38,7 @@ const fields = [
   ['limits', copy.ui.limits]
 ] as const;
 ---
-<a class="skip-link" href="#main-content">{copy.ui.skip}</a>
+<a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="projects" alternateHref={alternateHref} />
 <main id="main-content" class="page-main project-page" tabindex="-1">
@@ -53,17 +55,17 @@ const fields = [
       />
     </figure>
     <div class="project-detail-title" data-reveal>
-      <p class="eyebrow">{local(project.category, lang)} · {project.year}</p>
-      <h1>{title}</h1>
-      <p>{local(project.summary, lang)}</p>
+      <p class="eyebrow"><InlineStrong text={`${local(project.category, lang)} · ${project.year}`} /></p>
+      <h1><InlineStrong text={title} /></h1>
+      <p><InlineStrong text={local(project.summary, lang)} /></p>
       {hasProjectLinks && (
         <div class="project-detail-actions">
-          {externalLinks.length > 0 && <p class="project-detail-actions-label">{copy.ui.publicEventPages}</p>}
+          {externalLinks.length > 0 && <p class="project-detail-actions-label"><InlineStrong text={copy.ui.publicEventPages} /></p>}
           <div class="project-detail-action-links">
-            {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer">{copy.publicSite} ↗</a>}
+            {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.publicSite} /> ↗</a>}
             {externalLinks.map((link) => (
               <a class="button button-secondary" href={link.url} target="_blank" rel="noopener noreferrer">
-                {local(link.label, lang)} ↗
+                <InlineStrong text={local(link.label, lang)} /> ↗
               </a>
             ))}
           </div>
@@ -74,18 +76,18 @@ const fields = [
 
   <section class="project-detail-body section-shell">
     <aside data-reveal>
-      <span>{copy.ui.status}</span>
-      <strong>{local(project.stage, lang)}</strong>
-      <ul>{tags.map((tag) => <li>{tag}</li>)}</ul>
+      <span><InlineStrong text={copy.ui.status} /></span>
+      <strong>{stripInlineStrong(local(project.stage, lang))}</strong>
+      <ul>{tags.map((tag) => <li><InlineStrong text={tag} /></li>)}</ul>
     </aside>
     <div class="project-detail-list">
       {fields.map(([key, label]) => (
         <article data-reveal>
-          <h2>{label}</h2>
+          <h2><InlineStrong text={label} /></h2>
           <div class="project-detail-copy">
             {local(project.details[key], lang)
               .split(/\n{2,}/)
-              .map((paragraph) => <p>{paragraph}</p>)}
+              .map((paragraph) => <p><InlineStrong text={paragraph} /></p>)}
           </div>
         </article>
       ))}
@@ -93,10 +95,10 @@ const fields = [
   </section>
 
   <section class="project-next section-shell" data-reveal>
-    <p>{copy.projectNext}</p>
+    <p><InlineStrong text={copy.projectNext} /></p>
     <div class="button-row">
-      <a class="button button-primary" href={projectsHref}>{copy.ui.allWork}</a>
-      <a class="button button-secondary" href={homeHrefFor(lang)}>{copy.ui.home}</a>
+      <a class="button button-primary" href={projectsHref}><InlineStrong text={copy.ui.allWork} /></a>
+      <a class="button button-secondary" href={homeHrefFor(lang)}><InlineStrong text={copy.ui.home} /></a>
     </div>
   </section>
 </main>

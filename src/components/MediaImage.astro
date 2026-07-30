@@ -1,5 +1,6 @@
 ---
 import mediaRegistry from '../content/media.json';
+import { stripInlineStrong } from '../lib/inline-strong.mjs';
 import {
   MEDIA_FOCAL_POINTS,
   isMediaFocalPoint
@@ -35,6 +36,7 @@ const {
   fetchpriority = 'auto'
 } = Astro.props;
 
+const resolvedAlt = stripInlineStrong(alt);
 const entry = (mediaRegistry as Record<string, RegistryEntry>)[src];
 if (!entry) throw new Error(`Media is not registered in src/content/media.json: ${src}`);
 
@@ -63,7 +65,7 @@ if (resolvedPresentation === 'crop') {
   src={src}
   width={entry.width}
   height={entry.height}
-  alt={alt}
+  alt={resolvedAlt}
   loading={loading}
   decoding={decoding}
   fetchpriority={fetchpriority}
