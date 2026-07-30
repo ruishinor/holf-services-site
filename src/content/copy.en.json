@@ -205,8 +205,8 @@
   },
   "projectGroups": {
     "active": {
-      "title": "Active work and communities",
-      "intro": "Projects and communities that are currently active, with ongoing work and development."},
+      "title": "Active projects",
+      "intro": "Projects that are currently active, with ongoing work and development."},
     "tools": {
       "title": "Tools and software",
       "intro": "Practical tools and software that I have built, or that are in development."
@@ -240,7 +240,7 @@
       "intro": "Selected projects across software, websites, preparedness, analysis, visual design, rucking and community development. Each project page shows what exists, what works and what still needs development or testing."
     },
     "community": {
-      "title": "Community and belonging built through effort and repeated weekly practice.",
+      "title": "Community and a sense of belonging built through effort and repeated weekly practice.",
       "intro": "Polaris Rucking Crew and related work focused on honest effort, inclusion, fitness and bonding through adversity."
     },
     "background": {

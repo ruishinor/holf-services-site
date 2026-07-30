@@ -555,18 +555,44 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 .page-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr); gap: clamp(3rem, 8vw, 8rem); align-items: start; }
 .page-hero-split h1 { font-size: clamp(2.75rem, 3.5vw, 4.1rem); }
 .page-hero-split > div > p:not(.eyebrow) { max-width: 68ch; font-size: 1.05rem; line-height: 1.65; }
-.community-hero { align-items: start; }
-.page-hero-split blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--text); font-size: 1.1rem; font-weight: 760; }
+.community-hero {
+  grid-template-areas:
+    'copy media'
+    'actions media';
+  grid-template-rows: auto auto;
+  column-gap: clamp(3rem, 8vw, 8rem);
+  row-gap: 1.5rem;
+  align-items: start;
+  align-content: start;
+}
+
+.community-hero-copy {
+  grid-area: copy;
+}
+
+.community-hero-actions {
+  grid-area: actions;
+  margin-top: 1.5rem;
+}
+
+.page-hero-split blockquote { margin: 1.5rem 0 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--text); font-size: 1.1rem; font-weight: 760; }
 .page-hero-media { width: 100%; }
 .page-hero-media-portrait { width: min(100%, 430px); justify-self: end; }
 
 @media (min-width: 981px) {
   .community-hero .page-hero-media-portrait {
-    aspect-ratio: 3 / 4;
+    position: relative;
+    grid-area: media;
+    width: min(100%, 430px);
+    min-height: 0;
+    align-self: stretch;
+    aspect-ratio: auto;
     overflow: hidden;
   }
 
   .community-hero .page-hero-media-portrait > .media-image {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -575,7 +601,15 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 }
 .page-hero-media figcaption { padding-top: 0.6rem; color: var(--soft); font-size: 0.72rem; }
 .community-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-bottom: 5rem; }
-.community-card { display: grid; grid-template-columns: minmax(210px, 0.82fr) 1fr; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.community-card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
 .community-card-media { position: relative; display: grid; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; background: var(--bg-soft); }
 .community-card-media > .media-image {
   position: absolute;
@@ -584,7 +618,13 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   height: calc(100% - 0.8rem);
   max-width: none;
 }
-.community-card > div:last-child { display: flex; flex-direction: column; justify-content: center; padding: 1.6rem; }
+.community-card > div:last-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.6rem;
+}
 .community-card h2 { margin: 0.9rem 0 0.65rem; font-size: clamp(1.5rem, 2.2vw, 2.15rem); }
 .community-card p { font-size: 0.9rem; }
 .community-card .text-link { align-self: flex-start; margin-top: auto; font-size: 0.82rem; }
@@ -756,7 +796,6 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .preview-card { grid-template-columns: 1fr; }
   .preview-card-media { min-height: auto; aspect-ratio: 4 / 3; }
   .home-method { grid-template-columns: 1fr; gap: 2rem; }
-  .community-card { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 980px) {
@@ -783,6 +822,16 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .background-preview { grid-template-columns: 1fr; }
   .background-preview article + article { border-left: 0; border-top: 1px solid var(--line); }
   .home-contact, .page-hero-split, .contact-page, .project-detail-hero { grid-template-columns: 1fr; }
+  .community-hero {
+    grid-template-areas:
+      'copy'
+      'media'
+      'actions';
+    grid-template-rows: auto;
+    gap: 2rem;
+  }
+  .community-hero .page-hero-media-portrait { grid-area: media; }
+  .community-hero-actions { margin-top: 0; }
   .page-hero-media, .project-detail-image { width: min(100%, 680px); justify-self: start; }
   .project-detail-body { grid-template-columns: 1fr; }
   .project-detail-body > aside { position: static; }

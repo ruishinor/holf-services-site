@@ -18,16 +18,18 @@ const alternateHref = lang === 'no' ? '/en/community/' : '/no/fellesskap/';
 <main id="main-content" class="page-main" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
   <section class="page-hero page-hero-split community-hero section-shell">
-    <div>
+    <div class="community-hero-copy">
       <p class="eyebrow">{copy.community.eyebrow}</p>
       <h1>{copy.pages.community.title}</h1>
       <p>{copy.pages.community.intro}</p>
       <blockquote>{copy.community.quote}</blockquote>
-      <a class="button button-primary" href={site.links.polaris} target="_blank" rel="noopener noreferrer">{copy.community.cta} ↗</a>
     </div>
     <figure class="page-hero-media page-hero-media-portrait">
       <MediaImage src="/media/community/polaris-sunset.webp" alt={copy.community.imageAlt} presentation="natural" loading="eager" />
     </figure>
+    <div class="community-hero-actions">
+      <a class="button button-primary" href={site.links.polaris} target="_blank" rel="noopener noreferrer">{copy.community.cta} ↗</a>
+    </div>
   </section>
   <section class="community-grid section-shell" aria-label={copy.pages.community.title}>
     {communityItems.map((item, index) => (

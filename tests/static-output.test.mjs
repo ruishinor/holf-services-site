@@ -163,7 +163,7 @@ assert.match(
 
 assert.match(
   noHome,
-  /<title>Alexander Holf — Praktiske verktøy, prosjekter og fellesskapsarbeid<\/title>/
+  /<title>Alexander Holf — Praktiske verktøy, prosjekter og ideelle aktiviteter<\/title>/
 );
 
 assert.match(
@@ -173,7 +173,7 @@ assert.match(
 
 assert.match(
   noHome,
-  /<meta name="description" content="Jeg designer nettsider, logoer og merkevareprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew\.">/
+  /<meta name="description" content="Jeg designer nettsider, logoer og profileringsprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew\.">/
 );
 
 const homeGraph = jsonLd(enHome, 'en/index.html')[0]['@graph'];
@@ -190,10 +190,10 @@ assert.match(noHome, /href="\/no\/prosjekter\/"/);
 assert.doesNotMatch(enHome, /href="#(?:work|community|background|writing|contact)"/);
 assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
 assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
-assert.match(enProjects, /Active work and communities/);
+assert.match(enProjects, /Active projects/);
 assert.match(enProjects, /Tools and software/);
 assert.match(enProjects, /Concepts and experiments/);
-assert.match(noProjects, /Aktivt arbeid og fellesskap/);
+assert.match(noProjects, /Aktive prosjekter/);
 assert.match(noProjects, /Verktøy og programvare/);
 assert.match(noProjects, /Konsepter og eksperimenter/);
 assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 10);

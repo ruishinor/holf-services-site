@@ -3,8 +3,8 @@
   "languageCode": "NO",
   "alternateLanguageHref": "/en/",
   "meta": {
-    "title": "Alexander Holf — Praktiske verktøy, prosjekter og fellesskapsarbeid",
-    "description": "Jeg designer nettsider, logoer og merkevareprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew."
+    "title": "Alexander Holf — Praktiske verktøy, prosjekter og ideelle aktiviteter",
+    "description": "Jeg designer nettsider, logoer og profileringsprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew."
   },
   "nav": [
     {
@@ -61,7 +61,7 @@
     "pageNavigation": "Sidenavigasjon",
     "footerNavigation": "Navigasjon nederst på siden",
     "sectionPreviews": "Forhåndsvisning av fellesskap og bakgrunn",
-    "viewCommunity": "Se fellesskapsarbeidet",
+    "viewCommunity": "Utforsk ideelle aktiviteter",
     "viewBackground": "Se bakgrunnen",
     "allArticles": "Se alle artikler",
     "openContact": "Åpne kontaktsiden",
@@ -134,7 +134,7 @@
   "community": {
     "eyebrow": "Fellesskap og arrangementer",
     "title": "Endring starter med folk som stiller opp, og fellesskap vokser gjennom felles innsats.",
-    "intro": "Polaris Rucking Crew er et lavterskel aktivitetstilbud som har rucking som sosial trening som hovedfokus. Fellesskapet har fokus på ærlig innsats, inkludering, fysisk og psykisk helse, og meningsdanning gjennom delte utfordringer.",
+    "intro": "Polaris Rucking Crew er et lavterskel aktivitetstilbud som har rucking som sosial trening som hovedfokus. Vi har fokus på ærlig innsats, inkludering, fysisk og psykisk helse, og meningsdanning gjennom delte utfordringer.",
     "imageAlt": "Deltakere i Polaris gjennomfører en team- og førstehjelpsøvelse utendørs",
     "quote": "Et fellesskap bygget på delte utfordringer, ærlig innsats og gjensidig støtte.",
     "cta": "Besøk nettsiden til Polaris Rucking Crew"
@@ -148,7 +148,7 @@
   },
   "writing": {
     "eyebrow": "Artikler",
-    "title": "Artikler om rucking, fellesskap og teamledelse.",
+    "title": "Artikler om rucking, fellesskap, tilhørighet, motgang og utvikling av team.",
     "intro": "Jeg skriver om det jeg har lært av å lede aktiviteter og team: ubehag, deltakelse og hvorfor folk velger å komme tilbake.",
     "cta": "Les artikler",
     "all": "Se alle Polaris-artikler"
@@ -165,7 +165,7 @@
     ],
     "primary": "Kontakt meg på LinkedIn",
     "secondary": "Se GitHub-profilen",
-    "communityPrefix": "For å delta i fellesskapsaktiviteter, besøk",
+    "communityPrefix": "For å delta i lokale aktiviteter, besøk",
     "communityLink": "Polaris Rucking Crew",
     "imageAlt": "Alexander Holf står ved en kanal i Oslo"
   },
@@ -205,8 +205,8 @@
   },
   "projectGroups": {
     "active": {
-      "title": "Aktivt arbeid og fellesskap",
-      "intro": "Prosjekter og fellesskap som er aktive nå, med pågående arbeid og utvikling."
+      "title": "Aktive prosjekter",
+      "intro": "Prosjekter og ideelle konsepter som er aktive nå, med pågående arbeid og utvikling."
     },
     "tools": {
       "title": "Verktøy og programvare",
@@ -238,18 +238,18 @@
   "pages": {
     "projects": {
       "title": "Prosjekter, verktøy og arbeid som pågår.",
-      "intro": "Utvalgte prosjekter innen programvare, nettsider, beredskap, analyse, visuell design, rucking og fellesskapsutvikling. Hver prosjektside viser hva jeg har laget, hva som fungerer og hva som fortsatt må utvikles eller testes."
+      "intro": "Utvalgte prosjekter innen programvare, nettsider, beredskap, analyse, visuell design, rucking og utvikling av fellesskapsfølelse. Hver prosjektside viser hva jeg har laget, hva som fungerer og hva som fortsatt må utvikles eller testes."
     },
     "community": {
-      "title": "Fellesskapsarbeid bygget gjennom ukentlige aktiviteter.",
-      "intro": "Polaris Rucking Crew er et gratis, sivilt ruckingfellesskap i Oslo. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, innkjøp av utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar."
+      "title": "Fellesskap og tilhørighet bygget gjennom ukentlige aktiviteter.",
+      "intro": "Polaris Rucking Crew er et gratis, lavterskel-tilbud for å utvikle felleskapsfølelse og lokal tilhørighet gjennom rucking som sosial fitness. Våre aktiviteter er i Oslo, samt har vi også representasjon i internasjonale arrangementer. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, innkjøp av utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar."
     },
     "background": {
       "title": "Erfaring fra beredskap, sikkerhet, analyse og frivillig arbeid.",
       "intro": "Bakgrunnen min har lært meg å utfordre antakelser, prioritere og lage verktøy som fortsatt er forståelige når folk er under press eller slitne."
     },
     "articles": {
-      "title": "Artikler om rucking, fellesskap og praktisk ledelse.",
+      "title": "Artikler om rucking, fellesskapsfølelse, tilhørighet og ledelse i praksis",
       "intro": "Jeg skriver om det jeg har lært av å lede aktiviteter og team: ubehag, deltakelse og hvorfor folk velger å komme tilbake."
     },
     "contact": {

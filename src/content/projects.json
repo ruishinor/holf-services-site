@@ -16,7 +16,7 @@
     "title": "Beredskap101",
     "summary": {
       "en": "An offline-capable civilian preparedness platform that turns reliable Norwegian guidance into plain-language guides, checklists and practical tasks. It is designed for ordinary people and households, without requiring specialist knowledge or a survivalist identity.",
-      "no": "En sivil beredskapsplattform som kan brukes uten nett, og som gjør norsk beredskapsinformasjon om til enkle veiledninger, sjekklister og praktiske oppgaver. Den er laget for vanlige folk og husholdninger, uten krav om fagkunnskap eller en 'prepper'-identitet."
+      "no": "En kunnskapsplattform for beredskap som kan brukes uten nett, og som gjør norsk beredskapsinformasjon om til enkle veiledninger, sjekklister og praktiske oppgaver. Den er laget for vanlige folk og husholdninger, uten krav om fagkunnskap eller en 'prepper'-identitet."
     },
     "image": "/media/projects/beredskap101.webp",
     "imageAlt": {
@@ -45,8 +45,8 @@
         "no": "Beredskapsinformasjon er ofte spredt, vanskelig å finne fram i og krevende å omsette til praktisk handling."
       },
           "built": {
-        "en": "I built an offline-capable civilian preparedness knowledge platform based on source material collected and organised over several years across preparedness, emergency management, first aid, outdoor safety, personal safety, privacy and travel safety. The platform turns this material into plain-language guides, checklists and task-oriented resources.",
-        "no": "Jeg bygget en sivil beredskapsplattform som kan brukes uten nett, basert på kildemateriale samlet inn og strukturert over flere år innen beredskap, krisehåndtering, førstehjelp, friluftsliv, egensikkerhet, personvern og reisesikkerhet. Plattformen gjør materialet om til veiledninger, sjekklister og konkrete oppgaver."
+        "en": "I built an offline-capable civilian preparedness knowledge platform based on source material collected and organised over several years across preparedness, emergency management, first aid, outdoor safety, personal safety, privacy and travel safety. The platform is an outlet for this material, but transformed into plain-language guides, checklists and task-oriented resources.",
+        "no": "Jeg bygget en kunnskapsplattform for beredskap som kan brukes uten nett. Den er basert på kildemateriale samlet inn og strukturert over flere år innen beredskap, krisehåndtering, førstehjelp, friluftsliv, egensikkerhet, personvern og reisesikkerhet. Gjennom denne plattformen blir materialet gjort om til veiledninger, sjekklister og konkrete oppgaver."
       },
       "role": {
         "en": "I defined the product direction, developed the content structure and inclusion criteria from the accumulated source base, reviewed the preparedness content, designed the information architecture and contributed to the software development.",
@@ -90,7 +90,7 @@
     },
     "category": {
       "en": "Weekly community activities",
-      "no": "Ukentlige fellesskapsaktiviteter"
+      "no": "Ukentlige aktiviteter"
     },
     "title": "Polaris Rucking Crew",
     "summary": {
@@ -171,12 +171,12 @@
     },
     "category": {
       "en": "Community events and team scenarios",
-      "no": "Fellesskapsarrangementer og teamøvelser"
+      "no": "Lokale arrangementer og teamøvelser"
     },
     "title": "Polaris events and scenarios",
     "summary": {
       "en": "Development and organisation of events for the civilian rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges.",
-      "no": "Utvikling og organisering av arrangementer for det sivile rucking-miljøet, med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer."
+      "no": "Utvikling og organisering av arrangementer for det sivile rucking-miljøet med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -225,7 +225,7 @@
       },
       "limits": {
         "en": "These are community activities, not certified exercises or professional training in specialist fields. Scenarios, activities and evolutions draw on academic knowledge and practical experience from preparedness, event work, endurance activities, search and rescue, wilderness survival and related areas, but they are simplified and adapted for civilian participants.",
-        "no": "Dette er fellesskapsaktiviteter, ikke sertifiserte øvelser eller profesjonell opplæring innen spesialiserte fagområder. Scenarioer, aktiviteter og evolusjoner bygger på akademisk kunnskap og praktisk erfaring fra blant annet beredskap, arrangementsarbeid, utholdenhetsaktiviteter, søk og redning og villmarksoverlevelse, men er forenklet og tilpasset sivile deltakere."
+        "no": "Dette er aktiviteter for å bygge fellesskap og tilhørighet til lokalsamfunnet, det er ikke sertifiserte øvelser eller profesjonell opplæring innen spesialiserte fagområder. Scenarioer, aktiviteter og evolusjoner bygger på akademisk kunnskap og praktisk erfaring fra blant annet beredskap, arrangementsarbeid, utholdenhetsarrangementer, søk og redning og villmarksoverlevelse, men er forenklet og tilpasset sivile deltakere."
       }
     },
     "imageDisplay": {
@@ -366,7 +366,7 @@
     "title": "Rucking Revolution",
     "summary": {
       "en": "Practical guidance and tools for people who want to start, lead and sustain civilian rucking activities in their communities.",
-      "no": "Praktiske veiledninger og verktøy for personer som vil starte, lede og holde gående sivile ruckingaktiviteter i lokalmiljøet."
+      "no": "Praktiske veiledninger og verktøy for personer som vil starte, lede og holde gående sivile ruckingaktiviteter i sitt eget lokalmiljø."
     },
     "image": "/media/projects/rucking-revolution.webp",
     "imageAlt": {
