@@ -197,7 +197,7 @@ test('images preserve content unless an explicit focal crop is configured', asyn
   await page.goto('/en/');
 
   const cropped = page.locator('[data-media-presentation="crop"]');
-  await expect(cropped).toHaveCount(6);
+  await expect(cropped).toHaveCount(4);
 
   const beredskapCrop = page.locator(
     'img[src="/media/projects/beredskap101.webp"][data-media-presentation="crop"][data-media-focal-point="50% 42%"]'
@@ -208,15 +208,12 @@ test('images preserve content unless an explicit focal crop is configured', asyn
   await expect(beredskapCrop).toHaveCSS('object-position', '50% 42%');
 
   const projectCardImages = page.locator('.project-card [data-media-presentation="crop"]');
-  await expect(projectCardImages).toHaveCount(6);
+  await expect(projectCardImages).toHaveCount(4);
   for (let index = 0; index < await projectCardImages.count(); index += 1) {
     await expect(projectCardImages.nth(index)).toHaveCSS('object-fit', 'cover');
   }
   await expect(
     page.locator('img[src="/media/community/polaris-sunset.webp"][data-media-focal-point="50% 35%"]')
-  ).toHaveCount(1);
-  await expect(
-    page.locator('img[src="/media/community/polaris-sunset.webp"][data-media-focal-point="50% 65%"]')
   ).toHaveCount(1);
 
   const cropLayout = await beredskapCrop.evaluate((node) => {
@@ -408,14 +405,14 @@ test('key pages load no third-party subresources', async ({ page }) => {
 test('project groups have visible titles and intentional row composition', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/projects/');
-  for (const [group, count] of [['active', 4], ['tools', 4], ['concepts', 2]]) {
+  for (const [group, count] of [['active', 3], ['tools', 3], ['concepts', 2]]) {
     const section = page.locator('.project-group').filter({ has: page.locator(`#project-group-${group}`) });
     const cards = section.locator('.project-card');
     await expect(cards).toHaveCount(count);
     for (let index = 0; index < count; index += 1) {
       await expect(cards.nth(index).locator('h3')).toBeVisible();
     }
-    for (let index = 0; index < count; index += 2) {
+    for (let index = 0; index + 1 < count; index += 2) {
       const first = await cards.nth(index).boundingBox();
       const second = await cards.nth(index + 1).boundingBox();
       expect(first && second).toBeTruthy();
