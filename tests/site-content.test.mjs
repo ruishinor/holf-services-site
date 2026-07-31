@@ -56,7 +56,7 @@ assert.equal(new Set(projects.map((project) => project.slug)).size, projects.len
 assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && project.title === 'Drawn by Sound'));
 assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
 assert.match(projects.find((project) => project.slug === 'swipeclean').image, /swipeclean-concept\.svg$/);
-assert.equal(projects.filter((project) => project.featured).length, 6);
+assert.equal(projects.filter((project) => project.featured).length, 4);
 assert.deepEqual(Object.keys(en.projectGroups), ['active', 'tools', 'concepts']);
 assert.deepEqual(Object.keys(no.projectGroups), Object.keys(en.projectGroups));
 assert.ok(community.length >= 4);
