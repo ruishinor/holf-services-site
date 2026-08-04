@@ -3,7 +3,7 @@ import { local, routesFor } from '../lib/i18n';
 import site from '../content/site.json';
 import projects from '../content/projects.json';
 import communityItems from '../content/community.json';
-import backgroundItems from '../content/background.json';
+import backgroundData from '../content/background.json';
 import writingItems from '../content/writing.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -28,6 +28,7 @@ const featuredProjects = featuredOrder
 const routes = routesFor(lang);
 const projectHref = (slug: string) => `${routes.projects}${slug}/`;
 const communityLead = communityItems[0]!;
+const backgroundItems = backgroundData.sections.flatMap((section) => section.items);
 const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
   day: 'numeric', month: 'long', year: 'numeric'
 });

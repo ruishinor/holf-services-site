@@ -1,50 +1,175 @@
-[
-  {
-    "period": "2010–2017",
-    "title": { "en": "Security work and volunteering", "no": "Sikkerhetsarbeid og frivillighet" },
-    "text": {
-      "en": "I worked in various security roles - from plain clothes to uniform - and volunteered over several years, taking responsibility for people and day-to-day operations.",
-      "no": "Jobbet operativt med sikkerhet i ulike roller - i sivile klær og i uniform - og var frivillig over flere år, med ansvar for mennesker og daglig drift."
+{
+  "sections": [
+    {
+      "id": "work",
+      "title": {
+        "en": "Work Experience",
+        "no": "Arbeidserfaring"
+      },
+      "intro": {
+        "en": "Selected roles across emergency preparedness, public administration, open-source analysis and security operations.",
+        "no": "Utvalgte roller innen beredskap, offentlig forvaltning, analyse av åpne kilder og sikkerhetsarbeid."
+      },
+      "items": [
+        {
+          "period": "2022",
+          "title": {
+            "en": "Emergency Preparedness Adviser / Interagency Coordinator — Municipal Level",
+            "no": "Beredskapsrådgiver / Samvirkekoordinator — kommunalt nivå"
+          },
+          "text": {
+            "en": "Supported municipal crisis management during significant incidents through operational monitoring, situational reporting, advisory support and coordination between organisations.",
+            "no": "Støttet kommunal kriseledelse ved større hendelser gjennom operativ overvåking, situasjonsrapportering, rådgivning og koordinering mellom virksomheter."
+          }
+        },
+        {
+          "period": "2021",
+          "title": {
+            "en": "Executive Officer, Emergency Preparedness — Regional Level",
+            "no": "Førstekonsulent, beredskap — regionalt nivå"
+          },
+          "text": {
+            "en": "Supported regional public-sector crisis response, coordinated communication between administrative levels, interpreted regulations and time-sensitive information, and produced risk and vulnerability analyses.",
+            "no": "Bidro i regional offentlig krisehåndtering, koordinerte kommunikasjon mellom forvaltningsnivåer, tolket regelverk og tidssensitiv informasjon og utarbeidet risiko- og sårbarhetsanalyser."
+          }
+        },
+        {
+          "period": "2020",
+          "title": {
+            "en": "Research Assistant, Open-Source Analysis — National Research Environment",
+            "no": "Vitenskapelig assistent, analyse av åpne kilder — nasjonalt forskningsmiljø"
+          },
+          "text": {
+            "en": "Collected, assessed and structured large volumes of open-source information and developed analysis and written reporting on complex security-related issues.",
+            "no": "Innhentet, vurderte og strukturerte større mengder informasjon fra åpne kilder og utarbeidet analyser og skriftlig rapportering om komplekse sikkerhetsrelaterte problemstillinger."
+          }
+        },
+        {
+          "period": "2011–2017",
+          "title": {
+            "en": "Security Officer / Deputy Site Supervisor — Private Security Sector",
+            "no": "Vekter / NK objektleder — private sikkerhetstjenester"
+          },
+          "text": {
+            "en": "Delivered security and loss-prevention services, coordinated personnel and resources, maintained client relationships and trained new staff in conflict management and decision-making under pressure.",
+            "no": "Leverte sikkerhets- og svinnforebyggende tjenester, koordinerte personell og ressurser, fulgte opp kunder og trente nytt personell i konflikthåndtering og beslutningstaking under press."
+          }
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": {
+        "en": "Education",
+        "no": "Utdanning"
+      },
+      "intro": {
+        "en": "Formal study of leadership, risk, societal safety, emergency preparedness and crisis management.",
+        "no": "Formell utdanning innen ledelse, risiko, samfunnssikkerhet, beredskap og krisehåndtering."
+      },
+      "items": [
+        {
+          "period": "2021–2024",
+          "title": {
+            "en": "Master’s Degree in Leadership Studies – Operational Maritime Management | NTNU Ålesund",
+            "no": "Mastergrad i ledelsesstudier – Operativ maritim ledelse | NTNU Ålesund"
+          },
+          "text": {
+            "en": "Focused on leadership and coordination in demanding, safety-critical operations, including risk and uncertainty, human factors, organisational systems, project management, communication and professional judgement. The thesis examined adversity in the development of high-performing teams and was graded A.",
+            "no": "Studiet omfattet ledelse og koordinering av krevende, sikkerhetskritiske operasjoner, med vekt på risiko og usikkerhet, menneskelige faktorer, organisatoriske systemer, prosjektledelse, kommunikasjon og profesjonelt skjønn. Masteroppgaven undersøkte motgang i utviklingen av høytytende team og ble vurdert til A."
+          }
+        },
+        {
+          "period": "2020–2024",
+          "title": {
+            "en": "Master’s Degree in Societal Safety | University of Stavanger",
+            "no": "Mastergrad i samfunnssikkerhet | Universitetet i Stavanger"
+          },
+          "text": {
+            "en": "Advanced study of risk, security and vulnerability across organisations, critical infrastructure and society. Covered natural and human-made threats, risk analysis, prevention, emergency preparedness, crisis management, resilience, and the critical assessment and communication of complex information.",
+            "no": "Avansert studium av risiko, sikkerhet og sårbarhet i organisasjoner, kritisk infrastruktur og samfunnet. Omfattet natur- og menneskeskapte trusler, risikoanalyse, forebygging, beredskap, krisehåndtering, resiliens og kritisk vurdering og formidling av kompleks informasjon."
+          }
+        },
+        {
+          "period": "2020–2022",
+          "title": {
+            "en": "Bachelor’s Degree with Specialisation in Crisis Management | Inland Norway University of Applied Sciences",
+            "no": "Bachelorgrad med fordypning i krisehåndtering | Høgskolen i Innlandet"
+          },
+          "text": {
+            "en": "Focused on how organisations prepare for, coordinate and manage crises. Covered crisis leadership and communication, organisational coordination, risk and vulnerability, prevention, stress and coping, and crisis management in national and international settings.",
+            "no": "Studiet omfattet hvordan organisasjoner forbereder, koordinerer og håndterer kriser. Sentrale områder var kriseledelse og -kommunikasjon, organisatorisk samvirke, risiko og sårbarhet, forebygging, stress og mestring og krisehåndtering i nasjonale og internasjonale sammenhenger."
+          }
+        },
+        {
+          "period": "2017–2020",
+          "title": {
+            "en": "Bachelor’s Degree in International Emergency Management | UiT The Arctic University of Norway",
+            "no": "Bachelorgrad i internasjonal beredskap | UiT Norges arktiske universitet"
+          },
+          "text": {
+            "en": "Covered emergency preparedness and crisis management at local, national and international levels, including risk and vulnerability analysis, contingency planning, exercises, operational organisation and communication, human behaviour in crises, humanitarian response and international cooperation. The bachelor’s thesis was graded A and later used as an example within the programme.",
+            "no": "Studiet omfattet beredskap og krisehåndtering på lokalt, nasjonalt og internasjonalt nivå, inkludert risiko- og sårbarhetsanalyse, beredskapsplanlegging, øvelser, operativ organisering og kommunikasjon, menneskelig atferd i kriser, humanitær respons og internasjonalt samarbeid. Bacheloroppgaven ble vurdert til A og senere brukt som eksempel i studieprogrammet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "community-other",
+      "title": {
+        "en": "Community, Volunteering & Events",
+        "no": "Fellesskap, frivillighet og arrangementer"
+      },
+      "intro": {
+        "en": "Community leadership, humanitarian volunteering and practical event operations alongside formal employment and education.",
+        "no": "Fellesskapsledelse, humanitært frivillig arbeid og praktisk arrangementsdrift ved siden av arbeid og utdanning."
+      },
+      "items": [
+        {
+          "period": "2024–",
+          "title": {
+            "en": "Founder & Activity Leader — Civilian Rucking Community",
+            "no": "Grunnlegger & aktivitetsleder — sivilt ruckingfellesskap"
+          },
+          "text": {
+            "en": "Founded and lead a weekly civilian endurance community. Plan activities, coordinate logistics, develop participant resources and build continuity through shared effort and distributed responsibility.",
+            "no": "Grunnla og leder et ukentlig sivilt utholdenhetsfellesskap. Planlegger aktiviteter, koordinerer logistikk, utvikler deltakerressurser og bygger kontinuitet gjennom felles innsats og fordelt ansvar."
+          }
+        },
+        {
+          "period": "2016–2017",
+          "title": {
+            "en": "Volunteer Team Lead — Humanitarian Support",
+            "no": "Frivillig teamleder — humanitær støtte"
+          },
+          "text": {
+            "en": "Coordinated volunteers and day-to-day support in an international humanitarian setting, including task allocation, practical problem-solving and participant welfare.",
+            "no": "Koordinerte frivillige og daglig støttearbeid i en internasjonal humanitær sammenheng, inkludert oppgavefordeling, praktisk problemløsning og ivaretakelse av deltakere."
+          }
+        },
+        {
+          "period": "2010–2017",
+          "title": {
+            "en": "Volunteer Security and Operations — Cultural Venue",
+            "no": "Frivillig sikkerhet og drift — kulturarena"
+          },
+          "text": {
+            "en": "Supported safe event operations through access control, incident handling, coordination and cooperation with volunteers and staff in a busy public venue.",
+            "no": "Bidro til trygg arrangementsdrift gjennom adgangskontroll, hendelseshåndtering, koordinering og samarbeid med frivillige og ansatte på en travel publikumsarena."
+          }
+        },
+        {
+          "period": "2024–2025",
+          "title": {
+            "en": "Event Operations and Technical Logistics",
+            "no": "Arrangementsdrift og teknisk logistikk"
+          },
+          "text": {
+            "en": "Supported large sporting events through technical setup, venue logistics, participant flow and practical coordination under time pressure.",
+            "no": "Bidro under større idrettsarrangementer med teknisk rigg, arenalogistikk, deltakerflyt og praktisk koordinering under tidspress."
+          }
+        }
+      ]
     }
-  },
-  {
-    "period": "2016–2017",
-    "title": { "en": "Volunteering", "no": "Frivillighet" },
-    "text": {
-      "en": "Certified instructor and qualified in search and rescue through the Red Cross. Volunteered and led a team at a refugee camp in Greece with Dråpen i Havet.",
-      "no": "Sertifisert instruktur og kvalifisert innen søk og redning gjennom Røde Kors. Frivillig og teamleder på en flyktningsleir i Hellas med Dråpen i Havet."
-    }
-  },
-  {
-    "period": "2017–2022",
-    "title": { "en": "Emergency management and societal safety", "no": "Beredskap og samfunnssikkerhet" },
-    "text": {
-      "en": "I studied international emergency management, crisis management and societal safety, with a focus on risk, coordination and resilience.",
-      "no": "Studerte internasjonal beredskap, kriseledelse og samfunnssikkerhet, med vekt på risiko, samvirke og motstandskraft."
-    }
-  },
-  {
-    "period": "2020–2022",
-    "title": { "en": "Analysis and public-sector coordination", "no": "Analyse og offentlig samordning" },
-    "text": {
-      "en": "I have worked with defense research (OSINT), regional preparedness and emergency management pandemic support, situation reports and coordination between agencies.",
-      "no": "Jeg jobbet med OSINT, regional beredskap, støtte under pandemien, situasjonsrapporter og samvirke mellom aktører."
-    }
-  },
-  {
-    "period": "2024–",
-    "title": { "en": "Building a community", "no": "Å bygge et fellesskap" },
-    "text": {
-      "en": "The Polaris Rucking Crew is built week by week by leading activities and continuously developing the participants, the organization, and the community.",
-      "no": "Polaris Rucking Crew bygges uke for uke ved å lede aktiviteter og kontinuerlig utvikle deltakerne, organisasjonen og fellesskapet."
-    }
-  },
-  {
-    "period": "2025–",
-    "title": { "en": "Creative exploration in software and design", "no": "Kreativ utforskning innen programvare og design" },
-    "text": {
-      "en": "Pursuing computer science and software development as a hobby by learning, building, testing and improving over time.",
-      "no": "Utforsker på hobby-basis informatikk og programvareutvikling  ved å lære, bygge, teste og forbedre over tid."
-    }
-  }
-]
+  ]
+}

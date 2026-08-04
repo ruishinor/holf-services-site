@@ -18,15 +18,15 @@
       "en": "An offline-capable civilian preparedness platform that turns reliable Norwegian guidance into plain-language guides, checklists and practical tasks. It is designed for ordinary people and households, without requiring specialist knowledge or a survivalist identity.",
       "no": "En kunnskapsplattform for beredskap som kan brukes uten nett, og som gjør norsk beredskapsinformasjon om til enkle veiledninger, sjekklister og praktiske oppgaver. Den er laget for vanlige folk og husholdninger, uten krav om fagkunnskap eller en 'prepper'-identitet."
     },
-    "image": "/media/projects/beredskap101.webp",
+    "image": "/media/projects/beredskap101-workflow.webp",
     "imageAlt": {
-      "en": "Evening street scene with overhead lights",
-      "no": "Gatebilde om kvelden med lys over gaten"
+      "en": "Diagram of an offline household preparedness guide linked to checklists, people, weather and maps",
+      "no": "Diagram av en frakoblet veiledning for egenberedskap koblet til sjekklister, personer, vær og kart"
     },
     "imageDisplay": {
       "card": {
         "presentation": "crop",
-        "focalPoint": "50% 42%"
+        "focalPoint": "50% 50%"
       },
       "detail": {
         "presentation": "natural"
@@ -44,7 +44,7 @@
         "en": "Preparedness information is often fragmented, difficult to navigate and hard to translate into practical action.",
         "no": "Beredskapsinformasjon er ofte spredt, vanskelig å finne fram i og krevende å omsette til praktisk handling."
       },
-          "built": {
+      "built": {
         "en": "I built an offline-capable civilian preparedness knowledge platform based on source material collected and organised over several years across preparedness, emergency management, first aid, outdoor safety, personal safety, privacy and travel safety. The platform is an outlet for this material, but transformed into plain-language guides, checklists and task-oriented resources.",
         "no": "Jeg bygget en kunnskapsplattform for beredskap som kan brukes uten nett. Den er basert på kildemateriale samlet inn og strukturert over flere år innen beredskap, krisehåndtering, førstehjelp, friluftsliv, egensikkerhet, personvern og reisesikkerhet. Gjennom denne plattformen blir materialet gjort om til veiledninger, sjekklister og konkrete oppgaver."
       },
@@ -427,83 +427,6 @@
     }
   },
   {
-    "slug": "geodesk-and-geoconfidence",
-    "featured": false,
-    "group": "tools",
-    "status": "in-development",
-    "year": "2026–",
-    "stage": {
-      "en": "In development",
-      "no": "Under utvikling"
-    },
-    "category": {
-      "en": "Tools for reviewing locations and coordinates",
-      "no": "Verktøy for kontroll av steder og koordinater"
-    },
-    "title": "GeoDesk and GeoConfidence",
-    "summary": {
-      "en": "Locally run tools for organising place information, checking coordinates and showing how precise or uncertain the available data is.",
-      "no": "Lokalt kjørte verktøy for å strukturere stedsinformasjon, kontrollere koordinater og vise hvor presise eller usikre de tilgjengelige dataene er."
-    },
-    "image": "/media/projects/geodesk.webp",
-    "imageAlt": {
-      "en": "Person consulting a map above a city landscape",
-      "no": "Person ser på et kart over et bylandskap"
-    },
-    "url": "",
-    "tags": [
-      "Geospatial",
-      "Django",
-      "Python",
-      "Data quality"
-    ],
-    "details": {
-      "problem": {
-        "en": "Location information can be copied incorrectly, confused across coordinate formats or presented as more precise than the original source actually is. Such errors can be difficult to notice once the data has been placed on a map.",
-        "no": "Stedsinformasjon kan kopieres feil, blandes mellom ulike formater for koordinater eller presenteres som mer presise eller pålitelige enn det egentlig er grunnlag for. Slike feil kan være vanskelige å oppdage når opplysningene først er plassert på et kart."
-      },
-      "built": {
-        "en": "I built a local workspace for recording, comparing and reviewing information about places and coordinates. I also built a command-line tool that converts between coordinate formats while retaining information about precision and uncertainty.",
-        "no": "Jeg har utviklet et lokalt brukergrensesnitt for å registrere, sammenligne og gjennomgå informasjon om steder og koordinater. Jeg har også utviklet et kommandolinjeverktøy som konverterer mellom koordinatformater, samtidig som informasjon om nøyaktighet og usikkerhet bevares."
-      },
-      "role": {
-        "en": "I defined the problems and workflows, designed how the location data and its sources should be recorded, contributed to the development, reviewed the code and tested the main calculations and user flows.",
-        "no": "Jeg avgrenset problemene og arbeidsflytene, utformet hvordan stedsdata og tilhørende kilder skulle registreres, bidro i utviklingen, gjennomgikk koden og testet de viktigste beregningene og brukerflytene."
-      },
-      "evidence": {
-        "en": "The main local workflows and coordinate conversions have automated tests and documented checks. The prototypes work with the available test data, but noone outside the project have tried them.",
-        "no": "De viktigste lokale arbeidsflytene og koordinatkonverteringene har automatiserte tester og dokumenterte kontroller. Prototypene fungerer med de tilgjengelige testdataene, men ingen utenfor prosjektet har prøvd dem."
-      },
-      "limits": {
-        "en": "The tools do not verify that a source is correct and are not a replacement for official mapping systems or professional geospatial assessment. Their results still depend on the quality of the source material and careful review by the user.",
-        "no": "Verktøyene kan ikke bekrefte at en kilde er riktig og erstatter ikke offisielle kartsystemer eller faglige geospatiale vurderinger. Resultatene avhenger fortsatt av kvaliteten på kildematerialet og at opplysningene er grundig gjennomgått avbrukeren."
-      }
-    },
-    "imageDisplay": {
-      "card": {
-        "presentation": "crop",
-        "focalPoint": "50% 50%"
-      },
-      "detail": {
-        "presentation": "natural"
-      }
-    },
-    "tagsByLanguage": {
-      "en": [
-        "Geospatial",
-        "Django",
-        "Python",
-        "Data quality"
-      ],
-      "no": [
-        "Geodata",
-        "Django",
-        "Python",
-        "Datakvalitet"
-      ]
-    }
-  },
-  {
     "slug": "drawn-by-sound",
     "featured": false,
     "group": "tools",
@@ -658,6 +581,1464 @@
     }
   },
   {
+    "slug": "ner-ocr-vista",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Document extraction and review",
+      "no": "Dokumentuttrekk og gjennomgang"
+    },
+    "title": "NER/OCR Vista",
+    "summary": {
+      "en": "A concept for turning documents into structured data while keeping the source text, extracted entities and confidence visible.",
+      "no": "Et konsept for å gjøre dokumenter om til strukturerte data, samtidig som kildetekst, uttrekk og usikkerhet forblir synlig."
+    },
+    "image": "/media/projects/concept-workbench/ner-ocr-vista.webp",
+    "imageAlt": {
+      "en": "Document workflow showing OCR text, extracted names, organisations, addresses and export options",
+      "no": "Dokumentflyt som viser OCR-tekst, uttrekk av navn, virksomheter og adresser og muligheter for eksport"
+    },
+    "url": "",
+    "tags": [
+      "OCR",
+      "Structured data",
+      "Source review",
+      "Local tools"
+    ],
+    "details": {
+      "problem": {
+        "en": "Text extraction can save time, but it can also separate names, places and other details from the source and make uncertain results look final.",
+        "no": "Tekstuttrekk kan spare tid, men kan også skille navn, steder og andre opplysninger fra kilden og få usikre resultater til å se endelige ut."
+      },
+      "built": {
+        "en": "I developed a concept for importing a document, reviewing OCR and entity extraction, keeping provenance and confidence visible, and exporting structured results.",
+        "no": "Jeg utviklet et konsept for å importere et dokument, gjennomgå OCR og uttrekk, beholde synlig kildegrunnlag og usikkerhet og eksportere strukturerte resultater."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "NER/OCR Vista",
+      "no": "NER/OCR Vista"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "OCR",
+        "Structured data",
+        "Source review",
+        "Local tools"
+      ],
+      "no": [
+        "OCR",
+        "Strukturerte data",
+        "Kildegjennomgang",
+        "Lokale verktøy"
+      ]
+    }
+  },
+  {
+    "slug": "source-linked-operations-map",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Mapping and briefings",
+      "no": "Kart og briefinger"
+    },
+    "title": "Source-Linked Operations Map",
+    "summary": {
+      "en": "A map concept that links incidents and areas to their sources and turns selected information into short briefings.",
+      "no": "Et kartkonsept som kobler hendelser og områder til kildene og gjør utvalgt informasjon om til korte briefinger."
+    },
+    "image": "/media/projects/concept-workbench/source-linked-operations-map.webp",
+    "imageAlt": {
+      "en": "Map interface with layered incident areas, a source marker and a briefing document",
+      "no": "Kartgrensesnitt med lagdelte hendelsesområder, kildemarkør og briefingdokument"
+    },
+    "url": "",
+    "tags": [
+      "Mapping",
+      "Source links",
+      "Briefings",
+      "Situational awareness"
+    ],
+    "details": {
+      "problem": {
+        "en": "Maps can show where something happened while hiding where the information came from, how current it is and what should be included in a briefing.",
+        "no": "Kart kan vise hvor noe har skjedd, men skjule hvor informasjonen kommer fra, hvor oppdatert den er og hva som bør tas med i en briefing."
+      },
+      "built": {
+        "en": "I developed a concept for layered incident mapping with source-linked records, selected areas and briefing output.",
+        "no": "Jeg utviklet et konsept for lagdelt hendelseskartlegging med kildekoblede registreringer, utvalgte områder og briefing som resultat."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Source-Linked Operations Map",
+      "no": "Source-Linked Operations Map"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Mapping",
+        "Source links",
+        "Briefings",
+        "Situational awareness"
+      ],
+      "no": [
+        "Kart",
+        "Kildekoblinger",
+        "Briefinger",
+        "Situasjonsforståelse"
+      ]
+    }
+  },
+  {
+    "slug": "beredskap101-watchdesk",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Source monitoring and triage",
+      "no": "Kildeovervåking og triage"
+    },
+    "title": "Beredskap101 Watchdesk",
+    "summary": {
+      "en": "A human-review watchdesk concept for collecting public sources, sorting what matters and preparing a short briefing.",
+      "no": "Et watchdesk-konsept for menneskelig gjennomgang av åpne kilder, sortering av det som er viktig og utarbeidelse av en kort briefing."
+    },
+    "image": "/media/projects/concept-workbench/beredskap101-watchdesk.webp",
+    "imageAlt": {
+      "en": "Source feeds entering a review screen, followed by triage and a briefing document",
+      "no": "Kildestrømmer som går inn i en gjennomgangsskjerm, etterfulgt av triage og et briefingdokument"
+    },
+    "url": "",
+    "tags": [
+      "Source monitoring",
+      "Triage",
+      "Human review",
+      "Briefing"
+    ],
+    "details": {
+      "problem": {
+        "en": "Public information can arrive from many sources at once. Without a clear review process, important updates can be missed or passed on without enough checking.",
+        "no": "Offentlig informasjon kan komme fra mange kilder samtidig. Uten en tydelig gjennomgang kan viktige oppdateringer bli oversett eller formidlet uten tilstrekkelig kontroll."
+      },
+      "built": {
+        "en": "I developed a concept for collecting source feeds, marking items for human review, filtering them through triage and producing a compact briefing.",
+        "no": "Jeg utviklet et konsept for å samle kildestrømmer, merke saker for menneskelig gjennomgang, sortere dem gjennom triage og lage en kort briefing."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Beredskap101 Watchdesk",
+      "no": "Beredskap101 Watchdesk"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Source monitoring",
+        "Triage",
+        "Human review",
+        "Briefing"
+      ],
+      "no": [
+        "Kildeovervåking",
+        "Triage",
+        "Menneskelig gjennomgang",
+        "Briefing"
+      ]
+    }
+  },
+  {
+    "slug": "fact-and-reasoning-checker",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Claim and evidence review",
+      "no": "Gjennomgang av påstander og bevis"
+    },
+    "title": "Fact and Reasoning Checker",
+    "summary": {
+      "en": "A review concept that separates claims from evidence and flags assumptions, contradictions and missing support.",
+      "no": "Et gjennomgangskonsept som skiller påstander fra bevis og markerer antakelser, motsetninger og manglende støtte."
+    },
+    "image": "/media/projects/concept-workbench/fact-and-reasoning-checker.webp",
+    "imageAlt": {
+      "en": "Argument analysis screen linked to claim, evidence, assumption, contradiction and gap markers",
+      "no": "Skjerm for argumentanalyse koblet til markører for påstand, bevis, antakelse, motsetning og gap"
+    },
+    "url": "",
+    "tags": [
+      "Reasoning",
+      "Evidence",
+      "Claims",
+      "Quality review"
+    ],
+    "details": {
+      "problem": {
+        "en": "A statement can sound convincing even when its evidence is weak, its assumptions are hidden or parts of the reasoning contradict each other.",
+        "no": "En påstand kan virke overbevisende selv når bevisene er svake, antakelsene er skjulte eller deler av resonnementet motsier hverandre."
+      },
+      "built": {
+        "en": "I developed a concept for reviewing an argument by linking claims to evidence and marking assumptions, contradictions and unsupported gaps.",
+        "no": "Jeg utviklet et konsept for å gjennomgå et argument ved å koble påstander til bevis og markere antakelser, motsetninger og manglende støtte."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Fact and Reasoning Checker",
+      "no": "Fact and Reasoning Checker"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Reasoning",
+        "Evidence",
+        "Claims",
+        "Quality review"
+      ],
+      "no": [
+        "Resonnering",
+        "Bevis",
+        "Påstander",
+        "Kvalitetskontroll"
+      ]
+    }
+  },
+  {
+    "slug": "cortex-rapid-information-triage",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Crisis information triage",
+      "no": "Triage av kriseinformasjon"
+    },
+    "title": "Cortex: Rapid Information Triage",
+    "summary": {
+      "en": "A structured triage concept for moving from an alert to hypotheses, information needs, decisions, actions and follow-up.",
+      "no": "Et strukturert triagekonsept for å gå fra et varsel til hypoteser, informasjonsbehov, beslutninger, handlinger og oppfølging."
+    },
+    "image": "/media/projects/concept-workbench/cortex-rapid-information-triage.webp",
+    "imageAlt": {
+      "en": "Rapid crisis analysis screen with triage, hypotheses, information requirements and an action log",
+      "no": "Skjerm for rask kriseanalyse med triage, hypoteser, informasjonsbehov og handlingslogg"
+    },
+    "url": "",
+    "tags": [
+      "Crisis management",
+      "Triage",
+      "Hypotheses",
+      "Action log"
+    ],
+    "details": {
+      "problem": {
+        "en": "Early information during an incident is incomplete and changes quickly. Teams need a way to separate what is known, what is assumed and what must happen next.",
+        "no": "Tidlig informasjon under en hendelse er ufullstendig og endrer seg raskt. Team trenger en måte å skille mellom det som er kjent, det som antas og det som må skje videre."
+      },
+      "built": {
+        "en": "I developed a concept for a compact crisis workspace with triage, working hypotheses, information requirements and an action log.",
+        "no": "Jeg utviklet et konsept for et kompakt krisearbeidsområde med triage, arbeidshypoteser, informasjonsbehov og handlingslogg."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Cortex: Rapid Information Triage",
+      "no": "Cortex: Rapid Information Triage"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Crisis management",
+        "Triage",
+        "Hypotheses",
+        "Action log"
+      ],
+      "no": [
+        "Krisehåndtering",
+        "Triage",
+        "Hypoteser",
+        "Handlingslogg"
+      ]
+    }
+  },
+  {
+    "slug": "laboursignal",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Labour-market analysis",
+      "no": "Analyse av arbeidsmarkedet"
+    },
+    "title": "LabourSignal",
+    "summary": {
+      "en": "A local-first concept for reviewing job adverts and open sources to identify skills, roles, locations, organisations and changes over time.",
+      "no": "Et lokalt konsept for å gjennomgå stillingsannonser og åpne kilder for å finne ferdigheter, roller, steder, virksomheter og endringer over tid."
+    },
+    "image": "/media/projects/concept-workbench/laboursignal.webp",
+    "imageAlt": {
+      "en": "Local analytical workbench showing job advert sources, extracted entities, timelines, sectors and confidence markers",
+      "no": "Lokalt analyseverktøy som viser stillingskilder, uttrekk, tidslinjer, sektorer og markører for sikkerhet"
+    },
+    "url": "",
+    "tags": [
+      "Labour market",
+      "Open sources",
+      "Trend analysis",
+      "Local data"
+    ],
+    "details": {
+      "problem": {
+        "en": "Job adverts contain useful signals about hiring, skills and organisational change, but the information is scattered and difficult to compare over time.",
+        "no": "Stillingsannonser inneholder nyttige signaler om rekruttering, ferdigheter og organisatoriske endringer, men informasjonen er spredt og vanskelig å sammenligne over tid."
+      },
+      "built": {
+        "en": "I developed a concept for collecting adverts and related open sources, extracting key information and reviewing patterns with source records and confidence markers.",
+        "no": "Jeg utviklet et konsept for å samle annonser og relaterte åpne kilder, hente ut sentral informasjon og gjennomgå mønstre med kilderegistreringer og markører for sikkerhet."
+      },
+      "role": {
+        "en": "I developed the original idea, defined the analytical scope and designed how sources, extracted information, timelines and patterns should be reviewed.",
+        "no": "Jeg utviklet den opprinnelige ideen, avgrenset analyseområdet og utformet hvordan kilder, uttrekk, tidslinjer og mønstre skal gjennomgås."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "LabourSignal",
+      "no": "LabourSignal"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Labour market",
+        "Open sources",
+        "Trend analysis",
+        "Local data"
+      ],
+      "no": [
+        "Arbeidsmarked",
+        "Åpne kilder",
+        "Trendanalyse",
+        "Lokale data"
+      ]
+    }
+  },
+  {
+    "slug": "geoconfidence",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Coordinate quality and uncertainty",
+      "no": "Koordinatkvalitet og usikkerhet"
+    },
+    "title": "GeoConfidence",
+    "summary": {
+      "en": "A concept for checking coordinate format, datum, stated accuracy and uncertainty before location data is used or shared.",
+      "no": "Et konsept for å kontrollere koordinatformat, datum, oppgitt nøyaktighet og usikkerhet før stedsdata brukes eller deles."
+    },
+    "image": "/media/projects/concept-workbench/geoconfidence.webp",
+    "imageAlt": {
+      "en": "Location quality screen checking coordinate format, datum and accuracy around a map point",
+      "no": "Skjerm for stedskvalitet som kontrollerer koordinatformat, datum og nøyaktighet rundt et kartpunkt"
+    },
+    "url": "",
+    "tags": [
+      "Geospatial",
+      "Coordinates",
+      "Data quality",
+      "Uncertainty"
+    ],
+    "details": {
+      "problem": {
+        "en": "Coordinates can be valid in form while still being copied incorrectly, tied to the wrong datum or presented as more precise than the source supports.",
+        "no": "Koordinater kan være gyldige i format, men likevel være kopiert feil, knyttet til feil datum eller presentert som mer presise enn kilden støtter."
+      },
+      "built": {
+        "en": "I developed a concept for checking format, datum and stated accuracy together and presenting a clear confidence result without hiding uncertainty.",
+        "no": "Jeg utviklet et konsept for å kontrollere format, datum og oppgitt nøyaktighet samlet og vise et tydelig resultat uten å skjule usikkerhet."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "GeoConfidence",
+      "no": "GeoConfidence"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Geospatial",
+        "Coordinates",
+        "Data quality",
+        "Uncertainty"
+      ],
+      "no": [
+        "Geodata",
+        "Koordinater",
+        "Datakvalitet",
+        "Usikkerhet"
+      ]
+    }
+  },
+  {
+    "slug": "ownership-screening",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Ownership and location review",
+      "no": "Gjennomgang av eierskap og sted"
+    },
+    "title": "Ownership Screening",
+    "summary": {
+      "en": "A spatial review concept for linking parcels and critical sites to owners, related organisations and possible risk flags.",
+      "no": "Et kartbasert gjennomgangskonsept for å koble eiendommer og kritiske steder til eiere, relaterte virksomheter og mulige risikomarkører."
+    },
+    "image": "/media/projects/concept-workbench/ownership-screening.webp",
+    "imageAlt": {
+      "en": "Mapped parcel connected to critical infrastructure and an ownership network with a risk flag",
+      "no": "Kartlagt eiendom koblet til kritisk infrastruktur og et eierskapsnettverk med risikomarkør"
+    },
+    "url": "",
+    "tags": [
+      "Ownership",
+      "Spatial review",
+      "Due diligence",
+      "Risk flags"
+    ],
+    "details": {
+      "problem": {
+        "en": "Ownership information is often spread across maps, company records and relationship data, making it difficult to see who controls a place or asset.",
+        "no": "Informasjon om eierskap er ofte spredt mellom kart, virksomhetsregistre og relasjonsdata, noe som gjør det vanskelig å se hvem som kontrollerer et sted eller en eiendel."
+      },
+      "built": {
+        "en": "I developed a concept for linking a mapped parcel to owners, organisations and related entities, with review markers for possible risk factors.",
+        "no": "Jeg utviklet et konsept for å koble en kartlagt eiendom til eiere, virksomheter og relaterte enheter, med markører for mulige risikofaktorer."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Ownership Screening",
+      "no": "Ownership Screening"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Ownership",
+        "Spatial review",
+        "Due diligence",
+        "Risk flags"
+      ],
+      "no": [
+        "Eierskap",
+        "Kartbasert gjennomgang",
+        "Aktsomhetsvurdering",
+        "Risikomarkører"
+      ]
+    }
+  },
+  {
+    "slug": "target-development",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Structured case development",
+      "no": "Strukturert saksutvikling"
+    },
+    "title": "Target Development",
+    "summary": {
+      "en": "A case-record concept that keeps observations, sources, aliases, associations and inferences separate during review.",
+      "no": "Et saksregistreringskonsept som holder observasjoner, kilder, aliaser, forbindelser og slutninger adskilt under gjennomgang."
+    },
+    "image": "/media/projects/concept-workbench/target-development.webp",
+    "imageAlt": {
+      "en": "Case record with aliases, source notes, associations and review markers linked to observations and inferences",
+      "no": "Saksregistrering med aliaser, kildenotater, forbindelser og gjennomgangsmarkører koblet til observasjoner og slutninger"
+    },
+    "url": "",
+    "tags": [
+      "Case records",
+      "Source separation",
+      "Inferences",
+      "Review"
+    ],
+    "details": {
+      "problem": {
+        "en": "Analytical notes can blur the line between direct observations, source reporting and the analyst’s own inference.",
+        "no": "Analysenotater kan viske ut skillet mellom direkte observasjoner, kildeopplysninger og analytikerens egne slutninger."
+      },
+      "built": {
+        "en": "I developed a concept for a case record that separates observations, source notes, aliases, associations and inferences and includes clear review markers.",
+        "no": "Jeg utviklet et konsept for en saksregistrering som skiller observasjoner, kildenotater, aliaser, forbindelser og slutninger og har tydelige gjennomgangsmarkører."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Target Development",
+      "no": "Target Development"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Case records",
+        "Source separation",
+        "Inferences",
+        "Review"
+      ],
+      "no": [
+        "Saksregistrering",
+        "Kildeskille",
+        "Slutninger",
+        "Gjennomgang"
+      ]
+    }
+  },
+  {
+    "slug": "target-timeline",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Evidence and relationship analysis",
+      "no": "Analyse av bevis og relasjoner"
+    },
+    "title": "Target Timeline",
+    "summary": {
+      "en": "A local evidence-network concept for reviewing people, organisations, places, assets, events and transactions across a timeline.",
+      "no": "Et lokalt konsept for bevisnettverk som gjennomgår personer, virksomheter, steder, eiendeler, hendelser og transaksjoner over tid."
+    },
+    "image": "/media/projects/concept-workbench/target-timeline.webp",
+    "imageAlt": {
+      "en": "Evidence network linking a person, organisation, location, asset, event and transaction with confidence and timeline controls",
+      "no": "Bevisnettverk som kobler person, virksomhet, sted, eiendel, hendelse og transaksjon med sikkerhets- og tidslinjekontroller"
+    },
+    "url": "",
+    "tags": [
+      "Evidence network",
+      "Timeline",
+      "Relationships",
+      "Local data"
+    ],
+    "details": {
+      "problem": {
+        "en": "Relationships and events are hard to review when they are split between separate notes, diagrams and timelines.",
+        "no": "Relasjoner og hendelser er vanskelige å gjennomgå når de er fordelt mellom separate notater, diagrammer og tidslinjer."
+      },
+      "built": {
+        "en": "I developed a concept for a local evidence network with source records, confidence levels, relationship status, timeline filtering and export.",
+        "no": "Jeg utviklet et konsept for et lokalt bevisnettverk med kilderegistreringer, sikkerhetsnivåer, relasjonsstatus, tidslinjefiltrering og eksport."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Target Timeline",
+      "no": "Target Timeline"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Evidence network",
+        "Timeline",
+        "Relationships",
+        "Local data"
+      ],
+      "no": [
+        "Bevisnettverk",
+        "Tidslinje",
+        "Relasjoner",
+        "Lokale data"
+      ]
+    }
+  },
+  {
+    "slug": "tracebriefing",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Source-linked briefing",
+      "no": "Kildekoblet briefing"
+    },
+    "title": "TraceBriefing",
+    "summary": {
+      "en": "A briefing concept that keeps sources, claims and caveats attached to the final document and checks them before export.",
+      "no": "Et briefingkonsept som holder kilder, påstander og forbehold koblet til sluttdokumentet og kontrollerer dem før eksport."
+    },
+    "image": "/media/projects/concept-workbench/tracebriefing.webp",
+    "imageAlt": {
+      "en": "Sources, claims and caveats feeding into a source-linked decision briefing with export checks",
+      "no": "Kilder, påstander og forbehold som går inn i en kildekoblet beslutningsbriefing med eksportkontroller"
+    },
+    "url": "",
+    "tags": [
+      "Briefing",
+      "Sources",
+      "Claims",
+      "Quality checks"
+    ],
+    "details": {
+      "problem": {
+        "en": "Briefings can lose the link between a conclusion and the sources, claims and caveats that support it.",
+        "no": "Briefinger kan miste koblingen mellom en konklusjon og kildene, påstandene og forbeholdene som støtter den."
+      },
+      "built": {
+        "en": "I developed a concept for drafting a source-linked briefing and running a final quality check before export.",
+        "no": "Jeg utviklet et konsept for å skrive en kildekoblet briefing og gjennomføre en siste kvalitetskontroll før eksport."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "TraceBriefing",
+      "no": "TraceBriefing"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Briefing",
+        "Sources",
+        "Claims",
+        "Quality checks"
+      ],
+      "no": [
+        "Briefing",
+        "Kilder",
+        "Påstander",
+        "Kvalitetskontroller"
+      ]
+    }
+  },
+  {
+    "slug": "locationlens",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Photo location context",
+      "no": "Stedskontekst for bilder"
+    },
+    "title": "LocationLens",
+    "summary": {
+      "en": "A concept for placing uploaded photos on a map and showing nearby places that may help explain where they were taken.",
+      "no": "Et konsept for å plassere opplastede bilder på et kart og vise steder i nærheten som kan bidra til å forklare hvor de ble tatt."
+    },
+    "image": "/media/projects/concept-workbench/locationlens.webp",
+    "imageAlt": {
+      "en": "Photo map with geotagged images, a location summary and nearby places",
+      "no": "Fotokart med geotaggede bilder, stedsoppsummering og steder i nærheten"
+    },
+    "url": "",
+    "tags": [
+      "Photos",
+      "Geotags",
+      "Mapping",
+      "Context"
+    ],
+    "details": {
+      "problem": {
+        "en": "Photo metadata can show coordinates without giving enough context about the surroundings or nearby places.",
+        "no": "Bildemetadata kan vise koordinater uten å gi nok sammenheng om omgivelsene eller steder i nærheten."
+      },
+      "built": {
+        "en": "I developed a concept for mapping uploaded photos, showing their recorded location and adding nearby place context.",
+        "no": "Jeg utviklet et konsept for å kartlegge opplastede bilder, vise registrert sted og legge til kontekst fra steder i nærheten."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "LocationLens",
+      "no": "LocationLens"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Photos",
+        "Geotags",
+        "Mapping",
+        "Context"
+      ],
+      "no": [
+        "Bilder",
+        "Geotagger",
+        "Kart",
+        "Kontekst"
+      ]
+    }
+  },
+  {
+    "slug": "crewadmin",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Local club administration",
+      "no": "Lokal administrasjon av gruppe"
+    },
+    "title": "CrewAdmin",
+    "summary": {
+      "en": "A local-first administration concept for attendance, session records, equipment loans, recaps and backups.",
+      "no": "Et lokalt administrasjonskonsept for oppmøte, aktivitetslogger, utlån av utstyr, oppsummeringer og sikkerhetskopiering."
+    },
+    "image": "/media/projects/concept-workbench/crewadmin.webp",
+    "imageAlt": {
+      "en": "Crew administration dashboard with attendance, session history, gear loans, recaps, analytics and local backup",
+      "no": "Administrasjonsoversikt med oppmøte, aktivitetshistorikk, utstyrslån, oppsummeringer, analyse og lokal sikkerhetskopi"
+    },
+    "url": "",
+    "tags": [
+      "Community operations",
+      "Attendance",
+      "Equipment",
+      "Local data"
+    ],
+    "details": {
+      "problem": {
+        "en": "Small volunteer groups often track attendance, activities, equipment and follow-up in separate files or not at all.",
+        "no": "Små frivillige grupper følger ofte opp oppmøte, aktiviteter, utstyr og etterarbeid i separate filer eller ikke i det hele tatt."
+      },
+      "built": {
+        "en": "I developed a concept for a local administration tool that combines crew records, session logging, equipment loans, recaps and backup.",
+        "no": "Jeg utviklet et konsept for et lokalt administrasjonsverktøy som samler deltakeroversikt, aktivitetslogging, utstyrslån, oppsummeringer og sikkerhetskopiering."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "CrewAdmin",
+      "no": "CrewAdmin"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Community operations",
+        "Attendance",
+        "Equipment",
+        "Local data"
+      ],
+      "no": [
+        "Fellesskapsdrift",
+        "Oppmøte",
+        "Utstyr",
+        "Lokale data"
+      ]
+    }
+  },
+  {
+    "slug": "crewtactics",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Offline procedure cards",
+      "no": "Prosedyrekort uten nett"
+    },
+    "title": "CrewTactics",
+    "summary": {
+      "en": "An offline reference concept for short, searchable procedure cards developed and maintained by a team.",
+      "no": "Et konsept for korte, søkbare prosedyrekort uten nett, utviklet og vedlikeholdt av et team."
+    },
+    "image": "/media/projects/concept-workbench/crewtactics.webp",
+    "imageAlt": {
+      "en": "Offline procedure-card library with search, categories, movement steps, favourites and notes",
+      "no": "Bibliotek med prosedyrekort uten nett, søk, kategorier, bevegelsestrinn, favoritter og notater"
+    },
+    "url": "",
+    "tags": [
+      "Procedures",
+      "Offline reference",
+      "Team knowledge",
+      "Field use"
+    ],
+    "details": {
+      "problem": {
+        "en": "Useful team knowledge can remain informal, be difficult to find or depend on one experienced person being present.",
+        "no": "Nyttig teamkunnskap kan forbli uformell, være vanskelig å finne eller avhenge av at én erfaren person er til stede."
+      },
+      "built": {
+        "en": "I developed a concept for searchable procedure cards with clear steps, offline access, categories, favourites and notes.",
+        "no": "Jeg utviklet et konsept for søkbare prosedyrekort med tydelige trinn, tilgang uten nett, kategorier, favoritter og notater."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. Any safety, medical or communications material would need qualified review and must not be presented as certified training.",
+        "no": "Dette er et tidlig konsept. Innhold om sikkerhet, førstehjelp eller kommunikasjon må gjennomgås av kvalifiserte fagpersoner og må ikke fremstilles som sertifisert opplæring."
+      }
+    },
+    "displayTitle": {
+      "en": "CrewTactics",
+      "no": "CrewTactics"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Procedures",
+        "Offline reference",
+        "Team knowledge",
+        "Field use"
+      ],
+      "no": [
+        "Prosedyrer",
+        "Referanse uten nett",
+        "Teamkunnskap",
+        "Feltbruk"
+      ]
+    }
+  },
+  {
+    "slug": "polaris-performance-kit",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Rucking movement reference",
+      "no": "Bevegelsesreferanse for rucking"
+    },
+    "title": "Polaris Performance Kit",
+    "summary": {
+      "en": "A movement-library concept for ruckers and leaders, with exercise categories, target areas, coaching notes and programme context.",
+      "no": "Et konsept for et bevegelsesbibliotek for ruckere og ledere, med øvelseskategorier, målområder, veiledning og programkontekst."
+    },
+    "image": "/media/projects/concept-workbench/polaris-performance-kit.webp",
+    "imageAlt": {
+      "en": "Movement library showing a loaded lunge with movement goal, muscle targets, coaching notes and programme context",
+      "no": "Bevegelsesbibliotek som viser utfall med vekt, bevegelsesmål, muskelområder, veiledning og programkontekst"
+    },
+    "url": "",
+    "tags": [
+      "Rucking",
+      "Movement library",
+      "Coaching notes",
+      "Training"
+    ],
+    "details": {
+      "problem": {
+        "en": "Training references can list exercises without explaining why they are used, what they target or how they fit into a wider programme.",
+        "no": "Treningsreferanser kan liste øvelser uten å forklare hvorfor de brukes, hva de retter seg mot eller hvordan de passer inn i et større program."
+      },
+      "built": {
+        "en": "I developed a concept for a movement library that links each exercise to its purpose, target areas, coaching notes and programme use.",
+        "no": "Jeg utviklet et konsept for et bevegelsesbibliotek som kobler hver øvelse til formål, målområder, veiledning og bruk i et program."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept and not professional medical or training advice. Exercise selection and guidance would need qualified review and testing.",
+        "no": "Dette er et tidlig konsept og ikke profesjonell medisinsk veiledning eller treningsråd. Valg av øvelser og veiledning må gjennomgås og testes av kvalifiserte fagpersoner."
+      }
+    },
+    "displayTitle": {
+      "en": "Polaris Performance Kit",
+      "no": "Polaris Performance Kit"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Rucking",
+        "Movement library",
+        "Coaching notes",
+        "Training"
+      ],
+      "no": [
+        "Rucking",
+        "Bevegelsesbibliotek",
+        "Veiledning",
+        "Trening"
+      ]
+    }
+  },
+  {
+    "slug": "ruckleader-field-kit",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Event planning toolkit",
+      "no": "Verktøysett for arrangementsplanlegging"
+    },
+    "title": "RuckLeader Field Kit",
+    "summary": {
+      "en": "A leader toolkit concept for routes, safety planning, participant information, sign-up links, run sheets and after-action notes.",
+      "no": "Et verktøysett for ledere med ruter, sikkerhetsplanlegging, deltakerinformasjon, påmeldingslenker, gjennomføringsplaner og erfaringsnotater."
+    },
+    "image": "/media/projects/concept-workbench/ruckleader-field-kit.webp",
+    "imageAlt": {
+      "en": "Event toolkit with route notes, safety card, participant information, sign-up links, run sheet and after-action notes",
+      "no": "Arrangementsverktøy med rutenotater, sikkerhetskort, deltakerinformasjon, påmeldingslenker, gjennomføringsplan og erfaringsnotater"
+    },
+    "url": "",
+    "tags": [
+      "Events",
+      "Routes",
+      "Safety planning",
+      "After-action review"
+    ],
+    "details": {
+      "problem": {
+        "en": "Community events require many small planning documents and follow-up tasks that are easy to scatter across different tools.",
+        "no": "Fellesskapsarrangementer krever mange små plandokumenter og oppfølgingsoppgaver som lett blir spredt mellom ulike verktøy."
+      },
+      "built": {
+        "en": "I developed a concept for bringing route planning, safety, participant communication, event pages, run sheets and after-action notes into one toolkit.",
+        "no": "Jeg utviklet et konsept for å samle ruteplanlegging, sikkerhet, deltakerkommunikasjon, arrangementssider, gjennomføringsplaner og erfaringsnotater i ett verktøysett."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "RuckLeader Field Kit",
+      "no": "RuckLeader Field Kit"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Events",
+        "Routes",
+        "Safety planning",
+        "After-action review"
+      ],
+      "no": [
+        "Arrangementer",
+        "Ruter",
+        "Sikkerhetsplanlegging",
+        "Erfaringsgjennomgang"
+      ]
+    }
+  },
+  {
+    "slug": "workout-of-the-week-generator",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Workout planning",
+      "no": "Treningsplanlegging"
+    },
+    "title": "Workout of the Week Generator",
+    "summary": {
+      "en": "A weekly workout-builder concept using an exercise library, time, equipment and difficulty settings, with preview and export.",
+      "no": "Et konsept for å bygge ukentlige treningsøkter med øvelsesbibliotek, tid, utstyr og vanskelighetsgrad, med forhåndsvisning og eksport."
+    },
+    "image": "/media/projects/concept-workbench/workout-of-the-week-generator.webp",
+    "imageAlt": {
+      "en": "Weekly workout builder with exercise library, duration, equipment, difficulty, preview, print and export",
+      "no": "Bygger for ukentlig trening med øvelsesbibliotek, varighet, utstyr, vanskelighetsgrad, forhåndsvisning, utskrift og eksport"
+    },
+    "url": "",
+    "tags": [
+      "Workout planning",
+      "Exercise library",
+      "Equipment",
+      "Export"
+    ],
+    "details": {
+      "problem": {
+        "en": "Building a balanced week of training takes time when exercises, available equipment, duration and difficulty are handled separately.",
+        "no": "Det tar tid å lage en balansert treningsuke når øvelser, tilgjengelig utstyr, varighet og vanskelighetsgrad håndteres hver for seg."
+      },
+      "built": {
+        "en": "I developed a concept for selecting exercises, time, equipment and difficulty and turning those choices into a weekly overview that can be printed or exported.",
+        "no": "Jeg utviklet et konsept for å velge øvelser, tid, utstyr og vanskelighetsgrad og gjøre valgene om til en ukeoversikt som kan skrives ut eller eksporteres."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept and not a substitute for qualified training advice. The rules for balance, progression and exercise suitability have not been validated.",
+        "no": "Dette er et tidlig konsept og erstatter ikke kvalifiserte treningsråd. Reglene for balanse, progresjon og egnede øvelser er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Workout of the Week Generator",
+      "no": "Workout of the Week Generator"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Workout planning",
+        "Exercise library",
+        "Equipment",
+        "Export"
+      ],
+      "no": [
+        "Treningsplanlegging",
+        "Øvelsesbibliotek",
+        "Utstyr",
+        "Eksport"
+      ]
+    }
+  },
+  {
+    "slug": "guidefit-belt",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Equipment concept",
+      "no": "Utstyrskonsept"
+    },
+    "title": "GuideFit Belt",
+    "summary": {
+      "en": "A buckle-free belt concept with clear orientation, overlap and fit markers intended to make correct use easier.",
+      "no": "Et konsept for et belte uten spenne, med tydelige markører for retning, overlapp og passform for å gjøre riktig bruk enklere."
+    },
+    "image": "/media/projects/concept-workbench/guidefit-belt.webp",
+    "imageAlt": {
+      "en": "Buckle-free belt with orientation, overlap, comfort-zone and fitting instructions",
+      "no": "Belte uten spenne med markører for retning, overlapp, komfortsone og instruksjoner for tilpasning"
+    },
+    "url": "",
+    "tags": [
+      "Equipment design",
+      "Fit guidance",
+      "Wearability",
+      "Physical product"
+    ],
+    "details": {
+      "problem": {
+        "en": "Simple belts and straps can still be uncomfortable or used incorrectly when orientation, overlap and fit are unclear.",
+        "no": "Enkle belter og stropper kan fortsatt være ukomfortable eller brukes feil når retning, overlapp og passform er uklare."
+      },
+      "built": {
+        "en": "I developed a physical-product concept with printed orientation and fit guidance, a marked comfort zone and a buckle-free closure.",
+        "no": "Jeg utviklet et fysisk produktkonsept med trykt veiledning for retning og passform, markert komfortsone og lukking uten spenne."
+      },
+      "role": {
+        "en": "I defined the use problem, developed the fitting logic and created the visual product concept.",
+        "no": "Jeg avgrenset bruksproblemet, utviklet tilpasningslogikken og laget det visuelle produktkonseptet."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is a visual product concept. No prototype, material testing, load testing or user-fit testing is documented.",
+        "no": "Dette er et visuelt produktkonsept. Det finnes ingen dokumentert prototype, materialtesting, belastningstesting eller brukertesting av passform."
+      }
+    },
+    "displayTitle": {
+      "en": "GuideFit Belt",
+      "no": "GuideFit Belt"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Equipment design",
+        "Fit guidance",
+        "Wearability",
+        "Physical product"
+      ],
+      "no": [
+        "Utstyrsdesign",
+        "Tilpasningsveiledning",
+        "Brukskomfort",
+        "Fysisk produkt"
+      ]
+    }
+  },
+  {
     "slug": "memento-mori-journal",
     "featured": false,
     "group": "concepts",
@@ -673,41 +2054,41 @@
     },
     "title": "Memento Mori Journal",
     "summary": {
-      "en": "A daily journal that uses dark humour and mortality to ask direct questions, without pretending AI understands the user or trying to shame them.",
-      "no": "En daglig journal som bruker mørk humor og dødelighet til å stille direkte spørsmål, uten å late som KI forstår brukeren eller forsøke å påføre skam."
+      "en": "A private daily review that compares what was planned with what actually happened, while keeping limited time visible.",
+      "no": "En privat daglig gjennomgang som sammenligner det som var planlagt med det som faktisk skjedde, samtidig som begrenset tid holdes synlig."
     },
-    "image": "/media/community/cabin-reflection.webp",
+    "image": "/media/projects/concept-workbench/memento-mori-journal.webp",
     "imageAlt": {
-      "en": "Silhouette in a cabin window used for a reflection project",
-      "no": "Silhuett i et hyttevindu brukt for et refleksjonsprosjekt"
+      "en": "Daily review screen with a life timeline, planned actions, actual outcomes, distractions and lessons",
+      "no": "Skjerm for daglig gjennomgang med livstidslinje, planlagte handlinger, faktiske resultater, distraksjoner og læring"
     },
     "url": "",
     "tags": [
       "TypeScript",
-      "Product design",
-      "Reflection",
-      "Private by default"
+      "Daily review",
+      "Local data",
+      "Reflection"
     ],
     "details": {
       "problem": {
-        "en": "Many self-improvement products become generic, moralising or falsely intelligent.",
-        "no": "Selvhjelp-produktker har en tendens til å bli generelle, moraliserende eller late som de er mer intelligente enn de er."
+        "en": "Plans are easy to make and easy to forget. Many reflection tools also avoid showing the gap between intention, actual behaviour and the time that remains.",
+        "no": "Planer er enkle å lage og enkle å glemme. Mange refleksjonsverktøy unngår også å vise avstanden mellom hensikt, faktisk atferd og tiden som gjenstår."
       },
       "built": {
-        "en": "The prototype keeps the journal local and uses a daily obituary, will and autopsy, followed by feedback that is dark but specific.",
-        "no": "Prototypen lagrer journalen lokalt og bruker en daglig nekrolog, et testament og en obduksjon, etterfulgt av mørke, men konkrete tilbakemeldinger."
+        "en": "I developed a concept for a local daily review with a life timeline, a plan-versus-reality comparison, focus time, distractions and lessons from the day.",
+        "no": "Jeg utviklet et konsept for en lokal daglig gjennomgang med livstidslinje, sammenligning av plan og virkelighet, fokustid, distraksjoner og læring fra dagen."
       },
       "role": {
-        "en": "I created the concept and tone, guided the interface, set clear limits for the product and reviewed it through several versions.",
-        "no": "Jeg utviklet konseptet og tonen, ga retning til grensesnittet, satte tydelige grenser for produktet og gjennomgikk flere versjoner."
+        "en": "I developed the concept, defined the tone and the review flow, and set the boundary that the tool should record and reflect rather than claim to understand the user.",
+        "no": "Jeg utviklet konseptet, definerte tonen og gjennomgangen og satte grensen om at verktøyet skal registrere og legge til rette for refleksjon, ikke hevde at det forstår brukeren."
       },
       "evidence": {
-        "en": "The interface prototype works, but no one has used it long enough to show whether it supports useful reflection.",
-        "no": "Grensesnittprototypen fungerer, men ingen har brukt den lenge nok til å vise om den gir nyttig refleksjon."
+        "en": "The current material is a concept visual and written outline. There is no working build or long-term use data yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller data fra bruk over tid."
       },
       "limits": {
-        "en": "The idea is deliberately narrow. Its references to death and mental health need clear warnings and careful wording so users know what to expect.",
-        "no": "Ideen er bevisst smal. Henvisningene til død og psykisk helse trenger tydelige advarsler og varsomt språk, slik at brukerne vet hva de møter."
+        "en": "The concept uses mortality as a framing device. The wording and presentation would need careful testing so it remains direct without becoming harmful, moralising or intrusive.",
+        "no": "Konseptet bruker dødelighet som ramme. Språk og presentasjon må testes nøye slik at det forblir direkte uten å bli skadelig, moraliserende eller påtrengende."
       }
     },
     "imageDisplay": {
@@ -722,15 +2103,15 @@
     "tagsByLanguage": {
       "en": [
         "TypeScript",
-        "Product design",
-        "Reflection",
-        "Private by default"
+        "Daily review",
+        "Local data",
+        "Reflection"
       ],
       "no": [
         "TypeScript",
-        "Produktdesign",
-        "Refleksjon",
-        "Privat som standard"
+        "Daglig gjennomgang",
+        "Lokale data",
+        "Refleksjon"
       ]
     }
   },
@@ -753,10 +2134,10 @@
       "en": "A goal-tracking tool that turns progress on long-term projects into experience points, levels, milestones and achievements.",
       "no": "Et spillbasert produktivitetsverktøy som gjør fremgang i langsiktige prosjekter om til XP, nivåer og milepæler. "
     },
-    "image": "/media/hero/alexander-holf-bridge.webp",
+    "image": "/media/projects/concept-workbench/progresspal.webp",
     "imageAlt": {
-      "en": "Alexander Holf standing beside a canal in Oslo",
-      "no": "Alexander Holf står ved en kanal i Oslo"
+      "en": "Study tracker showing course progress, sessions, experience points, achievements and the next task",
+      "no": "Studieoversikt som viser kursfremdrift, økter, erfaringspoeng, utmerkelser og neste oppgave"
     },
     "url": "",
     "tags": [
@@ -808,6 +2189,330 @@
         "Produktivitet",
         "Spillbasert",
         "Progresjon"
+      ]
+    }
+  },
+  {
+    "slug": "gratitude-journal",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Reflection and wellbeing",
+      "no": "Refleksjon og velvære"
+    },
+    "title": "Gratitude Journal",
+    "summary": {
+      "en": "A journal concept for short gratitude prompts, private reflection and optional examples shared by a community.",
+      "no": "Et journalkonsept for korte takknemlighetsoppgaver, privat refleksjon og valgfrie eksempler delt av et fellesskap."
+    },
+    "image": "/media/projects/concept-workbench/gratitude-journal.webp",
+    "imageAlt": {
+      "en": "Gratitude journal with a prompt, reflection field, community examples, support and feedback",
+      "no": "Takknemlighetsjournal med oppgave, refleksjonsfelt, eksempler fra fellesskapet, støtte og tilbakemelding"
+    },
+    "url": "",
+    "tags": [
+      "Journaling",
+      "Reflection",
+      "Community",
+      "Wellbeing"
+    ],
+    "details": {
+      "problem": {
+        "en": "Reflection prompts can become repetitive or private tools can feel isolated, while public sharing can create pressure to perform.",
+        "no": "Refleksjonsoppgaver kan bli gjentakende eller private verktøy kan føles isolerte, mens offentlig deling kan skape press om å prestere."
+      },
+      "built": {
+        "en": "I developed a concept that combines a short daily prompt and private writing with optional community examples, support and feedback.",
+        "no": "Jeg utviklet et konsept som kombinerer en kort daglig oppgave og privat skriving med valgfrie eksempler fra fellesskapet, støtte og tilbakemelding."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. It has not been tested for sustained use, community moderation, privacy or effects on wellbeing.",
+        "no": "Dette er et tidlig konsept. Det er ikke testet for bruk over tid, moderering av fellesskap, personvern eller virkninger på velvære."
+      }
+    },
+    "displayTitle": {
+      "en": "Gratitude Journal",
+      "no": "Gratitude Journal"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Journaling",
+        "Reflection",
+        "Community",
+        "Wellbeing"
+      ],
+      "no": [
+        "Journalføring",
+        "Refleksjon",
+        "Fellesskap",
+        "Velvære"
+      ]
+    }
+  },
+  {
+    "slug": "now-or-never",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Micro-deadline timer",
+      "no": "Timer for mikrofrister"
+    },
+    "title": "Now or Never",
+    "summary": {
+      "en": "A deliberately strict timer concept: start a task now, finish before the deadline or let it expire without rescheduling it.",
+      "no": "Et bevisst strengt timerkonsept: start en oppgave nå, fullfør før fristen eller la den utløpe uten å flytte den."
+    },
+    "image": "/media/projects/concept-workbench/now-or-never.webp",
+    "imageAlt": {
+      "en": "Micro-deadline timer with current task, time remaining, complete and expire actions and an expired-item archive",
+      "no": "Timer for mikrofrist med aktiv oppgave, gjenstående tid, fullfør- og utløpsvalg og arkiv for utløpte oppgaver"
+    },
+    "url": "",
+    "tags": [
+      "Productivity",
+      "Deadlines",
+      "Focus",
+      "Behaviour design"
+    ],
+    "details": {
+      "problem": {
+        "en": "Tasks are easy to postpone when deadlines can be moved repeatedly and missing one has no visible consequence.",
+        "no": "Oppgaver er enkle å utsette når frister kan flyttes gjentatte ganger og det ikke får noen synlig konsekvens å bryte dem."
+      },
+      "built": {
+        "en": "I developed a concept for one-time micro-deadlines with a visible countdown, a clear completion choice and an expired archive with no automatic revival.",
+        "no": "Jeg utviklet et konsept for engangsfrister med synlig nedtelling, et tydelig valg om fullføring og et arkiv for utløpte oppgaver uten automatisk gjenåpning."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "The strict design may create unnecessary pressure or encourage poor task choices. It has not been tested for usefulness or harmful effects.",
+        "no": "Det strenge designet kan skape unødvendig press eller føre til dårlige oppgavevalg. Det er ikke testet for nytte eller uheldige virkninger."
+      }
+    },
+    "displayTitle": {
+      "en": "Now or Never",
+      "no": "Now or Never"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Productivity",
+        "Deadlines",
+        "Focus",
+        "Behaviour design"
+      ],
+      "no": [
+        "Produktivitet",
+        "Frister",
+        "Fokus",
+        "Atferdsdesign"
+      ]
+    }
+  },
+  {
+    "slug": "storybook-engine",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Story generation and layout",
+      "no": "Historieutvikling og layout"
+    },
+    "title": "Storybook Engine",
+    "summary": {
+      "en": "A storybook-production concept for moving from a prompt and outline to consistent pages, characters, style and export.",
+      "no": "Et produksjonskonsept for historiebøker som går fra oppgave og disposisjon til konsistente sider, figurer, stil og eksport."
+    },
+    "image": "/media/projects/concept-workbench/storybook-engine.webp",
+    "imageAlt": {
+      "en": "Storybook studio with an illustrated book, character and style references, page sequence and export controls",
+      "no": "Historiebokstudio med illustrert bok, figur- og stilreferanser, siderekkefølge og eksportkontroller"
+    },
+    "url": "",
+    "tags": [
+      "Storytelling",
+      "Layout",
+      "Visual consistency",
+      "Export"
+    ],
+    "details": {
+      "problem": {
+        "en": "Multi-page illustrated stories can lose continuity when characters, visual style, page structure and revisions are handled separately.",
+        "no": "Illustrerte historier over flere sider kan miste sammenheng når figurer, visuell stil, sidestruktur og endringer håndteres hver for seg."
+      },
+      "built": {
+        "en": "I developed a concept for using a prompt, story outline, character reference and style guide to prepare and revise a consistent multi-page book.",
+        "no": "Jeg utviklet et konsept for å bruke en oppgave, historiedisposisjon, figurreferanse og stilguide til å forberede og revidere en konsistent bok med flere sider."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Storybook Engine",
+      "no": "Storybook Engine"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Storytelling",
+        "Layout",
+        "Visual consistency",
+        "Export"
+      ],
+      "no": [
+        "Historiefortelling",
+        "Layout",
+        "Visuell konsistens",
+        "Eksport"
+      ]
+    }
+  },
+  {
+    "slug": "webtoon-generator",
+    "featured": false,
+    "group": "concepts",
+    "status": "concept",
+    "year": "2026–",
+    "stage": {
+      "en": "Concept",
+      "no": "Konsept"
+    },
+    "category": {
+      "en": "Comic production concept",
+      "no": "Konsept for tegneserieproduksjon"
+    },
+    "title": "Webtoon Generator",
+    "summary": {
+      "en": "A production concept for turning reference images, sketches and style choices into consistent vertical comic episodes and export files.",
+      "no": "Et produksjonskonsept for å gjøre referansebilder, skisser og stilvalg om til konsistente vertikale tegneserieepisoder og eksportfiler."
+    },
+    "image": "/media/projects/concept-workbench/webtoon-generator.webp",
+    "imageAlt": {
+      "en": "Comic-production screen with reference images, stylisation, panel layout, speech, style lock, vertical episode and export options",
+      "no": "Skjerm for tegneserieproduksjon med referansebilder, stilisering, paneloppsett, snakkebobler, stillås, vertikal episode og eksportvalg"
+    },
+    "url": "",
+    "tags": [
+      "Comics",
+      "Panel layout",
+      "Style consistency",
+      "Export"
+    ],
+    "details": {
+      "problem": {
+        "en": "Producing a vertical comic involves repeated work across character consistency, panel layout, speech, episode structure and export.",
+        "no": "Produksjon av en vertikal tegneserie krever gjentatt arbeid med konsistente figurer, paneloppsett, snakkebobler, episodestruktur og eksport."
+      },
+      "built": {
+        "en": "I developed a concept for combining reference images, sketches, style settings, panel layout and export into one production flow.",
+        "no": "Jeg utviklet et konsept for å samle referansebilder, skisser, stilinnstillinger, paneloppsett og eksport i én produksjonsflyt."
+      },
+      "role": {
+        "en": "I defined the problem, the main workflow and the information the concept should show.",
+        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+      },
+      "evidence": {
+        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+      },
+      "limits": {
+        "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+      }
+    },
+    "displayTitle": {
+      "en": "Webtoon Generator",
+      "no": "Webtoon Generator"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Comics",
+        "Panel layout",
+        "Style consistency",
+        "Export"
+      ],
+      "no": [
+        "Tegneserier",
+        "Paneloppsett",
+        "Stilkonsistens",
+        "Eksport"
       ]
     }
   }

@@ -212,8 +212,8 @@
       "intro": "Practical tools and software that I have built, or that are in development."
     },
     "concepts": {
-      "title": "Concepts and experiments",
-      "intro": "Ideas and concepts that are in early development, or that I have not yet had time to develop further. Some just for explorative fun, some to test ideas, and some to see if they can be useful to others."
+      "title": "Concept Workbench",
+      "intro": "Early-stage ideas, product concepts and visual studies. They show the problem, the main flow and what might be built, without presenting the work as finished or tested."
     }
   },
   "projectNext": "The full project overview includes more tools, concepts and experiments.",

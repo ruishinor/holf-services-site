@@ -60,7 +60,10 @@ assert.equal(projects.filter((project) => project.featured).length, 4);
 assert.deepEqual(Object.keys(en.projectGroups), ['active', 'tools', 'concepts']);
 assert.deepEqual(Object.keys(no.projectGroups), Object.keys(en.projectGroups));
 assert.ok(community.length >= 4);
-assert.ok(background.length >= 4);
+assert.ok(
+  Array.isArray(background.sections) &&
+  background.sections.flatMap((section) => section.items).length >= 4
+);
 assert.ok(writing.length >= 1);
 
 function assertNoEmptyStrings(value, path) {
@@ -104,14 +107,14 @@ const allowedProjectGroups = new Set(['active', 'tools', 'concepts']);
 const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'paused', 'archived']);
 const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
 const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
-const expectedGroupCounts = { active: 4, tools: 4, concepts: 2 };
+const expectedGroupCounts = { active: 4, tools: 3, concepts: 24 };
 for (const [group, count] of Object.entries(expectedGroupCounts)) {
   assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
 }
 assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'tools');
 const beredskap101 = projects.find((project) => project.slug === 'beredskap101');
 assert.deepEqual(beredskap101.imageDisplay, {
-  card: { presentation: 'crop', focalPoint: '50% 42%' },
+  card: { presentation: 'crop', focalPoint: '50% 50%' },
   detail: { presentation: 'natural' }
 });
 assert.ok(projects.every((project) => project.imageDisplay?.card?.presentation === 'crop'), 'Every project card must use a controlled crop');

@@ -200,12 +200,12 @@ test('images preserve content unless an explicit focal crop is configured', asyn
   await expect(cropped).toHaveCount(4);
 
   const beredskapCrop = page.locator(
-    'img[src="/media/projects/beredskap101.webp"][data-media-presentation="crop"][data-media-focal-point="50% 42%"]'
+    'img[src="/media/projects/beredskap101-workflow.webp"][data-media-presentation="crop"][data-media-focal-point="50% 50%"]'
   );
   await expect(beredskapCrop).toHaveCount(1);
   expect(await beredskapCrop.getAttribute('style')).toBeNull();
   await expect(beredskapCrop).toHaveCSS('object-fit', 'cover');
-  await expect(beredskapCrop).toHaveCSS('object-position', '50% 42%');
+  await expect(beredskapCrop).toHaveCSS('object-position', '50% 50%');
 
   const projectCardImages = page.locator('.project-card [data-media-presentation="crop"]');
   await expect(projectCardImages).toHaveCount(4);
@@ -402,23 +402,86 @@ test('key pages load no third-party subresources', async ({ page }) => {
   expect(externalSubresources).toEqual([]);
 });
 
-test('project groups have visible titles and intentional row composition', async ({ page }) => {
+test('project groups and concept domains have intentional row composition', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/projects/');
-  for (const [group, count] of [['active', 3], ['tools', 3], ['concepts', 2]]) {
+
+  for (const [group, count, columns] of [['active', 3, 2], ['tools', 3, 2]]) {
     const section = page.locator('.project-group').filter({ has: page.locator(`#project-group-${group}`) });
     const cards = section.locator('.project-card');
     await expect(cards).toHaveCount(count);
+
     for (let index = 0; index < count; index += 1) {
       await expect(cards.nth(index).locator('h3')).toBeVisible();
     }
-    for (let index = 0; index + 1 < count; index += 2) {
-      const first = await cards.nth(index).boundingBox();
-      const second = await cards.nth(index + 1).boundingBox();
-      expect(first && second).toBeTruthy();
-      expect(Math.abs(first.height - second.height), `${group} row ${index / 2 + 1}`).toBeLessThanOrEqual(1);
+
+    for (let rowStart = 0; rowStart < count; rowStart += columns) {
+      const rowBoxes = [];
+      for (let index = rowStart; index < Math.min(rowStart + columns, count); index += 1) {
+        rowBoxes.push(await cards.nth(index).boundingBox());
+      }
+      expect(rowBoxes.every(Boolean)).toBeTruthy();
+      const heights = rowBoxes.map((box) => box.height);
+      expect(Math.max(...heights) - Math.min(...heights), `${group} row ${rowStart / columns + 1}`).toBeLessThanOrEqual(1);
     }
   }
+
+  const conceptSection = page.locator('.project-group--concepts');
+  await expect(conceptSection.locator('.project-card')).toHaveCount(24);
+
+  const domainExpectations = [
+    ['analysis-and-decision-support', 12, 3],
+    ['community-activity-and-field-tools', 6, 3],
+    ['progress-and-reflection', 4, 2],
+    ['creative-production', 2, 2]
+  ];
+
+  for (const [domainId] of domainExpectations) {
+    const domain = conceptSection.locator(`[data-concept-domain="${domainId}"]`);
+    expect(await domain.evaluate((node) => node.open)).toBe(false);
+  }
+
+  let previousDomain = null;
+
+  for (const [domainId, count, columns] of domainExpectations) {
+    const domain = conceptSection.locator(`[data-concept-domain="${domainId}"]`);
+    await domain.locator('summary').click();
+    expect(await domain.evaluate((node) => node.open)).toBe(true);
+
+    if (previousDomain) {
+      expect(await previousDomain.evaluate((node) => node.open)).toBe(false);
+    }
+
+    await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(1);
+
+    const cards = domain.locator('.project-card');
+    await expect(cards).toHaveCount(count);
+
+    for (let index = 0; index < count; index += 1) {
+      await expect(cards.nth(index).locator('h3')).toBeVisible();
+    }
+
+    const grid = domain.locator('.project-index-grid--concept-domain');
+    const desktopTracks = await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    expect(desktopTracks, domainId).toBe(columns);
+
+    for (let rowStart = 0; rowStart < count; rowStart += columns) {
+      const rowBoxes = [];
+      for (let index = rowStart; index < Math.min(rowStart + columns, count); index += 1) {
+        rowBoxes.push(await cards.nth(index).boundingBox());
+      }
+      expect(rowBoxes.every(Boolean)).toBeTruthy();
+      const heights = rowBoxes.map((box) => box.height);
+      expect(Math.max(...heights) - Math.min(...heights), `${domainId} row ${rowStart / columns + 1}`).toBeLessThanOrEqual(1);
+    }
+
+    previousDomain = domain;
+  }
+
+  const lastDomain = conceptSection.locator('[data-concept-domain="creative-production"]');
+  await lastDomain.locator('summary').click();
+  expect(await lastDomain.evaluate((node) => node.open)).toBe(false);
+  await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(0);
 });
 
 for (const viewport of [

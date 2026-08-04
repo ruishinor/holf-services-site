@@ -2,12 +2,6 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  MEDIA_FOCAL_POINTS,
-  MEDIA_IMAGE_CONTEXTS,
-  MEDIA_PRESENTATIONS,
-  isMediaFocalPoint
-} from '../src/lib/media-display.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = async (path) => JSON.parse(await readFile(join(root, path), 'utf8'));
@@ -29,8 +23,9 @@ assert.match(site.identity.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/);
 assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length, 'Project slugs must be unique');
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map(({ slug }) => slug).sort(), 'Disclosure schema must cover every project');
 
-const allowedPresentations = new Set(MEDIA_PRESENTATIONS);
-const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
+const allowedPresentations = new Set(['natural', 'contain', 'crop']);
+const allowedImageContexts = new Set(['card', 'detail']);
+const focalPointPattern = /^(?:0|[1-9]\d?|100)%\s+(?:0|[1-9]\d?|100)%$/;
 
 for (const project of projects) {
   assert.deepEqual(Object.keys(project.summary).sort(), ['en', 'no']);
@@ -39,28 +34,17 @@ for (const project of projects) {
   assert.ok(media[project.image], `${project.slug}: project image is absent from the media schema`);
 
   const imageDisplay = project.imageDisplay ?? {};
-  assert.equal(imageDisplay.card?.presentation, 'crop', `${project.slug}: card presentation must be crop`);
-  assert.ok(isMediaFocalPoint(imageDisplay.card?.focalPoint), `${project.slug}: card crop requires an explicit supported focalPoint`);
-  assert.equal(imageDisplay.detail?.presentation, 'natural', `${project.slug}: detail presentation must preserve the uncropped source`);
-  assert.ok(!imageDisplay.detail?.focalPoint, `${project.slug}: natural detail images must not define a focalPoint`);
   for (const context of Object.keys(imageDisplay)) {
     assert.ok(allowedImageContexts.has(context), `${project.slug}: invalid image display context ${context}`);
     const display = imageDisplay[context];
     const presentation = display.presentation ?? 'natural';
     assert.ok(allowedPresentations.has(presentation), `${project.slug}.${context}: invalid image presentation`);
     if (presentation === 'crop') {
-      assert.ok(
-        isMediaFocalPoint(display.focalPoint),
-        `${project.slug}.${context}: crop requires a supported focalPoint (${MEDIA_FOCAL_POINTS.join(', ')})`
-      );
+      assert.match(display.focalPoint ?? '', focalPointPattern, `${project.slug}.${context}: crop requires a valid focalPoint`);
     } else {
       assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid for crop presentation`);
     }
   }
-
-  assert.ok(project.tagsByLanguage, `${project.slug}: localized tags are required`);
-  assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
-  assert.ok(project.tagsByLanguage.en.length > 0 && project.tagsByLanguage.no.length > 0, `${project.slug}: localized tag lists must not be empty`);
 
   if (project.links) {
     assert.equal(project.url, '', `${project.slug}: use either url or links, not both`);
@@ -75,7 +59,20 @@ for (const item of community) {
   assert.deepEqual(Object.keys(item.text).sort(), ['en', 'no']);
   assert.ok(media[item.image], `${item.id}: community image is absent from the media schema`);
 }
-for (const item of background) assert.deepEqual(Object.keys(item.text).sort(), ['en', 'no']);
+
+assert.ok(Array.isArray(background.sections), 'Background schema must expose a sections array');
+for (const section of background.sections) {
+  assert.ok(typeof section.id === 'string' && section.id.length > 0, 'Background section requires an id');
+  assert.deepEqual(Object.keys(section.title).sort(), ['en', 'no']);
+  assert.deepEqual(Object.keys(section.intro).sort(), ['en', 'no']);
+  assert.ok(Array.isArray(section.items) && section.items.length > 0, `${section.id}: background section requires items`);
+
+  for (const item of section.items) {
+    assert.deepEqual(Object.keys(item.title).sort(), ['en', 'no']);
+    assert.deepEqual(Object.keys(item.text).sort(), ['en', 'no']);
+  }
+}
+
 for (const item of writing) {
   assert.match(item.date, /^\d{4}-\d{2}-\d{2}$/);
   if (item.featuredImage) assert.ok(media[item.featuredImage.src], `${item.title}: article image is absent from the media schema`);

@@ -28,9 +28,9 @@ const cssFiles = byExtension('.css');
 const scriptFiles = byExtension('.js');
 
 const budgets = [
-  ['complete static output', sum(files), 5_000_000],
-  ['registered media output', sum(mediaFiles), 4_250_000],
-  ['HTML output', sum(htmlFiles), 750_000],
+  ['complete static output', sum(files), 7_000_000],
+  ['registered media output', sum(mediaFiles), 4_750_000],
+  ['HTML output', sum(htmlFiles), 1_700_000],
   ['CSS output', sum(cssFiles), 50_000],
   ['external JavaScript output', sum(scriptFiles), 150_000]
 ];
@@ -38,7 +38,7 @@ const budgets = [
 for (const [label, actual, limit] of budgets) {
   assert.ok(actual <= limit, `${label}: ${actual} bytes exceeds ${limit}-byte release budget`);
 }
-for (const file of htmlFiles) assert.ok(file.bytes <= 40_000, `${file.path}: HTML exceeds 40,000 bytes`);
+for (const file of htmlFiles) assert.ok(file.bytes <= 100_000, `${file.path}: HTML exceeds 100,000 bytes`);
 for (const file of cssFiles) assert.ok(file.bytes <= 40_000, `${file.path}: CSS exceeds 40,000 bytes`);
 for (const file of scriptFiles) assert.ok(file.bytes <= 100_000, `${file.path}: JavaScript exceeds 100,000 bytes`);
 

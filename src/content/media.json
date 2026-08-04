@@ -99,19 +99,9 @@
     "height": 800,
     "presentation": "natural"
   },
-  "/media/projects/beredskap101.webp": {
-    "width": 483,
-    "height": 726,
-    "presentation": "natural"
-  },
   "/media/projects/drawn-by-sound.webp": {
     "width": 760,
     "height": 547,
-    "presentation": "natural"
-  },
-  "/media/projects/geodesk.webp": {
-    "width": 1280,
-    "height": 800,
     "presentation": "natural"
   },
   "/media/projects/rucking-revolution.webp": {
@@ -122,6 +112,131 @@
   "/media/projects/swipeclean-concept.svg": {
     "width": 1280,
     "height": 800,
+    "presentation": "natural"
+  },
+  "/media/projects/beredskap101-workflow.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/ner-ocr-vista.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/source-linked-operations-map.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/beredskap101-watchdesk.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/fact-and-reasoning-checker.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/cortex-rapid-information-triage.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/laboursignal.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/geoconfidence.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/ownership-screening.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/target-development.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/target-timeline.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/tracebriefing.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/locationlens.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/crewadmin.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/crewtactics.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/polaris-performance-kit.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/ruckleader-field-kit.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/workout-of-the-week-generator.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/guidefit-belt.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/memento-mori-journal.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/progresspal.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/gratitude-journal.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/now-or-never.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/storybook-engine.webp": {
+    "width": 1200,
+    "height": 720,
+    "presentation": "natural"
+  },
+  "/media/projects/concept-workbench/webtoon-generator.webp": {
+    "width": 1200,
+    "height": 720,
     "presentation": "natural"
   }
 }

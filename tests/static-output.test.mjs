@@ -192,13 +192,21 @@ assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
 assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
 assert.match(enProjects, /Active projects/);
 assert.match(enProjects, /Tools and software/);
-assert.match(enProjects, /Concepts and experiments/);
+assert.match(enProjects, /Concept Workbench/);
 assert.match(noProjects, /Aktive prosjekter/);
 assert.match(noProjects, /Verktøy og programvare/);
-assert.match(noProjects, /Konsepter og eksperimenter/);
-assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 8);
-assert.doesNotMatch(enProjects, /href="\/en\/projects\/(?:geodesk-and-geoconfidence|polaris-events-and-scenarios)\/"/);
-assert.doesNotMatch(noProjects, /href="\/no\/prosjekter\/(?:geodesk-and-geoconfidence|polaris-events-and-scenarios)\/"/);
+assert.match(noProjects, /Konseptverksted/);
+assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 30);
+assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 4);
+assert.match(enProjects, /data-concept-domain="analysis-and-decision-support"/);
+assert.match(enProjects, /data-concept-domain="community-activity-and-field-tools"/);
+assert.match(enProjects, /data-concept-domain="progress-and-reflection"/);
+assert.match(enProjects, /data-concept-domain="creative-production"/);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 2);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 2);
+assert.doesNotMatch(enProjects, /<details class="concept-domain"[^>]*\sopen(?:\s|>)/);
+assert.doesNotMatch(enProjects, /href="\/en\/projects\/polaris-events-and-scenarios\/"/);
+assert.doesNotMatch(noProjects, /href="\/no\/prosjekter\/polaris-events-and-scenarios\/"/);
 assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
 assert.match(noCase, /href="\/en\/projects\/beredskap101\/"/);
 assert.match(enDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
@@ -209,20 +217,20 @@ const enCasePageTools = enCase.match(/<nav class="page-tools[^"]*"[\s\S]*?<\/nav
 assert.equal((enCasePageTools.match(/data-history-back/g) ?? []).length, 1);
 assert.equal((enCasePageTools.match(/Back to all projects/g) ?? []).length, 1);
 assert.equal((enCasePageTools.match(/href="\/en\/projects\/"/g) ?? []).length, 1);
-assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101\.webp"/);
+assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101-workflow\.webp"/);
 assert.match(
   enHome,
-  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 42%")[^>]*>/,
+  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101-workflow\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 50%")[^>]*>/,
   'Beredskap101 home card must use its explicit focal crop'
 );
 assert.match(
   enProjects,
-  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 42%")[^>]*>/,
+  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101-workflow\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 50%")[^>]*>/,
   'Beredskap101 project-index card must use its explicit focal crop'
 );
 assert.match(
   enCase,
-  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101\.webp")(?=[^>]*data-media-presentation="natural")[^>]*>/,
+  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101-workflow\.webp")(?=[^>]*data-media-presentation="natural")[^>]*>/,
   'Beredskap101 detail image must preserve its natural composition'
 );
 assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-way\/"[^>]*>\s*Visit The Polaris Way event page ↗\s*<\/a>/);
@@ -262,7 +270,7 @@ assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
 assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 4, 'Every featured home project must use an explicit crop');
-assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 8, 'Every visible project-index card must use an explicit crop');
+assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 30, 'Every visible project-index card must use an explicit crop');
 
 assert.match(enHome, /href="\/favicon-holf-services\.svg"/);
 assert.match(enHome, /href="\/favicon\.ico"/);
