@@ -30,6 +30,7 @@
     "gratitude-journal": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
     "now-or-never": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
     "storybook-engine": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
-    "webtoon-generator": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" }
+    "webtoon-generator": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" },
+    "operation-enduring-valor": { "summary": "public", "details": "public-with-reduced-detail", "implementation": "private" }
   }
 }

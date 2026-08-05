@@ -17,7 +17,10 @@ const site = await readJson('src/content/site.json');
 const en = await readJson('src/content/copy.en.json');
 const no = await readJson('src/content/copy.no.json');
 const projects = await readJson('src/content/projects.json');
+const portfolioGroups = await readJson('src/content/portfolio-groups.json');
+const projectDomains = await readJson('src/content/project-domains.json');
 const community = await readJson('src/content/community.json');
+const communitySections = await readJson('src/content/community-sections.json');
 const background = await readJson('src/content/background.json');
 const writing = await readJson('src/content/writing.json');
 const media = await readJson('src/content/media.json');
@@ -30,6 +33,7 @@ const footer = await readText('src/components/SiteFooter.astro');
 const manifest = await readJson('public/site.webmanifest');
 const homePage = await readText('src/components/HomePage.astro');
 const projectsPage = await readText('src/components/ProjectsPage.astro');
+const communityPage = await readText('src/components/CommunityPage.astro');
 const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
 const astroConfig = await readText('astro.config.mjs');
@@ -53,7 +57,7 @@ assert.ok(en.pages.projects.title && no.pages.projects.title);
 assert.ok(en.ui.previousPage && no.ui.previousPage);
 assert.ok(en.ui.home && no.ui.home);
 assert.ok(en.ui.languageEnglish && en.ui.languageNorwegian);
-assert.equal(projects.length, 30);
+assert.equal(projects.length, 31);
 assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
 assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && project.title === 'Drawn by Sound'));
 assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
@@ -61,6 +65,14 @@ assert.match(projects.find((project) => project.slug === 'swipeclean').image, /s
 assert.equal(projects.filter((project) => project.featured).length, 4);
 assert.deepEqual(Object.keys(en.projectGroups), ['active', 'concepts']);
 assert.deepEqual(Object.keys(no.projectGroups), Object.keys(en.projectGroups));
+assert.deepEqual(en.projectGroups.active, {
+  title: 'Portfolio projects',
+  intro: 'Selected work that is live/deployed, under development or completed with a documented result.'
+});
+assert.deepEqual(no.projectGroups.active, {
+  title: 'Porteføljeprosjekter',
+  intro: 'Utvalgt arbeid som er publisert/utgitt, under utvikling eller fullført med et dokumentert resultat.'
+});
 assert.deepEqual(Object.keys(en.homePreviews), ['community', 'background']);
 assert.deepEqual(Object.keys(no.homePreviews), Object.keys(en.homePreviews));
 assert.ok(community.length >= 4);
@@ -108,10 +120,10 @@ assert.ok(en.ui.privacy && no.ui.privacy, 'privacy navigation labels are require
 for (const [name, value] of Object.entries(site.links)) assertHttpsOrEmpty(value, `site.links.${name}`);
 
 const allowedProjectGroups = new Set(['active', 'concepts']);
-const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'paused', 'archived']);
+const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'completed', 'paused', 'archived']);
 const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
 const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
-const expectedGroupCounts = { active: 5, concepts: 25 };
+const expectedGroupCounts = { active: 7, concepts: 24 };
 for (const [group, count] of Object.entries(expectedGroupCounts)) {
   assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
 }
@@ -122,6 +134,36 @@ assert.ok(!projects.some((project) => project.slug === 'analysis-and-decision-to
 assert.ok(!disclosure.projects['analysis-and-decision-tools']);
 assert.ok(!media['/media/projects/analysis-tools.webp']);
 await assert.rejects(access(join(root, 'public/media/projects/analysis-tools.webp')));
+assert.ok(!media['/media/projects/concept-workbench/polaris-performance-kit.webp']);
+await assert.rejects(access(join(root, 'public/media/projects/concept-workbench/polaris-performance-kit.webp')));
+assert.deepEqual(
+  portfolioGroups.map(({ id, projects }) => ({ id, projects })),
+  [
+    {
+      id: 'digital-tools-and-software',
+      projects: ['beredskap101', 'drawn-by-sound']
+    },
+    {
+      id: 'community-events-and-physical-activity',
+      projects: [
+        'operation-enduring-valor',
+        'polaris-performance-kit',
+        'polaris-rucking-crew',
+        'rucking-revolution'
+      ]
+    }
+  ]
+);
+const configuredPortfolioSlugs = portfolioGroups.flatMap((group) => group.projects);
+assert.equal(new Set(configuredPortfolioSlugs).size, configuredPortfolioSlugs.length);
+assert.deepEqual(
+  [...configuredPortfolioSlugs].sort(),
+  projects
+    .filter(({ group, slug }) => group === 'active' && slug !== 'polaris-events-and-scenarios')
+    .map(({ slug }) => slug)
+    .sort()
+);
+assert.ok(!configuredPortfolioSlugs.includes('polaris-events-and-scenarios'));
 const beredskap101 = projects.find((project) => project.slug === 'beredskap101');
 assert.deepEqual(beredskap101.imageDisplay, {
   card: { presentation: 'crop', focalPoint: '50% 50%' },
@@ -177,6 +219,45 @@ assert.match(polarisEvents.details.evidence.en, /The CACT and The Polaris Way ha
 assert.match(polarisEvents.details.evidence.no, /CACT og The Polaris Way har åpne arrangementssider som forklarer hva deltakerne kan forvente. The Polaris Way er en årlig mulighet til å teste seg selv. CACT arrangeres på forespørsel eller når det er nok interesse eller når nok folk ønsker å delta og kan forplikte seg til arrangementet\./);
 assert.match(polarisEvents.details.built.en, /^Created reusable event formats with routes, team tasks, participant information, safety and logistics plans, equipment lists and ways to close and reflect on the experience together\./);
 assert.match(polarisEvents.details.built.no, /Utviklet arrangementsopplegg som kan brukes igjen, med ruter, teamoppgaver, deltakerinformasjon, planer for sikkerhet og logistikk, utstyrslister og måter å avslutte og reflektere over opplevelsen sammen\./);
+
+const polarisPerformanceKit = projects.find((project) => project.slug === 'polaris-performance-kit');
+assert.equal(polarisPerformanceKit.group, 'active');
+assert.equal(polarisPerformanceKit.status, 'active');
+assert.equal(polarisPerformanceKit.url, 'https://polarisperformancekit.vercel.app/');
+assert.equal(polarisPerformanceKit.image, '/media/projects/polaris-performance-kit.webp');
+assert.deepEqual(polarisPerformanceKit.stage, { en: 'Active project', no: 'Aktivt prosjekt' });
+
+const enduringValor = projects.filter((project) => project.slug === 'operation-enduring-valor');
+assert.equal(enduringValor.length, 1);
+assert.equal(enduringValor[0].group, 'active');
+assert.equal(enduringValor[0].status, 'completed');
+assert.equal(enduringValor[0].image, community.find((item) => item.id === 'enduring-valor').image);
+assert.deepEqual(enduringValor[0].stage, { en: 'Completed project', no: 'Fullført prosjekt' });
+assert.deepEqual(enduringValor[0].category, {
+  en: 'Event and print design',
+  no: 'Design for arrangement og trykksaker'
+});
+assert.deepEqual(enduringValor[0].summary, {
+  en: 'A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents.',
+  no: 'Et fullført designprosjekt for en 80 km marsj med vekt, utviklet som et 14-siders oppdragshefte inspirert av originale dokumenter fra andre verdenskrig.'
+});
+assert.deepEqual(disclosure.projects['operation-enduring-valor'], {
+  summary: 'public',
+  details: 'public-with-reduced-detail',
+  implementation: 'private'
+});
+
+const configuredConceptSlugs = projectDomains.flatMap((domain) =>
+  domain.subgroups ? domain.subgroups.flatMap((subgroup) => subgroup.projects) : domain.projects
+);
+assert.equal(new Set(configuredConceptSlugs).size, configuredConceptSlugs.length);
+assert.deepEqual(configuredConceptSlugs.sort(), projects.filter(({ group }) => group === 'concepts').map(({ slug }) => slug).sort());
+const configuredCommunityIds = communitySections.flatMap((section) => section.items);
+assert.equal(new Set(configuredCommunityIds).size, configuredCommunityIds.length);
+assert.deepEqual(configuredCommunityIds.sort(), community.map(({ id }) => id).sort());
+assert.equal(community.find((item) => item.id === 'cact').image, '/media/community/cact.webp');
+assert.deepEqual(media['/media/community/cact.webp'], { width: 2048, height: 2048, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-performance-kit.webp'], { width: 1183, height: 880, presentation: 'natural' });
 
 const disclosureLevels = new Set(disclosure.levels);
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map((project) => project.slug).sort());
@@ -335,7 +416,10 @@ assert.doesNotMatch(header, /copy\.alternateLanguageCode/);
 assert.doesNotMatch(header, /href={`?#/);
 assert.doesNotMatch(homePage, /href="#(?:work|community|background|writing|contact)"/);
 assert.match(homePage, /presentation="natural"/);
-assert.match(homePage, /'drawn-by-sound'/);
+assert.match(homePage, /projects\.filter\(\(project\) => project\.featured\)/);
+assert.doesNotMatch(homePage, /featuredOrder/);
+assert.match(homePage, /src=\{communityLead\.image\}/);
+assert.match(homePage, /alt=\{local\(communityLead\.imageAlt, lang\)\}/);
 assert.doesNotMatch(homePage, /analysis-and-decision-tools|backgroundData|backgroundItems|background-preview|preview-card-media-wide/);
 assert.match(homePage, /copy\.homePreviews\.community\.title/);
 assert.match(homePage, /copy\.homePreviews\.background\.title/);
@@ -343,6 +427,23 @@ assert.match(projectsPage, /new Intl\.Collator\(lang === 'no' \? 'nb-NO' : 'en-G
 assert.match(projectsPage, /\[\.\.\.items\]\.sort/);
 assert.match(projectsPage, /data-project-panel/);
 assert.match(projectsPage, /performance\.getEntriesByType\('navigation'\)/);
+assert.match(projectsPage, /project-domains\.json/);
+assert.match(projectsPage, /portfolio-groups\.json/);
+assert.doesNotMatch(projectsPage, /Analysis, information and decision support|Personal productivity and utilities|ner-ocr-vista/);
+assert.doesNotMatch(projectsPage, /Digital tools and software|Community, events and physical activity/);
+assert.doesNotMatch(
+  projectsPage,
+  /['"](?:beredskap101|drawn-by-sound|operation-enduring-valor|polaris-performance-kit|polaris-rucking-crew|rucking-revolution)['"]/,
+  'Portfolio project assignments must not be hard-coded in ProjectsPage.astro'
+);
+assert.match(projectsPage, /missingPortfolioSlugs/);
+assert.match(projectsPage, /duplicatePortfolioSlugs/);
+assert.match(projectsPage, /unassignedPortfolioSlugs/);
+assert.match(projectsPage, /nonActivePortfolioSlugs/);
+assert.match(projectsPage, /hiddenPortfolioSlugs/);
+assert.match(projectsPage, /data-project-search/);
+assert.match(communityPage, /community-sections\.json/);
+assert.doesNotMatch(communityPage, /Events and shared experiences|hjerterom/);
 assert.doesNotMatch(projectsPage, /standardGroups|projectGroups\.tools/);
 assert.match(baseLayout, /data-default-theme/);
 assert.match(baseLayout, /schemaKind === 'profile'/);

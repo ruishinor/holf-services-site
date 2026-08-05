@@ -71,6 +71,14 @@
     "languageNorwegian": "Norsk",
     "publicEventPages": "Arrangementssider"
   },
+  "projectSearch": {
+    "label": "Søk i prosjekter",
+    "placeholder": "Søk etter navn, tema eller stadium",
+    "clear": "Tøm søket",
+    "resultSingular": "1 prosjekt samsvarer",
+    "resultPlural": "{count} prosjekter samsvarer",
+    "noResults": "Ingen prosjekter samsvarer med søket."
+  },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
     "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at **hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z.**\n\n**Mitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe for deg** – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
@@ -215,12 +223,12 @@
   },
   "projectGroups": {
     "active": {
-      "title": "Aktive prosjekter",
-      "intro": "Prosjekter og ideelle konsepter som er aktive nå, med pågående arbeid og utvikling."
+      "title": "Porteføljeprosjekter",
+      "intro": "Utvalgt arbeid som er publisert/utgitt, under utvikling eller fullført med et dokumentert resultat."
     },
     "concepts": {
       "title": "Konseptverksted",
-      "intro": "Tidlige ideer, produktkonsepter og visuelle skisser. De viser problemet, hovedflyten og hva som kan bygges, uten å fremstille arbeidet som ferdig eller testet."
+      "intro": "Konsepter, prototyper og utforskende løsninger. Oppføringene viser arbeid på ulike stadier, fra tidlige ideer og visuelle studier til fungerende prototyper som fortsatt testes eller videreutvikles."
     }
   },
   "projectNext": "Den fullstendige prosjektoversikten inneholder flere verktøy, konsepter og eksperimenter som ikke nødvendigvis er listet her.",
@@ -248,7 +256,7 @@
     },
     "community": {
       "title": "Fellesskap og tilhørighet bygget gjennom ukentlige aktiviteter.",
-      "intro": "Polaris Rucking Crew er et gratis, lavterskel-tilbud for å utvikle felleskapsfølelse og lokal tilhørighet gjennom rucking som sosial fitness. Våre aktiviteter er i Oslo, samt har vi også representasjon i internasjonale arrangementer. Jeg planlegger og gjennomfører ukentlige aktiviteter, arrangementer, kommunikasjon, innkjøp av utstyr, sikkerhet og logistikk, mens medlemmene deler roller og ansvar."
+      "intro": "Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo. Denne siden dokumenterer de faste aktivitetene, større arrangementer, deltakermateriell og tilknyttede prosjekter som er utviklet rundt felles innsats, inkludering og ansvar."
     },
     "background": {
       "title": "Erfaring fra beredskap, sikkerhet, analyse og frivillig arbeid.",

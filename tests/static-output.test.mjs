@@ -31,7 +31,7 @@ async function collect(directory) {
 }
 await collect(dist);
 
-assert.equal(htmlFiles.length, 76, `Expected exactly 76 HTML pages, found ${htmlFiles.length}`);
+assert.equal(htmlFiles.length, 78, `Expected exactly 78 HTML pages, found ${htmlFiles.length}`);
 assert.equal(distFiles.filter((path) => extname(path) === '.map').length, 0, 'Production output contains source maps');
 
 function attribute(html, pattern, label) {
@@ -134,7 +134,11 @@ for (const path of htmlFiles) {
   }
   jsonLd(html, name);
   assert.doesNotMatch(html.toLowerCase(), /supply manifest|secured vault|active entries|mission control/, `${name}: banned copy`);
-  assert.doesNotMatch(html.toLowerCase(), /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum/, `${name}: internal or placeholder copy`);
+  assert.doesNotMatch(
+    html.replace(/<[^>]*>/g, ' ').toLowerCase(),
+    /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum/,
+    `${name}: internal or placeholder copy`
+  );
 
   const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   for (const reference of references) await assertLocalReference(reference, name);
@@ -152,6 +156,12 @@ const enDrawnBySound = await readFile(join(dist, 'en/projects/drawn-by-sound/ind
 const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/index.html'), 'utf8');
 const enSwipeClean = await readFile(join(dist, 'en/projects/swipeclean/index.html'), 'utf8');
 const noSwipeClean = await readFile(join(dist, 'no/prosjekter/swipeclean/index.html'), 'utf8');
+const enPerformanceKit = await readFile(join(dist, 'en/projects/polaris-performance-kit/index.html'), 'utf8');
+const noPerformanceKit = await readFile(join(dist, 'no/prosjekter/polaris-performance-kit/index.html'), 'utf8');
+const enEnduringValor = await readFile(join(dist, 'en/projects/operation-enduring-valor/index.html'), 'utf8');
+const noEnduringValor = await readFile(join(dist, 'no/prosjekter/operation-enduring-valor/index.html'), 'utf8');
+const enCommunity = await readFile(join(dist, 'en/community/index.html'), 'utf8');
+const noCommunity = await readFile(join(dist, 'no/fellesskap/index.html'), 'utf8');
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
 const enContact = await readFile(join(dist, 'en/contact/index.html'), 'utf8');
 const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
@@ -195,33 +205,73 @@ assert.match(noHome, /href="\/no\/prosjekter\/"/);
 assert.doesNotMatch(enHome, /href="#(?:work|community|background|writing|contact)"/);
 assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
 assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
-assert.match(enProjects, /Active projects/);
+assert.match(enProjects, /Portfolio projects/);
+assert.match(enProjects, /Selected work that is live\/deployed, under development or completed with a documented result\./);
 assert.match(enProjects, /Concept Workbench/);
-assert.match(noProjects, /Aktive prosjekter/);
+assert.match(noProjects, /Porteføljeprosjekter/);
+assert.match(noProjects, /Utvalgt arbeid som er publisert\/utgitt, under utvikling eller fullført med et dokumentert resultat\./);
 assert.match(noProjects, /Konseptverksted/);
 assert.doesNotMatch(enProjects, /Tools and software|Analysis and Decision-Making Support \(OSINT\)/);
 assert.doesNotMatch(noProjects, /Verktøy og programvare|Analyse og Beslutningsstøtte \(OSINT\)/);
-assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 29);
+assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 30);
 assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 5);
 assert.equal((enProjects.match(/data-project-panel=/g) ?? []).length, 6);
 assert.match(enProjects, /data-project-panel="active"/);
-assert.match(enProjects, /project-index-grid--active project-index-grid--columns-2/);
+assert.equal((enProjects.match(/project-index-grid--portfolio project-index-grid--columns-2/g) ?? []).length, 2);
+assert.match(enProjects, /data-portfolio-group="digital-tools-and-software"/);
+assert.match(enProjects, /data-portfolio-group="community-events-and-physical-activity"/);
 assert.match(enProjects, /data-concept-domain="analysis-and-decision-support"/);
 assert.match(enProjects, /data-concept-domain="community-activity-and-field-tools"/);
 assert.match(enProjects, /data-concept-domain="personal-productivity-and-utilities"/);
 assert.match(enProjects, /data-concept-domain="reflection-and-journaling"/);
 assert.match(enProjects, /data-concept-domain="creative-production"/);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 3);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 2);
-assert.doesNotMatch(enProjects, /<details\b[^>]*data-project-panel[^>]*\sopen(?:\s|>)/);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 4);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 3);
+assert.match(enProjects, /data-project-panel="active" open/);
+assert.match(enProjects, /data-concept-subgroup="information-intake-and-source-review"/);
+assert.match(enProjects, /data-concept-subgroup="location-relationships-and-target-analysis"/);
+assert.match(enProjects, /data-concept-subgroup="community-operations"/);
+assert.match(enProjects, /data-concept-subgroup="leader-and-equipment-support"/);
 assert.doesNotMatch(enProjects, /href="\/en\/projects\/polaris-events-and-scenarios\/"/);
 assert.doesNotMatch(noProjects, /href="\/no\/prosjekter\/polaris-events-and-scenarios\/"/);
+const activePortfolioPanel = enProjects.match(
+  /<details\b[^>]*data-project-panel="active"[^>]*>[\s\S]*?<\/details>/
+)?.[0] ?? '';
+assert.equal((activePortfolioPanel.match(/<details\b/g) ?? []).length, 1, 'Portfolio groups must not add nested accordions');
+const digitalPortfolioGroup = activePortfolioPanel.match(
+  /<section\b[^>]*data-portfolio-group="digital-tools-and-software"[^>]*>[\s\S]*?<\/section>/
+)?.[0] ?? '';
+const communityPortfolioGroup = activePortfolioPanel.match(
+  /<section\b[^>]*data-portfolio-group="community-events-and-physical-activity"[^>]*>[\s\S]*?<\/section>/
+)?.[0] ?? '';
+assert.match(digitalPortfolioGroup, /<h3[^>]*>Digital tools and software<\/h3>/);
+assert.match(communityPortfolioGroup, /<h3[^>]*>Community, events and physical activity<\/h3>/);
+assert.deepEqual(
+  [...digitalPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]),
+  ['beredskap101', 'drawn-by-sound'],
+  'Digital portfolio projects must render in locale-aware alphabetical order'
+);
+assert.deepEqual(
+  [...communityPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]),
+  ['operation-enduring-valor', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution'],
+  'Community portfolio projects must render in locale-aware alphabetical order'
+);
 assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
 assert.match(noCase, /href="\/en\/projects\/beredskap101\/"/);
 assert.match(enDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
 assert.match(noDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
 assert.match(enSwipeClean, /<h1>SwipeClean<\/h1>/);
 assert.match(noSwipeClean, /<h1>SwipeClean<\/h1>/);
+assert.match(enPerformanceKit, /href="https:\/\/polarisperformancekit\.vercel\.app\/"/);
+assert.match(noPerformanceKit, /Aktivt prosjekt/);
+assert.match(enEnduringValor, /<h1>Operation Enduring Valor<\/h1>/);
+assert.match(noEnduringValor, /href="\/en\/projects\/operation-enduring-valor\/"/);
+assert.match(enEnduringValor, /Completed project/);
+assert.match(enEnduringValor, /Event and print design/);
+assert.match(enEnduringValor, /A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents\./);
+assert.match(noEnduringValor, /Fullført prosjekt/);
+assert.match(noEnduringValor, /Design for arrangement og trykksaker/);
+assert.match(noEnduringValor, /Et fullført designprosjekt for en 80 km marsj med vekt, utviklet som et 14-siders oppdragshefte inspirert av originale dokumenter fra andre verdenskrig\./);
 assert.doesNotMatch(enDrawnBySound + noDrawnBySound, /VibratoFlow/i);
 assert.match(enCase, /data-history-back/);
 const enCasePageTools = enCase.match(/<nav class="page-tools[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -280,14 +330,29 @@ assert.match(enHome, /<span>EN<\/span>/);
 assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
-assert.equal((enHome.match(/class="project-card"/g) ?? []).length, 4, 'Homepage must retain four featured projects');
+assert.equal((enHome.match(/class="project-card"/g) ?? []).length, 0, 'Homepage must not render full featured project cards');
 assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 6, 'Featured projects and preview cards must use explicit crops');
-assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 29, 'Every visible project-index card must use an explicit crop');
-assert.match(enHome, /href="\/en\/projects\/drawn-by-sound\/"/);
+assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 30, 'Every visible project-index card must use an explicit crop');
+assert.equal((enHome.match(/data-featured-project=/g) ?? []).length, 4);
+assert.match(enHome, /preview-project-mosaic preview-project-mosaic--columns-2/);
+assert.doesNotMatch(enHome, /featured-projects-title/);
 assert.doesNotMatch(enHome, /analysis-and-decision-tools|background-preview|preview-card-media-wide/);
-assert.equal((enHome.match(/class="preview-card"/g) ?? []).length, 2);
-assert.match(enHome, /src="\/media\/community\/polaris-sunset\.webp"[^>]*data-media-presentation="crop"[^>]*data-media-focal-point="50% 35%"/);
+assert.equal((enHome.match(/class="preview-card(?:\s|\")/g) ?? []).length, 3);
+assert.match(enHome, /src="\/media\/community\/hjerterom\.webp"[^>]*data-media-presentation="crop"[^>]*data-media-focal-point="50% 35%"/);
 assert.match(enHome, /src="\/media\/community\/cabin-reflection\.webp"[^>]*data-media-presentation="crop"[^>]*data-media-focal-point="50% 50%"/);
+assert.ok(enHome.indexOf('preview-card--projects') > enHome.indexOf('copy.homePreviews') || enHome.indexOf('preview-card--projects') > enHome.indexOf('/media/community/hjerterom.webp'));
+
+assert.match(enProjects, /Search projects/);
+assert.match(noProjects, /Søk i prosjekter/);
+assert.match(enProjects, /No projects match this search\./);
+assert.doesNotMatch(enProjects, /href="\/en\/projects\/polaris-events-and-scenarios\/"/);
+assert.match(enCommunity, /Events and shared experiences/);
+assert.match(enCommunity, /Community development/);
+assert.match(noCommunity, /Arrangementer og felles opplevelser/);
+assert.match(noCommunity, /Fellesskapsutvikling/);
+assert.equal((enCommunity.match(/data-community-item=/g) ?? []).length, 5);
+assert.match(enCommunity, /src="\/media\/community\/cact\.webp"/);
+assert.doesNotMatch(enCommunity, /<div class="item-meta">[^<]*<span>202[456]/);
 
 assert.match(enHome, /href="\/favicon-holf-services\.svg"/);
 assert.match(enHome, /href="\/favicon\.ico"/);

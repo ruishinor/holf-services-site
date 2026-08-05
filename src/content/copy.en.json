@@ -71,6 +71,14 @@
     "languageNorwegian": "Norsk",
     "publicEventPages": "Event pages"
   },
+  "projectSearch": {
+    "label": "Search projects",
+    "placeholder": "Search by name, topic or stage",
+    "clear": "Clear search",
+    "resultSingular": "1 matching project",
+    "resultPlural": "{count} matching projects",
+    "noResults": "No projects match this search."
+  },
   "hero": {
     "eyebrow": "Websites and branding · Practical digital tools",
     "intro": "Holf Services is my small, independent business. I design websites, logos and branded products, and develop practical software tools for small and medium-sized projects.\n\nI usually work on small or medium-sized projects where time, energy, money and attention are limited.\n\nMy sales pitch to you is that **if what you care about is X, you shouldn't have to spend time and energy on Y and Z.**\n\n**My promise is to make it easier for you to focus on what matters** - leaving you with more time and energy for what you do best and actually want to spend time doing.",
@@ -215,11 +223,12 @@
   },
   "projectGroups": {
     "active": {
-      "title": "Active projects",
-      "intro": "Projects that are currently active, with ongoing work and development."},
+      "title": "Portfolio projects",
+      "intro": "Selected work that is live/deployed, under development or completed with a documented result."
+    },
     "concepts": {
       "title": "Concept Workbench",
-      "intro": "Early-stage ideas, product concepts and visual studies. They show the problem, the main flow and what might be built, without presenting the work as finished or tested."
+      "intro": "Concepts, prototypes and exploratory builds. These entries show work at different stages, from early ideas and visual studies to functioning prototypes still being tested or refined."
     }
   },
   "projectNext": "The full project overview includes more tools, concepts and experiments.",
@@ -247,7 +256,7 @@
     },
     "community": {
       "title": "Community and a sense of belonging built through effort and repeated weekly practice.",
-      "intro": "Polaris Rucking Crew and related work focused on honest effort, inclusion, fitness and bonding through adversity."
+      "intro": "Polaris Rucking Crew is a free weekly community in Oslo. This page documents the regular activities, larger events, participant material and related projects developed around shared effort, inclusion and responsibility."
     },
     "background": {
       "title": "Experience across preparedness, security, analysis and volunteer work.",

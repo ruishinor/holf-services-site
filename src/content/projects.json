@@ -1636,28 +1636,28 @@
   {
     "slug": "polaris-performance-kit",
     "featured": false,
-    "group": "concepts",
-    "status": "concept",
+    "group": "active",
+    "status": "active",
     "year": "2026–",
     "stage": {
-      "en": "Concept",
-      "no": "Konsept"
+      "en": "Active project",
+      "no": "Aktivt prosjekt"
     },
     "category": {
-      "en": "Rucking movement reference",
-      "no": "Bevegelsesreferanse for rucking"
+      "en": "Rucking exercise guide",
+      "no": "Treningsveiledning for rucking"
     },
     "title": "Polaris Performance Kit",
     "summary": {
-      "en": "A movement-library concept for ruckers and leaders, with exercise categories, target areas, coaching notes and programme context.",
-      "no": "Et konsept for et bevegelsesbibliotek for ruckere og ledere, med øvelseskategorier, målområder, veiledning og programkontekst."
+      "en": "A live exercise guide for the Polaris Performance Kit, with illustrated mobility and muscle-release exercises for rucking and everyday movement.",
+      "no": "En publisert treningsveiledning for Polaris Performance Kit, med illustrerte øvelser for mobilitet og muskelavspenning til bruk i rucking og hverdagen."
     },
-    "image": "/media/projects/concept-workbench/polaris-performance-kit.webp",
+    "image": "/media/projects/polaris-performance-kit.webp",
     "imageAlt": {
-      "en": "Movement library showing a loaded lunge with movement goal, muscle targets, coaching notes and programme context",
-      "no": "Bevegelsesbibliotek som viser utfall med vekt, bevegelsesmål, muskelområder, veiledning og programkontekst"
+      "en": "Polaris Performance Kit exercise guide home page with category navigation, an illustrated field manual and kit contents",
+      "no": "Forsiden til treningsveiledningen for Polaris Performance Kit med kategorinavigasjon, illustrert felthåndbok og innhold i settet"
     },
-    "url": "",
+    "url": "https://polarisperformancekit.vercel.app/",
     "tags": [
       "Rucking",
       "Movement library",
@@ -1670,20 +1670,20 @@
         "no": "Treningsreferanser kan liste øvelser uten å forklare hvorfor de brukes, hva de retter seg mot eller hvordan de passer inn i et større program."
       },
       "built": {
-        "en": "I developed a concept for a movement library that links each exercise to its purpose, target areas, coaching notes and programme use.",
-        "no": "Jeg utviklet et konsept for et bevegelsesbibliotek som kobler hver øvelse til formål, målområder, veiledning og bruk i et program."
+        "en": "I built a public exercise guide for the Polaris Performance Kit with category navigation, illustrated exercise pages, instructions, target areas and context for using the kit.",
+        "no": "Jeg bygget en offentlig tilgjengelig treningsveiledning for Polaris Performance Kit med kategorinavigasjon, illustrerte øvelsessider, instruksjoner, målområder og kontekst for bruk av settet."
       },
       "role": {
         "en": "I defined the problem, the main workflow and the information the concept should show.",
         "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "The guide is live at the public project URL. The current version includes separate sections for upper-body mobility, lower-body mobility and release-ball work.",
+        "no": "Veiledningen er publisert på den offentlige prosjektadressen. Den nåværende versjonen har egne deler for mobilitet i overkroppen, mobilitet i underkroppen og bruk av massasjeball."
       },
       "limits": {
-        "en": "This is an early concept and not professional medical or training advice. Exercise selection and guidance would need qualified review and testing.",
-        "no": "Dette er et tidlig konsept og ikke profesjonell medisinsk veiledning eller treningsråd. Valg av øvelser og veiledning må gjennomgås og testes av kvalifiserte fagpersoner."
+        "en": "The guide is still being expanded. It provides general exercise information and does not replace medical assessment, treatment or individual rehabilitation advice.",
+        "no": "Veiledningen utvides fortsatt. Den gir generell informasjon om øvelser og erstatter ikke medisinsk vurdering, behandling eller individuell rehabiliteringsveiledning."
       }
     },
     "displayTitle": {
@@ -2432,6 +2432,87 @@
         "Paneloppsett",
         "Stilkonsistens",
         "Eksport"
+      ]
+    }
+  },
+  {
+    "slug": "operation-enduring-valor",
+    "featured": false,
+    "group": "active",
+    "status": "completed",
+    "year": "2024",
+    "stage": {
+      "en": "Completed project",
+      "no": "Fullført prosjekt"
+    },
+  "category": {
+    "en": "Event and print design",
+    "no": "Design for arrangement og trykksaker"
+    },
+    "title": "Operation Enduring Valor",
+  "summary": {
+    "en": "A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents.",
+    "no": "Et fullført designprosjekt for en 80 km marsj med vekt, utviklet som et 14-siders oppdragshefte inspirert av originale dokumenter fra andre verdenskrig."
+    },
+    "image": "/media/background/oev.webp",
+    "imageAlt": {
+      "en": "Operation Enduring Valor - Mission Briefing Package",
+      "no": "Operation Enduring Valor - Mission Briefing Package"
+    },
+    "url": "",
+    "tags": [
+      "Design",
+      "Historical research",
+      "Event material",
+      "Print"
+    ],
+    "details": {
+    "problem": {
+      "en": "A long endurance event can easily become only a distance to finish. In practice, that was essentially all it was—without any context beyond what participants had read up on themselves. I wanted to give participants something that could shift their mindset, connect the march to its historical context, and make the experience something “more”.",
+      "no": "Et langt utholdenhetsarrangement kan lett bli redusert til en distanse som skal fullføres. Dette var i all praksis bare det, uten noe kontekstuelt rundt det man selv leste seg opp på. Jeg ønsket å gi deltakere noe som kunne endre tankesettet, knytte marsjen til den historiske rammen og gjøre opplevelsen til noe \"mer\"."
+    },
+    "built": {
+      "en": "I researched original documents from the period (content, structure, the documents’ texture, and typography), adapted Eisenhower’s message for the group and designed a 14-page mission brief. For the historical route overview, I also mapped out the points of interest visually after creating the relevant GPX file. The package included the adapted letter, supporting material designed in the style of period documents and a separate two-sided version of the letter that could be carried during the march.",
+      "no": "Jeg undersøkte originale dokumenter fra perioden (innhold, oppbygging, dokumentenes tekstur og typograpfi), tilpasset Eisenhowers budskap til gruppen og utformet et 14-siders oppdragshefte. For oversikten over den historiske ruten kartla jeg også disse visuelt etter å ha laget den relevante GPX-filen. Pakken inneholdt det tilpassede brevet, støttemateriell utformet i samme stil som dokumenter fra perioden og en egen tosidig versjon av brevet som kunne tas med under marsjen."
+    },
+    "role": {
+      "en": "I developed the idea, researched the source material, wrote and adapted the text content, designed the pages in Photoshop and arranged the printing.",
+      "no": "Jeg utviklet ideen, undersøkte kildematerialet, skrev og tilpasset teksten, utformet sidene i Photoshop og organiserte trykkingen."
+    },
+    "evidence": {
+      "en": "A limited print run of the full mission brief was produced for the 80 km group. The separate motivational letter was also produced as a durable physical item. Early feedback described the letter as motivating and well suited to the march.",
+      "no": "Et begrenset antall eksemplarer av hele oppdragsheftet ble produsert for 80 km-gruppen. Motivasjonsbrevet ble også laget som en egen og slitesterk trykksak. Tidlige tilbakemeldinger beskrev brevet som motiverende og godt egnet til marsjen."
+    },
+    "limits": {
+      "en": "This was an independent motivational and design project inspired by historical documents. It was not an official event publication, and the adapted material was not intended to reproduce the original documents word for word.",
+      "no": "Dette var et selvstendig motivasjons- og designprosjekt inspirert av historiske dokumenter. Det var ikke en offisiell publikasjon for arrangementet, og det tilpassede materialet var ikke ment som en ordrett gjengivelse av originaldokumentene."
+      }
+    },
+    "displayTitle": {
+      "en": "Operation Enduring Valor",
+      "no": "Operation Enduring Valor"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Design",
+        "Historical research",
+        "Event material",
+        "Print"
+      ],
+      "no": [
+        "Design",
+        "Historisk research",
+        "Arrangementsmateriell",
+        "Trykk"
       ]
     }
   }

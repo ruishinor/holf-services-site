@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { assertHttpsUrl, extractFeaturedImageUrl, sameUrl } from '../scripts/lib/article-image.mjs';
 import { parseInlineStrong, stripInlineStrong } from '../src/lib/inline-strong.mjs';
+import { balancedColumns } from '../src/lib/balanced-columns.mjs';
 
 const page = 'https://example.org/article/';
 assert.equal(
@@ -49,4 +50,11 @@ assert.deepEqual(parseInlineStrong('Empty **** marker'), [
 assert.equal(stripInlineStrong('Before **important** after'), 'Before important after');
 assert.equal(stripInlineStrong('Unmatched **marker'), 'Unmatched **marker');
 
-console.log('Unit validation passed: article image parser, URL guards and inline strong parser.');
+assert.deepEqual(
+  Array.from({ length: 10 }, (_, count) => balancedColumns(count)),
+  [1, 1, 2, 3, 2, 1, 3, 1, 2, 3]
+);
+assert.equal(balancedColumns(2), 2, 'Two portfolio projects must resolve to two desktop columns');
+assert.equal(balancedColumns(4), 2, 'Four portfolio projects must resolve to two desktop columns');
+
+console.log('Unit validation passed: article image parser, URL guards, inline strong parser and balanced columns.');

@@ -6,26 +6,18 @@ import communityItems from '../content/community.json';
 import writingItems from '../content/writing.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import ProjectCard from './ProjectCard.astro';
 import ArticleCard from './ArticleCard.astro';
 import MediaImage from './MediaImage.astro';
 import InlineStrong from './InlineStrong.astro';
 import { stripInlineStrong } from '../lib/inline-strong.mjs';
+import { balancedColumns } from '../lib/balanced-columns.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
-const featuredOrder = [
-  'beredskap101',
-  'polaris-rucking-crew',
-  'drawn-by-sound',
-  'rucking-revolution'
-];
-const featuredProjects = featuredOrder
-  .map((slug) => projects.find((project) => project.slug === slug))
-  .filter((project): project is (typeof projects)[number] => Boolean(project));
+const featuredProjects = projects.filter((project) => project.featured);
+const featuredColumns = balancedColumns(featuredProjects.length);
 const routes = routesFor(lang);
-const projectHref = (slug: string) => `${routes.projects}${slug}/`;
 const communityLead = communityItems[0]!;
 const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
   day: 'numeric', month: 'long', year: 'numeric'
@@ -103,19 +95,6 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
     </div>
   </section>
 
-  <section class="home-section section-shell" aria-labelledby="featured-projects-title">
-    <div class="section-bar" data-reveal>
-      <div><p class="eyebrow"><InlineStrong text={copy.work.eyebrow} /></p><h2 id="featured-projects-title"><InlineStrong text={copy.work.title} /></h2></div>
-      <a class="section-link" href={routes.projects}><InlineStrong text={copy.ui.allWork} /><span aria-hidden="true">→</span></a>
-    </div>
-    <p class="section-intro" data-reveal><InlineStrong text={copy.work.intro} /></p>
-    <div class="project-grid">
-      {featuredProjects.map((project, index) => (
-        <ProjectCard lang={lang} copy={copy} project={project} href={projectHref(project.slug)} eager={index < 3} />
-      ))}
-    </div>
-  </section>
-
   <section class="home-section home-method section-shell" aria-labelledby="method-title">
     <div class="compact-heading" data-reveal>
       <p class="eyebrow"><InlineStrong text={copy.areas.eyebrow} /></p>
@@ -137,7 +116,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
       <article class="preview-card" data-reveal>
         <div class="preview-card-media">
           <MediaImage
-            src="/media/community/polaris-sunset.webp"
+            src={communityLead.image}
             alt={local(communityLead.imageAlt, lang)}
             presentation="crop"
             focalPoint="50% 35%"
@@ -148,6 +127,34 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
           <h2><InlineStrong text={copy.homePreviews.community.title} /></h2>
           <p><InlineStrong text={copy.homePreviews.community.intro} /></p>
           <a class="text-link" href={routes.community}><InlineStrong text={copy.ui.viewCommunity} /> →</a>
+        </div>
+      </article>
+      <article class="preview-card preview-card--projects" data-reveal>
+        <div class="preview-card-media">
+          <div
+            class:list={[
+              'preview-project-mosaic',
+              `preview-project-mosaic--columns-${featuredColumns}`
+            ]}
+            aria-hidden="true"
+          >
+            {featuredProjects.map((project) => (
+              <span data-featured-project={project.slug}>
+                <MediaImage
+                  src={project.image}
+                  alt=""
+                  presentation={project.imageDisplay.card.presentation as 'crop'}
+                  focalPoint={project.imageDisplay.card.focalPoint}
+                />
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="preview-card-copy">
+          <p class="eyebrow"><InlineStrong text={copy.work.eyebrow} /></p>
+          <h2><InlineStrong text={copy.work.title} /></h2>
+          <p><InlineStrong text={copy.work.intro} /></p>
+          <a class="text-link" href={routes.projects}><InlineStrong text={copy.ui.allWork} /> →</a>
         </div>
       </article>
       <article class="preview-card" data-reveal>

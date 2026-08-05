@@ -1,0 +1,34 @@
+[
+  {
+    "id": "digital-tools-and-software",
+    "title": {
+      "en": "Digital tools and software",
+      "no": "Digitale verktøy og programvare"
+    },
+    "intro": {
+      "en": "Projects built as digital tools, software or interactive systems.",
+      "no": "Prosjekter utviklet som digitale verktøy, programvare eller interaktive systemer."
+    },
+    "projects": [
+      "beredskap101",
+      "drawn-by-sound"
+    ]
+  },
+  {
+    "id": "community-events-and-physical-activity",
+    "title": {
+      "en": "Community, events and physical activity",
+      "no": "Fellesskap, arrangementer og fysisk aktivitet"
+    },
+    "intro": {
+      "en": "Projects developed around community work, events, rucking and practical activity.",
+      "no": "Prosjekter utviklet rundt fellesskapsarbeid, arrangementer, rucking og praktisk aktivitet."
+    },
+    "projects": [
+      "operation-enduring-valor",
+      "polaris-performance-kit",
+      "polaris-rucking-crew",
+      "rucking-revolution"
+    ]
+  }
+]

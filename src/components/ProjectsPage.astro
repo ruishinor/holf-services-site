@@ -1,6 +1,9 @@
 ---
 import { homeHrefFor, local } from '../lib/i18n';
+import { balancedColumns } from '../lib/balanced-columns.mjs';
 import projects from '../content/projects.json';
+import projectDomains from '../content/project-domains.json';
+import portfolioGroupsData from '../content/portfolio-groups.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
@@ -9,6 +12,26 @@ import InlineStrong from './InlineStrong.astro';
 
 type SiteCopy = typeof import('../content/copy.en.json');
 type Project = (typeof projects)[number];
+type Localized = Record<'en' | 'no', string>;
+type ProjectSubgroupDefinition = {
+  id: string;
+  title: Localized;
+  intro: Localized;
+  projects: string[];
+};
+type ProjectDomainDefinition = {
+  id: string;
+  title: Localized;
+  intro: Localized;
+  projects?: string[];
+  subgroups?: ProjectSubgroupDefinition[];
+};
+type PortfolioGroupDefinition = {
+  id: string;
+  title: Localized;
+  intro: Localized;
+  projects: string[];
+};
 
 interface Props {
   lang: 'en' | 'no';
@@ -19,12 +42,6 @@ const { lang, copy } = Astro.props;
 const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
 const alternateHref = lang === 'no' ? '/en/projects/' : '/no/prosjekter/';
 const projectHref = (slug: string) => `${projectsHref}${slug}/`;
-
-const balancedColumns = (count: number) => {
-  if (count > 0 && count % 3 === 0) return 3;
-  if (count > 0 && count % 2 === 0) return 2;
-  return 1;
-};
 
 const titleCollator = new Intl.Collator(lang === 'no' ? 'nb-NO' : 'en-GB', {
   sensitivity: 'base',
@@ -39,115 +56,90 @@ const sortProjectsByTitle = (items: Project[]) =>
     titleCollator.compare(resolveProjectTitle(left), resolveProjectTitle(right))
   );
 
-const activeProjects = sortProjectsByTitle(
-  projects.filter((project) =>
-    project.group === 'active' &&
-    project.slug !== 'polaris-events-and-scenarios'
-  )
+const visibleProjects = projects.filter((project) => project.slug !== 'polaris-events-and-scenarios');
+const visibleActiveProjects = visibleProjects.filter((project) => project.group === 'active');
+const conceptProjects = visibleProjects.filter((project) => project.group === 'concepts');
+const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
+const activeProjectBySlug = new Map(
+  visibleActiveProjects.map((project) => [project.slug, project])
 );
-const activeColumns = balancedColumns(activeProjects.length);
-
-const conceptProjects = projects.filter((project) => project.group === 'concepts');
 const conceptProjectBySlug = new Map(
   conceptProjects.map((project) => [project.slug, project])
 );
 
-const conceptDomainDefinitions = [
-  {
-    id: 'analysis-and-decision-support',
-    title: {
-      en: 'Analysis, information and decision support',
-      no: 'Analyse, informasjon og beslutningsstøtte'
-    },
-    intro: {
-      en: 'Concepts for collecting, checking, structuring and presenting information for analysis and decisions.',
-      no: 'Konsepter for å samle inn, kontrollere, strukturere og presentere informasjon for analyse og beslutninger.'
-    },
-    slugs: [
-      'ner-ocr-vista',
-      'source-linked-operations-map',
-      'beredskap101-watchdesk',
-      'fact-and-reasoning-checker',
-      'cortex-rapid-information-triage',
-      'laboursignal',
-      'geoconfidence',
-      'ownership-screening',
-      'target-development',
-      'target-timeline',
-      'tracebriefing',
-      'locationlens'
-    ]
-  },
-  {
-    id: 'community-activity-and-field-tools',
-    title: {
-      en: 'Community, activity and field tools',
-      no: 'Fellesskap, aktivitet og feltverktøy'
-    },
-    intro: {
-      en: 'Concepts for running groups, planning activities, supporting leaders and making equipment easier to use.',
-      no: 'Konsepter for drift av grupper, planlegging av aktiviteter, støtte til ledere og enklere bruk av utstyr.'
-    },
-    slugs: [
-      'crewadmin',
-      'crewtactics',
-      'polaris-performance-kit',
-      'ruckleader-field-kit',
-      'workout-of-the-week-generator',
-      'guidefit-belt'
-    ]
-  },
-  {
-    id: 'personal-productivity-and-utilities',
-    title: {
-      en: 'Personal productivity and utilities',
-      no: 'Personlig produktivitet og verktøy'
-    },
-    intro: {
-      en: 'Concepts for starting tasks, tracking progress and handling personal files or information without unnecessary services.',
-      no: 'Konsepter for å komme i gang med oppgaver, følge fremdrift og håndtere personlige filer eller opplysninger uten unødvendige tjenester.'
-    },
-    slugs: [
-      'now-or-never',
-      'progresspal',
-      'swipeclean'
-    ]
-  },
-  {
-    id: 'reflection-and-journaling',
-    title: {
-      en: 'Reflection and journaling',
-      no: 'Refleksjon og journalføring'
-    },
-    intro: {
-      en: 'Private journal concepts for gratitude, mortality and direct reflection.',
-      no: 'Private journalkonsepter for takknemlighet, dødelighet og direkte refleksjon.'
-    },
-    slugs: [
-      'gratitude-journal',
-      'memento-mori-journal'
-    ]
-  },
-  {
-    id: 'creative-production',
-    title: {
-      en: 'Creative production',
-      no: 'Kreativ produksjon'
-    },
-    intro: {
-      en: 'Concepts for producing illustrated stories and vertical comics with a clearer and more consistent workflow.',
-      no: 'Konsepter for å lage illustrerte fortellinger og vertikale tegneserier med en tydeligere og mer konsekvent arbeidsflyt.'
-    },
-    slugs: [
-      'storybook-engine',
-      'webtoon-generator'
-    ]
-  }
-] as const;
+const portfolioGroupDefinitions = portfolioGroupsData as PortfolioGroupDefinition[];
+const configuredPortfolioSlugs = portfolioGroupDefinitions.flatMap((group) => group.projects);
+const assignedPortfolioSlugs = new Set<string>(configuredPortfolioSlugs);
+const missingPortfolioSlugs = configuredPortfolioSlugs.filter((slug) => !projectBySlug.has(slug));
+const duplicatePortfolioSlugs = configuredPortfolioSlugs.filter(
+  (slug, index) => configuredPortfolioSlugs.indexOf(slug) !== index
+);
+const unassignedPortfolioSlugs = visibleActiveProjects
+  .filter((project) => !assignedPortfolioSlugs.has(project.slug))
+  .map((project) => project.slug);
+const nonActivePortfolioSlugs = configuredPortfolioSlugs.filter(
+  (slug) => projectBySlug.has(slug) && projectBySlug.get(slug)?.group !== 'active'
+);
+const hiddenPortfolioSlugs = configuredPortfolioSlugs.filter(
+  (slug) => slug === 'polaris-events-and-scenarios'
+);
 
-const configuredConceptSlugs = conceptDomainDefinitions.flatMap((domain) => [...domain.slugs]);
+if (missingPortfolioSlugs.length > 0 || duplicatePortfolioSlugs.length > 0 || unassignedPortfolioSlugs.length > 0 || nonActivePortfolioSlugs.length > 0 || hiddenPortfolioSlugs.length > 0) {
+  throw new Error(
+    [
+      missingPortfolioSlugs.length > 0
+        ? `Portfolio group configuration refers to missing projects: ${missingPortfolioSlugs.join(', ')}`
+        : '',
+      duplicatePortfolioSlugs.length > 0
+        ? `Projects are assigned to multiple portfolio groups: ${[...new Set(duplicatePortfolioSlugs)].join(', ')}`
+        : '',
+      unassignedPortfolioSlugs.length > 0
+        ? `Visible active projects are not assigned to a portfolio group: ${unassignedPortfolioSlugs.join(', ')}`
+        : '',
+      nonActivePortfolioSlugs.length > 0
+        ? `Non-active projects are assigned to portfolio groups: ${nonActivePortfolioSlugs.join(', ')}`
+        : '',
+      hiddenPortfolioSlugs.length > 0
+        ? `Hidden projects are assigned to visible portfolio groups: ${hiddenPortfolioSlugs.join(', ')}`
+        : ''
+    ].filter(Boolean).join('. ')
+  );
+}
+
+const taxonomyTermsBySlug = new Map<string, string[]>();
+const eagerPortfolioProjectSlugs = new Set(
+  sortProjectsByTitle(visibleActiveProjects).slice(0, 4).map((project) => project.slug)
+);
+const portfolioGroups = portfolioGroupDefinitions.map((group) => {
+  const groupProjects = sortProjectsByTitle(
+    group.projects
+      .map((slug) => activeProjectBySlug.get(slug))
+      .filter((project): project is Project => Boolean(project))
+  );
+
+  groupProjects.forEach((project) => {
+    taxonomyTermsBySlug.set(project.slug, [
+      local(group.title, lang),
+      local(group.intro, lang)
+    ]);
+  });
+
+  return {
+    ...group,
+    projects: groupProjects,
+    columns: balancedColumns(groupProjects.length)
+  };
+});
+
+const conceptDomainDefinitions = projectDomains as ProjectDomainDefinition[];
+const configuredConceptSlugs = conceptDomainDefinitions.flatMap((domain) =>
+  domain.subgroups
+    ? domain.subgroups.flatMap((subgroup) => subgroup.projects)
+    : (domain.projects ?? [])
+);
 const assignedConceptSlugs = new Set<string>(configuredConceptSlugs);
-const missingConceptSlugs = configuredConceptSlugs.filter((slug) => !conceptProjectBySlug.has(slug));
+const missingProjectSlugs = configuredConceptSlugs.filter((slug) => !projectBySlug.has(slug));
+const nonConceptSlugs = configuredConceptSlugs.filter((slug) => projectBySlug.get(slug)?.group !== 'concepts');
 const duplicateConceptSlugs = configuredConceptSlugs.filter(
   (slug, index) => configuredConceptSlugs.indexOf(slug) !== index
 );
@@ -155,11 +147,14 @@ const unassignedConceptSlugs = conceptProjects
   .filter((project) => !assignedConceptSlugs.has(project.slug))
   .map((project) => project.slug);
 
-if (missingConceptSlugs.length > 0 || duplicateConceptSlugs.length > 0 || unassignedConceptSlugs.length > 0) {
+if (missingProjectSlugs.length > 0 || nonConceptSlugs.length > 0 || duplicateConceptSlugs.length > 0 || unassignedConceptSlugs.length > 0) {
   throw new Error(
     [
-      missingConceptSlugs.length > 0
-        ? `Concept domain configuration refers to missing projects: ${missingConceptSlugs.join(', ')}`
+      missingProjectSlugs.length > 0
+        ? `Concept domain configuration refers to missing projects: ${missingProjectSlugs.join(', ')}`
+        : '',
+      nonConceptSlugs.length > 0
+        ? `Non-concept projects are assigned to concept domains: ${nonConceptSlugs.join(', ')}`
         : '',
       duplicateConceptSlugs.length > 0
         ? `Concept projects are assigned to multiple domains: ${[...new Set(duplicateConceptSlugs)].join(', ')}`
@@ -172,18 +167,63 @@ if (missingConceptSlugs.length > 0 || duplicateConceptSlugs.length > 0 || unassi
 }
 
 const conceptDomains = conceptDomainDefinitions.map((domain) => {
-  const domainProjects = sortProjectsByTitle(
-    domain.slugs
-      .map((slug) => conceptProjectBySlug.get(slug))
-      .filter((project): project is Project => Boolean(project))
-  );
+  const subgroups = domain.subgroups?.map((subgroup) => {
+    const subgroupProjects = sortProjectsByTitle(
+      subgroup.projects
+        .map((slug) => conceptProjectBySlug.get(slug))
+        .filter((project): project is Project => Boolean(project))
+    );
+
+    subgroupProjects.forEach((project) => {
+      taxonomyTermsBySlug.set(project.slug, [
+        local(domain.title, lang),
+        local(subgroup.title, lang)
+      ]);
+    });
+
+    return {
+      ...subgroup,
+      projects: subgroupProjects,
+      columns: balancedColumns(subgroupProjects.length)
+    };
+  });
+  const domainProjects = subgroups
+    ? subgroups.flatMap((subgroup) => subgroup.projects)
+    : sortProjectsByTitle(
+        (domain.projects ?? [])
+          .map((slug) => conceptProjectBySlug.get(slug))
+          .filter((project): project is Project => Boolean(project))
+      );
+
+  if (!subgroups) {
+    domainProjects.forEach((project) => {
+      taxonomyTermsBySlug.set(project.slug, [local(domain.title, lang)]);
+    });
+  }
 
   return {
     ...domain,
     projects: domainProjects,
-    columns: balancedColumns(domainProjects.length)
+    columns: balancedColumns(domainProjects.length),
+    subgroups
   };
 });
+
+const searchableProjects = sortProjectsByTitle(visibleProjects);
+const searchRecord = (project: Project) => {
+  const tagsByLanguage = 'tagsByLanguage' in project
+    ? project.tagsByLanguage as Record<'en' | 'no', string[]>
+    : undefined;
+  return [
+    resolveProjectTitle(project),
+    local(project.summary, lang),
+    local(project.category, lang),
+    local(project.stage, lang),
+    ...(tagsByLanguage?.[lang] ?? project.tags),
+    ...(taxonomyTermsBySlug.get(project.slug) ?? [])
+  ].join(' ');
+};
+const searchSummary = (project: Project) => local(project.summary, lang).split('\n\n')[0] ?? '';
 ---
 <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
@@ -198,15 +238,55 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
     <p><InlineStrong text={copy.pages.projects.intro} /></p>
   </section>
 
+  <section
+    class="project-search section-shell"
+    data-project-search
+    data-result-singular={copy.projectSearch.resultSingular}
+    data-result-plural={copy.projectSearch.resultPlural}
+    data-no-results={copy.projectSearch.noResults}
+    hidden
+  >
+    <label for={`project-search-${lang}`}><InlineStrong text={copy.projectSearch.label} /></label>
+    <div class="project-search-controls">
+      <input
+        id={`project-search-${lang}`}
+        type="search"
+        autocomplete="off"
+        placeholder={copy.projectSearch.placeholder}
+        data-project-search-input
+      />
+      <button type="button" class="button button-secondary" data-project-search-clear hidden>
+        <InlineStrong text={copy.projectSearch.clear} />
+      </button>
+    </div>
+    <p class="project-search-status" role="status" aria-live="polite" data-project-search-status></p>
+  </section>
+
+  <section class="project-search-output section-shell" data-project-search-results hidden>
+    <ul class="project-search-results-list">
+      {searchableProjects.map((project) => (
+        <li data-project-search-result data-search-text={searchRecord(project)} hidden>
+          <a href={projectHref(project.slug)}>
+            <span class="project-search-result-meta">
+              <InlineStrong text={`${local(project.category, lang)} · ${local(project.stage, lang)}`} />
+            </span>
+            <h2><InlineStrong text={resolveProjectTitle(project)} /></h2>
+            <p><InlineStrong text={searchSummary(project)} /></p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <div class="project-groups section-shell" data-project-panels>
-    <details class="project-group concept-domain project-group--active" data-project-panel="active">
+    <details class="project-group concept-domain project-group--active" data-project-panel="active" open>
       <summary>
         <h2 class="project-panel-summary-heading" id="project-group-active">
           <span class="concept-domain-summary-copy">
             <span class="concept-domain-heading">
               <span class="concept-domain-title"><InlineStrong text={copy.projectGroups.active.title} /></span>
               <span class="concept-domain-count">
-                {activeProjects.length} {lang === 'no' ? 'prosjekter' : 'projects'}
+                {visibleActiveProjects.length} {lang === 'no' ? 'prosjekter' : 'projects'}
               </span>
             </span>
             <span class="concept-domain-intro"><InlineStrong text={copy.projectGroups.active.intro} /></span>
@@ -216,19 +296,33 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
       </summary>
 
       <div class="concept-domain-content">
-        <div class:list={[
-          'project-index-grid',
-          'project-index-grid--active',
-          `project-index-grid--columns-${activeColumns}`
-        ]}>
-          {activeProjects.map((project, index) => (
-            <ProjectCard
-              lang={lang}
-              copy={copy}
-              project={project}
-              href={projectHref(project.slug)}
-              eager={index < 4}
-            />
+        <div class="portfolio-group-list">
+          {portfolioGroups.map((group) => (
+            <section
+              class="portfolio-group"
+              aria-labelledby={`portfolio-group-${group.id}`}
+              data-portfolio-group={group.id}
+            >
+              <header>
+                <h3 id={`portfolio-group-${group.id}`}><InlineStrong text={local(group.title, lang)} /></h3>
+                <p><InlineStrong text={local(group.intro, lang)} /></p>
+              </header>
+              <div class:list={[
+                'project-index-grid',
+                'project-index-grid--portfolio',
+                `project-index-grid--columns-${group.columns}`
+              ]} data-portfolio-grid={group.id}>
+                {group.projects.map((project) => (
+                  <ProjectCard
+                    lang={lang}
+                    copy={copy}
+                    project={project}
+                    href={projectHref(project.slug)}
+                    eager={eagerPortfolioProjectSlugs.has(project.slug)}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </div>
@@ -257,20 +351,47 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
             </summary>
 
             <div class="concept-domain-content">
-              <div class:list={[
-                'project-index-grid',
-                'project-index-grid--concept-domain',
-                `project-index-grid--columns-${domain.columns}`
-              ]}>
-                {domain.projects.map((project) => (
-                  <ProjectCard
-                    lang={lang}
-                    copy={copy}
-                    project={project}
-                    href={projectHref(project.slug)}
-                  />
-                ))}
-              </div>
+              {domain.subgroups ? (
+                <div class="concept-subgroup-list">
+                  {domain.subgroups.map((subgroup) => (
+                    <section class="concept-subgroup" aria-labelledby={`concept-subgroup-${subgroup.id}`} data-concept-subgroup={subgroup.id}>
+                      <header>
+                        <h3 id={`concept-subgroup-${subgroup.id}`}><InlineStrong text={local(subgroup.title, lang)} /></h3>
+                        <p><InlineStrong text={local(subgroup.intro, lang)} /></p>
+                      </header>
+                      <div class:list={[
+                        'project-index-grid',
+                        'project-index-grid--concept-domain',
+                        `project-index-grid--columns-${subgroup.columns}`
+                      ]}>
+                        {subgroup.projects.map((project) => (
+                          <ProjectCard
+                            lang={lang}
+                            copy={copy}
+                            project={project}
+                            href={projectHref(project.slug)}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div class:list={[
+                  'project-index-grid',
+                  'project-index-grid--concept-domain',
+                  `project-index-grid--columns-${domain.columns}`
+                ]}>
+                  {domain.projects.map((project) => (
+                    <ProjectCard
+                      lang={lang}
+                      copy={copy}
+                      project={project}
+                      href={projectHref(project.slug)}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </details>
         ))}
@@ -283,44 +404,168 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
 
 <script>
   const projectPanelsRoot = document.querySelector<HTMLElement>('[data-project-panels]');
+  const projectSearchRoot = document.querySelector<HTMLElement>('[data-project-search]');
+  const projectSearchOutput = document.querySelector<HTMLElement>('[data-project-search-results]');
 
   if (projectPanelsRoot && projectPanelsRoot.dataset.projectPanelsReady !== 'true') {
     projectPanelsRoot.dataset.projectPanelsReady = 'true';
     const projectPanels = Array.from(
       projectPanelsRoot.querySelectorAll<HTMLDetailsElement>('[data-project-panel]')
     );
-    const closeProjectPanels = () => {
-      projectPanels.forEach((panel) => {
-        panel.open = false;
-      });
-    };
+    const activePanel = projectPanels.find((panel) => panel.dataset.projectPanel === 'active');
+    const closeProjectPanels = (exception?: HTMLDetailsElement) => projectPanels.forEach((panel) => {
+      if (panel !== exception) panel.open = false;
+    });
     const resetProjectScroll = () => {
       const previousScrollBehavior = document.documentElement.style.scrollBehavior;
       document.documentElement.style.scrollBehavior = 'auto';
       window.scrollTo({ top: 0, left: 0 });
       document.documentElement.style.scrollBehavior = previousScrollBehavior;
     };
+    const rememberOpenPanel = () => {
+      const openPanel = projectPanels.find((panel) => panel.open);
+      history.replaceState({
+        ...(history.state ?? {}),
+        holfProjectPanel: openPanel?.dataset.projectPanel ?? null
+      }, '');
+    };
+    const compensateSummaryPosition = (summary: HTMLElement, summaryTop: number, previousDocumentTop: number) => {
+      const currentDocumentTop = summary.getBoundingClientRect().top + window.scrollY;
+      if (Math.abs(currentDocumentTop - previousDocumentTop) >= 0.5) {
+        window.scrollTo({
+          top: Math.max(0, currentDocumentTop - summaryTop),
+          left: 0,
+          behavior: 'auto'
+        });
+      }
+      return currentDocumentTop;
+    };
+
+    const initialNavigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (initialNavigation?.type === 'back_forward' && Object.prototype.hasOwnProperty.call(history.state ?? {}, 'holfProjectPanel')) {
+      const restoredPanelId = history.state?.holfProjectPanel;
+      closeProjectPanels();
+      if (typeof restoredPanelId === 'string') {
+        projectPanels.find((panel) => panel.dataset.projectPanel === restoredPanelId)?.setAttribute('open', '');
+      }
+    }
 
     projectPanels.forEach((panel) => {
-      panel.addEventListener('toggle', () => {
-        if (!panel.open) return;
+      const summary = panel.querySelector<HTMLElement>(':scope > summary');
+      if (!summary) return;
+      const activatePanel = () => {
+        const summaryTop = summary.getBoundingClientRect().top;
+        let summaryDocumentTop = summaryTop + window.scrollY;
+        const shouldOpen = !panel.open;
+        const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+        const previousOverflowAnchor = document.documentElement.style.overflowAnchor;
+        document.documentElement.style.scrollBehavior = 'auto';
+        document.documentElement.style.overflowAnchor = 'none';
+        closeProjectPanels(panel);
+        panel.open = shouldOpen;
+        rememberOpenPanel();
+        summaryDocumentTop = compensateSummaryPosition(summary, summaryTop, summaryDocumentTop);
 
-        projectPanels.forEach((otherPanel) => {
-          if (otherPanel !== panel) otherPanel.open = false;
+        requestAnimationFrame(() => {
+          summaryDocumentTop = compensateSummaryPosition(summary, summaryTop, summaryDocumentTop);
+          requestAnimationFrame(() => {
+            compensateSummaryPosition(summary, summaryTop, summaryDocumentTop);
+            document.documentElement.style.scrollBehavior = previousScrollBehavior;
+            document.documentElement.style.overflowAnchor = previousOverflowAnchor;
+          });
         });
+      };
+
+      let keyboardActivationPending = false;
+      let suppressKeyboardClick = false;
+
+      summary.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (suppressKeyboardClick && event.detail === 0) return;
+        activatePanel();
+      });
+      summary.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (event.repeat) return;
+        keyboardActivationPending = true;
+        suppressKeyboardClick = true;
+      });
+      summary.addEventListener('keyup', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (!keyboardActivationPending) return;
+        keyboardActivationPending = false;
+        activatePanel();
+        window.setTimeout(() => {
+          suppressKeyboardClick = false;
+        }, 0);
       });
     });
 
-    window.addEventListener('pageshow', () => {
+    window.addEventListener('pageshow', (event) => {
       const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
       const navigationType = navigation?.type ?? 'navigate';
-      if (window.location.hash || navigationType === 'back_forward') return;
+      if (window.location.hash.length > 1 || event.persisted || navigationType === 'back_forward') return;
 
       closeProjectPanels();
+      if (activePanel) activePanel.open = true;
+      rememberOpenPanel();
       requestAnimationFrame(() => {
         resetProjectScroll();
         requestAnimationFrame(resetProjectScroll);
       });
     }, { once: true });
+  }
+
+  if (projectPanelsRoot && projectSearchRoot && projectSearchOutput) {
+    const input = projectSearchRoot.querySelector<HTMLInputElement>('[data-project-search-input]');
+    const clearButton = projectSearchRoot.querySelector<HTMLButtonElement>('[data-project-search-clear]');
+    const status = projectSearchRoot.querySelector<HTMLElement>('[data-project-search-status]');
+    const results = Array.from(
+      projectSearchOutput.querySelectorAll<HTMLElement>('[data-project-search-result]')
+    );
+    const locale = document.documentElement.lang === 'no' ? 'nb-NO' : 'en-GB';
+    const singular = projectSearchRoot.dataset.resultSingular ?? '';
+    const plural = projectSearchRoot.dataset.resultPlural ?? '';
+    const noResults = projectSearchRoot.dataset.noResults ?? '';
+    const normalize = (value: string) => value
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLocaleLowerCase(locale);
+
+    const updateSearch = () => {
+      if (!input || !clearButton || !status) return;
+      const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      const active = terms.length > 0;
+      let count = 0;
+
+      results.forEach((result) => {
+        const searchable = normalize(result.dataset.searchText ?? '');
+        const matches = active && terms.every((term) => searchable.includes(term));
+        result.hidden = !matches;
+        if (matches) count += 1;
+      });
+
+      projectPanelsRoot.hidden = active;
+      projectSearchOutput.hidden = !active;
+      clearButton.hidden = !active;
+      status.textContent = active
+        ? count === 0
+          ? noResults
+          : count === 1
+            ? singular
+            : plural.replace('{count}', String(count))
+        : '';
+    };
+
+    projectSearchRoot.hidden = false;
+    input?.addEventListener('input', updateSearch);
+    clearButton?.addEventListener('click', () => {
+      if (!input) return;
+      input.value = '';
+      updateSearch();
+      input.focus();
+    });
   }
 </script>

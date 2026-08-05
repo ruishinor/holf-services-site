@@ -2,6 +2,7 @@
 import { homeHrefFor, local } from '../lib/i18n';
 import site from '../content/site.json';
 import communityItems from '../content/community.json';
+import communitySectionDefinitions from '../content/community-sections.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
@@ -13,6 +14,34 @@ type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const alternateHref = lang === 'no' ? '/en/community/' : '/no/fellesskap/';
+const communityItemById = new Map(communityItems.map((item) => [item.id, item]));
+const communityItemSequenceById = new Map(communityItems.map((item, index) => [item.id, index + 1]));
+const configuredItemIds = communitySectionDefinitions.flatMap((section) => section.items);
+const duplicateItemIds = configuredItemIds.filter((id, index) => configuredItemIds.indexOf(id) !== index);
+const missingItemIds = configuredItemIds.filter((id) => !communityItemById.has(id));
+const configuredItemIdSet = new Set(configuredItemIds);
+const unassignedItemIds = communityItems
+  .filter((item) => !configuredItemIdSet.has(item.id))
+  .map((item) => item.id);
+
+if (duplicateItemIds.length > 0 || missingItemIds.length > 0 || unassignedItemIds.length > 0) {
+  throw new Error([
+    duplicateItemIds.length > 0
+      ? `Community items are assigned to multiple sections: ${[...new Set(duplicateItemIds)].join(', ')}`
+      : '',
+    missingItemIds.length > 0
+      ? `Community section configuration refers to missing items: ${missingItemIds.join(', ')}`
+      : '',
+    unassignedItemIds.length > 0
+      ? `Community items are not assigned to a section: ${unassignedItemIds.join(', ')}`
+      : ''
+  ].filter(Boolean).join('. '));
+}
+
+const communitySections = communitySectionDefinitions.map((section) => ({
+  ...section,
+  items: section.items.map((id) => communityItemById.get(id)!)
+}));
 ---
 <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
@@ -33,25 +62,35 @@ const alternateHref = lang === 'no' ? '/en/community/' : '/no/fellesskap/';
       <a class="button button-primary" href={site.links.polaris} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.community.cta} /> ↗</a>
     </div>
   </section>
-  <section class="community-grid section-shell" aria-label={stripInlineStrong(copy.pages.community.title)}>
-    {communityItems.map((item, index) => (
-      <article class="community-card" data-reveal>
-        <div class="community-card-media">
-          <MediaImage
-            src={item.image}
-            alt={local(item.imageAlt, lang)}
-            presentation="contain"
-            loading={index > 1 ? 'lazy' : 'eager'}
-          />
+  <div class="community-sections" aria-label={stripInlineStrong(copy.pages.community.title)}>
+    {communitySections.map((section, sectionIndex) => (
+      <section class="community-section section-shell" aria-labelledby={`community-section-${section.id}`} data-community-section={section.id}>
+        <header>
+          <h2 id={`community-section-${section.id}`}><InlineStrong text={local(section.title, lang)} /></h2>
+          <p><InlineStrong text={local(section.intro, lang)} /></p>
+        </header>
+        <div class="community-grid">
+          {section.items.map((item, itemIndex) => (
+            <article class="community-card" data-reveal data-community-item={item.id}>
+              <div class="community-card-media">
+                <MediaImage
+                  src={item.image}
+                  alt={local(item.imageAlt, lang)}
+                  presentation="contain"
+                  loading={sectionIndex === 0 && itemIndex < 2 ? 'eager' : 'lazy'}
+                />
+              </div>
+              <div>
+                <div class="item-meta"><span>{String(communityItemSequenceById.get(item.id)).padStart(2, '0')}</span></div>
+                <h3><InlineStrong text={item.title} /></h3>
+                <p><InlineStrong text={local(item.text, lang)} /></p>
+                {item.link && <a class="text-link" href={item.link} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.ui.viewDetails} /> ↗</a>}
+              </div>
+            </article>
+          ))}
         </div>
-        <div>
-          <div class="item-meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{item.year}</span></div>
-          <h2><InlineStrong text={item.title} /></h2>
-          <p><InlineStrong text={local(item.text, lang)} /></p>
-          {item.link && <a class="text-link" href={item.link} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.ui.viewDetails} /> ↗</a>}
-        </div>
-      </article>
+      </section>
     ))}
-  </section>
+  </div>
 </main>
 <SiteFooter lang={lang} copy={copy} />

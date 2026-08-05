@@ -1,0 +1,33 @@
+[
+  {
+    "id": "events-and-shared-experiences",
+    "title": {
+      "en": "Events and shared experiences",
+      "no": "Arrangementer og felles opplevelser"
+    },
+    "intro": {
+      "en": "Public events and shared activities developed around rucking, community, remembrance and working through challenges together.",
+      "no": "Åpne arrangementer og felles aktiviteter utviklet rundt rucking, fellesskap, minnearbeid og det å stå i utfordringer sammen."
+    },
+    "items": [
+      "hjerterom",
+      "polaris-way",
+      "cact",
+      "enduring-valor"
+    ]
+  },
+  {
+    "id": "community-development",
+    "title": {
+      "en": "Community development",
+      "no": "Fellesskapsutvikling"
+    },
+    "intro": {
+      "en": "Supporting work that helps the community communicate clearly, build a shared identity and give participants useful material.",
+      "no": "Støttearbeid som hjelper fellesskapet med tydelig kommunikasjon, en felles identitet og nyttig materiell for deltakerne."
+    },
+    "items": [
+      "identity-and-merch"
+    ]
+  }
+]

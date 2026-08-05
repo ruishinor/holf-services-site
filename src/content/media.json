@@ -64,6 +64,11 @@
     "height": 642,
     "presentation": "natural"
   },
+  "/media/community/cact.webp": {
+    "width": 2048,
+    "height": 2048,
+    "presentation": "natural"
+  },
   "/media/community/hjerterom.webp": {
     "width": 1080,
     "height": 1196,
@@ -189,9 +194,9 @@
     "height": 720,
     "presentation": "natural"
   },
-  "/media/projects/concept-workbench/polaris-performance-kit.webp": {
-    "width": 1200,
-    "height": 720,
+  "/media/projects/polaris-performance-kit.webp": {
+    "width": 1183,
+    "height": 880,
     "presentation": "natural"
   },
   "/media/projects/concept-workbench/ruckleader-field-kit.webp": {

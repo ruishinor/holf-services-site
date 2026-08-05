@@ -1,0 +1,143 @@
+[
+  {
+    "id": "analysis-and-decision-support",
+    "title": {
+      "en": "Analysis, information and decision support",
+      "no": "Analyse, informasjon og beslutningsstøtte"
+    },
+    "intro": {
+      "en": "Concepts for collecting, checking, structuring and presenting information for analysis and decisions.",
+      "no": "Konsepter for å samle inn, kontrollere, strukturere og presentere informasjon for analyse og beslutninger."
+    },
+    "subgroups": [
+      {
+        "id": "information-intake-and-source-review",
+        "title": {
+          "en": "Information intake and source review",
+          "no": "Informasjonsinntak og kildekontroll"
+        },
+        "intro": {
+          "en": "Tools for extracting, checking, sorting and briefing information from different sources.",
+          "no": "Verktøy for å hente ut, kontrollere, sortere og sammenfatte informasjon fra ulike kilder."
+        },
+        "projects": [
+          "ner-ocr-vista",
+          "beredskap101-watchdesk",
+          "fact-and-reasoning-checker",
+          "cortex-rapid-information-triage",
+          "tracebriefing",
+          "laboursignal"
+        ]
+      },
+      {
+        "id": "location-relationships-and-target-analysis",
+        "title": {
+          "en": "Location, relationships and target analysis",
+          "no": "Sted, relasjoner og målanalyse"
+        },
+        "intro": {
+          "en": "Tools for examining locations, ownership, relationships, timelines and analytical targets.",
+          "no": "Verktøy for å undersøke steder, eierskap, relasjoner, tidslinjer og analytiske mål."
+        },
+        "projects": [
+          "source-linked-operations-map",
+          "geoconfidence",
+          "locationlens",
+          "ownership-screening",
+          "target-development",
+          "target-timeline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-activity-and-field-tools",
+    "title": {
+      "en": "Community, activity and field tools",
+      "no": "Fellesskap, aktivitet og feltverktøy"
+    },
+    "intro": {
+      "en": "Concepts for running groups, planning activities, supporting leaders and making equipment easier to use.",
+      "no": "Konsepter for drift av grupper, planlegging av aktiviteter, støtte til ledere og enklere bruk av utstyr."
+    },
+    "subgroups": [
+      {
+        "id": "community-operations",
+        "title": {
+          "en": "Community operations",
+          "no": "Drift av fellesskap"
+        },
+        "intro": {
+          "en": "Tools for administration, shared procedures and recurring activity planning.",
+          "no": "Verktøy for administrasjon, felles prosedyrer og planlegging av faste aktiviteter."
+        },
+        "projects": [
+          "crewadmin",
+          "crewtactics",
+          "workout-of-the-week-generator"
+        ]
+      },
+      {
+        "id": "leader-and-equipment-support",
+        "title": {
+          "en": "Leader and equipment support",
+          "no": "Leder- og utstyrsstøtte"
+        },
+        "intro": {
+          "en": "Practical concepts for supporting leaders and making equipment easier to prepare and use.",
+          "no": "Praktiske konsepter som støtter ledere og gjør utstyr enklere å klargjøre og bruke."
+        },
+        "projects": [
+          "ruckleader-field-kit",
+          "guidefit-belt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "personal-productivity-and-utilities",
+    "title": {
+      "en": "Personal productivity and utilities",
+      "no": "Personlig produktivitet og verktøy"
+    },
+    "intro": {
+      "en": "Concepts for starting tasks, tracking progress and handling personal files or information without unnecessary services.",
+      "no": "Konsepter for å komme i gang med oppgaver, følge fremdrift og håndtere personlige filer eller opplysninger uten unødvendige tjenester."
+    },
+    "projects": [
+      "now-or-never",
+      "progresspal",
+      "swipeclean"
+    ]
+  },
+  {
+    "id": "reflection-and-journaling",
+    "title": {
+      "en": "Reflection and journaling",
+      "no": "Refleksjon og journalføring"
+    },
+    "intro": {
+      "en": "Private journal concepts for gratitude, mortality and direct reflection.",
+      "no": "Private journalkonsepter for takknemlighet, dødelighet og direkte refleksjon."
+    },
+    "projects": [
+      "gratitude-journal",
+      "memento-mori-journal"
+    ]
+  },
+  {
+    "id": "creative-production",
+    "title": {
+      "en": "Creative production",
+      "no": "Kreativ produksjon"
+    },
+    "intro": {
+      "en": "Concepts for producing illustrated stories and vertical comics with a clearer and more consistent workflow.",
+      "no": "Konsepter for å lage illustrerte fortellinger og vertikale tegneserier med en tydeligere og mer konsekvent arbeidsflyt."
+    },
+    "projects": [
+      "storybook-engine",
+      "webtoon-generator"
+    ]
+  }
+]
