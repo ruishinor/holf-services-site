@@ -283,7 +283,7 @@ assert.doesNotMatch(enPolarisEvents + noPolarisEvents, /class="status-pill"/);
 assert.match(enPolarisEvents, /Event pages/);
 assert.match(noPolarisEvents, /Arrangementssider/);
 assert.match(noPolarisEvents, /<h1>Polaris-arrangementer og scenarioer<\/h1>/);
-assert.match(noPolarisEvents, /Dette er det jeg har utviklet/);
+assert.match(noPolarisEvents, /Løsningen/);
 assert.equal(manifest.icons[0].src, '/favicon-holf-services.svg');
 assert.ok(manifest.icons.some((icon) => icon.src === '/icon-192.png'));
 assert.ok(manifest.icons.some((icon) => icon.src === '/icon-512.png'));

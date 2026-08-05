@@ -594,7 +594,7 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .project-card-copy { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
 .project-card-category { margin-bottom: 0.65rem; color: #d9dfe3; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 760; letter-spacing: 0.08em; text-transform: uppercase; }
 .project-card h3 { margin: 0 0 0.65rem; color: #ffffff; font-size: 1.35rem; }
-.project-summary { margin-bottom: 1.2rem; color: rgba(255, 255, 255, 0.86); font-size: 1rem; line-height: 1.6; }
+.project-summary { margin-bottom: 1.2rem; color: rgba(255, 255, 255, 0.86); font-size: 1rem; line-height: 1.6; white-space: pre-line; }
 .project-link { display: inline-flex; align-items: center; gap: 0.7rem; margin-top: auto; color: #ffffff; font-size: 0.82rem; font-weight: 800; }
 .project-link > span:first-child { width: 1.2rem; height: 2px; background: var(--accent); }
 
@@ -775,7 +775,7 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 }
 .contact-community { margin-top: 1.5rem; font-size: 1rem; }
 .contact-community a { font-weight: 750; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
-.project-detail-hero { display: grid; grid-template-columns: minmax(360px, 0.88fr) minmax(0, 1.12fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; padding-block: 2rem 4rem; border-bottom: 1px solid var(--line); }
+.project-detail-hero { display: grid; grid-template-columns: minmax(360px, 0.88fr) minmax(0, 1.12fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; padding-block: 2rem 4rem; border-bottom: 1px solid var(--line); white-space: pre-line; }
 .project-detail-image { width: 100%; overflow: hidden; border-radius: var(--radius-sm); background: var(--bg-soft); }
 .project-detail-title h1 { margin: 1rem 0; }
 .project-detail-title > p:last-of-type { max-width: 740px; font-size: 1.08rem; }

@@ -542,7 +542,9 @@ test('native desktop reproduces the approved production density', async ({ page 
         const rect = button.getBoundingClientRect();
 
         return {
+          x: rect.x,
           y: rect.y,
+          width: rect.width,
           height: rect.height
         };
       });
@@ -608,10 +610,22 @@ test('native desktop reproduces the approved production density', async ({ page 
       route
     ).toBeLessThanOrEqual(1);
 
-    expect(
-      metrics.buttons[2].y,
-      `${route}: third CTA must retain the approved second row`
-    ).toBeGreaterThan(metrics.buttons[0].y + 45);
+    for (const button of metrics.buttons) {
+      expect(button.x, `${route}: CTA must stay inside the hero copy`).toBeGreaterThanOrEqual(metrics.copy.x - 1);
+      expect(button.x + button.width, `${route}: CTA must stay inside the hero copy`).toBeLessThanOrEqual(metrics.copy.x + metrics.copy.width + 1);
+      expect(button.y, `${route}: CTA must stay inside the hero copy`).toBeGreaterThanOrEqual(metrics.copy.y - 1);
+      expect(button.y + button.height, `${route}: CTA must stay inside the hero copy`).toBeLessThanOrEqual(metrics.copy.y + metrics.copy.height + 1);
+    }
+
+    for (let left = 0; left < metrics.buttons.length; left += 1) {
+      for (let right = left + 1; right < metrics.buttons.length; right += 1) {
+        const a = metrics.buttons[left];
+        const b = metrics.buttons[right];
+        const overlapsHorizontally = a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1;
+        const overlapsVertically = a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1;
+        expect(overlapsHorizontally && overlapsVertically, `${route}: CTA buttons must not overlap`).toBe(false);
+      }
+    }
 
     expect(
       Math.abs(

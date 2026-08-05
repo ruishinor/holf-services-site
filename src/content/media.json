@@ -119,6 +119,11 @@
     "height": 720,
     "presentation": "natural"
   },
+  "/media/projects/B101.webp": {
+    "width": 1732,
+    "height": 985,
+    "presentation": "natural"
+  },
   "/media/projects/concept-workbench/ner-ocr-vista.webp": {
     "width": 1200,
     "height": 720,
@@ -165,8 +170,8 @@
     "presentation": "natural"
   },
   "/media/projects/concept-workbench/target-timeline.webp": {
-    "width": 1200,
-    "height": 720,
+    "width": 1536,
+    "height": 1024,
     "presentation": "natural"
   },
   "/media/projects/concept-workbench/tracebriefing.webp": {

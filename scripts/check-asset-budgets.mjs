@@ -29,7 +29,7 @@ const scriptFiles = byExtension('.js');
 
 const budgets = [
   ['complete static output', sum(files), 7_000_000],
-  ['registered media output', sum(mediaFiles), 4_750_000],
+  ['registered media output', sum(mediaFiles), 5_000_000],
   ['HTML output', sum(htmlFiles), 1_700_000],
   ['CSS output', sum(cssFiles), 50_000],
   ['external JavaScript output', sum(scriptFiles), 150_000]

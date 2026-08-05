@@ -49,16 +49,16 @@
         "no": "Jeg bygget en kunnskapsplattform for beredskap som kan brukes uten nett. Den er basert på kildemateriale samlet inn og strukturert over flere år innen beredskap, krisehåndtering, førstehjelp, friluftsliv, egensikkerhet, personvern og reisesikkerhet. Gjennom denne plattformen blir materialet gjort om til veiledninger, sjekklister og konkrete oppgaver."
       },
       "role": {
-        "en": "I defined the product direction, developed the content structure and inclusion criteria from the accumulated source base, reviewed the preparedness content, designed the information architecture and contributed to the software development.",
-        "no": "Jeg definerte produktretningen, utviklet innholdsstrukturen og kriteriene for hva som skulle tas med på grunnlag av den opparbeidede kildebasen, kvalitetssikret beredskapsinnholdet, utformet informasjonsarkitekturen og bidro i programvareutviklingen."
+        "en": "Define product direction, develop content structure and inclusion criteria from the collection of sources and content, review relevant content, design the information architecture, and develop the software.",
+        "no": "Definere produktretning, utvikle innholdsstruktur og kriteriene for hva som skulle tas med på grunnlag av den opparbeidede samlingen av kilder og innhold, gjennomgå og kvalitetssikre relevant innhold, utforme informasjonsarkitekturen og utvikle selve programvaren."
       },
       "evidence": {
         "en": "The platform works, and its testing is documented. It shows the sources behind the content and when the information was reviewed. Its use is still too limited to assess any potential value or relevance to the target audience. This is mainly due to the tools not being publicly available yet.",
         "no": "Plattformen fungerer, og testingen av den er dokumentert. Den viser kildene bak innholdet og når informasjonen ble gjennomgått. Bruken er ennå for begrenset til å vurdere eventuell nytteverdi eller relevans for målgruppen. Dette skyldes hovedsakelig at verktøyene ennå ikke er tilgjengeliggjort offentlig."
       },
       "limits": {
-        "en": "The platform is still being developed and improved. It is an independent resource, not official guidance from public authorities.",
-        "no": "Plattformen er fortsatt under utvikling og forbedring. Den er en uavhengig ressurs, ikke offisiell veiledning fra offentlige myndigheter."
+        "en": "The platform is still being developed and improved. It is an independent resource, not official guidance from public authorities. There is a lot of source material that has not yet been included, and the content is not yet fully reviewed or quality assured.",
+        "no": "Plattformen er fortsatt under utvikling og forbedring. Den er en uavhengig ressurs, ikke offisiell veiledning fra offentlige myndigheter. Det er mye kildemateriale som ennå ikke er inkludert, og innholdet er ikke fullstendig gjennomgått eller kvalitetssikret."
       }
     },
     "displayTitle": {
@@ -120,7 +120,7 @@
       },
       "role": {
         "en": "I founded Polaris and lead its activities. I plan sessions and events, handle logistics, communication, branding and promotion, equipment and digital supporting tools. I am active within the European core of the international rucking community and I have a particular, almost constant focus on how the Polaris Rucking Crew community can be further developed and reach more people.",
-        "no": "Jeg grunnla Polaris og leder virksomheten. Jeg planlegger økter og arrangementer, tar meg av logistikk, kommunikasjon, merkevarebygging og markedsføring, utstyr og digitale støtteverktøy. Jeg er aktiv i den europeiske kjernen av rucking-miljøet på verdensbasis, og jeg har et særlig, nærmest konstant, fokus på hvordan fellesskapet som er Polaris Rucking Crew kan videreutvikles og nå ut til flere mennesker."
+        "no": "Jeg har grunnlagt Polaris og leder virksomheten. Jeg planlegger økter og arrangementer, tar meg av logistikk, kommunikasjon, merkevarebygging og markedsføring, utstyr og digitale støtteverktøy. Jeg er aktiv i den europeiske kjernen av rucking-miljøet på verdensbasis, og jeg har et særlig, nærmest konstant, fokus på hvordan fellesskapet som er Polaris Rucking Crew kan videreutvikles og nå ut til flere mennesker."
       },
       "evidence": {
         "en": "Polaris has met weekly since December 2024. Participant feedback and event pages are public, and Polaris is registered as a volunteer association.",
@@ -175,8 +175,8 @@
     },
     "title": "Polaris events and scenarios",
     "summary": {
-      "en": "Development and organisation of events for the civilian rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges.",
-      "no": "Utvikling og organisering av arrangementer for det sivile rucking-miljøet med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer."
+      "en": "Development and organisation of events for the rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges.",
+      "no": "Utvikling og organisering av arrangementer for det rucking-miljøet med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -309,8 +309,8 @@
         "no": "Jeg har bygget flere prototyper for å strukturere saker, sammenligne kilder, følge tidslinjer, kartlegge steder og undersøke eierskap, kontroll og påvirkning. Demonstrasjonene bruker oppdiktede eller ikke-sensitive testdata."
       },
       "role": {
-        "en": "I defined the problems the tools should address, designed how information should be structured and presented, contributed to the development, reviewed the code, tested the main workflows and addressed potential security issues.",
-        "no": "Jeg avgrenset problemene verktøyene skulle løse, utformet hvordan informasjonen skulle struktureres og vises, bidro i utviklingen, gjennomgikk koden, testet sentrale arbeidsflyter og addresserte potensielle sikkerhetsutfordringer."
+        "en": "Define the problems the tools should address, design how information should be structured and presented, develop the software, review the code, test the main workflows and address potential security issues.",
+        "no": "Definere og avgrense problemene programvaren skal løse, utforme hvordan informasjonen skal struktureres og vises for bruker, utvikle selve programvaren, gjennomgå koden, teste arbeidsflyt og addressere potensielle sikkerhetsutfordringer."
       },
       "evidence": {
         "en": "All my tools are offline-first and run locally. They keep their core data on the user’s device and include automated tests and documented validation checks. They work with the available test cases, but have not yet been evaluated through sustained use in real analytical work. They have not yet proved useful in real work beyond the test examples.",
@@ -366,7 +366,7 @@
     "title": "Rucking Revolution",
     "summary": {
       "en": "Practical guidance and tools for people who want to start, lead and sustain civilian rucking activities in their communities.",
-      "no": "Praktiske veiledninger og verktøy for personer som vil starte, lede og holde gående sivile ruckingaktiviteter i sitt eget lokalmiljø."
+      "no": "Praktiske veiledninger og verktøy for personer som vil starte, lede og holde gående ruckingaktiviteter i sitt eget lokalmiljø."
     },
     "image": "/media/projects/rucking-revolution.webp",
     "imageAlt": {
@@ -390,16 +390,16 @@
         "no": "Jeg bygget et åpent nettsted med praktiske introduksjoner til rucking og utviklet ressurser for å planlegge aktiviteter, følge opp deltakere og lede lokale grupper."
       },
       "role": {
-        "en": "I defined the purpose and civilian direction, wrote and structured the content, developed the visual identity and user experience, and built the website and supporting tools.",
-        "no": "Jeg definerte formålet og den sivile retningen, skrev og strukturerte innholdet, utviklet den visuelle identiteten og brukeropplevelsen og bygget nettstedet og støtteverktøyene."
+        "en": "Define the purpose and specifically the civilian direction, write and structure the content, develop the visual identity and user experience, and build the website and supporting tools.",
+        "no": "Definere formålet og særlig den sivile retningen, skrive og strukturere innholdet, utvikle den visuelle identiteten og brukeropplevelsen, og bygge selve nettstedet og eventuelle støtteverktøyer."
       },
       "evidence": {
         "en": "The website is publicly available, and the supporting tools work in their current private form. The material is informed by practical experience from organising and taking part in different rucking activities in various locations throughout Europe, Asia, and the United States. Its use is still too limited to assess any potential value or relevance to the target audience. This is mainly due to the website and supporting tools not being publicly promoted yet.",
         "no": "Nettstedet er aktivt, og de private verktøyene fungerer. Innholdet er basert på praktisk erfaring fra organisering av og deltakelse i ulike rucking-aktiviteter på forskjellige steder i Europa, Asia og USA. Bruken er ennå for begrenset til å vurdere eventuell nytteverdi eller relevans for målgruppen. Dette skyldes hovedsakelig at nettstedet og støtteverktøyene ikke har blitt promotert."
       },
       "limits": {
-        "en": "The project currently covers several related topics. It may benefit from a clearer core structure around learning the foundations of rucking and starting, leading and sustaining local civilian groups before more material is added. Otherwise, there is a risk that it will end up as a scattered collection of material.",
-        "no": "Prosjektet dekker flere relaterte temaer. Det kan være lurt å etablere en tydeligere hovedstruktur rundt det å lære det grunnleggende innen rucking og starte, lede og holde gående lokale sivile grupper før mer innhold legges til. Ellers er det en risiko for at det ender opp som en løs samling av materiale."
+        "en": "The website in its current state is not yet complete. The project as a whole currently covers several related topics. It may benefit from a clearer core structure around learning the foundations of rucking and starting, leading and sustaining local civilian groups before more material is added. Otherwise, there is a risk that it will end up as a scattered collection of material.",
+        "no": "Nettsiden i sin nåværende tilstand er ikke ferdigstilt. Prosjektet som helhet dekker flere relaterte temaer. Det kan være lurt å etablere en tydeligere primærstruktur rundt det å lære det grunnleggende innen rucking og starte, lede og holde gående lokale sivile grupper før mer innhold legges til. Ellers er det en risiko for at det ender opp som en løs samling av materiale."
       }
     },
     "imageDisplay": {
@@ -467,16 +467,16 @@
         "no": "Jeg bygget en visualisering som reagerer på lyd fra mikrofon, opplastede lydfiler eller en innebygd demonstrasjon. Den har ferdige visuelle uttrykk, justerbare innstillinger og informasjon som hjelper brukeren med å se om lyd og grafikk fungerer."
       },
       "role": {
-        "en": "I defined the product direction, shaped the controls and interaction, set accessibility requirements, reviewed the implementation and tested and improved the tool over several rounds.",
-        "no": "Jeg definerte retningen for produktet, utformet kontrollene og samspillet, satte krav til tilgjengelighet, gjennomgikk implementeringen og testet og forbedret verktøyet gjennom flere runder."
+        "en": "I defined the product direction, shaped the controls and user experience, set accessibility requirements, reviewed the implementation, and improved the tool over several rounds of testing.",
+        "no": "Jeg definerte retningen for produktet, utformet kontrollene og brukeropplevelsen, satte krav til tilgjengelighet, gjennomgikk implementeringen og testet og forbedret verktøyet gjennom flere runder."
       },
       "evidence": {
         "en": "Automated tests cover important parts of the code and browser behaviour. I have also tested microphone input, audio files and the main controls on a physical mobile device.",
         "no": "Automatiserte tester dekker viktige deler av koden og oppførselen i nettleseren. Jeg har også testet mikrofon, lydfiler og de viktigste kontrollene på en fysisk mobilenhet."
       },
       "limits": {
-        "en": "Performance and visual results may vary somewhatbetween browsers, devices and audio sources. Live sound processing and graphics may work less smoothly on older or less powerful devices.",
-        "no": "Ytelsen og det visuelle resultatet kan kanskje variere mellom nettlesere, enheter og lydkilder. Behandling av lyd og grafikk i sanntid fungerer kanskje ikke like sømløst på eldre eller mindre kraftige enheter."
+        "en": "Performance and visual results may vary somewhat between browsers, devices and audio sources. Live sound processing and graphics may work less smoothly on older or less powerful devices.",
+        "no": "Ytelsen og det visuelle resultatet kan kanskje variere mellom nettlesere, enheter og lydkilder. Behandling av lyd og grafikk i sanntid fungerer kanskje ikke like sømløst på eldre eller mindre kraftige enheter. Locally set privacy controls limit or prevent the user from using the microphone or uploading audio files, which will limit the tool’s functionality."
       }
     },
     "imageDisplay": {
@@ -544,8 +544,8 @@
         "no": "Jeg utviklet en Android-prototype for å gjennomgå bilder, sortere dem i brukerdefinerte kategorier og klargjøre valgte bilder for flytting eller sletting. Applikasjonen er utformet for å arbeide lokalt med telefonens mediebibliotek, uten brukerkontoer, analyseverktøy eller opplasting av bilder."
       },
       "role": {
-        "en": "I defined the product, privacy boundaries and deletion safeguards, designed the main interactions, reviewed the implementation and tests, and developed the phased plan for preserving, stabilizing and validating the application before release.",
-        "no": "Jeg definerte produktet, personverngrensene og sikkerhetsmekanismene rundt sletting, utformet de viktigste brukerhandlingene, gjennomgikk implementeringen og testene og utviklet den trinnvise planen for å bevare, stabilisere og validere applikasjonen før utgivelse."
+        "en": "Define the product, privacy boundaries and deletion safeguards, design the main interactions, review the implementation and tests, and develop the phased plan for preserving, stabilizing and validating the application before release.",
+        "no": "Definere produktet, personverngrensene og sikkerhetsmekanismene rundt sletting, utforme de viktigste brukerhandlingene, gjennomgå implementeringen og testene, og utvikle den trinnvise planen for å bevare, stabilisere og validere applikasjonen før utgivelse."
       },
       "evidence": {
         "en": "An earlier prototype was built, installed and launched on a physical Android device, and its available automated checks and builds passed at that stage. The project has since entered a stricter stabilization process. The initial archive and preservation method has passed controlled validation, but repository review, fresh implementation, destructive-operation testing and release qualification are not yet complete.",
@@ -617,12 +617,12 @@
         "no": "Tekstuttrekk kan spare tid, men kan også skille navn, steder og andre opplysninger fra kilden og få usikre resultater til å se endelige ut."
       },
       "built": {
-        "en": "I developed a concept for importing a document, reviewing OCR and entity extraction, keeping provenance and confidence visible, and exporting structured results.",
-        "no": "Jeg utviklet et konsept for å importere et dokument, gjennomgå OCR og uttrekk, beholde synlig kildegrunnlag og usikkerhet og eksportere strukturerte resultater."
+        "en": "Develop a concept for importing a document, review OCR and entity extraction with the intention of keeping source origin and confidence visible, and a feature for exporting structured results.",
+        "no": "Utvikle et konsept for å importere et dokument, gjennomgå OCR/tekstgjenkjenning og uthenting av tekst. Fokus på at kildeopprinnelse og konfidens-nivået (hvor trygg man er på datamaterialet) og eventuell usikkerhetsgrad skal være synlig. Muligheter for å eksportere strukturerte data."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and the information the concept should show.",
+        "no": "Definere problemet, hovedflyten og informasjonen konseptet skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
@@ -698,12 +698,12 @@
         "no": "Kart kan vise hvor noe har skjedd, men skjule hvor informasjonen kommer fra, hvor oppdatert den er og hva som bør tas med i en briefing."
       },
       "built": {
-        "en": "I developed a concept for layered incident mapping with source-linked records, selected areas and briefing output.",
-        "no": "Jeg utviklet et konsept for lagdelt hendelseskartlegging med kildekoblede registreringer, utvalgte områder og briefing som resultat."
+        "en": "To develop a concept for layered incident mapping with source-linked records, selected areas and briefing output.",
+        "no": "Å utvikle et konsept for lagdelt hendelseskartlegging med kildekoblede registreringer, utvalgte områder og briefing som resultat."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and what information the conceptual tool should show.",
+        "no": "Definere problemet, hovedflyten og informasjonen konseptet skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
@@ -779,8 +779,8 @@
         "no": "Offentlig informasjon kan komme fra mange kilder samtidig. Uten en tydelig gjennomgang kan viktige oppdateringer bli oversett eller formidlet uten tilstrekkelig kontroll."
       },
       "built": {
-        "en": "I developed a concept for collecting source feeds, marking items for human review, filtering them through triage and producing a compact briefing.",
-        "no": "Jeg utviklet et konsept for å samle kildestrømmer, merke saker for menneskelig gjennomgang, sortere dem gjennom triage og lage en kort briefing."
+        "en": "To develop a concept for collecting source feeds, marking items for human review, filtering them through triage and producing a compact briefing.",
+        "no": "Å utvikle et konsept for å samle kildestrømmer, merke saker for menneskelig gjennomgang, sortere dem gjennom triage og lage en kort briefing."
       },
       "role": {
         "en": "I defined the problem, the main workflow and the information the concept should show.",
@@ -860,12 +860,12 @@
         "no": "En påstand kan virke overbevisende selv når bevisene er svake, antakelsene er skjulte eller deler av resonnementet motsier hverandre."
       },
       "built": {
-        "en": "I developed a concept for reviewing an argument by linking claims to evidence and marking assumptions, contradictions and unsupported gaps.",
-        "no": "Jeg utviklet et konsept for å gjennomgå et argument ved å koble påstander til bevis og markere antakelser, motsetninger og manglende støtte."
+        "en": "To develop a concept for reviewing an argument by linking claims to evidence and marking assumptions, contradictions and unsupported gaps.",
+        "no": "Å utvikle et konsept for å gjennomgå et argument ved å koble påstander til bevis og markere antakelser, motsetninger og manglende støtte."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and what information the concept should show.",
+        "no": "Definere problemet, hovedflyten og hvilken informasjon konseptet skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
@@ -920,8 +920,8 @@
     },
     "title": "Cortex: Rapid Information Triage",
     "summary": {
-      "en": "A structured triage concept for moving from an alert to hypotheses, information needs, decisions, actions and follow-up.",
-      "no": "Et strukturert triagekonsept for å gå fra et varsel til hypoteser, informasjonsbehov, beslutninger, handlinger og oppfølging."
+     "en": "A systematic triage framework for incident response that replaces impulsive reactions with a structured, logical sequence:\n\n💥Alert (detection) → Hypotheses (probable causes)\n→ Information needs and targeted collection\n→ Decisions (select appropriate action based on findings)\n→ Actions (execute the chosen response)\n→ Evaluate outcome (continuous learning and improvement).",
+     "no": "Et systematisk rammeverk – et triagekonsept – for håndtering av sikkerhetshendelser som er ment å erstatte impulsive reaksjoner med en strukturert logisk sekvens:\n\n💥Varsel (deteksjon) → Hypoteser (sannsynlige årsaker)\n→ Informasjonsbehov og målrettet innsamling)\n→ Beslutninger (velge passende tiltak basert på funn)\n→ Tiltak (gjennomføre valgte tiltak)\n→ Evaluering av utfall (erfaringslæring og kontinuerlig forbedring av fremtidige prosedyrer)."
     },
     "image": "/media/projects/concept-workbench/cortex-rapid-information-triage.webp",
     "imageAlt": {
@@ -941,12 +941,12 @@
         "no": "Tidlig informasjon under en hendelse er ufullstendig og endrer seg raskt. Team trenger en måte å skille mellom det som er kjent, det som antas og det som må skje videre."
       },
       "built": {
-        "en": "I developed a concept for a compact crisis workspace with triage, working hypotheses, information requirements and an action log.",
-        "no": "Jeg utviklet et konsept for et kompakt krisearbeidsområde med triage, arbeidshypoteser, informasjonsbehov og handlingslogg."
+        "en": "Develop a concept for a compact, digital crisis/incident workspace with triage, working hypotheses, information requirements and an action log.",
+        "no": "Utvikle et konsept for et kompakt, digitalt arbeidsområde for håndtering av hendelser med triage, arbeidshypoteser, informasjonsbehov og handlingslogg."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and the information the concept should show.",
+        "no": "Definere problemet, hovedflyten og hvilken informasjon konseptet skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
@@ -1022,16 +1022,16 @@
         "no": "Stillingsannonser inneholder nyttige signaler om rekruttering, ferdigheter og organisatoriske endringer, men informasjonen er spredt og vanskelig å sammenligne over tid."
       },
       "built": {
-        "en": "I developed a concept for collecting adverts and related open sources, extracting key information and reviewing patterns with source records and confidence markers.",
-        "no": "Jeg utviklet et konsept for å samle annonser og relaterte åpne kilder, hente ut sentral informasjon og gjennomgå mønstre med kilderegistreringer og markører for sikkerhet."
+        "en": "Develop a concept for collecting adverts and related open sources, extracting key information and reviewing patterns with source records and confidence markers.",
+        "no": "Utvikle et konsept for å samle annonser og relaterte åpne kilder, hente ut sentral informasjon og gjennomgå mønstre med kilderegistreringer og markører for sikkerhet."
       },
       "role": {
-        "en": "I developed the original idea, defined the analytical scope and designed how sources, extracted information, timelines and patterns should be reviewed.",
-        "no": "Jeg utviklet den opprinnelige ideen, avgrenset analyseområdet og utformet hvordan kilder, uttrekk, tidslinjer og mønstre skal gjennomgås."
+        "en": "Develop the original idea, define the analytical scope and map out how sources, extracted information, timelines and patterns should be reviewed.",
+        "no": "Utvikle den opprinnelige ideen, avgrense analyseområdet og kartlegge og utforme hvordan kilder, uttrekk, tidslinjer og mønstre skal gjennomgås."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "The current material is a concept visual and written outline. There is no working build or relevant user testing yet.",
+        "no": "Det som eksisterer nå, er bare en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller relevant brukertesting."
       },
       "limits": {
         "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
@@ -1082,8 +1082,8 @@
     },
     "title": "GeoConfidence",
     "summary": {
-      "en": "A concept for checking coordinate format, datum, stated accuracy and uncertainty before location data is used or shared.",
-      "no": "Et konsept for å kontrollere koordinatformat, datum, oppgitt nøyaktighet og usikkerhet før stedsdata brukes eller deles."
+      "en": "A concept for verifying the coordinate format, reference system (datum), stated accuracy and uncertainty before position data is used or shared.",
+      "no": "Et konsept for å verifisere koordinatformat, referansesystemet (datum), oppgitt nøyaktighet og usikkerhet før posisjonsdata brukes eller deles."
     },
     "image": "/media/projects/concept-workbench/geoconfidence.webp",
     "imageAlt": {
@@ -1103,12 +1103,12 @@
         "no": "Koordinater kan være gyldige i format, men likevel være kopiert feil, knyttet til feil datum eller presentert som mer presise enn kilden støtter."
       },
       "built": {
-        "en": "I developed a concept for checking format, datum and stated accuracy together and presenting a clear confidence result without hiding uncertainty.",
-        "no": "Jeg utviklet et konsept for å kontrollere format, datum og oppgitt nøyaktighet samlet og vise et tydelig resultat uten å skjule usikkerhet."
+        "en": "Develop a concept for checking coordinate format, reference system and stated accuracy together and presenting a clear confidence result without hiding uncertainty.",
+        "no": "Jeg utviklet et konsept for å kontrollere koordinatformat, referansesystem og oppgitt nøyaktighet samlet og vise et tydelig resultat uten å skjule usikkerhet."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and what information the conceptual tool should show.",
+        "no": "Definere og avgrense problemet, hovedflyten og hvilken informasjon det konseptuelle verktøyet skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
@@ -1184,16 +1184,16 @@
         "no": "Informasjon om eierskap er ofte spredt mellom kart, virksomhetsregistre og relasjonsdata, noe som gjør det vanskelig å se hvem som kontrollerer et sted eller en eiendel."
       },
       "built": {
-        "en": "I developed a concept for linking a mapped parcel to owners, organisations and related entities, with review markers for possible risk factors.",
-        "no": "Jeg utviklet et konsept for å koble en kartlagt eiendom til eiere, virksomheter og relaterte enheter, med markører for mulige risikofaktorer."
+        "en": "Develop a concept for linking a mapped parcel to owners, organisations and related entities, with review markers for possible risk factors.",
+        "no": "Utvikle et konsept for å koble en kartlagt eiendom til (direkte eller indirekte) eiere og eierskap, virksomheter og relaterte enheter, med markører for mulige risikofaktorer."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and what information the conceptual tool should show.",
+        "no": "Definere og avgrense problemet, hovedflyten og hvilken informasjon det konseptuelle verktøyet skal vise."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "The current material is only a concept visual and written outline. There is no working build or user testing yet.",
+        "no": "Det som finnes nå, er bare en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
       },
       "limits": {
         "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
@@ -1265,12 +1265,12 @@
         "no": "Analysenotater kan viske ut skillet mellom direkte observasjoner, kildeopplysninger og analytikerens egne slutninger."
       },
       "built": {
-        "en": "I developed a concept for a case record that separates observations, source notes, aliases, associations and inferences and includes clear review markers.",
-        "no": "Jeg utviklet et konsept for en saksregistrering som skiller observasjoner, kildenotater, aliaser, forbindelser og slutninger og har tydelige gjennomgangsmarkører."
+        "en": "Develop a concept for a case record that separates observations, source notes, aliases, associations and inferences and includes clear review markers.",
+        "no": "Utvikle et konsept for en saksregistrering som skiller observasjoner, kildenotater, aliaser, forbindelser og slutninger og har tydelige gjennomgangsmarkører."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define the problem, the main workflow and what information the conceptual tool should show.",
+        "no": "Definere og avgrense problemet, hovedflyten og hvilken informasjon det konseptuelle verktøyet skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
@@ -1325,13 +1325,13 @@
     },
     "title": "Target Timeline",
     "summary": {
-      "en": "A local evidence-network concept for reviewing people, organisations, places, assets, events and transactions across a timeline.",
-      "no": "Et lokalt konsept for bevisnettverk som gjennomgår personer, virksomheter, steder, eiendeler, hendelser og transaksjoner over tid."
+      "en": "Target Timeline is a concept for a local tool that turns scattered information into a clear, evidence-graded activity timeline. It organises dates, time zones, names, locations, event types and source references, while keeping uncertain or conflicting information visible.\n\nWhere enough reliable historical information is available, the timeline may also help the analyst establish typical activity patterns and identify departures that require further review.\n\nEach event is marked to show whether it is observed, reported, estimated, inferred or disputed. This helps the analyst review sequences, recurring activity, changes in routine or normal behaviour, contradictions and information gaps without presenting assumptions as facts.",
+      "no": "Target Timeline er et konsept for et lokalt verktøy som gjør spredt informasjon om til en tydelig og evidensgradert aktivitetstidslinje. Verktøyet organiserer datoer, tidssoner, navn, steder, hendelsestyper og kildereferanser, samtidig som usikker eller motstridende informasjon forblir synlig.\n\nDer det finnes tilstrekkelig pålitelig historisk informasjon, kan tidslinjen også hjelpe analytikeren med å etablere typiske aktivitetsmønstre og identifisere avvik som bør undersøkes nærmere.\n\nHver hendelse merkes for å vise om den er observert, rapportert, estimert, utledet eller omstridt. Dette hjelper analytikeren med å gjennomgå hendelsesforløp, gjentakende aktivitet, endringer i rutiner eller normal atferd, motsetninger og informasjonsmangler uten å fremstille antakelser som fakta."
     },
     "image": "/media/projects/concept-workbench/target-timeline.webp",
     "imageAlt": {
-      "en": "Evidence network linking a person, organisation, location, asset, event and transaction with confidence and timeline controls",
-      "no": "Bevisnettverk som kobler person, virksomhet, sted, eiendel, hendelse og transaksjon med sikkerhets- og tidslinjekontroller"
+      "en": "Concept dashboard for Target Timeline showing reports, observations and public records organised into an evidence-graded activity timeline, with source details, confidence, corroboration, competing claims, map view, pattern summaries and export options.",
+      "no": "Konseptoversikt for Target Timeline som viser rapporter, observasjoner og offentlig registrert informasjon organisert i en kilde- og sikkerhetsgradert aktivitetstidslinje, med opplysninger om kilder, gradering for konfidens og usikkerhet, grunnlag for gradering, motstridende argumenter, kartvisning, oversikt over mønstre, og eksportalternativer."
     },
     "url": "",
     "tags": [
@@ -1342,20 +1342,20 @@
     ],
     "details": {
       "problem": {
-        "en": "Relationships and events are hard to review when they are split between separate notes, diagrams and timelines.",
-        "no": "Relasjoner og hendelser er vanskelige å gjennomgå når de er fordelt mellom separate notater, diagrammer og tidslinjer."
+        "en": "Important information is often spread across reports, notes, maps and different sources. Dates may use different time zones, names may be written in several ways, and separate sources may describe the same event differently.\n\nWhen this is reviewed only as text, it can be difficult to understand what happened first, what is normal, what has changed, and which details are uncertain. \n\nThe concept is meant to address this by placing the information in one structured timeline while keeping the source, and levels of confidence and uncertainty attached to every event.",
+        "no": "Viktig informasjon er ofte fordelt mellom rapporter, notater, kart og ulike kilder. Datoer kan bruke forskjellige tidssoner, navn kan skrives på flere måter, og ulike kilder kan beskrive den samme hendelsen forskjellig.\n\nNår informasjon bare leses som tekst, kan det være vanskelig å forstå hva som skjedde først, hva som er normalt eller rutine, hva som har endret seg, og hvilke opplysninger som egentlig er usikre.\n\nKonseptet er ment å addressere dette ved å samle informasjonen i én strukturert tidslinje, samtidig som kilde, grad av pålitelighet/konfidens og usikkerhet følger hver hendelse."
       },
       "built": {
-        "en": "I developed a concept for a local evidence network with source records, confidence levels, relationship status, timeline filtering and export.",
-        "no": "Jeg utviklet et konsept for et lokalt bevisnettverk med kilderegistreringer, sikkerhetsnivåer, relasjonsstatus, tidslinjefiltrering og eksport."
+        "en": "Develop a concept for a case record that separates observations, source notes, aliases, associations and inferences and includes clear review markers.",
+        "no": "Utvikle et konsept for en saksregistrering som skiller observasjoner, kildenotater, aliaser, forbindelser og slutninger og har tydelige gjennomgangsmarkører."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Define and scope the problem, design the main workflow for registering, normalising and assessing activity records, and decide what the timeline, map and exports should show.",
+        "no": "Definere og avgrense problemet, utforme hovedflyten for å registrere, normalisere og vurdere aktivitetsopplysninger, og bestemme hva tidslinjen, kartet og eksportene skal vise."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "no": "Det som finnes nå, er bare en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
       },
       "limits": {
         "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
@@ -1406,8 +1406,8 @@
     },
     "title": "TraceBriefing",
     "summary": {
-      "en": "A briefing concept that keeps sources, claims and caveats attached to the final document and checks them before export.",
-      "no": "Et briefingkonsept som holder kilder, påstander og forbehold koblet til sluttdokumentet og kontrollerer dem før eksport."
+      "en": "A concept to develop briefings/situations reports that keep sources, claims and caveats attached to the final document and checks them before export.",
+      "no": "Et konsept for å utvikle briefinger/situasjonsrapporter som holder kilder, påstander og forbehold koblet til sluttdokumentet og kontrollerer dem før eksport."
     },
     "image": "/media/projects/concept-workbench/tracebriefing.webp",
     "imageAlt": {
