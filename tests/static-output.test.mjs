@@ -160,6 +160,8 @@ const enPerformanceKit = await readFile(join(dist, 'en/projects/polaris-performa
 const noPerformanceKit = await readFile(join(dist, 'no/prosjekter/polaris-performance-kit/index.html'), 'utf8');
 const enEnduringValor = await readFile(join(dist, 'en/projects/operation-enduring-valor/index.html'), 'utf8');
 const noEnduringValor = await readFile(join(dist, 'no/prosjekter/operation-enduring-valor/index.html'), 'utf8');
+const enGratitudeJournal = await readFile(join(dist, 'en/projects/gratitude-journal/index.html'), 'utf8');
+const noGratitudeJournal = await readFile(join(dist, 'no/prosjekter/gratitude-journal/index.html'), 'utf8');
 const enCommunity = await readFile(join(dist, 'en/community/index.html'), 'utf8');
 const noCommunity = await readFile(join(dist, 'no/fellesskap/index.html'), 'utf8');
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
@@ -217,7 +219,8 @@ assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 30);
 assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 5);
 assert.equal((enProjects.match(/data-project-panel=/g) ?? []).length, 6);
 assert.match(enProjects, /data-project-panel="active"/);
-assert.equal((enProjects.match(/project-index-grid--portfolio project-index-grid--columns-2/g) ?? []).length, 2);
+assert.equal((enProjects.match(/project-index-grid--portfolio project-index-grid--columns-3/g) ?? []).length, 1);
+assert.equal((enProjects.match(/project-index-grid--portfolio project-index-grid--columns-2/g) ?? []).length, 1);
 assert.match(enProjects, /data-portfolio-group="digital-tools-and-software"/);
 assert.match(enProjects, /data-portfolio-group="community-events-and-physical-activity"/);
 assert.match(enProjects, /data-concept-domain="analysis-and-decision-support"/);
@@ -226,7 +229,8 @@ assert.match(enProjects, /data-concept-domain="personal-productivity-and-utiliti
 assert.match(enProjects, /data-concept-domain="reflection-and-journaling"/);
 assert.match(enProjects, /data-concept-domain="creative-production"/);
 assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 4);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 3);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 2);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-1/g) ?? []).length, 1);
 assert.match(enProjects, /data-project-panel="active" open/);
 assert.match(enProjects, /data-concept-subgroup="information-intake-and-source-review"/);
 assert.match(enProjects, /data-concept-subgroup="location-relationships-and-target-analysis"/);
@@ -248,7 +252,7 @@ assert.match(digitalPortfolioGroup, /<h3[^>]*>Digital tools and software<\/h3>/)
 assert.match(communityPortfolioGroup, /<h3[^>]*>Community, events and physical activity<\/h3>/);
 assert.deepEqual(
   [...digitalPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]),
-  ['beredskap101', 'drawn-by-sound'],
+  ['beredskap101', 'drawn-by-sound', 'gratitude-journal'],
   'Digital portfolio projects must render in locale-aware alphabetical order'
 );
 assert.deepEqual(
@@ -268,6 +272,14 @@ assert.match(enEnduringValor, /<h1>Operation Enduring Valor<\/h1>/);
 assert.match(noEnduringValor, /href="\/en\/projects\/operation-enduring-valor\/"/);
 assert.match(enEnduringValor, /Completed project/);
 assert.match(enEnduringValor, /Event and print design/);
+assert.match(enGratitudeJournal, /<h1>Gratitude Journal<\/h1>/);
+assert.match(noGratitudeJournal, /href="\/en\/projects\/gratitude-journal\/"/);
+assert.match(enGratitudeJournal, /src="\/media\/projects\/gratitude-journal\.webp"/);
+assert.match(enGratitudeJournal, /href="https:\/\/gratitude-journal-web\.vercel\.app\/"[^>]*>[\s\S]*?Open the free web journal/);
+assert.match(enGratitudeJournal, /href="https:\/\/ruishinor\.gumroad\.com\/"[^>]*>[\s\S]*?View the downloadable versions/);
+assert.match(noGratitudeJournal, /\u00c5pne den gratis nettjournalen/);
+assert.match(noGratitudeJournal, /Se de nedlastbare versjonene/);
+assert.doesNotMatch(enProjects + noProjects, /concept-workbench\/gratitude-journal\.webp/);
 assert.match(enEnduringValor, /A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents\./);
 assert.match(noEnduringValor, /Fullført prosjekt/);
 assert.match(noEnduringValor, /Design for arrangement og trykksaker/);

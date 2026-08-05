@@ -224,9 +224,11 @@
     "height": 720,
     "presentation": "natural"
   },
-  "/media/projects/concept-workbench/gratitude-journal.webp": {
-    "width": 1200,
-    "height": 720,
+  "/media/projects/gratitude-journal.webp": {
+    "width": 1915,
+    "height": 979,
+    "type": "webp",
+    "bytes": 50508,
     "presentation": "natural"
   },
   "/media/projects/concept-workbench/now-or-never.webp": {

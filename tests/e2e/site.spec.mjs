@@ -407,6 +407,22 @@ test('public event-page links are equal on mobile and status is not duplicated i
   await expect(links.nth(1)).toHaveText(/Visit the CACT event page/);
 });
 
+test('Gratitude Journal keeps both localized routes and external actions', async ({ page }) => {
+  for (const [route, labels] of [
+    ['/en/projects/gratitude-journal/', ['Open the free web journal', 'View the downloadable versions']],
+    ['/no/prosjekter/gratitude-journal/', ['Åpne den gratis nettjournalen', 'Se de nedlastbare versjonene']]
+  ]) {
+    await page.goto(route);
+    await expect(page.locator('h1')).toHaveText('Gratitude Journal');
+    const links = page.locator('.project-detail-action-links .button');
+    await expect(links).toHaveCount(2);
+    await expect(links.nth(0)).toHaveAttribute('href', 'https://gratitude-journal-web.vercel.app/');
+    await expect(links.nth(1)).toHaveAttribute('href', 'https://ruishinor.gumroad.com/');
+    await expect(links.nth(0)).toContainText(labels[0]);
+    await expect(links.nth(1)).toContainText(labels[1]);
+  }
+});
+
 test('contact pages expose one direct professional email path', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
 
@@ -470,7 +486,7 @@ test('project groups and concept domains have intentional row composition', asyn
 
   const activePanel = page.locator('[data-project-panel="active"]');
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
-  await expect(activePanel.locator('.project-card')).toHaveCount(6);
+  await expect(activePanel.locator('.project-card')).toHaveCount(7);
   await expect(activePanel.locator(':scope > summary h2')).toContainText('Portfolio projects');
   await expect(activePanel.locator('details')).toHaveCount(0);
 
@@ -478,16 +494,18 @@ test('project groups and concept domains have intentional row composition', asyn
     [
       'digital-tools-and-software',
       'Digital tools and software',
-      ['Beredskap101', 'Drawn by Sound']
+      ['Beredskap101', 'Drawn by Sound', 'Gratitude Journal'],
+      3
     ],
     [
       'community-events-and-physical-activity',
       'Community, events and physical activity',
-      ['Operation Enduring Valor', 'Polaris Performance Kit', 'Polaris Rucking Crew', 'Rucking Revolution']
+      ['Operation Enduring Valor', 'Polaris Performance Kit', 'Polaris Rucking Crew', 'Rucking Revolution'],
+      2
     ]
   ];
 
-  for (const [groupId, groupTitle, expectedTitles] of portfolioExpectations) {
+  for (const [groupId, groupTitle, expectedTitles, expectedColumns] of portfolioExpectations) {
     const group = activePanel.locator('[data-portfolio-group="' + groupId + '"]');
     await expect(group.locator(':scope > header > h3')).toHaveText(groupTitle);
     const cards = group.locator('.project-card');
@@ -498,10 +516,10 @@ test('project groups and concept domains have intentional row composition', asyn
     expect(titles, groupId).toEqual(expectedTitles);
 
     const grid = group.locator('.project-index-grid--portfolio');
-    expect(await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
-    for (let rowStart = 0; rowStart < expectedTitles.length; rowStart += 2) {
+    expect(await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
+    for (let rowStart = 0; rowStart < expectedTitles.length; rowStart += expectedColumns) {
       const rowBoxes = [];
-      for (let index = rowStart; index < Math.min(rowStart + 2, expectedTitles.length); index += 1) {
+      for (let index = rowStart; index < Math.min(rowStart + expectedColumns, expectedTitles.length); index += 1) {
         rowBoxes.push(await cards.nth(index).boundingBox());
       }
       expect(rowBoxes.every(Boolean)).toBeTruthy();
@@ -511,13 +529,13 @@ test('project groups and concept domains have intentional row composition', asyn
   }
 
   const conceptSection = page.locator('.project-group--concepts');
-  await expect(conceptSection.locator('.project-card')).toHaveCount(24);
+  await expect(conceptSection.locator('.project-card')).toHaveCount(23);
 
   const domainExpectations = [
     ['analysis-and-decision-support', 12, [3, 3]],
     ['community-activity-and-field-tools', 5, [3, 2]],
     ['personal-productivity-and-utilities', 3, [3]],
-    ['reflection-and-journaling', 2, [2]],
+    ['reflection-and-journaling', 1, [1]],
     ['creative-production', 2, [2]]
   ];
 
@@ -605,6 +623,76 @@ test('project grids respect intermediate and mobile column limits', async ({ pag
   }
 });
 
+test('portfolio and community sections use scoped wide-desktop density without narrowing smaller viewports', async ({ page }) => {
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1600, height: 900 },
+    { width: 1440, height: 900 },
+    { width: 1101, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 }
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/en/projects/');
+    const portfolioGroups = page.locator('.portfolio-project-group');
+    await expect(portfolioGroups).toHaveCount(2);
+
+    const portfolioMetrics = await portfolioGroups.evaluateAll((nodes) => nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      const parentRect = node.parentElement.getBoundingClientRect();
+      const tracks = getComputedStyle(node.querySelector('.project-index-grid')).gridTemplateColumns.split(' ').length;
+      return {
+        width: rect.width,
+        parentWidth: parentRect.width,
+        leftGap: rect.left - parentRect.left,
+        rightGap: parentRect.right - rect.right,
+        tracks
+      };
+    }));
+
+    if (viewport.width >= 1201) {
+      for (const metric of portfolioMetrics) {
+        expect(metric.width, `${viewport.width}px portfolio width`).toBeLessThanOrEqual(1080.5);
+        expect(Math.abs(metric.leftGap - metric.rightGap), `${viewport.width}px portfolio centering`).toBeLessThanOrEqual(1);
+      }
+    } else {
+      for (const metric of portfolioMetrics) {
+        expect(Math.abs(metric.width - metric.parentWidth), `${viewport.width}px portfolio available width`).toBeLessThanOrEqual(1);
+      }
+    }
+    expect(portfolioMetrics[0].tracks, `${viewport.width}px digital columns`).toBe(viewport.width > 1200 ? 3 : viewport.width > 680 ? 2 : 1);
+    expect(portfolioMetrics[1].tracks, `${viewport.width}px community portfolio columns`).toBe(viewport.width > 680 ? 2 : 1);
+
+    let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${viewport.width}px projects overflow`).toBeLessThanOrEqual(1);
+
+    await page.goto('/en/community/');
+    const communitySections = page.locator('.community-section');
+    await expect(communitySections).toHaveCount(2);
+    const communityMetrics = await communitySections.evaluateAll((nodes) => nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      return {
+        width: rect.width,
+        leftGap: rect.left,
+        rightGap: document.documentElement.clientWidth - rect.right,
+        tracks: getComputedStyle(node.querySelector('.community-grid')).gridTemplateColumns.split(' ').length
+      };
+    }));
+    if (viewport.width >= 1201) {
+      for (const metric of communityMetrics) {
+        expect(metric.width, `${viewport.width}px community width`).toBeLessThanOrEqual(1080.5);
+        expect(Math.abs(metric.leftGap - metric.rightGap), `${viewport.width}px community centering`).toBeLessThanOrEqual(1);
+      }
+    }
+    for (const metric of communityMetrics) {
+      expect(metric.tracks, `${viewport.width}px community columns`).toBe(viewport.width > 980 ? 2 : 1);
+    }
+    overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${viewport.width}px community overflow`).toBeLessThanOrEqual(1);
+  }
+});
+
 test('project search matches localized fields and restores panel browsing', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/en/projects/');
@@ -631,14 +719,19 @@ test('project search matches localized fields and restores panel browsing', asyn
   }
 
   for (const [query, slugs] of [
-    ['software', ['beredskap101', 'drawn-by-sound']],
-    ['digital', ['beredskap101', 'drawn-by-sound']],
+    ['software', ['beredskap101', 'drawn-by-sound', 'gratitude-journal']],
+    ['digital', ['beredskap101', 'drawn-by-sound', 'gratitude-journal']],
     ['community', ['operation-enduring-valor', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']]
   ]) {
     await search.fill(query);
     for (const slug of slugs) {
       await expect(output.locator('a[href="/en/projects/' + slug + '/"]'), query + ': ' + slug).toBeVisible();
     }
+  }
+
+  for (const query of ['Gratitude Journal', 'Web application', 'Journaling', 'Active project', 'Digital tools and software']) {
+    await search.fill(query);
+    await expect(output.locator('a[href="/en/projects/gratitude-journal/"]'), query).toBeVisible();
   }
 
   await search.fill('Polaris events scenarios');
@@ -680,6 +773,13 @@ test('project search matches localized fields and restores panel browsing', asyn
         query + ': ' + slug
       ).toBeVisible();
     }
+  }
+  for (const query of ['Gratitude Journal', 'Nettapplikasjon', 'Journalføring', 'Aktivt prosjekt', 'Digitale verktøy og programvare']) {
+    await norwegianSearch.fill(query);
+    await expect(
+      page.locator('[data-project-search-results] a[href="/no/prosjekter/gratitude-journal/"]'),
+      query
+    ).toBeVisible();
   }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
@@ -749,7 +849,7 @@ test('back and forward navigation preserve project panel and scroll restoration'
   await reflection.locator(':scope > summary').evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const before = await page.evaluate(() => window.scrollY);
   await reflection.locator('.project-card a').first().click();
-  await expect(page).toHaveURL(/\/en\/projects\/(?:gratitude-journal|memento-mori-journal)\/$/);
+  await expect(page).toHaveURL(/\/en\/projects\/memento-mori-journal\/$/);
   await page.goBack();
   expect(await reflection.evaluate((node) => node.open)).toBe(true);
   expect(await page.locator('[data-project-panel="active"]').evaluate((node) => node.open)).toBe(false);

@@ -55,6 +55,7 @@ assert.deepEqual(
   [1, 1, 2, 3, 2, 1, 3, 1, 2, 3]
 );
 assert.equal(balancedColumns(2), 2, 'Two portfolio projects must resolve to two desktop columns');
+assert.equal(balancedColumns(3), 3, 'Three portfolio projects must resolve to three desktop columns');
 assert.equal(balancedColumns(4), 2, 'Four portfolio projects must resolve to two desktop columns');
 
 console.log('Unit validation passed: article image parser, URL guards, inline strong parser and balanced columns.');

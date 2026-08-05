@@ -123,7 +123,7 @@ const allowedProjectGroups = new Set(['active', 'concepts']);
 const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'completed', 'paused', 'archived']);
 const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
 const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
-const expectedGroupCounts = { active: 7, concepts: 24 };
+const expectedGroupCounts = { active: 8, concepts: 23 };
 for (const [group, count] of Object.entries(expectedGroupCounts)) {
   assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
 }
@@ -141,7 +141,7 @@ assert.deepEqual(
   [
     {
       id: 'digital-tools-and-software',
-      projects: ['beredskap101', 'drawn-by-sound']
+      projects: ['beredskap101', 'drawn-by-sound', 'gratitude-journal']
     },
     {
       id: 'community-events-and-physical-activity',
@@ -164,6 +164,23 @@ assert.deepEqual(
     .sort()
 );
 assert.ok(!configuredPortfolioSlugs.includes('polaris-events-and-scenarios'));
+assert.equal(projects.filter(({ slug }) => slug !== 'polaris-events-and-scenarios').length, 30);
+const gratitudeJournal = projects.find((project) => project.slug === 'gratitude-journal');
+assert.equal(projects.filter((project) => project.slug === 'gratitude-journal').length, 1);
+assert.equal(gratitudeJournal.group, 'active');
+assert.equal(gratitudeJournal.status, 'active');
+assert.equal(gratitudeJournal.featured, false);
+assert.equal(gratitudeJournal.image, '/media/projects/gratitude-journal.webp');
+assert.deepEqual(gratitudeJournal.links, [
+  {
+    label: { en: 'Open the free web journal', no: 'Åpne den gratis nettjournalen' },
+    url: 'https://gratitude-journal-web.vercel.app/'
+  },
+  {
+    label: { en: 'View the downloadable versions', no: 'Se de nedlastbare versjonene' },
+    url: 'https://ruishinor.gumroad.com/'
+  }
+]);
 const beredskap101 = projects.find((project) => project.slug === 'beredskap101');
 assert.deepEqual(beredskap101.imageDisplay, {
   card: { presentation: 'crop', focalPoint: '50% 50%' },
@@ -252,12 +269,23 @@ const configuredConceptSlugs = projectDomains.flatMap((domain) =>
 );
 assert.equal(new Set(configuredConceptSlugs).size, configuredConceptSlugs.length);
 assert.deepEqual(configuredConceptSlugs.sort(), projects.filter(({ group }) => group === 'concepts').map(({ slug }) => slug).sort());
+assert.deepEqual(projectDomains.find(({ id }) => id === 'reflection-and-journaling').projects, ['memento-mori-journal']);
+assert.ok(!configuredConceptSlugs.includes('gratitude-journal'));
 const configuredCommunityIds = communitySections.flatMap((section) => section.items);
 assert.equal(new Set(configuredCommunityIds).size, configuredCommunityIds.length);
 assert.deepEqual(configuredCommunityIds.sort(), community.map(({ id }) => id).sort());
 assert.equal(community.find((item) => item.id === 'cact').image, '/media/community/cact.webp');
 assert.deepEqual(media['/media/community/cact.webp'], { width: 2048, height: 2048, presentation: 'natural' });
 assert.deepEqual(media['/media/projects/polaris-performance-kit.webp'], { width: 1183, height: 880, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/gratitude-journal.webp'], {
+  width: 1915,
+  height: 979,
+  type: 'webp',
+  bytes: 50508,
+  presentation: 'natural'
+});
+assert.ok(!media['/media/projects/concept-workbench/gratitude-journal.webp']);
+await assert.rejects(access(join(root, 'public/media/projects/concept-workbench/gratitude-journal.webp')));
 
 const disclosureLevels = new Set(disclosure.levels);
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map((project) => project.slug).sort());
@@ -442,6 +470,7 @@ assert.match(projectsPage, /unassignedPortfolioSlugs/);
 assert.match(projectsPage, /nonActivePortfolioSlugs/);
 assert.match(projectsPage, /hiddenPortfolioSlugs/);
 assert.match(projectsPage, /data-project-search/);
+assert.match(projectsPage, /class="portfolio-group portfolio-project-group"/);
 assert.match(communityPage, /community-sections\.json/);
 assert.doesNotMatch(communityPage, /Events and shared experiences|hjerterom/);
 assert.doesNotMatch(projectsPage, /standardGroups|projectGroups\.tools/);
@@ -461,6 +490,8 @@ assert.match(css, /\.menu-backdrop[^}]*z-index:\s*300/s);
 assert.match(css, /\.mobile-drawer[^}]*z-index:\s*310/s);
 assert.match(css, /grid-template-areas:\s*'visual'\s*'profile'\s*'copy'/s);
 assert.match(css, /\.project-card > a[^}]*height:\s*100%/s);
+assert.match(css, /\.portfolio-project-group,\s*\.community-section\s*\{[^}]*width:\s*min\(100%,\s*1080px\)[^}]*margin-inline:\s*auto/s);
+assert.doesNotMatch(css, /\.section-shell\s*\{[^}]*1080px/s, 'The desktop density correction must remain scoped');
 assert.match(css, /\.media-image--natural[^}]*height:\s*auto/s);
 assert.doesNotMatch(
   css,

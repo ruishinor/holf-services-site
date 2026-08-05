@@ -2114,54 +2114,71 @@
   {
     "slug": "gratitude-journal",
     "featured": false,
-    "group": "concepts",
-    "status": "concept",
+    "group": "active",
+    "status": "active",
     "year": "2026–",
     "stage": {
-      "en": "Concept",
-      "no": "Konsept"
+      "en": "Active project",
+      "no": "Aktivt prosjekt"
     },
     "category": {
-      "en": "Reflection and wellbeing",
-      "no": "Refleksjon og velvære"
+      "en": "Interactive reflection tool",
+      "no": "Interaktivt refleksjonsverktøy"
     },
     "title": "Gratitude Journal",
     "summary": {
-      "en": "A journal concept for short gratitude prompts, private reflection and optional examples shared by a community.",
-      "no": "Et journalkonsept for korte takknemlighetsoppgaver, privat refleksjon og valgfrie eksempler delt av et fellesskap."
+      "en": "A free interactive web journal built from an earlier Notion template and PDF workbook. It offers 90 gratitude prompts, private reflection stored in the browser and optional community notes.",
+      "no": "En gratis interaktiv nettjournal bygget videre på en tidligere Notion-mal og PDF-arbeidsbok. Den inneholder 90 takknemlighetsspørsmål, private refleksjoner lagret i nettleseren og valgfrie fellesskapsnotater."
     },
-    "image": "/media/projects/concept-workbench/gratitude-journal.webp",
+    "image": "/media/projects/gratitude-journal.webp",
     "imageAlt": {
-      "en": "Gratitude journal with a prompt, reflection field, community examples, support and feedback",
-      "no": "Takknemlighetsjournal med oppgave, refleksjonsfelt, eksempler fra fellesskapet, støtte og tilbakemelding"
+      "en": "The Gratitude Journal web app showing a reflection prompt, prompt controls and links to community notes and feedback",
+      "no": "Nettappen The Gratitude Journal med et refleksjonsspørsmål, valg for nye spørsmål og lenker til fellesskapsnotater og tilbakemelding"
     },
     "url": "",
+    "links": [
+      {
+        "label": {
+          "en": "Open the free web journal",
+          "no": "Åpne den gratis nettjournalen"
+        },
+        "url": "https://gratitude-journal-web.vercel.app/"
+      },
+      {
+        "label": {
+          "en": "View the downloadable versions",
+          "no": "Se de nedlastbare versjonene"
+        },
+        "url": "https://ruishinor.gumroad.com/"
+      }
+    ],
     "tags": [
+      "Web application",
       "Journaling",
-      "Reflection",
-      "Community",
-      "Wellbeing"
+      "Product development",
+      "Local storage",
+      "Digital publishing"
     ],
     "details": {
       "problem": {
-        "en": "Reflection prompts can become repetitive or private tools can feel isolated, while public sharing can create pressure to perform.",
-        "no": "Refleksjonsoppgaver kan bli gjentakende eller private verktøy kan føles isolerte, mens offentlig deling kan skape press om å prestere."
+        "en": "The original Notion and PDF versions gave people structured prompts, but they still had to download, open or set up a separate file. I wanted to make the same material easier to reach and use without creating an account.",
+        "no": "De opprinnelige Notion- og PDF-versjonene ga brukerne strukturerte spørsmål, men de måtte fortsatt laste ned, åpne eller sette opp en egen fil. Jeg ønsket å gjøre det samme materialet enklere å finne og bruke uten å opprette en konto."
       },
       "built": {
-        "en": "I developed a concept that combines a short daily prompt and private writing with optional community examples, support and feedback.",
-        "no": "Jeg utviklet et konsept som kombinerer en kort daglig oppgave og privat skriving med valgfrie eksempler fra fellesskapet, støtte og tilbakemelding."
+        "en": "The project began as my first Notion project and was later developed into printable and tablet-friendly PDF editions. I then built a live web version with rotating prompts, private reflection stored in the browser, optional community notes, feedback, sharing and privacy settings.",
+        "no": "Prosjektet startet som mitt første Notion-prosjekt og ble senere utviklet til PDF-utgaver for utskrift og nettbrett. Deretter bygget jeg en publisert nettversjon med skiftende spørsmål, private refleksjoner lagret i nettleseren, valgfrie fellesskapsnotater, tilbakemelding, deling og personverninnstillinger."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "I developed the concept and content structure, made the Notion and PDF versions, and designed and built the interactive web version. I also made the release and pricing decisions for the different formats.",
+        "no": "Jeg utviklet konseptet og innholdsstrukturen, laget Notion- og PDF-versjonene og designet og bygget den interaktive nettversjonen. Jeg tok også beslutningene om publisering og pris for de ulike formatene."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "The web version is live and free to use. It contains 90 prompts and keeps ordinary reflections in the user's browser unless they choose to submit a community note. The earlier Notion and PDF versions were initially free. When the free PDFs saw little use, I kept the web version free and changed the downloadable PDFs to paid products. This kept an easy-to-access public version while testing whether the packaged files were valued differently when they had a price.",
+        "no": "Nettversjonen er publisert og gratis å bruke. Den inneholder 90 spørsmål og lagrer vanlige refleksjoner i brukerens nettleser, med mindre brukeren velger å sende inn et fellesskapsnotat. De tidligere Notion- og PDF-versjonene var først gratis. Da få tok i bruk de gratis PDF-ene, beholdt jeg nettversjonen gratis og gjorde de nedlastbare PDF-ene til betalte produkter. Dette beholdt en lett tilgjengelig offentlig versjon, samtidig som jeg kunne undersøke om de nedlastbare produktene ble verdsatt annerledes når de hadde en pris."
       },
       "limits": {
-        "en": "This is an early concept. It has not been tested for sustained use, community moderation, privacy or effects on wellbeing.",
-        "no": "Dette er et tidlig konsept. Det er ikke testet for bruk over tid, moderering av fellesskap, personvern eller virkninger på velvære."
+        "en": "This is a reflection tool, not a medical or crisis service. The web, PDF and Notion versions support different ways of working, and the web version depends on the user's browser for local storage.",
+        "no": "Dette er et refleksjonsverktøy, ikke en medisinsk tjeneste eller krisetjeneste. Nett-, PDF- og Notion-versjonene støtter ulike måter å arbeide på, og nettversjonen er avhengig av brukerens nettleser for lokal lagring."
       }
     },
     "displayTitle": {
@@ -2171,7 +2188,7 @@
     "imageDisplay": {
       "card": {
         "presentation": "crop",
-        "focalPoint": "50% 50%"
+        "focalPoint": "50% 42%"
       },
       "detail": {
         "presentation": "natural"
@@ -2179,16 +2196,18 @@
     },
     "tagsByLanguage": {
       "en": [
+        "Web application",
         "Journaling",
-        "Reflection",
-        "Community",
-        "Wellbeing"
+        "Product development",
+        "Local storage",
+        "Digital publishing"
       ],
       "no": [
+        "Nettapplikasjon",
         "Journalføring",
-        "Refleksjon",
-        "Fellesskap",
-        "Velvære"
+        "Produktutvikling",
+        "Lokal lagring",
+        "Digital publisering"
       ]
     }
   },

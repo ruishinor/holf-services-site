@@ -52,6 +52,8 @@ for (const [src, entry] of Object.entries(media)) {
   const actual = imageSize(bytes);
   assert.equal(actual.width, entry.width, `${src}: registered width differs from file`);
   assert.equal(actual.height, entry.height, `${src}: registered height differs from file`);
+  if (entry.type) assert.equal(actual.type, entry.type, `${src}: registered type differs from file`);
+  if (entry.bytes) assert.equal(bytes.byteLength, entry.bytes, `${src}: registered byte size differs from file`);
 
   const article = src.startsWith('/media/articles/');
   const warningLimit = article ? 1_000_000 : 500_000;
