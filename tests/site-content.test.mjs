@@ -20,6 +20,7 @@ const projects = await readJson('src/content/projects.json');
 const community = await readJson('src/content/community.json');
 const background = await readJson('src/content/background.json');
 const writing = await readJson('src/content/writing.json');
+const media = await readJson('src/content/media.json');
 const disclosure = await readJson('src/content/project-disclosure.json');
 const packageJson = await readJson('package.json');
 const vercel = await readJson('vercel.json');
@@ -28,6 +29,7 @@ const header = await readText('src/components/SiteHeader.astro');
 const footer = await readText('src/components/SiteFooter.astro');
 const manifest = await readJson('public/site.webmanifest');
 const homePage = await readText('src/components/HomePage.astro');
+const projectsPage = await readText('src/components/ProjectsPage.astro');
 const baseLayout = await readText('src/layouts/BaseLayout.astro');
 const siteScript = await readText('src/scripts/site.ts');
 const astroConfig = await readText('astro.config.mjs');
@@ -51,14 +53,16 @@ assert.ok(en.pages.projects.title && no.pages.projects.title);
 assert.ok(en.ui.previousPage && no.ui.previousPage);
 assert.ok(en.ui.home && no.ui.home);
 assert.ok(en.ui.languageEnglish && en.ui.languageNorwegian);
-assert.ok(projects.length >= 10);
+assert.equal(projects.length, 30);
 assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
 assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && project.title === 'Drawn by Sound'));
 assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
 assert.match(projects.find((project) => project.slug === 'swipeclean').image, /swipeclean-concept\.svg$/);
 assert.equal(projects.filter((project) => project.featured).length, 4);
-assert.deepEqual(Object.keys(en.projectGroups), ['active', 'tools', 'concepts']);
+assert.deepEqual(Object.keys(en.projectGroups), ['active', 'concepts']);
 assert.deepEqual(Object.keys(no.projectGroups), Object.keys(en.projectGroups));
+assert.deepEqual(Object.keys(en.homePreviews), ['community', 'background']);
+assert.deepEqual(Object.keys(no.homePreviews), Object.keys(en.homePreviews));
 assert.ok(community.length >= 4);
 assert.ok(
   Array.isArray(background.sections) &&
@@ -103,15 +107,21 @@ assert.ok(en.ui.privacy && no.ui.privacy, 'privacy navigation labels are require
 
 for (const [name, value] of Object.entries(site.links)) assertHttpsOrEmpty(value, `site.links.${name}`);
 
-const allowedProjectGroups = new Set(['active', 'tools', 'concepts']);
+const allowedProjectGroups = new Set(['active', 'concepts']);
 const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'paused', 'archived']);
 const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
 const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
-const expectedGroupCounts = { active: 4, tools: 3, concepts: 24 };
+const expectedGroupCounts = { active: 5, concepts: 25 };
 for (const [group, count] of Object.entries(expectedGroupCounts)) {
   assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
 }
-assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'tools');
+assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'active');
+assert.equal(projects.find((project) => project.slug === 'swipeclean').group, 'concepts');
+assert.ok(projects.every((project) => project.group !== 'tools'));
+assert.ok(!projects.some((project) => project.slug === 'analysis-and-decision-tools'));
+assert.ok(!disclosure.projects['analysis-and-decision-tools']);
+assert.ok(!media['/media/projects/analysis-tools.webp']);
+await assert.rejects(access(join(root, 'public/media/projects/analysis-tools.webp')));
 const beredskap101 = projects.find((project) => project.slug === 'beredskap101');
 assert.deepEqual(beredskap101.imageDisplay, {
   card: { presentation: 'crop', focalPoint: '50% 50%' },
@@ -325,6 +335,15 @@ assert.doesNotMatch(header, /copy\.alternateLanguageCode/);
 assert.doesNotMatch(header, /href={`?#/);
 assert.doesNotMatch(homePage, /href="#(?:work|community|background|writing|contact)"/);
 assert.match(homePage, /presentation="natural"/);
+assert.match(homePage, /'drawn-by-sound'/);
+assert.doesNotMatch(homePage, /analysis-and-decision-tools|backgroundData|backgroundItems|background-preview|preview-card-media-wide/);
+assert.match(homePage, /copy\.homePreviews\.community\.title/);
+assert.match(homePage, /copy\.homePreviews\.background\.title/);
+assert.match(projectsPage, /new Intl\.Collator\(lang === 'no' \? 'nb-NO' : 'en-GB'/);
+assert.match(projectsPage, /\[\.\.\.items\]\.sort/);
+assert.match(projectsPage, /data-project-panel/);
+assert.match(projectsPage, /performance\.getEntriesByType\('navigation'\)/);
+assert.doesNotMatch(projectsPage, /standardGroups|projectGroups\.tools/);
 assert.match(baseLayout, /data-default-theme/);
 assert.match(baseLayout, /schemaKind === 'profile'/);
 assert.match(baseLayout, /schemaKind === 'collection'/);
@@ -366,6 +385,18 @@ assert.ok(redirectSources.includes('/en/work/'));
 assert.ok(redirectSources.includes('/no/arbeid/'));
 assert.ok(redirectSources.includes('/en/projects/vibratoflow/'));
 assert.ok(redirectSources.includes('/no/prosjekter/vibratoflow/'));
+const enAnalysisRedirect = vercel.redirects.find((item) => item.source === '/en/projects/analysis-and-decision-tools/');
+const noAnalysisRedirect = vercel.redirects.find((item) => item.source === '/no/prosjekter/analysis-and-decision-tools/');
+assert.deepEqual(enAnalysisRedirect, {
+  source: '/en/projects/analysis-and-decision-tools/',
+  destination: '/en/projects/',
+  permanent: true
+});
+assert.deepEqual(noAnalysisRedirect, {
+  source: '/no/prosjekter/analysis-and-decision-tools/',
+  destination: '/no/prosjekter/',
+  permanent: true
+});
 const globalHeaders = vercel.headers.find((entry) => entry.source === '/(.*)')?.headers ?? [];
 const headerValue = (key) => globalHeaders.find((headerEntry) => headerEntry.key.toLowerCase() === key)?.value ?? '';
 assert.equal(headerValue('x-content-type-options'), 'nosniff');

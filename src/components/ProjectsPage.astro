@@ -26,14 +26,26 @@ const balancedColumns = (count: number) => {
   return 1;
 };
 
-const standardGroups = (['active', 'tools'] as const).map((id) => ({
-  id,
-  copy: copy.projectGroups[id],
-  projects: projects.filter((project) =>
-    project.group === id &&
+const titleCollator = new Intl.Collator(lang === 'no' ? 'nb-NO' : 'en-GB', {
+  sensitivity: 'base',
+  numeric: true
+});
+const resolveProjectTitle = (project: Project) =>
+  'displayTitle' in project && project.displayTitle
+    ? local(project.displayTitle, lang)
+    : project.title;
+const sortProjectsByTitle = (items: Project[]) =>
+  [...items].sort((left, right) =>
+    titleCollator.compare(resolveProjectTitle(left), resolveProjectTitle(right))
+  );
+
+const activeProjects = sortProjectsByTitle(
+  projects.filter((project) =>
+    project.group === 'active' &&
     project.slug !== 'polaris-events-and-scenarios'
   )
-}));
+);
+const activeColumns = balancedColumns(activeProjects.length);
 
 const conceptProjects = projects.filter((project) => project.group === 'concepts');
 const conceptProjectBySlug = new Map(
@@ -86,20 +98,34 @@ const conceptDomainDefinitions = [
     ]
   },
   {
-    id: 'progress-and-reflection',
+    id: 'personal-productivity-and-utilities',
     title: {
-      en: 'Progress and reflection',
-      no: 'Fremdrift og refleksjon'
+      en: 'Personal productivity and utilities',
+      no: 'Personlig produktivitet og verktøy'
     },
     intro: {
-      en: 'Concepts for tracking progress, starting tasks and making private reflection more concrete.',
-      no: 'Konsepter for å følge fremdrift, komme i gang med oppgaver og gjøre privat refleksjon mer konkret.'
+      en: 'Concepts for starting tasks, tracking progress and handling personal files or information without unnecessary services.',
+      no: 'Konsepter for å komme i gang med oppgaver, følge fremdrift og håndtere personlige filer eller opplysninger uten unødvendige tjenester.'
     },
     slugs: [
-      'memento-mori-journal',
+      'now-or-never',
       'progresspal',
+      'swipeclean'
+    ]
+  },
+  {
+    id: 'reflection-and-journaling',
+    title: {
+      en: 'Reflection and journaling',
+      no: 'Refleksjon og journalføring'
+    },
+    intro: {
+      en: 'Private journal concepts for gratitude, mortality and direct reflection.',
+      no: 'Private journalkonsepter for takknemlighet, dødelighet og direkte refleksjon.'
+    },
+    slugs: [
       'gratitude-journal',
-      'now-or-never'
+      'memento-mori-journal'
     ]
   },
   {
@@ -122,15 +148,21 @@ const conceptDomainDefinitions = [
 const configuredConceptSlugs = conceptDomainDefinitions.flatMap((domain) => [...domain.slugs]);
 const assignedConceptSlugs = new Set<string>(configuredConceptSlugs);
 const missingConceptSlugs = configuredConceptSlugs.filter((slug) => !conceptProjectBySlug.has(slug));
+const duplicateConceptSlugs = configuredConceptSlugs.filter(
+  (slug, index) => configuredConceptSlugs.indexOf(slug) !== index
+);
 const unassignedConceptSlugs = conceptProjects
   .filter((project) => !assignedConceptSlugs.has(project.slug))
   .map((project) => project.slug);
 
-if (missingConceptSlugs.length > 0 || unassignedConceptSlugs.length > 0) {
+if (missingConceptSlugs.length > 0 || duplicateConceptSlugs.length > 0 || unassignedConceptSlugs.length > 0) {
   throw new Error(
     [
       missingConceptSlugs.length > 0
         ? `Concept domain configuration refers to missing projects: ${missingConceptSlugs.join(', ')}`
+        : '',
+      duplicateConceptSlugs.length > 0
+        ? `Concept projects are assigned to multiple domains: ${[...new Set(duplicateConceptSlugs)].join(', ')}`
         : '',
       unassignedConceptSlugs.length > 0
         ? `Concept projects are not assigned to a domain: ${unassignedConceptSlugs.join(', ')}`
@@ -140,9 +172,11 @@ if (missingConceptSlugs.length > 0 || unassignedConceptSlugs.length > 0) {
 }
 
 const conceptDomains = conceptDomainDefinitions.map((domain) => {
-  const domainProjects = domain.slugs
-    .map((slug) => conceptProjectBySlug.get(slug))
-    .filter((project): project is Project => Boolean(project));
+  const domainProjects = sortProjectsByTitle(
+    domain.slugs
+      .map((slug) => conceptProjectBySlug.get(slug))
+      .filter((project): project is Project => Boolean(project))
+  );
 
   return {
     ...domain,
@@ -164,30 +198,41 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
     <p><InlineStrong text={copy.pages.projects.intro} /></p>
   </section>
 
-  <div class="project-groups section-shell">
-    {standardGroups.map((group, groupIndex) => (
-      <section class="project-group" aria-labelledby={`project-group-${group.id}`}>
-        <header>
-          <h2 id={`project-group-${group.id}`}><InlineStrong text={group.copy.title} /></h2>
-          <p><InlineStrong text={group.copy.intro} /></p>
-        </header>
+  <div class="project-groups section-shell" data-project-panels>
+    <details class="project-group concept-domain project-group--active" data-project-panel="active">
+      <summary>
+        <h2 class="project-panel-summary-heading" id="project-group-active">
+          <span class="concept-domain-summary-copy">
+            <span class="concept-domain-heading">
+              <span class="concept-domain-title"><InlineStrong text={copy.projectGroups.active.title} /></span>
+              <span class="concept-domain-count">
+                {activeProjects.length} {lang === 'no' ? 'prosjekter' : 'projects'}
+              </span>
+            </span>
+            <span class="concept-domain-intro"><InlineStrong text={copy.projectGroups.active.intro} /></span>
+          </span>
+          <span class="concept-domain-toggle" aria-hidden="true"></span>
+        </h2>
+      </summary>
 
+      <div class="concept-domain-content">
         <div class:list={[
           'project-index-grid',
-          `project-index-grid--${group.id}`
+          'project-index-grid--active',
+          `project-index-grid--columns-${activeColumns}`
         ]}>
-          {group.projects.map((project, index) => (
+          {activeProjects.map((project, index) => (
             <ProjectCard
               lang={lang}
               copy={copy}
               project={project}
               href={projectHref(project.slug)}
-              eager={groupIndex === 0 && index < 4}
+              eager={index < 4}
             />
           ))}
         </div>
-      </section>
-    ))}
+      </div>
+    </details>
 
     <section class="project-group project-group--concepts" aria-labelledby="project-group-concepts">
       <header>
@@ -197,7 +242,7 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
 
       <div class="concept-domain-list">
         {conceptDomains.map((domain) => (
-          <details class="concept-domain" data-concept-domain={domain.id}>
+          <details class="concept-domain" data-project-panel={domain.id} data-concept-domain={domain.id}>
             <summary>
               <span class="concept-domain-summary-copy">
                 <span class="concept-domain-heading">
@@ -237,20 +282,45 @@ const conceptDomains = conceptDomainDefinitions.map((domain) => {
 <SiteFooter lang={lang} copy={copy} />
 
 <script>
-  const conceptDomains = Array.from(
-    document.querySelectorAll<HTMLDetailsElement>('[data-concept-domain]')
-  );
+  const projectPanelsRoot = document.querySelector<HTMLElement>('[data-project-panels]');
 
-  conceptDomains.forEach((domain) => {
-    if (domain.dataset.conceptDomainReady === 'true') return;
-    domain.dataset.conceptDomainReady = 'true';
+  if (projectPanelsRoot && projectPanelsRoot.dataset.projectPanelsReady !== 'true') {
+    projectPanelsRoot.dataset.projectPanelsReady = 'true';
+    const projectPanels = Array.from(
+      projectPanelsRoot.querySelectorAll<HTMLDetailsElement>('[data-project-panel]')
+    );
+    const closeProjectPanels = () => {
+      projectPanels.forEach((panel) => {
+        panel.open = false;
+      });
+    };
+    const resetProjectScroll = () => {
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: 0, left: 0 });
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
+    };
 
-    domain.addEventListener('toggle', () => {
-      if (!domain.open) return;
+    projectPanels.forEach((panel) => {
+      panel.addEventListener('toggle', () => {
+        if (!panel.open) return;
 
-      conceptDomains.forEach((otherDomain) => {
-        if (otherDomain !== domain) otherDomain.open = false;
+        projectPanels.forEach((otherPanel) => {
+          if (otherPanel !== panel) otherPanel.open = false;
+        });
       });
     });
-  });
+
+    window.addEventListener('pageshow', () => {
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      const navigationType = navigation?.type ?? 'navigate';
+      if (window.location.hash || navigationType === 'back_forward') return;
+
+      closeProjectPanels();
+      requestAnimationFrame(() => {
+        resetProjectScroll();
+        requestAnimationFrame(resetProjectScroll);
+      });
+    }, { once: true });
+  }
 </script>

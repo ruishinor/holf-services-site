@@ -146,6 +146,16 @@
     "caption": "Noen ganger er det beste steget framover å ta et skritt tilbake.",
     "imageAlt": "Silhuett av Alexander inne i en hytte i Alaska, bak et trebord med en stol på hver side, mens han ser ut mot den grønne skogen"
   },
+  "homePreviews": {
+    "community": {
+      "title": "Fellesskap bygget gjennom felles innsats.",
+      "intro": "Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo bygget rundt rucking, inkludering og delt ansvar."
+    },
+    "background": {
+      "title": "Beredskap, analyse og praktisk koordinering.",
+      "intro": "Bakgrunnen min omfatter beredskap og krisehåndtering, arbeid med åpne kilder, internasjonalt frivillig arbeid og arrangementsdrift."
+    }
+  },
   "writing": {
     "eyebrow": "Artikler",
     "title": "Artikler om rucking, fellesskap, tilhørighet, motgang og utvikling av team.",
@@ -207,10 +217,6 @@
     "active": {
       "title": "Aktive prosjekter",
       "intro": "Prosjekter og ideelle konsepter som er aktive nå, med pågående arbeid og utvikling."
-    },
-    "tools": {
-      "title": "Verktøy og programvare",
-      "intro": "Praktiske verktøy og programvare som jeg har bygget, eller som er i utvikling."
     },
     "concepts": {
       "title": "Konseptverksted",

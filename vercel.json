@@ -8,6 +8,8 @@
     { "source": "/no/arbeid", "destination": "/no/prosjekter/", "permanent": true },
     { "source": "/no/arbeid/", "destination": "/no/prosjekter/", "permanent": true },
     { "source": "/no/arbeid/:path*", "destination": "/no/prosjekter/:path*", "permanent": true },
+    { "source": "/en/projects/analysis-and-decision-tools/", "destination": "/en/projects/", "permanent": true },
+    { "source": "/no/prosjekter/analysis-and-decision-tools/", "destination": "/no/prosjekter/", "permanent": true },
     { "source": "/en/projects/vibratoflow", "destination": "/en/projects/drawn-by-sound/", "permanent": true },
     { "source": "/en/projects/vibratoflow/", "destination": "/en/projects/drawn-by-sound/", "permanent": true },
     { "source": "/no/prosjekter/vibratoflow", "destination": "/no/prosjekter/drawn-by-sound/", "permanent": true },

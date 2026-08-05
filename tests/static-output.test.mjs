@@ -31,7 +31,7 @@ async function collect(directory) {
 }
 await collect(dist);
 
-assert.ok(htmlFiles.length >= 36, `Expected at least 36 HTML pages, found ${htmlFiles.length}`);
+assert.equal(htmlFiles.length, 76, `Expected exactly 76 HTML pages, found ${htmlFiles.length}`);
 assert.equal(distFiles.filter((path) => extname(path) === '.map').length, 0, 'Production output contains source maps');
 
 function attribute(html, pattern, label) {
@@ -150,11 +150,16 @@ const enPolarisEvents = await readFile(join(dist, 'en/projects/polaris-events-an
 const noPolarisEvents = await readFile(join(dist, 'no/prosjekter/polaris-events-and-scenarios/index.html'), 'utf8');
 const enDrawnBySound = await readFile(join(dist, 'en/projects/drawn-by-sound/index.html'), 'utf8');
 const noDrawnBySound = await readFile(join(dist, 'no/prosjekter/drawn-by-sound/index.html'), 'utf8');
+const enSwipeClean = await readFile(join(dist, 'en/projects/swipeclean/index.html'), 'utf8');
+const noSwipeClean = await readFile(join(dist, 'no/prosjekter/swipeclean/index.html'), 'utf8');
 const enArticles = await readFile(join(dist, 'en/articles/index.html'), 'utf8');
 const enContact = await readFile(join(dist, 'en/contact/index.html'), 'utf8');
 const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
 const enPrivacy = await readFile(join(dist, 'en/privacy/index.html'), 'utf8');
 const noPrivacy = await readFile(join(dist, 'no/personvern/index.html'), 'utf8');
+
+await assert.rejects(access(join(dist, 'en/projects/analysis-and-decision-tools/index.html')));
+await assert.rejects(access(join(dist, 'no/prosjekter/analysis-and-decision-tools/index.html')));
 
 assert.match(
   enHome,
@@ -191,26 +196,32 @@ assert.doesNotMatch(enHome, /href="#(?:work|community|background|writing|contact
 assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
 assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
 assert.match(enProjects, /Active projects/);
-assert.match(enProjects, /Tools and software/);
 assert.match(enProjects, /Concept Workbench/);
 assert.match(noProjects, /Aktive prosjekter/);
-assert.match(noProjects, /Verktøy og programvare/);
 assert.match(noProjects, /Konseptverksted/);
-assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 30);
-assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 4);
+assert.doesNotMatch(enProjects, /Tools and software|Analysis and Decision-Making Support \(OSINT\)/);
+assert.doesNotMatch(noProjects, /Verktøy og programvare|Analyse og Beslutningsstøtte \(OSINT\)/);
+assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 29);
+assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 5);
+assert.equal((enProjects.match(/data-project-panel=/g) ?? []).length, 6);
+assert.match(enProjects, /data-project-panel="active"/);
+assert.match(enProjects, /project-index-grid--active project-index-grid--columns-2/);
 assert.match(enProjects, /data-concept-domain="analysis-and-decision-support"/);
 assert.match(enProjects, /data-concept-domain="community-activity-and-field-tools"/);
-assert.match(enProjects, /data-concept-domain="progress-and-reflection"/);
+assert.match(enProjects, /data-concept-domain="personal-productivity-and-utilities"/);
+assert.match(enProjects, /data-concept-domain="reflection-and-journaling"/);
 assert.match(enProjects, /data-concept-domain="creative-production"/);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 2);
+assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 3);
 assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 2);
-assert.doesNotMatch(enProjects, /<details class="concept-domain"[^>]*\sopen(?:\s|>)/);
+assert.doesNotMatch(enProjects, /<details\b[^>]*data-project-panel[^>]*\sopen(?:\s|>)/);
 assert.doesNotMatch(enProjects, /href="\/en\/projects\/polaris-events-and-scenarios\/"/);
 assert.doesNotMatch(noProjects, /href="\/no\/prosjekter\/polaris-events-and-scenarios\/"/);
 assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
 assert.match(noCase, /href="\/en\/projects\/beredskap101\/"/);
 assert.match(enDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
 assert.match(noDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
+assert.match(enSwipeClean, /<h1>SwipeClean<\/h1>/);
+assert.match(noSwipeClean, /<h1>SwipeClean<\/h1>/);
 assert.doesNotMatch(enDrawnBySound + noDrawnBySound, /VibratoFlow/i);
 assert.match(enCase, /data-history-back/);
 const enCasePageTools = enCase.match(/<nav class="page-tools[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -269,8 +280,14 @@ assert.match(enHome, /<span>EN<\/span>/);
 assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
-assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 4, 'Every featured home project must use an explicit crop');
-assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 30, 'Every visible project-index card must use an explicit crop');
+assert.equal((enHome.match(/class="project-card"/g) ?? []).length, 4, 'Homepage must retain four featured projects');
+assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 6, 'Featured projects and preview cards must use explicit crops');
+assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 29, 'Every visible project-index card must use an explicit crop');
+assert.match(enHome, /href="\/en\/projects\/drawn-by-sound\/"/);
+assert.doesNotMatch(enHome, /analysis-and-decision-tools|background-preview|preview-card-media-wide/);
+assert.equal((enHome.match(/class="preview-card"/g) ?? []).length, 2);
+assert.match(enHome, /src="\/media\/community\/polaris-sunset\.webp"[^>]*data-media-presentation="crop"[^>]*data-media-focal-point="50% 35%"/);
+assert.match(enHome, /src="\/media\/community\/cabin-reflection\.webp"[^>]*data-media-presentation="crop"[^>]*data-media-focal-point="50% 50%"/);
 
 assert.match(enHome, /href="\/favicon-holf-services\.svg"/);
 assert.match(enHome, /href="\/favicon\.ico"/);

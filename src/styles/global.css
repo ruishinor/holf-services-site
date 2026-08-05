@@ -503,6 +503,16 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .concept-domain > summary:hover {
   background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
 }
+.project-panel-summary-heading {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
 .concept-domain[open] > summary {
   border-bottom: 1px solid var(--line);
   background: var(--surface);
@@ -608,25 +618,18 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .area-item p { margin: 0; }
 
 .preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.preview-card { display: grid; grid-template-columns: minmax(230px, 0.82fr) 1fr; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.preview-card-media { position: relative; display: grid; min-height: 320px; place-items: center; background: var(--bg-soft); }
-.preview-card-media:not(.preview-card-media-wide) > .media-image {
+.preview-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.preview-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
+.preview-card-media > .media-image {
   position: absolute;
-  inset: 0.4rem;
-  width: calc(100% - 0.8rem);
-  height: calc(100% - 0.8rem);
+  inset: 0.35rem;
+  width: calc(100% - 0.7rem);
+  height: calc(100% - 0.7rem);
   max-width: none;
 }
-.preview-card-media-wide { min-height: auto; align-self: center; }
-.preview-card > div:last-child { display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
+.preview-card-copy { display: flex; flex: 1; flex-direction: column; padding: 2rem; }
 .preview-card h2 { margin: 1rem 0; font-size: clamp(1.7rem, 2.4vw, 2.55rem); }
-.preview-card .text-link { margin-top: 0.5rem; align-self: flex-start; }
-.background-preview { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.background-preview article { padding: 1.4rem; }
-.background-preview article + article { border-left: 1px solid var(--line); }
-.background-preview time { color: var(--text); font-family: var(--font-mono); font-size: 0.7rem; }
-.background-preview h3 { margin: 0.75rem 0 0.45rem; font-size: 1.05rem; }
-.background-preview p { margin: 0; font-size: 0.83rem; }
+.preview-card .text-link { margin-top: auto; padding-top: 0.5rem; align-self: flex-start; }
 
 .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .article-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
@@ -904,8 +907,6 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .project-grid, .project-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-index-grid.project-index-grid--columns-1 { grid-template-columns: minmax(0, 1fr); }
   .project-index-grid.project-index-grid--columns-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .preview-card { grid-template-columns: 1fr; }
-  .preview-card-media { min-height: auto; aspect-ratio: 4 / 3; }
   .home-method { grid-template-columns: 1fr; gap: 2rem; }
 }
 
@@ -930,8 +931,6 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .principles article { padding-inline: 0; }
   .principles article + article { border-left: 0; border-top: 1px solid var(--line); }
   .preview-grid, .article-grid, .community-grid { grid-template-columns: 1fr; }
-  .background-preview { grid-template-columns: 1fr; }
-  .background-preview article + article { border-left: 0; border-top: 1px solid var(--line); }
   .home-contact, .page-hero-split, .contact-page, .project-detail-hero { grid-template-columns: 1fr; }
   .community-hero {
     grid-template-areas:
@@ -976,6 +975,10 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
     gap: 0.9rem;
     align-items: start;
     padding: 1rem;
+  }
+  .project-panel-summary-heading {
+    gap: 0.9rem;
+    align-items: start;
   }
   .concept-domain-heading {
     align-items: flex-start;

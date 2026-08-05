@@ -20,8 +20,17 @@ const [site, en, no, projects, community, background, writing, media, disclosure
 assert.deepEqual(Object.keys(en).sort(), Object.keys(no).sort(), 'Locale documents expose different top-level fields');
 assert.deepEqual(en.nav.map(({ id }) => id), no.nav.map(({ id }) => id), 'Locale navigation schemas differ');
 assert.match(site.identity.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/);
+assert.equal(projects.length, 30, 'Expected exactly 30 project records');
 assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length, 'Project slugs must be unique');
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map(({ slug }) => slug).sort(), 'Disclosure schema must cover every project');
+assert.deepEqual(Object.keys(en.projectGroups), ['active', 'concepts'], 'English project groups must match the public index');
+assert.deepEqual(Object.keys(no.projectGroups), ['active', 'concepts'], 'Norwegian project groups must match the public index');
+assert.equal(projects.filter(({ group }) => group === 'active').length, 5, 'Expected five active project records');
+assert.equal(projects.filter(({ group }) => group === 'concepts').length, 25, 'Expected 25 concept project records');
+assert.ok(projects.every(({ group }) => group !== 'tools'), 'The removed tools group is still in use');
+assert.ok(!projects.some(({ slug }) => slug === 'analysis-and-decision-tools'), 'Removed umbrella project remains');
+assert.ok(!disclosure.projects['analysis-and-decision-tools'], 'Removed umbrella disclosure remains');
+assert.ok(!media['/media/projects/analysis-tools.webp'], 'Removed umbrella image remains registered');
 
 const allowedPresentations = new Set(['natural', 'contain', 'crop']);
 const allowedImageContexts = new Set(['card', 'detail']);

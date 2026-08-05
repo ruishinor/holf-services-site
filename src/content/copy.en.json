@@ -146,6 +146,16 @@
     "caption": "Taking a step back can be the best way forward.",
     "imageAlt": "Silhouette of Alexander standing inside a wooden cabin in Alaska, looking out across a green forest."
   },
+  "homePreviews": {
+    "community": {
+      "title": "Community built through shared effort.",
+      "intro": "Polaris Rucking Crew is a free weekly community in Oslo built around rucking, inclusion and shared responsibility."
+    },
+    "background": {
+      "title": "Preparedness, analysis and practical coordination.",
+      "intro": "My background includes preparedness and emergency management, open-source research, international volunteer work and event operations."
+    }
+  },
   "writing": {
     "eyebrow": "Articles",
     "title": "Articles about rucking, community and team leadership.",
@@ -207,10 +217,6 @@
     "active": {
       "title": "Active projects",
       "intro": "Projects that are currently active, with ongoing work and development."},
-    "tools": {
-      "title": "Tools and software",
-      "intro": "Practical tools and software that I have built, or that are in development."
-    },
     "concepts": {
       "title": "Concept Workbench",
       "intro": "Early-stage ideas, product concepts and visual studies. They show the problem, the main flow and what might be built, without presenting the work as finished or tested."

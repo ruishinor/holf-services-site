@@ -269,87 +269,6 @@
     }
   },
   {
-    "slug": "analysis-and-decision-tools",
-    "featured": true,
-    "group": "tools",
-    "status": "working-build",
-    "year": "2026–",
-    "stage": {
-      "en": "Working prototypes",
-      "no": "Fungerende prototyper"
-    },
-    "category": {
-      "en": "Tools for structured analysis",
-      "no": "Verktøy for strukturert analyse"
-    },
-    "title": "Analysis and Decision-Making Support (OSINT)",
-    "summary": {
-      "en": "A collection of locally run tools for organising information, recreating and following timelines, mapping locations and examining relationships, ownership and influence.",
-      "no": "En samling lokalt kjørte verktøy for å strukturere informasjon, gjenskape og følge tidslinjer, kartlegge steder og undersøke relasjoner, eierskap og innflytelse/påvirkning."
-    },
-    "image": "/media/projects/analysis-tools.webp",
-    "imageAlt": {
-      "en": "Silhouette standing at a table in a dark workspace",
-      "no": "Silhuett ved et bord i et mørkt arbeidsrom"
-    },
-    "url": "",
-    "tags": [
-      "OSINT",
-      "TypeScript",
-      "Python",
-      "Local data"
-    ],
-    "details": {
-      "problem": {
-        "en": "Ordinary notes and simplified diagrams can make it difficult to see what each source actually says, how reliable the information is, when events occurred and what kind of relationship exists between people, organisations, places and events.",
-        "no": "Generelle notater og forenklede diagrammer kan gjøre det vanskelig å skjønne hva hver kilde faktisk sier, hvor pålitelig informasjonen er, når hendelser fant sted og hvilke relasjoner som finnes mellom personer, organisasjoner, steder og hendelser."
-      },
-      "built": {
-        "en": "I have built several prototypes for organising cases, comparing sources, following timelines, mapping locations and examining ownership, control and influence. The demonstrations use fictional or non-sensitive test data.",
-        "no": "Jeg har bygget flere prototyper for å strukturere saker, sammenligne kilder, følge tidslinjer, kartlegge steder og undersøke eierskap, kontroll og påvirkning. Demonstrasjonene bruker oppdiktede eller ikke-sensitive testdata."
-      },
-      "role": {
-        "en": "Define the problems the tools should address, design how information should be structured and presented, develop the software, review the code, test the main workflows and address potential security issues.",
-        "no": "Definere og avgrense problemene programvaren skal løse, utforme hvordan informasjonen skal struktureres og vises for bruker, utvikle selve programvaren, gjennomgå koden, teste arbeidsflyt og addressere potensielle sikkerhetsutfordringer."
-      },
-      "evidence": {
-        "en": "All my tools are offline-first and run locally. They keep their core data on the user’s device and include automated tests and documented validation checks. They work with the available test cases, but have not yet been evaluated through sustained use in real analytical work. They have not yet proved useful in real work beyond the test examples.",
-        "no": "Alle mine verktøy er utviklet med fokus på bruk uten nettilgang og de kjører lokalt. De lagrer data på brukerens enhet og har automatiserte tester og dokumenterte valideringskontroller. De fungerer med de tilgjengelige testeksemplene, men er ennå ikke evaluert gjennom langvarig bruk i reelt analysearbeid."
-      },
-      "limits": {
-        "en": "These are private, experimental prototypes. They do not collect live intelligence, connect to operational systems or replace professional analytical judgement.",
-        "no": "Dette er private, eksperimentelle prototyper. De samler ikke inn løpende informasjon, de er ikke koblet til operative systemer og erstatter ikke faglige analysevurderinger."
-      }
-    },
-    "displayTitle": {
-      "en": "Analysis and Decision-Making Support (OSINT)",
-      "no": "Analyse og Beslutningsstøtte (OSINT)"
-    },
-    "imageDisplay": {
-      "card": {
-        "presentation": "crop",
-        "focalPoint": "50% 50%"
-      },
-      "detail": {
-        "presentation": "natural"
-      }
-    },
-    "tagsByLanguage": {
-      "en": [
-        "OSINT",
-        "TypeScript",
-        "Python",
-        "Local data"
-      ],
-      "no": [
-        "OSINT",
-        "TypeScript",
-        "Python",
-        "Lokale data"
-      ]
-    }
-  },
-  {
     "slug": "rucking-revolution",
     "featured": true,
     "group": "active",
@@ -428,8 +347,8 @@
   },
   {
     "slug": "drawn-by-sound",
-    "featured": false,
-    "group": "tools",
+    "featured": true,
+    "group": "active",
     "status": "working-build",
     "year": "2026–",
     "stage": {
@@ -506,7 +425,7 @@
   {
     "slug": "swipeclean",
     "featured": false,
-    "group": "tools",
+    "group": "concepts",
     "status": "working-build",
     "year": "2026–",
     "stage": {

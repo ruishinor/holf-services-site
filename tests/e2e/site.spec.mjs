@@ -183,6 +183,7 @@ test('native back and deterministic previous fallback both work', async ({ page 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/');
   await page.locator('a[href="/en/projects/"]').first().click();
+  await page.locator('[data-project-panel="active"] summary').click();
   await page.locator('.project-card a').first().click();
   await expect(page).toHaveURL(/\/en\/projects\/beredskap101\/$/);
   await page.goBack();
@@ -197,7 +198,7 @@ test('images preserve content unless an explicit focal crop is configured', asyn
   await page.goto('/en/');
 
   const cropped = page.locator('[data-media-presentation="crop"]');
-  await expect(cropped).toHaveCount(4);
+  await expect(cropped).toHaveCount(6);
 
   const beredskapCrop = page.locator(
     'img[src="/media/projects/beredskap101-workflow.webp"][data-media-presentation="crop"][data-media-focal-point="50% 50%"]'
@@ -214,7 +215,7 @@ test('images preserve content unless an explicit focal crop is configured', asyn
   }
   await expect(
     page.locator('img[src="/media/community/polaris-sunset.webp"][data-media-focal-point="50% 35%"]')
-  ).toHaveCount(1);
+  ).toHaveCount(2);
 
   const cropLayout = await beredskapCrop.evaluate((node) => {
     const frame = node.parentElement;
@@ -268,15 +269,10 @@ test('images preserve content unless an explicit focal crop is configured', asyn
 });
 
 
-test('contained community media stays inside its fixed frame on mobile', async ({ page }) => {
+test('contained community-page media stays inside its fixed frame on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 580 });
 
   const checks = [
-    {
-      route: '/en/',
-      frame: '.preview-card-media:not(.preview-card-media-wide)',
-      image: '.preview-card-media:not(.preview-card-media-wide) .media-image--contain'
-    },
     {
       route: '/en/community/',
       frame: '.community-card-media',
@@ -329,6 +325,46 @@ test('contained community media stays inside its fixed frame on mobile', async (
     expect(layout.frameScrollHeight - layout.frameClientHeight, check.route).toBeLessThanOrEqual(1);
     expect(layout.frameScrollWidth - layout.frameClientWidth, check.route).toBeLessThanOrEqual(1);
   }
+});
+
+test('homepage previews share one balanced card structure across breakpoints', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/');
+
+  const cards = page.locator('.preview-grid .preview-card');
+  const media = page.locator('.preview-grid .preview-card-media');
+  await expect(cards).toHaveCount(2);
+  await expect(page.locator('.background-preview, .preview-card-media-wide')).toHaveCount(0);
+  await expect(media.locator('[data-media-presentation="crop"]')).toHaveCount(2);
+
+  const desktop = await cards.evaluateAll((nodes) => nodes.map((node) => {
+    const card = node.getBoundingClientRect();
+    const image = node.querySelector('.preview-card-media').getBoundingClientRect();
+    const copy = node.querySelector('.preview-card-copy').getBoundingClientRect();
+    const cta = node.querySelector('.text-link').getBoundingClientRect();
+    return { card, image, copy, cta };
+  }));
+
+  expect(Math.abs(desktop[0].card.width - desktop[1].card.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(desktop[0].card.height - desktop[1].card.height)).toBeLessThanOrEqual(1);
+  expect(Math.abs(desktop[0].image.width - desktop[1].image.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(desktop[0].image.height - desktop[1].image.height)).toBeLessThanOrEqual(1);
+  expect(Math.abs(desktop[0].cta.bottom - desktop[1].cta.bottom)).toBeLessThanOrEqual(1);
+  expect(desktop.every(({ image, copy }) => image.bottom <= copy.top + 1)).toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await cards.evaluateAll((nodes) => nodes.map((node) => {
+    const card = node.getBoundingClientRect();
+    const image = node.querySelector('.preview-card-media').getBoundingClientRect();
+    const copy = node.querySelector('.preview-card-copy').getBoundingClientRect();
+    return { card, image, copy };
+  }));
+  expect(mobile[0].card.bottom).toBeLessThanOrEqual(mobile[1].card.top + 1);
+  expect(mobile.every(({ card, image, copy }) =>
+    Math.abs(card.width - image.width) <= 2 && image.bottom <= copy.top + 1
+  )).toBe(true);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
 });
 
 test('public event-page links are equal on mobile and status is not duplicated in the hero', async ({ page }) => {
@@ -406,33 +442,26 @@ test('project groups and concept domains have intentional row composition', asyn
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/projects/');
 
-  for (const [group, count, columns] of [['active', 3, 2], ['tools', 3, 2]]) {
-    const section = page.locator('.project-group').filter({ has: page.locator(`#project-group-${group}`) });
-    const cards = section.locator('.project-card');
-    await expect(cards).toHaveCount(count);
-
-    for (let index = 0; index < count; index += 1) {
-      await expect(cards.nth(index).locator('h3')).toBeVisible();
-    }
-
-    for (let rowStart = 0; rowStart < count; rowStart += columns) {
-      const rowBoxes = [];
-      for (let index = rowStart; index < Math.min(rowStart + columns, count); index += 1) {
-        rowBoxes.push(await cards.nth(index).boundingBox());
-      }
-      expect(rowBoxes.every(Boolean)).toBeTruthy();
-      const heights = rowBoxes.map((box) => box.height);
-      expect(Math.max(...heights) - Math.min(...heights), `${group} row ${rowStart / columns + 1}`).toBeLessThanOrEqual(1);
-    }
-  }
+  const activePanel = page.locator('[data-project-panel="active"]');
+  expect(await activePanel.evaluate((node) => node.open)).toBe(false);
+  await expect(activePanel.locator('.project-card')).toHaveCount(4);
+  await activePanel.locator('summary').click();
+  expect(await activePanel.evaluate((node) => node.open)).toBe(true);
+  const activeGrid = activePanel.locator('.project-index-grid--active');
+  expect(await activeGrid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
+  const activeTitles = await activePanel.locator('.project-card h3').allTextContents();
+  const sortedActiveTitles = [...activeTitles].sort(new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true }).compare);
+  expect(activeTitles).toEqual(sortedActiveTitles);
+  expect(activeTitles).toEqual(['Beredskap101', 'Drawn by Sound', 'Polaris Rucking Crew', 'Rucking Revolution']);
 
   const conceptSection = page.locator('.project-group--concepts');
-  await expect(conceptSection.locator('.project-card')).toHaveCount(24);
+  await expect(conceptSection.locator('.project-card')).toHaveCount(25);
 
   const domainExpectations = [
     ['analysis-and-decision-support', 12, 3],
     ['community-activity-and-field-tools', 6, 3],
-    ['progress-and-reflection', 4, 2],
+    ['personal-productivity-and-utilities', 3, 3],
+    ['reflection-and-journaling', 2, 2],
     ['creative-production', 2, 2]
   ];
 
@@ -447,15 +476,19 @@ test('project groups and concept domains have intentional row composition', asyn
     const domain = conceptSection.locator(`[data-concept-domain="${domainId}"]`);
     await domain.locator('summary').click();
     expect(await domain.evaluate((node) => node.open)).toBe(true);
+    expect(await activePanel.evaluate((node) => node.open)).toBe(false);
 
     if (previousDomain) {
       expect(await previousDomain.evaluate((node) => node.open)).toBe(false);
     }
 
-    await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(1);
+    await expect(page.locator('[data-project-panel][open]')).toHaveCount(1);
 
     const cards = domain.locator('.project-card');
     await expect(cards).toHaveCount(count);
+    const titles = await cards.locator('h3').allTextContents();
+    const sortedTitles = [...titles].sort(new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true }).compare);
+    expect(titles, domainId).toEqual(sortedTitles);
 
     for (let index = 0; index < count; index += 1) {
       await expect(cards.nth(index).locator('h3')).toBeVisible();
@@ -481,7 +514,40 @@ test('project groups and concept domains have intentional row composition', asyn
   const lastDomain = conceptSection.locator('[data-concept-domain="creative-production"]');
   await lastDomain.locator('summary').click();
   expect(await lastDomain.evaluate((node) => node.open)).toBe(false);
+  await expect(page.locator('[data-project-panel][open]')).toHaveCount(0);
+
+  await conceptSection.locator('[data-concept-domain="analysis-and-decision-support"] summary').click();
+  await activePanel.locator('summary').click();
+  expect(await activePanel.evaluate((node) => node.open)).toBe(true);
   await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(0);
+});
+
+test('project grids respect intermediate and mobile column limits', async ({ page }) => {
+  await page.goto('/en/projects/');
+  const active = page.locator('[data-project-panel="active"]');
+  const analysis = page.locator('[data-concept-domain="analysis-and-decision-support"]');
+
+  for (const [width, expectedColumns] of [[900, 2], [680, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await active.locator('summary').click();
+    expect(await active.locator('.project-index-grid').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
+    await analysis.locator('summary').click();
+    expect(await analysis.locator('.project-index-grid').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
+  }
+});
+
+test('project index reload returns to the top with every panel closed', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/projects/');
+  const lowerDomain = page.locator('[data-concept-domain="reflection-and-journaling"]');
+  await lowerDomain.locator('summary').click();
+  expect(await lowerDomain.evaluate((node) => node.open)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
+  await expect(page.locator('[data-project-panel][open]')).toHaveCount(0);
 });
 
 for (const viewport of [
