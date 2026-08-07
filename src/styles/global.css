@@ -945,6 +945,16 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
     margin-inline: auto;
   }
 
+  /*
+   * Keep Portfolio cards at the established desktop card scale.
+   * Even-sized Portfolio groups with three or more cards use three
+   * columns instead of stretching to the balanced two-column layout.
+   * Two-card groups retain their existing two-column layout.
+   */
+  .project-index-grid--portfolio.project-index-grid--columns-2:has(> .project-card:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .brand-symbol {
     flex-basis: 36px;
     width: 36px;

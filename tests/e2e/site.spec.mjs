@@ -501,7 +501,7 @@ test('project groups and concept domains have intentional row composition', asyn
       'community-events-and-physical-activity',
       'Community, events and physical activity',
       ['Operation Enduring Valor', 'Polaris Performance Kit', 'Polaris Rucking Crew', 'Rucking Revolution'],
-      2
+      3
     ]
   ];
 
@@ -524,7 +524,10 @@ test('project groups and concept domains have intentional row composition', asyn
       }
       expect(rowBoxes.every(Boolean)).toBeTruthy();
       const heights = rowBoxes.map((box) => box.height);
-      expect(Math.max(...heights) - Math.min(...heights), groupId + ' row ' + (rowStart / 2 + 1)).toBeLessThanOrEqual(1);
+      expect(
+        Math.max(...heights) - Math.min(...heights),
+        groupId + ' row ' + (rowStart / expectedColumns + 1)
+      ).toBeLessThanOrEqual(1);
     }
   }
 
@@ -662,7 +665,7 @@ test('portfolio and community sections use scoped wide-desktop density without n
       }
     }
     expect(portfolioMetrics[0].tracks, `${viewport.width}px digital columns`).toBe(viewport.width > 1200 ? 3 : viewport.width > 680 ? 2 : 1);
-    expect(portfolioMetrics[1].tracks, `${viewport.width}px community portfolio columns`).toBe(viewport.width > 680 ? 2 : 1);
+    expect(portfolioMetrics[1].tracks, `${viewport.width}px community portfolio columns`).toBe(viewport.width > 1200 ? 3 : viewport.width > 680 ? 2 : 1);
 
     let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${viewport.width}px projects overflow`).toBeLessThanOrEqual(1);
