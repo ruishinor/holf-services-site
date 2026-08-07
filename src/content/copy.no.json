@@ -81,7 +81,7 @@
   },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
-    "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at **hvis det du bryr deg om er X, bør du ikke måtte bruke tid og energi på Y og Z.**\n\n**Mitt løfte er å gjøre det enklere for deg å fokusere på det som betyr noe for deg** – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
+    "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at **hvis det du bryr deg om er X**, bør du **ikke måtte bruke tid og energi på Y og Z.**\n\nMitt løfte er å gjøre det enklere for deg å **fokusere på det som betyr noe for deg** – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
     "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
@@ -113,23 +113,23 @@
   },
   "areas": {
     "eyebrow": "Slik jobber jeg",
-    "title": "Praktisk arbeid som gjør det lettere å forstå, velge og delta.",
-    "intro": "De fleste prosjekter starter med noe som ikke fungerer godt nok: en ujevn visuell identitet, et team som mangler struktur, eller en oppgave et nyttig digitalt verktøy kan gjøre enklere.",
+    "title": "Programvare som verktøy, design og ideelt arbeid.",
+    "intro": "Dette er det jeg primært jobber med - både i enkeltoppdrag og gjennom mine egne prosjekter.",
     "items": [
       {
         "number": "01",
         "title": "Verktøy og systemer",
-        "text": "Programvare, prototyper og strukturerte arbeidsflyter for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking. Jeg utvikler verktøy både for meg selv og for andre."
+        "text": "Programvare, prototyper og arbeidsflyt og -prosesser for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking. Jeg utvikler programvare som verktøy både for meg selv og for andre."
       },
       {
         "number": "02",
         "title": "Nettsider og grafisk design",
-        "text": "Nettsider, programvaregrensesnitt, logoer, patcher, merch og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
+        "text": "Nettsider, layouts, logoer, patcher, merch og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
       },
       {
         "number": "03",
         "title": "Fellesskap og arrangementer",
-        "text": "Planlegging og gjennomføring av ukentlige aktiviteter, arrangementer og samfunnsprosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
+        "text": "Planlegging og gjennomføring av ukentlige aktiviteter, arrangementer og ideelle prosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
       }
     ]
   },
