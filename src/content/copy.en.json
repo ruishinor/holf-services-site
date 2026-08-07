@@ -73,7 +73,7 @@
   },
   "projectSearch": {
     "label": "Search projects",
-    "placeholder": "Search by name, topic or stage",
+    "placeholder": "Search by name, topic or project phase",
     "clear": "Clear search",
     "resultSingular": "1 matching project",
     "resultPlural": "{count} matching projects",

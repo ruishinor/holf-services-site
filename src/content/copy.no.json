@@ -73,7 +73,7 @@
   },
   "projectSearch": {
     "label": "Søk i prosjekter",
-    "placeholder": "Søk etter navn, tema eller stadium",
+    "placeholder": "Søk etter navn, tema eller prosjektfase",
     "clear": "Tøm søket",
     "resultSingular": "1 prosjekt samsvarer",
     "resultPlural": "{count} prosjekter samsvarer",

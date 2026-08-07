@@ -761,7 +761,7 @@ test('project search matches localized fields and restores panel browsing', asyn
 
   await page.goto('/no/prosjekter/');
   const norwegianSearch = page.locator('[data-project-search-input]');
-  await expect(norwegianSearch).toHaveAttribute('placeholder', 'Søk etter navn, tema eller stadium');
+  await expect(norwegianSearch).toHaveAttribute('placeholder', 'Søk etter navn, tema eller prosjektfase');
   await norwegianSearch.fill('malanalyse');
   await expect(page.locator('[data-project-search-result]:visible')).toHaveCount(6);
   await expect(page.locator('[data-project-search-status]')).toHaveText('6 prosjekter samsvarer');
