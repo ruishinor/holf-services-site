@@ -23,7 +23,7 @@ const [site, en, no, projects, portfolioGroups, projectDomains, community, commu
 assert.deepEqual(Object.keys(en).sort(), Object.keys(no).sort(), 'Locale documents expose different top-level fields');
 assert.deepEqual(en.nav.map(({ id }) => id), no.nav.map(({ id }) => id), 'Locale navigation schemas differ');
 assert.match(site.identity.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/);
-assert.equal(projects.length, 31, 'Expected exactly 31 project records');
+assert.equal(projects.length, 32, 'Expected exactly 32 project records');
 assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length, 'Project slugs must be unique');
 assert.deepEqual(Object.keys(disclosure.projects).sort(), projects.map(({ slug }) => slug).sort(), 'Disclosure schema must cover every project');
 assert.deepEqual(Object.keys(en.projectGroups), ['active', 'concepts'], 'English project groups must match the public index');
@@ -36,10 +36,10 @@ assert.deepEqual(no.projectGroups.active, {
   title: 'Porteføljeprosjekter',
   intro: 'Utvalgt arbeid som er publisert/utgitt, under utvikling eller fullført med et dokumentert resultat.'
 });
-assert.equal(projects.filter(({ group }) => group === 'active').length, 8, 'Expected eight active project records');
-assert.equal(projects.filter(({ group, slug }) => group === 'active' && slug !== 'polaris-events-and-scenarios').length, 7, 'Expected seven visible active project records');
+assert.equal(projects.filter(({ group }) => group === 'active').length, 9, 'Expected nine active project records');
+assert.equal(projects.filter(({ group, slug }) => group === 'active' && slug !== 'polaris-events-and-scenarios').length, 8, 'Expected eight visible active project records');
 assert.equal(projects.filter(({ group }) => group === 'concepts').length, 23, 'Expected 23 concept project records');
-assert.equal(projects.filter(({ slug }) => slug !== 'polaris-events-and-scenarios').length, 30, 'Expected 30 visible and searchable project records');
+assert.equal(projects.filter(({ slug }) => slug !== 'polaris-events-and-scenarios').length, 31, 'Expected 31 visible and searchable project records');
 assert.ok(projects.every(({ group }) => group !== 'tools'), 'The removed tools group is still in use');
 assert.ok(!projects.some(({ slug }) => slug === 'analysis-and-decision-tools'), 'Removed umbrella project remains');
 assert.ok(!disclosure.projects['analysis-and-decision-tools'], 'Removed umbrella disclosure remains');
@@ -71,6 +71,7 @@ const expectedPortfolioGroups = [
     projects: [
       'operation-enduring-valor',
       'polaris-performance-kit',
+      'polaris-branding-products',
       'polaris-rucking-crew',
       'rucking-revolution'
     ]
@@ -109,6 +110,17 @@ assert.equal(polarisPerformanceKit.status, 'active');
 assert.equal(polarisPerformanceKit.url, 'https://polarisperformancekit.vercel.app/');
 assert.equal(polarisPerformanceKit.image, '/media/projects/polaris-performance-kit.webp');
 assert.deepEqual(polarisPerformanceKit.stage, { en: 'Active project', no: 'Aktivt prosjekt' });
+
+const polarisBrandingProducts = projects.find(({ slug }) => slug === 'polaris-branding-products');
+assert.ok(polarisBrandingProducts, 'Polaris branding and physical products project is missing');
+assert.equal(polarisBrandingProducts.group, 'active');
+assert.equal(polarisBrandingProducts.status, 'active');
+assert.equal(polarisBrandingProducts.featured, false);
+assert.equal(polarisBrandingProducts.image, '/media/projects/polaris-branding-products/overview.webp');
+assert.deepEqual(polarisBrandingProducts.displayTitle, { en: 'Polaris — Branding & physical products', no: 'Polaris — Profilering og fysiske produkter' });
+assert.equal(polarisBrandingProducts.showcase.images.length, 5);
+assert.deepEqual(polarisBrandingProducts.showcase.images.map(({ src }) => src), ['/media/projects/polaris-branding-products/neck-gaiter-production-sample.webp','/media/projects/polaris-branding-products/wristbands-finished-run.webp','/media/projects/polaris-branding-products/mobility-band-in-use.webp','/media/projects/polaris-branding-products/massage-ball-detail.webp','/media/community/loaner-rucks.webp']);
+assert.deepEqual(disclosure.projects['polaris-branding-products'], { summary: 'public', details: 'public-with-reduced-detail', implementation: 'private' });
 
 const gratitudeJournals = projects.filter(({ slug }) => slug === 'gratitude-journal');
 assert.equal(gratitudeJournals.length, 1, 'Gratitude Journal must exist exactly once');
@@ -276,6 +288,11 @@ assert.equal(new Set(configuredCommunityIds).size, configuredCommunityIds.length
 assert.deepEqual(configuredCommunityIds.sort(), community.map(({ id }) => id).sort());
 assert.deepEqual(media['/media/community/cact.webp'], { width: 2048, height: 2048, presentation: 'natural' });
 assert.deepEqual(media['/media/projects/polaris-performance-kit.webp'], { width: 1183, height: 880, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-branding-products/overview.webp'], { width: 1200, height: 900, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-branding-products/neck-gaiter-production-sample.webp'], { width: 600, height: 800, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-branding-products/wristbands-finished-run.webp'], { width: 600, height: 800, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-branding-products/mobility-band-in-use.webp'], { width: 480, height: 640, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-branding-products/massage-ball-detail.webp'], { width: 450, height: 800, presentation: 'natural' });
 assert.ok(!media['/media/projects/concept-workbench/polaris-performance-kit.webp']);
 assert.deepEqual(media['/media/projects/gratitude-journal.webp'], {
   width: 1915,
@@ -310,6 +327,21 @@ for (const project of projects) {
     }
   }
 
+  if (project.showcase) {
+    assert.deepEqual(Object.keys(project.showcase.title).sort(), ['en', 'no']);
+    assert.deepEqual(Object.keys(project.showcase.intro).sort(), ['en', 'no']);
+    assert.ok(Array.isArray(project.showcase.images) && project.showcase.images.length > 0, `${project.slug}: showcase requires images`);
+    for (const [index, image] of project.showcase.images.entries()) {
+      assert.ok(media[image.src], `${project.slug}.showcase.images[${index}]: media is absent from the media schema`);
+      assert.deepEqual(Object.keys(image.alt).sort(), ['en', 'no']);
+      assert.deepEqual(Object.keys(image.caption).sort(), ['en', 'no']);
+      const presentation = image.presentation ?? 'natural';
+      assert.ok(allowedPresentations.has(presentation), `${project.slug}.showcase.images[${index}]: invalid presentation`);
+      if (presentation === 'crop') assert.match(image.focalPoint ?? '', focalPointPattern, `${project.slug}.showcase.images[${index}]: crop requires a valid focalPoint`);
+      else assert.ok(!image.focalPoint, `${project.slug}.showcase.images[${index}]: focalPoint is only valid for crop presentation`);
+    }
+  }
+
   if (project.links) {
     assert.equal(project.url, '', `${project.slug}: use either url or links, not both`);
     assert.ok(Array.isArray(project.links) && project.links.length > 0, `${project.slug}: links must be a non-empty array`);
@@ -322,6 +354,11 @@ for (const project of projects) {
 for (const item of community) {
   assert.deepEqual(Object.keys(item.text).sort(), ['en', 'no']);
   assert.ok(media[item.image], `${item.id}: community image is absent from the media schema`);
+  if (item.projectSlug) {
+    assert.ok(projects.some(({ slug }) => slug === item.projectSlug), `${item.id}: community projectSlug is missing from projects`);
+    assert.equal(item.link, '', `${item.id}: internal project references must not also define an external link`);
+  }
+  if (item.displayTitle) assert.deepEqual(Object.keys(item.displayTitle).sort(), ['en', 'no']);
 }
 
 assert.ok(Array.isArray(background.sections), 'Background schema must expose a sections array');

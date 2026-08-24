@@ -31,7 +31,7 @@ async function collect(directory) {
 }
 await collect(dist);
 
-assert.equal(htmlFiles.length, 78, `Expected exactly 78 HTML pages, found ${htmlFiles.length}`);
+assert.equal(htmlFiles.length, 80, `Expected exactly 80 HTML pages, found ${htmlFiles.length}`);
 assert.equal(distFiles.filter((path) => extname(path) === '.map').length, 0, 'Production output contains source maps');
 
 function attribute(html, pattern, label) {
@@ -158,6 +158,8 @@ const enSwipeClean = await readFile(join(dist, 'en/projects/swipeclean/index.htm
 const noSwipeClean = await readFile(join(dist, 'no/prosjekter/swipeclean/index.html'), 'utf8');
 const enPerformanceKit = await readFile(join(dist, 'en/projects/polaris-performance-kit/index.html'), 'utf8');
 const noPerformanceKit = await readFile(join(dist, 'no/prosjekter/polaris-performance-kit/index.html'), 'utf8');
+const enPolarisBranding = await readFile(join(dist, 'en/projects/polaris-branding-products/index.html'), 'utf8');
+const noPolarisBranding = await readFile(join(dist, 'no/prosjekter/polaris-branding-products/index.html'), 'utf8');
 const enEnduringValor = await readFile(join(dist, 'en/projects/operation-enduring-valor/index.html'), 'utf8');
 const noEnduringValor = await readFile(join(dist, 'no/prosjekter/operation-enduring-valor/index.html'), 'utf8');
 const enGratitudeJournal = await readFile(join(dist, 'en/projects/gratitude-journal/index.html'), 'utf8');
@@ -215,7 +217,7 @@ assert.match(noProjects, /Utvalgt arbeid som er publisert\/utgitt, under utvikli
 assert.match(noProjects, /Konseptverksted/);
 assert.doesNotMatch(enProjects, /Tools and software|Analysis and Decision-Making Support \(OSINT\)/);
 assert.doesNotMatch(noProjects, /Verktøy og programvare|Analyse og Beslutningsstøtte \(OSINT\)/);
-assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 30);
+assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 31);
 assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 5);
 assert.equal((enProjects.match(/data-project-panel=/g) ?? []).length, 6);
 assert.match(enProjects, /data-project-panel="active"/);
@@ -257,7 +259,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   [...communityPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]),
-  ['operation-enduring-valor', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution'],
+  ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution'],
   'Community portfolio projects must render in locale-aware alphabetical order'
 );
 assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
@@ -268,6 +270,16 @@ assert.match(enSwipeClean, /<h1>SwipeClean<\/h1>/);
 assert.match(noSwipeClean, /<h1>SwipeClean<\/h1>/);
 assert.match(enPerformanceKit, /href="https:\/\/polarisperformancekit\.vercel\.app\/"/);
 assert.match(noPerformanceKit, /Aktivt prosjekt/);
+assert.match(enPolarisBranding, /<h1>Polaris — Branding &amp; physical products<\/h1>/);
+assert.match(noPolarisBranding, /<h1>Polaris — Profilering og fysiske produkter<\/h1>/);
+assert.match(noPolarisBranding, /href="\/en\/projects\/polaris-branding-products\/"/);
+assert.equal((enPolarisBranding.match(/class="project-showcase-item"/g) ?? []).length, 5);
+assert.match(enPolarisBranding, /From design to use/);
+assert.match(enPolarisBranding, /neck-gaiter-production-sample\.webp/);
+assert.match(enPolarisBranding, /wristbands-finished-run\.webp/);
+assert.match(enPolarisBranding, /mobility-band-in-use\.webp/);
+assert.match(enPolarisBranding, /massage-ball-detail\.webp/);
+assert.match(enPolarisBranding, /media\/community\/loaner-rucks\.webp/);
 assert.match(enEnduringValor, /<h1>Operation Enduring Valor<\/h1>/);
 assert.match(noEnduringValor, /href="\/en\/projects\/operation-enduring-valor\/"/);
 assert.match(enEnduringValor, /Completed project/);
@@ -344,7 +356,7 @@ assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
 assert.equal((enHome.match(/class="project-card"/g) ?? []).length, 0, 'Homepage must not render full featured project cards');
 assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 6, 'Featured projects and preview cards must use explicit crops');
-assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 30, 'Every visible project-index card must use an explicit crop');
+assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 31, 'Every visible project-index card must use an explicit crop');
 assert.equal((enHome.match(/data-featured-project=/g) ?? []).length, 4);
 assert.match(enHome, /preview-project-mosaic preview-project-mosaic--columns-2/);
 assert.doesNotMatch(enHome, /featured-projects-title/);
@@ -364,6 +376,10 @@ assert.match(noCommunity, /Arrangementer og felles opplevelser/);
 assert.match(noCommunity, /Fellesskapsutvikling/);
 assert.equal((enCommunity.match(/data-community-item=/g) ?? []).length, 5);
 assert.match(enCommunity, /src="\/media\/community\/cact\.webp"/);
+assert.match(enCommunity, /Branding, products and participant items/);
+assert.match(noCommunity, /Profilering, produkter og deltakermateriell/);
+assert.match(enCommunity, /href="\/en\/projects\/polaris-branding-products\/"/);
+assert.match(noCommunity, /href="\/no\/prosjekter\/polaris-branding-products\/"/);
 assert.doesNotMatch(enCommunity, /<div class="item-meta">[^<]*<span>202[456]/);
 
 assert.match(enHome, /href="\/favicon-holf-services\.svg"/);

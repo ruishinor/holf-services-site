@@ -385,12 +385,37 @@ test('community records render once in configured sections without visible years
   await expect(page.locator('[data-community-item]')).toHaveCount(5);
   await expect(page.locator('[data-community-item="enduring-valor"]')).toHaveCount(1);
   await expect(page.locator('[data-community-item="cact"] img')).toHaveAttribute('src', '/media/community/cact.webp');
+  const identityCard = page.locator('[data-community-item="identity-and-merch"]');
+  await expect(identityCard.locator('h3')).toHaveText('Branding, products and participant items');
+  await expect(identityCard.locator('a.text-link')).toHaveAttribute('href', '/en/projects/polaris-branding-products/');
   expect((await page.locator('.item-meta').allTextContents()).join(' ')).not.toMatch(/2024|2025|2026/);
   await expect(page.locator('.page-hero')).toContainText('Polaris Rucking Crew is a free weekly community in Oslo.');
 
   await page.goto('/no/fellesskap/');
   await expect(page.locator('[data-community-section="events-and-shared-experiences"] h2')).toHaveText('Arrangementer og felles opplevelser');
+  await expect(page.locator('[data-community-item="identity-and-merch"] h3')).toHaveText('Profilering, produkter og deltakermateriell');
+  await expect(page.locator('[data-community-item="identity-and-merch"] a.text-link')).toHaveAttribute('href', '/no/prosjekter/polaris-branding-products/');
   await expect(page.locator('.page-hero')).toContainText('Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo.');
+});
+
+test('Polaris branding case study renders supporting evidence responsively', async ({ page }) => {
+  for (const [route, heading] of [
+    ['/en/projects/polaris-branding-products/', 'From design to use'],
+    ['/no/prosjekter/polaris-branding-products/', 'Fra design til bruk']
+  ]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(route);
+    await expect(page.locator('.project-showcase h2')).toHaveText(heading);
+    await expect(page.locator('.project-showcase-item')).toHaveCount(5);
+    await expect(page.locator('.project-showcase-item img')).toHaveCount(5);
+    let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const columns = await page.locator('.project-showcase-grid').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(1);
+    overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
 });
 
 test('public event-page links are equal on mobile and status is not duplicated in the hero', async ({ page }) => {
@@ -724,7 +749,7 @@ test('project search matches localized fields and restores panel browsing', asyn
   for (const [query, slugs] of [
     ['software', ['beredskap101', 'drawn-by-sound', 'gratitude-journal']],
     ['digital', ['beredskap101', 'drawn-by-sound', 'gratitude-journal']],
-    ['community', ['operation-enduring-valor', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']]
+    ['community', ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']]
   ]) {
     await search.fill(query);
     for (const slug of slugs) {
@@ -770,7 +795,7 @@ test('project search matches localized fields and restores panel browsing', asyn
   await expect(page.locator('[data-project-search-result]:visible h2')).toHaveText('Operation Enduring Valor');
   for (const query of ['arrangementer', 'fysisk aktivitet']) {
     await norwegianSearch.fill(query);
-    for (const slug of ['operation-enduring-valor', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']) {
+    for (const slug of ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']) {
       await expect(
         page.locator('[data-project-search-results] a[href="/no/prosjekter/' + slug + '/"]'),
         query + ': ' + slug

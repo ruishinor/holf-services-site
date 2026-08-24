@@ -110,6 +110,28 @@ for (const project of projects) {
       assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid with crop presentation`);
     }
   }
+
+
+  if (project.showcase) {
+    assert.ok(project.showcase.title?.en && project.showcase.title?.no, `${project.slug}: showcase requires a bilingual title`);
+    assert.ok(project.showcase.intro?.en && project.showcase.intro?.no, `${project.slug}: showcase requires a bilingual intro`);
+    assert.ok(Array.isArray(project.showcase.images) && project.showcase.images.length > 0, `${project.slug}: showcase requires images`);
+    for (const [index, image] of project.showcase.images.entries()) {
+      requireRegistered(image.src, `${project.slug}.showcase.images[${index}]`);
+      assert.ok(image.alt?.en && image.alt?.no, `${project.slug}.showcase.images[${index}]: bilingual alt text is required`);
+      assert.ok(image.caption?.en && image.caption?.no, `${project.slug}.showcase.images[${index}]: bilingual caption is required`);
+      const presentation = image.presentation ?? 'natural';
+      assert.ok(allowedPresentations.has(presentation), `${project.slug}.showcase.images[${index}]: invalid presentation`);
+      if (presentation === 'crop') {
+        assert.ok(
+          isMediaFocalPoint(image.focalPoint),
+          `${project.slug}.showcase.images[${index}]: crop requires a supported focalPoint (${MEDIA_FOCAL_POINTS.join(', ')})`
+        );
+      } else {
+        assert.ok(!image.focalPoint, `${project.slug}.showcase.images[${index}]: focalPoint is only valid with crop presentation`);
+      }
+    }
+  }
 }
 const drawnBySound = projects.find((project) => project.slug === 'drawn-by-sound');
 assert.equal(drawnBySound?.title, 'Drawn by Sound', 'Drawn by Sound public project is missing');

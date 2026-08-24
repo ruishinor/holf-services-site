@@ -61,7 +61,11 @@
   },
   {
     "id": "identity-and-merch",
-    "title": "Branding, merch and participant items",
+    "title": "Branding, products and participant items",
+    "displayTitle": {
+      "en": "Branding, products and participant items",
+      "no": "Profilering, produkter og deltakermateriell"
+    },
     "year": "2025–",
     "image": "/media/community/loaner-rucks.webp",
     "imageAlt": {
@@ -69,9 +73,10 @@
       "no": "Utlånssekker med Polaris-merker"
     },
     "text": {
-      "en": "Patches, wristbands and other merch make the group easy to recognise, while loaner equipment makes it easier for new people to join.",
-      "no": "Merker, armbånd og annet merch gjør gruppen lett å kjenne igjen, mens utlånsutstyr gjør det enklere for nye å bli med."
+      "en": "Patches, neck gaiters, wristbands, training items and other products support recognition, belonging and practical participation. The work spans design, sourcing, production follow-up and distribution.",
+      "no": "Patcher, halsplagg, armbånd, treningsutstyr og andre produkter støtter gjenkjennelighet, tilhørighet og praktisk deltakelse. Arbeidet omfatter design, leverandørsøk, produksjonsoppfølging og distribusjon."
     },
-    "link": "https://polarisruckingcrew.com/"
+    "link": "",
+    "projectSlug": "polaris-branding-products"
   }
 ]

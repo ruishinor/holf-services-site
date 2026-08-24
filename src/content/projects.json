@@ -160,6 +160,164 @@
     }
   },
   {
+    "slug": "polaris-branding-products",
+    "featured": false,
+    "group": "active",
+    "status": "active",
+    "year": "2025–",
+    "stage": {
+      "en": "Active project",
+      "no": "Aktivt prosjekt"
+    },
+    "category": {
+      "en": "Product design, sourcing and procurement",
+      "no": "Produktdesign, leverandørsøk og innkjøp"
+    },
+    "title": "Polaris — Branding & physical products",
+    "summary": {
+      "en": "Design, sourcing and production coordination for physical products and participant materials developed for Polaris Rucking Crew, including patches, neck gaiters, wristbands, training and recovery equipment, printed material and other branded items.",
+      "no": "Design, leverandørsøk og produksjonsoppfølging for fysiske produkter og deltakermateriell utviklet for Polaris Rucking Crew, blant annet patcher, halsplagg, armbånd, trenings- og restitusjonsutstyr, trykksaker og andre profileringsartikler."
+    },
+    "image": "/media/projects/polaris-branding-products/overview.webp",
+    "imageAlt": {
+      "en": "Portfolio overview of Polaris-branded neck gaiters, apparel, patches, wristbands, mobility and recovery items and printed material",
+      "no": "Porteføljeoversikt over Polaris-profilerte halsplagg, klær, patcher, armbånd, mobilitets- og restitusjonsutstyr og trykksaker"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "url": "https://polarisruckingcrew.com/",
+    "tags": [
+      "Product design",
+      "Procurement",
+      "Branding",
+      "Production"
+    ],
+    "details": {
+      "problem": {
+        "en": "A small volunteer organisation needed recognisable and useful physical material across very different product types, while working with a limited budget and relatively small production runs.",
+        "no": "En liten frivillig forening trengte gjenkjennelig og nyttig fysisk materiell på tvers av svært ulike produkttyper, med begrenset budsjett og relativt små produksjonsserier."
+      },
+      "built": {
+        "en": "I developed a range of branded and functional products for Polaris, from patches, neck gaiters and wristbands to mobility bands, recovery items and printed material. The work included adapting the visual identity to different materials and products, preparing or reviewing artwork and specifications, ordering samples and production runs, and getting the finished items into use.",
+        "no": "Jeg utviklet en rekke profilerte og funksjonelle produkter for Polaris, fra patcher, halsplagg og armbånd til mobilitetsbånd, restitusjonsutstyr og trykksaker. Arbeidet omfattet å tilpasse den visuelle profilen til ulike materialer og produkter, utarbeide eller kontrollere produksjonsunderlag og spesifikasjoner, bestille prøver og produksjonsserier og få de ferdige produktene ut i bruk."
+      },
+      "role": {
+        "en": "I handled the concept and visual design, product and supplier selection, procurement, communication with manufacturers, sample review, production follow-up and distribution. Depending on the item, this meant either developing a custom design or adapting an existing product with Polaris branding.",
+        "no": "Jeg håndterte konsept og visuell utforming, valg av produkter og leverandører, innkjøp, kommunikasjon med produsenter, kontroll av prøver, produksjonsoppfølging og distribusjon. Avhengig av produktet innebar dette enten å utvikle et eget design eller å tilpasse et eksisterende produkt med Polaris-profilering."
+      },
+      "evidence": {
+        "en": "The products were physically produced and have been distributed and used in regular activities, equipment kits and the wider Polaris community. The supporting photographs show production samples, finished items and products in use rather than relying only on mock-ups.",
+        "no": "Produktene er fysisk produsert, distribuert og tatt i bruk i faste aktiviteter, utstyrspakker og ellers i Polaris-miljøet. Bildene nedenfor viser produksjonsprøver, ferdige produkter og produkter i bruk, og bygger derfor ikke bare på mockups."
+      },
+      "limits": {
+        "en": "This is small-scale product development and procurement for a volunteer organisation, not industrial product engineering or manufacturing. Production methods, available quantities and finish vary by supplier, and some items are existing products adapted with Polaris branding rather than products engineered from scratch.",
+        "no": "Dette er produktutvikling og innkjøp i liten skala for en frivillig forening, ikke industriell produktutvikling eller egen produksjon. Produksjonsmetoder, tilgjengelige antall og finish varierer mellom leverandører, og enkelte produkter er eksisterende varer som er tilpasset med Polaris-profilering fremfor å være konstruert fra bunnen av."
+      }
+    },
+    "showcase": {
+      "title": {
+        "en": "From design to use",
+        "no": "Fra design til bruk"
+      },
+      "intro": {
+        "en": "The overview image presents the range together. The photographs below show production samples, finished items and products being used in practice.",
+        "no": "Oversiktsbildet viser produktbredden samlet. Bildene nedenfor viser produksjonsprøver, ferdige produkter og produkter i faktisk bruk."
+      },
+      "images": [
+        {
+          "src": "/media/projects/polaris-branding-products/neck-gaiter-production-sample.webp",
+          "alt": {
+            "en": "Polaris neck gaiter production sample photographed with a ruler",
+            "no": "Produksjonsprøve av Polaris-halsplagg fotografert med linjal"
+          },
+          "caption": {
+            "en": "Manufacturer sample used to check dimensions and print placement before the order was completed.",
+            "no": "Prøve fra produsenten brukt til å kontrollere mål og plassering av trykket før bestillingen ble ferdigstilt."
+          },
+          "presentation": "crop",
+          "focalPoint": "50% 50%"
+        },
+        {
+          "src": "/media/projects/polaris-branding-products/wristbands-finished-run.webp",
+          "alt": {
+            "en": "Finished red and yellow Polaris silicone wristbands held in one hand",
+            "no": "Ferdige røde og gule Polaris-armbånd i silikon holdt i en hånd"
+          },
+          "caption": {
+            "en": "Finished silicone wristbands from a small production run, using different colours and short crew messages.",
+            "no": "Ferdige silikonarmbånd fra en mindre produksjonsserie, med ulike farger og korte budskap."
+          },
+          "presentation": "crop",
+          "focalPoint": "50% 35%"
+        },
+        {
+          "src": "/media/projects/polaris-branding-products/mobility-band-in-use.webp",
+          "alt": {
+            "en": "Red Polaris mobility band wrapped around a participant’s foot during mobility work",
+            "no": "Rødt Polaris-mobilitetsbånd rundt foten til en deltaker under mobilitetsarbeid"
+          },
+          "caption": {
+            "en": "A branded mobility band being used during mobility work.",
+            "no": "Et profilert mobilitetsbånd i praktisk bruk."
+          },
+          "presentation": "crop",
+          "focalPoint": "50% 35%"
+        },
+        {
+          "src": "/media/projects/polaris-branding-products/massage-ball-detail.webp",
+          "alt": {
+            "en": "Red massage ball embossed with the Polaris Rucking Crew name and compass mark",
+            "no": "Rød massasjeball preget med navnet Polaris Rucking Crew og kompassmerket"
+          },
+          "caption": {
+            "en": "A small branded massage ball developed as a practical recovery item rather than a purely promotional product.",
+            "no": "En liten profilert massasjeball utviklet som et praktisk restitusjonsprodukt, ikke bare som en profileringsartikkel."
+          },
+          "presentation": "crop",
+          "focalPoint": "50% 50%"
+        },
+        {
+          "src": "/media/community/loaner-rucks.webp",
+          "alt": {
+            "en": "Loaner rucks fitted with Polaris patches outside a building",
+            "no": "Utlånssekker med Polaris-patcher utenfor en bygning"
+          },
+          "caption": {
+            "en": "Polaris patches fitted to loaner rucks used to reduce the equipment barrier for new participants.",
+            "no": "Polaris-patcher på utlånssekker som brukes for å redusere utstyrsterskelen for nye deltakere."
+          },
+          "presentation": "crop",
+          "focalPoint": "50% 50%"
+        }
+      ]
+    },
+    "displayTitle": {
+      "en": "Polaris — Branding & physical products",
+      "no": "Polaris — Profilering og fysiske produkter"
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Product design",
+        "Procurement",
+        "Branding",
+        "Production follow-up"
+      ],
+      "no": [
+        "Produktdesign",
+        "Innkjøp",
+        "Profilering",
+        "Produksjonsoppfølging"
+      ]
+    }
+  },
+  {
     "slug": "polaris-events-and-scenarios",
     "featured": false,
     "group": "active",
@@ -382,8 +540,8 @@
         "no": "Lydvisualiseringer legger ofte mest vekt på visuelle effekter og mindre på tydelige kontroller, stabil bruk på mobil og tilgjengelighet for ulike brukere."
       },
       "built": {
-        "en": "I built a visualiser that responds to live microphone input, uploaded audio files or a built-in demonstration. It includes ready-made visual styles, adjustable settings and information that helps the user understand whether the audio and graphics are working.",
-        "no": "Jeg bygget en visualisering som reagerer på lyd fra mikrofon, opplastede lydfiler eller en innebygd demonstrasjon. Den har ferdige visuelle uttrykk, justerbare innstillinger og informasjon som hjelper brukeren med å se om lyd og grafikk fungerer."
+        "en": "I built a visualiser that responds to live microphone input, uploaded audio files or a built-in demonstration. It includes several pre-made visual styles, adjustable settings and information that helps the user understand whether the audio and graphics are working.",
+        "no": "Jeg bygget en visualisering som reagerer på lyd fra mikrofon, opplastede lydfiler eller en innebygd demonstrasjon. Den har flere ulike forhåndsdefinerte visuelle uttrykk, justerbare innstillinger og informasjon som hjelper brukeren med å se om lyd og grafikk fungerer."
       },
       "role": {
         "en": "I defined the product direction, shaped the controls and user experience, set accessibility requirements, reviewed the implementation, and improved the tool over several rounds of testing.",

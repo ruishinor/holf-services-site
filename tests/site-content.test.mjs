@@ -57,7 +57,7 @@ assert.ok(en.pages.projects.title && no.pages.projects.title);
 assert.ok(en.ui.previousPage && no.ui.previousPage);
 assert.ok(en.ui.home && no.ui.home);
 assert.ok(en.ui.languageEnglish && en.ui.languageNorwegian);
-assert.equal(projects.length, 31);
+assert.equal(projects.length, 32);
 assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
 assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && project.title === 'Drawn by Sound'));
 assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
@@ -123,7 +123,7 @@ const allowedProjectGroups = new Set(['active', 'concepts']);
 const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'completed', 'paused', 'archived']);
 const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
 const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
-const expectedGroupCounts = { active: 8, concepts: 23 };
+const expectedGroupCounts = { active: 9, concepts: 23 };
 for (const [group, count] of Object.entries(expectedGroupCounts)) {
   assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
 }
@@ -148,6 +148,7 @@ assert.deepEqual(
       projects: [
         'operation-enduring-valor',
         'polaris-performance-kit',
+        'polaris-branding-products',
         'polaris-rucking-crew',
         'rucking-revolution'
       ]
@@ -164,7 +165,7 @@ assert.deepEqual(
     .sort()
 );
 assert.ok(!configuredPortfolioSlugs.includes('polaris-events-and-scenarios'));
-assert.equal(projects.filter(({ slug }) => slug !== 'polaris-events-and-scenarios').length, 30);
+assert.equal(projects.filter(({ slug }) => slug !== 'polaris-events-and-scenarios').length, 31);
 const gratitudeJournal = projects.find((project) => project.slug === 'gratitude-journal');
 assert.equal(projects.filter((project) => project.slug === 'gratitude-journal').length, 1);
 assert.equal(gratitudeJournal.group, 'active');
@@ -244,6 +245,17 @@ assert.equal(polarisPerformanceKit.url, 'https://polarisperformancekit.vercel.ap
 assert.equal(polarisPerformanceKit.image, '/media/projects/polaris-performance-kit.webp');
 assert.deepEqual(polarisPerformanceKit.stage, { en: 'Active project', no: 'Aktivt prosjekt' });
 
+const polarisBrandingProducts = projects.find((project) => project.slug === 'polaris-branding-products');
+assert.ok(polarisBrandingProducts);
+assert.equal(polarisBrandingProducts.group, 'active');
+assert.equal(polarisBrandingProducts.status, 'active');
+assert.equal(polarisBrandingProducts.featured, false);
+assert.equal(polarisBrandingProducts.image, '/media/projects/polaris-branding-products/overview.webp');
+assert.equal(polarisBrandingProducts.showcase.images.length, 5);
+assert.match(polarisBrandingProducts.details.role.en, /supplier selection, procurement, communication with manufacturers, sample review, production follow-up and distribution/);
+assert.match(polarisBrandingProducts.details.limits.en, /small-scale product development and procurement/);
+assert.deepEqual(disclosure.projects['polaris-branding-products'], { summary: 'public', details: 'public-with-reduced-detail', implementation: 'private' });
+
 const enduringValor = projects.filter((project) => project.slug === 'operation-enduring-valor');
 assert.equal(enduringValor.length, 1);
 assert.equal(enduringValor[0].group, 'active');
@@ -277,6 +289,7 @@ assert.deepEqual(configuredCommunityIds.sort(), community.map(({ id }) => id).so
 assert.equal(community.find((item) => item.id === 'cact').image, '/media/community/cact.webp');
 assert.deepEqual(media['/media/community/cact.webp'], { width: 2048, height: 2048, presentation: 'natural' });
 assert.deepEqual(media['/media/projects/polaris-performance-kit.webp'], { width: 1183, height: 880, presentation: 'natural' });
+assert.deepEqual(media['/media/projects/polaris-branding-products/overview.webp'], { width: 1200, height: 900, presentation: 'natural' });
 assert.deepEqual(media['/media/projects/gratitude-journal.webp'], {
   width: 1915,
   height: 979,
@@ -322,6 +335,21 @@ for (const project of projects) {
       assert.ok(!display.focalPoint, `${project.slug}.${context}: focalPoint is only valid for crop presentation`);
     }
   }
+  if (project.showcase) {
+    assert.ok(project.showcase.title.en && project.showcase.title.no, `${project.slug}: showcase requires bilingual title`);
+    assert.ok(project.showcase.intro.en && project.showcase.intro.no, `${project.slug}: showcase requires bilingual intro`);
+    assert.ok(project.showcase.images.length > 0, `${project.slug}: showcase requires images`);
+    for (const [index, image] of project.showcase.images.entries()) {
+      assert.ok(media[image.src], `${project.slug}.showcase.images[${index}]: media is not registered`);
+      assert.ok(image.alt.en && image.alt.no, `${project.slug}.showcase.images[${index}]: bilingual alt text is required`);
+      assert.ok(image.caption.en && image.caption.no, `${project.slug}.showcase.images[${index}]: bilingual caption is required`);
+      const presentation = image.presentation ?? 'natural';
+      assert.ok(allowedImagePresentations.has(presentation), `${project.slug}.showcase.images[${index}]: invalid presentation`);
+      if (presentation === 'crop') assert.ok(isMediaFocalPoint(image.focalPoint), `${project.slug}.showcase.images[${index}]: crop requires a supported focal point`);
+      else assert.ok(!image.focalPoint, `${project.slug}.showcase.images[${index}]: focalPoint is only valid for crop presentation`);
+      await access(join(root, 'public', image.src.replace(/^\//, '')));
+    }
+  }
   assert.ok(project.tagsByLanguage, `${project.slug}: localized tags are required`);
   assert.deepEqual(Object.keys(project.tagsByLanguage).sort(), ['en', 'no'], `${project.slug}: localized tags require English and Norwegian`);
   assert.ok(project.tagsByLanguage.en.length > 0 && project.tagsByLanguage.no.length > 0, `${project.slug}: localized tag lists must not be empty`);
@@ -346,6 +374,11 @@ for (const project of projects) {
 for (const item of community) {
   assert.ok(item.title && item.image && item.text.en && item.text.no && item.imageAlt.en && item.imageAlt.no);
   assertHttpsOrEmpty(item.link, `${item.id}.link`);
+  if (item.projectSlug) {
+    assert.ok(projects.some((project) => project.slug === item.projectSlug), `${item.id}: projectSlug must resolve to a project`);
+    assert.equal(item.link, '', `${item.id}: internal project references must not also define an external link`);
+  }
+  if (item.displayTitle) assert.ok(item.displayTitle.en && item.displayTitle.no, `${item.id}: displayTitle must be bilingual`);
   await access(join(root, 'public', item.image.replace(/^\//, '')));
 }
 
@@ -461,7 +494,7 @@ assert.doesNotMatch(projectsPage, /Analysis, information and decision support|Pe
 assert.doesNotMatch(projectsPage, /Digital tools and software|Community, events and physical activity/);
 assert.doesNotMatch(
   projectsPage,
-  /['"](?:beredskap101|drawn-by-sound|operation-enduring-valor|polaris-performance-kit|polaris-rucking-crew|rucking-revolution)['"]/,
+  /['"](?:beredskap101|drawn-by-sound|operation-enduring-valor|polaris-performance-kit|polaris-branding-products|polaris-rucking-crew|rucking-revolution)['"]/,
   'Portfolio project assignments must not be hard-coded in ProjectsPage.astro'
 );
 assert.match(projectsPage, /missingPortfolioSlugs/);
@@ -472,7 +505,10 @@ assert.match(projectsPage, /hiddenPortfolioSlugs/);
 assert.match(projectsPage, /data-project-search/);
 assert.match(projectsPage, /class="portfolio-group portfolio-project-group"/);
 assert.match(communityPage, /community-sections\.json/);
+assert.match(communityPage, /projectHref\(item\.projectSlug\)/);
+assert.match(communityPage, /displayTitle/);
 assert.doesNotMatch(communityPage, /Events and shared experiences|hjerterom/);
+assert.match(await readText('src/components/ProjectDetail.astro'), /project-showcase/);
 assert.doesNotMatch(projectsPage, /standardGroups|projectGroups\.tools/);
 assert.match(baseLayout, /data-default-theme/);
 assert.match(baseLayout, /schemaKind === 'profile'/);

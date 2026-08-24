@@ -15,9 +15,22 @@ type ImageDisplay = {
   card?: { presentation?: Presentation; focalPoint?: string };
   detail?: { presentation?: Presentation; focalPoint?: string };
 };
+type Localized = Record<'en' | 'no', string>;
 type ExternalLink = {
-  label: Record<'en' | 'no', string>;
+  label: Localized;
   url: string;
+};
+type ShowcaseImage = {
+  src: string;
+  alt: Localized;
+  caption: Localized;
+  presentation?: Presentation;
+  focalPoint?: string;
+};
+type Showcase = {
+  title: Localized;
+  intro: Localized;
+  images: ShowcaseImage[];
 };
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; project: Project; }
 const { lang, copy, project } = Astro.props;
@@ -29,6 +42,7 @@ const detailDisplay = imageDisplay?.detail;
 const externalLinks = ('links' in project && Array.isArray(project.links) ? project.links : []) as ExternalLink[];
 const tagsByLanguage = ('tagsByLanguage' in project ? project.tagsByLanguage : undefined) as Record<'en' | 'no', string[]> | undefined;
 const tags = tagsByLanguage?.[lang] ?? project.tags;
+const showcase = ('showcase' in project ? project.showcase : undefined) as Showcase | undefined;
 const hasProjectLinks = Boolean(project.url || externalLinks.length > 0);
 const fields = [
   ['problem', copy.ui.problem],
@@ -93,6 +107,32 @@ const fields = [
       ))}
     </div>
   </section>
+
+  {showcase && (
+    <section class="project-showcase section-shell" aria-labelledby={`project-showcase-${project.slug}`}>
+      <header data-reveal>
+        <p class="eyebrow"><InlineStrong text={local(project.category, lang)} /></p>
+        <h2 id={`project-showcase-${project.slug}`}><InlineStrong text={local(showcase.title, lang)} /></h2>
+        <p><InlineStrong text={local(showcase.intro, lang)} /></p>
+      </header>
+      <div class="project-showcase-grid">
+        {showcase.images.map((image) => (
+          <figure class="project-showcase-item" data-reveal>
+            <div class="project-showcase-media">
+              <MediaImage
+                src={image.src}
+                alt={local(image.alt, lang)}
+                presentation={image.presentation ?? 'crop'}
+                focalPoint={image.focalPoint}
+                loading="lazy"
+              />
+            </div>
+            <figcaption><InlineStrong text={local(image.caption, lang)} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="project-next section-shell" data-reveal>
     <p><InlineStrong text={copy.projectNext} /></p>
