@@ -33,6 +33,9 @@ jobs:
       - name: Scan tracked files for sensitive content
         run: npm run security:scan
 
+      - name: Synchronize live Polaris articles
+        run: npm run articles:sync
+
       - name: Validate media registry and budgets
         run: npm run media:check
 

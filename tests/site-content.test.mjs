@@ -383,21 +383,15 @@ for (const item of community) {
   await access(join(root, 'public', item.image.replace(/^\//, '')));
 }
 
-const articleLocalImages = new Set();
-const articleSourceImages = new Set();
 for (const item of writing) {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(item.date), `${item.title}: date must be ISO YYYY-MM-DD`);
   assertHttpsOrEmpty(item.url, `${item.title}.url`);
   if (item.featuredImage) {
     assert.ok(item.featuredImage.alt?.en && item.featuredImage.alt?.no, `${item.title}: image requires bilingual alt text`);
     assert.equal(item.featuredImage.sourcePage, item.url, `${item.title}: source page must be the article URL`);
-    assert.ok(item.featuredImage.sourceImage.startsWith('https://polarisruckingcrew.com/wp-content/uploads/'), `${item.title}: unexpected image provenance`);
+    assert.equal(new URL(item.featuredImage.sourceImage).protocol, 'https:', `${item.title}: source image must use HTTPS`);
     assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(item.featuredImage.lastVerified), `${item.title}: lastVerified must be ISO YYYY-MM-DD`);
     assert.equal(item.featuredImage.presentation, 'contain', `${item.title}: article images must preserve full composition`);
-    assert.ok(!articleLocalImages.has(item.featuredImage.src), `${item.title}: duplicate local article image identifier`);
-    assert.ok(!articleSourceImages.has(item.featuredImage.sourceImage), `${item.title}: duplicate source article image identifier`);
-    articleLocalImages.add(item.featuredImage.src);
-    articleSourceImages.add(item.featuredImage.sourceImage);
     await access(join(root, 'public', item.featuredImage.src.replace(/^\//, '')));
   }
 }

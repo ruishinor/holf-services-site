@@ -11,6 +11,7 @@ const htmlFiles = [];
 const distFiles = [];
 const globalCss = await readFile(join(root, 'src/styles/global.css'), 'utf8');
 const manifest = JSON.parse(await readFile(join(root, 'public/site.webmanifest'), 'utf8'));
+const writing = JSON.parse(await readFile(join(root, 'src/content/writing.json'), 'utf8'));
 
 for (const focalPoint of MEDIA_FOCAL_POINTS) {
   assert.ok(
@@ -333,10 +334,14 @@ assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-
 assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/cact\/"[^>]*>\s*Visit the CACT event page ↗\s*<\/a>/);
 assert.match(noPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-way\/"[^>]*>\s*Besøk arrangementssiden for The Polaris Way ↗\s*<\/a>/);
 assert.match(noPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/cact\/"[^>]*>\s*Besøk arrangementssiden for CACT ↗\s*<\/a>/);
-assert.match(enArticles, /class="article-card-media"/);
-assert.match(enArticles, /media\/articles\/some-things-are-heavier-than-a-rucksack\.png/);
-assert.match(enArticles, /media\/articles\/what-i-mean-when-i-say-tie-your-shoes\.png/);
-assert.match(enArticles, /media\/articles\/urban-rucking-the-city-already-is-your-trail\.png/);
+const renderedArticleCards = (enArticles.match(/class="article-card"/g) ?? []).length;
+assert.equal(renderedArticleCards, writing.length, 'Article index must render every synchronized writing record');
+for (const item of writing) {
+  assert.ok(enArticles.includes(`href="${item.url}"`), `${item.title}: synchronized article URL is missing from the article index`);
+  if (item.featuredImage) {
+    assert.ok(enArticles.includes(item.featuredImage.src), `${item.title}: synchronized article image is missing from the article index`);
+  }
+}
 for (const html of [enHome, noHome, enCase, noCase]) {
   assert.match(
     html,
