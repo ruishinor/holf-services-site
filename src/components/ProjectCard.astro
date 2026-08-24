@@ -24,8 +24,8 @@ const title = 'displayTitle' in project && project.displayTitle ? local(project.
 const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
 const cardDisplay = imageDisplay?.card;
 const summaryId = `project-summary-${project.slug}`;
-const expandLabel = lang === 'no' ? 'Les mer' : 'Read more';
-const collapseLabel = lang === 'no' ? 'Vis mindre' : 'Show less';
+const expandLabel = lang === 'no' ? 'Utvid' : 'Expand';
+const collapseLabel = lang === 'no' ? 'Skjul' : 'Collapse';
 ---
 <article class="project-card" data-reveal data-project-card data-project-slug={project.slug}>
   <a class="project-card-media-link" href={href} aria-label={`${stripInlineStrong(copy.work.cta)}: ${stripInlineStrong(title)}`}>

@@ -698,11 +698,11 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .project-summary { min-height: 0; margin-bottom: 0.8rem; overflow: hidden; color: rgba(255, 255, 255, 0.86); font-size: 1rem; line-height: 1.6; white-space: pre-line; }
 html[data-project-summary-toggles-ready='true'] .project-summary--collapsible {
   display: -webkit-box;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  line-clamp: 5;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 html[data-project-summary-toggles-ready='true'] .project-card[data-summary-expanded='true'] .project-card-copy {

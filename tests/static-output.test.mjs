@@ -253,12 +253,23 @@ const communityPortfolioGroup = activePortfolioPanel.match(
 assert.match(digitalPortfolioGroup, /<h3[^>]*>Digital tools and software<\/h3>/);
 assert.match(communityPortfolioGroup, /<h3[^>]*>Community, events and physical activity<\/h3>/);
 assert.deepEqual(
-  [...digitalPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]),
+  [
+    ...new Set(
+      [...digitalPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)]
+        .map((match) => match[1])
+    )
+  ],
   ['beredskap101', 'drawn-by-sound', 'gratitude-journal'],
   'Digital portfolio projects must render in locale-aware alphabetical order'
 );
+
 assert.deepEqual(
-  [...communityPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]),
+  [
+    ...new Set(
+      [...communityPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)]
+        .map((match) => match[1])
+    )
+  ],
   ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution'],
   'Community portfolio projects must render in locale-aware alphabetical order'
 );

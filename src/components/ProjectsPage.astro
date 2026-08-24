@@ -31,7 +31,6 @@ type PortfolioGroupDefinition = {
   title: Localized;
   intro: Localized;
   projects: string[];
-  columns: 1 | 2 | 3;
 };
 
 interface Props {
@@ -128,7 +127,7 @@ const portfolioGroups = portfolioGroupDefinitions.map((group) => {
   return {
     ...group,
     projects: groupProjects,
-    columns: group.columns
+    columns: 3 as const
   };
 });
 

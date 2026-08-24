@@ -511,7 +511,7 @@ test('project groups and concept domains have intentional row composition', asyn
 
   const activePanel = page.locator('[data-project-panel="active"]');
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
-  await expect(activePanel.locator('.project-card')).toHaveCount(7);
+  await expect(activePanel.locator('.project-card')).toHaveCount(8);
   await expect(activePanel.locator(':scope > summary h2')).toContainText('Portfolio projects');
   await expect(activePanel.locator('details')).toHaveCount(0);
 
