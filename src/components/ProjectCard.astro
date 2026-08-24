@@ -23,9 +23,12 @@ const { lang, copy, project, href, eager = false } = Astro.props;
 const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle, lang) : project.title;
 const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
 const cardDisplay = imageDisplay?.card;
+const summaryId = `project-summary-${project.slug}`;
+const expandLabel = lang === 'no' ? 'Les mer' : 'Read more';
+const collapseLabel = lang === 'no' ? 'Vis mindre' : 'Show less';
 ---
-<article class="project-card" data-reveal>
-  <a href={href} aria-label={`${stripInlineStrong(copy.work.cta)}: ${stripInlineStrong(title)}`}>
+<article class="project-card" data-reveal data-project-card data-project-slug={project.slug}>
+  <a class="project-card-media-link" href={href} aria-label={`${stripInlineStrong(copy.work.cta)}: ${stripInlineStrong(title)}`}>
     <div class="project-card-media">
       <MediaImage
         src={project.image}
@@ -35,11 +38,97 @@ const cardDisplay = imageDisplay?.card;
         loading={eager ? 'eager' : 'lazy'}
       />
     </div>
-    <div class="project-card-copy">
+  </a>
+
+  <div class="project-card-copy">
+    <a class="project-card-heading-link" href={href}>
       <p class="project-card-category"><InlineStrong text={`${local(project.category, lang)} · ${local(project.stage, lang)}`} /></p>
       <h3><InlineStrong text={title} /></h3>
-      <p class="project-summary"><InlineStrong text={local(project.summary, lang)} /></p>
-      <span class="project-link"><span aria-hidden="true"></span><InlineStrong text={copy.work.cta} /><span aria-hidden="true">→</span></span>
-    </div>
-  </a>
+    </a>
+
+    <p id={summaryId} class="project-summary project-summary--collapsible" data-project-summary>
+      <InlineStrong text={local(project.summary, lang)} />
+    </p>
+
+    <button
+      class="project-summary-toggle"
+      type="button"
+      hidden
+      aria-expanded="false"
+      aria-controls={summaryId}
+      data-project-summary-toggle
+      data-label-expand={expandLabel}
+      data-label-collapse={collapseLabel}
+    >
+      <span data-project-summary-toggle-label>{expandLabel}</span>
+      <span class="project-summary-toggle-icon" aria-hidden="true">+</span>
+    </button>
+
+    <a class="project-link" href={href} aria-label={`${stripInlineStrong(copy.work.cta)}: ${stripInlineStrong(title)}`}>
+      <span aria-hidden="true"></span><InlineStrong text={copy.work.cta} /><span aria-hidden="true">→</span>
+    </a>
+  </div>
 </article>
+
+<script>
+  const setupProjectSummaryToggles = () => {
+    const root = document.documentElement;
+    if (root.dataset.projectSummaryTogglesReady === 'true') return;
+    root.dataset.projectSummaryTogglesReady = 'true';
+
+    const syncCard = (card: HTMLElement) => {
+      const summary = card.querySelector<HTMLElement>('[data-project-summary]');
+      const toggle = card.querySelector<HTMLButtonElement>('[data-project-summary-toggle]');
+      if (!summary || !toggle) return;
+
+      if (toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.hidden = false;
+        return;
+      }
+
+      toggle.hidden = summary.scrollHeight <= summary.clientHeight + 1;
+    };
+
+    const syncAll = () => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll<HTMLElement>('[data-project-card]').forEach(syncCard);
+      });
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const toggle = target.closest<HTMLButtonElement>('[data-project-summary-toggle]');
+      if (!toggle) return;
+
+      const card = toggle.closest<HTMLElement>('[data-project-card]');
+      const label = toggle.querySelector<HTMLElement>('[data-project-summary-toggle-label]');
+      const icon = toggle.querySelector<HTMLElement>('.project-summary-toggle-icon');
+      if (!card || !label || !icon) return;
+
+      const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(expanded));
+      card.dataset.summaryExpanded = String(expanded);
+      label.textContent = expanded
+        ? (toggle.dataset.labelCollapse ?? 'Show less')
+        : (toggle.dataset.labelExpand ?? 'Read more');
+      icon.textContent = expanded ? '−' : '+';
+
+      if (!expanded) syncCard(card);
+    });
+
+    syncAll();
+    document.fonts?.ready.then(syncAll);
+
+    let resizeFrame = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        document.querySelectorAll<HTMLElement>('[data-project-card]').forEach(syncCard);
+      });
+    });
+  };
+
+  setupProjectSummaryToggles();
+</script>
