@@ -668,6 +668,17 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 }
 .project-index-grid.project-index-grid--columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-index-grid.project-index-grid--columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-index-grid--portfolio {
+  align-items: start;
+}
+
+.project-index-grid--portfolio .project-card {
+  height: auto;
+}
+
+.project-index-grid--portfolio .project-card > a {
+  height: auto;
+}
 .project-card { min-width: 0; height: 100%; }
 .project-card > a {
   display: flex;
@@ -952,16 +963,6 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   .community-section {
     width: min(100%, 1080px);
     margin-inline: auto;
-  }
-
-  /*
-   * Keep Portfolio cards at the established desktop card scale.
-   * Even-sized Portfolio groups with three or more cards use three
-   * columns instead of stretching to the balanced two-column layout.
-   * Two-card groups retain their existing two-column layout.
-   */
-  .project-index-grid--portfolio.project-index-grid--columns-2:has(> .project-card:nth-child(3)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .brand-symbol {

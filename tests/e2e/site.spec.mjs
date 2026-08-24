@@ -525,7 +525,13 @@ test('project groups and concept domains have intentional row composition', asyn
     [
       'community-events-and-physical-activity',
       'Community, events and physical activity',
-      ['Operation Enduring Valor', 'Polaris Performance Kit', 'Polaris Rucking Crew', 'Rucking Revolution'],
+      [
+        'Operation Enduring Valor',
+        'Polaris — Branding & physical products',
+        'Polaris Performance Kit',
+        'Polaris Rucking Crew',
+        'Rucking Revolution'
+      ],
       3
     ]
   ];
@@ -533,27 +539,29 @@ test('project groups and concept domains have intentional row composition', asyn
   for (const [groupId, groupTitle, expectedTitles, expectedColumns] of portfolioExpectations) {
     const group = activePanel.locator('[data-portfolio-group="' + groupId + '"]');
     await expect(group.locator(':scope > header > h3')).toHaveText(groupTitle);
+
     const cards = group.locator('.project-card');
     await expect(cards).toHaveCount(expectedTitles.length);
+
     const titles = await cards.locator('h3').allTextContents();
-    const sortedTitles = [...titles].sort(new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true }).compare);
+    const sortedTitles = [...titles].sort(
+      new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true }).compare
+    );
+
     expect(titles, groupId).toEqual(sortedTitles);
     expect(titles, groupId).toEqual(expectedTitles);
 
     const grid = group.locator('.project-index-grid--portfolio');
-    expect(await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
-    for (let rowStart = 0; rowStart < expectedTitles.length; rowStart += expectedColumns) {
-      const rowBoxes = [];
-      for (let index = rowStart; index < Math.min(rowStart + expectedColumns, expectedTitles.length); index += 1) {
-        rowBoxes.push(await cards.nth(index).boundingBox());
-      }
-      expect(rowBoxes.every(Boolean)).toBeTruthy();
-      const heights = rowBoxes.map((box) => box.height);
-      expect(
-        Math.max(...heights) - Math.min(...heights),
-        groupId + ' row ' + (rowStart / expectedColumns + 1)
-      ).toBeLessThanOrEqual(1);
-    }
+
+    expect(
+      await grid.evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(' ').length
+      )
+    ).toBe(expectedColumns);
+
+    expect(
+      await grid.evaluate((node) => getComputedStyle(node).alignItems)
+    ).toBe('start');
   }
 
   const conceptSection = page.locator('.project-group--concepts');
@@ -628,7 +636,7 @@ test('project groups and concept domains have intentional row composition', asyn
   await activePanel.locator('summary').click();
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
   await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(0);
-});
+})
 
 test('project grids respect intermediate and mobile column limits', async ({ page }) => {
   await page.goto('/en/projects/');
