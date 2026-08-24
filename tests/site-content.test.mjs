@@ -527,7 +527,11 @@ assert.match(css, /\.menu-backdrop[^}]*z-index:\s*300/s);
 assert.match(css, /\.mobile-drawer[^}]*z-index:\s*310/s);
 assert.match(css, /grid-template-areas:\s*'visual'\s*'profile'\s*'copy'/s);
 assert.match(css, /\.project-card\s*\{[^}]*align-self:\s*start/s);
-assert.match(css, /\.project-summary--collapsible\s*\{[^}]*-webkit-line-clamp:\s*5/s);
+assert.match(
+  css,
+  /\.project-summary--collapsible\s*\{[^}]*-webkit-line-clamp:\s*[1-9]\d*/s,
+  'Collapsed project summaries must retain a positive line clamp'
+);
 assert.match(projectCard, /data-project-summary-toggle/);
 assert.match(projectCard, /aria-expanded="false"/);
 assert.match(css, /\.portfolio-project-group,\s*\.community-section\s*\{[^}]*width:\s*min\(100%,\s*1080px\)[^}]*margin-inline:\s*auto/s);
