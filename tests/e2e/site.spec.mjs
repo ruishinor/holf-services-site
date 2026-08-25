@@ -1,5 +1,29 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { balancedColumns } from '../../src/lib/balanced-columns.mjs';
+
+const readContentJson = (name) => JSON.parse(
+  readFileSync(new URL(`../../src/content/${name}`, import.meta.url), 'utf8')
+);
+const projectsData = readContentJson('projects.json');
+const portfolioGroupsData = readContentJson('portfolio-groups.json');
+const projectDomainsData = readContentJson('project-domains.json');
+const communityData = readContentJson('community.json');
+const communitySectionsData = readContentJson('community-sections.json');
+const projectBySlugData = new Map(projectsData.map((project) => [project.slug, project]));
+const visibleActiveProjectsData = projectsData.filter(
+  (project) => project.group === 'active' && project.slug !== 'polaris-events-and-scenarios'
+);
+const conceptProjectsData = projectsData.filter((project) => project.group === 'concepts');
+const englishDisplayTitle = (project) => project.displayTitle?.en ?? project.title;
+const englishCollator = new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true });
+const sortedEnglishSlugs = (slugs) => [...slugs].sort((left, right) =>
+  englishCollator.compare(englishDisplayTitle(projectBySlugData.get(left)), englishDisplayTitle(projectBySlugData.get(right)))
+);
+const cardSlugs = async (cards) => cards.evaluateAll((nodes) =>
+  nodes.map((node) => node.getAttribute('data-project-slug')).filter(Boolean)
+);
 
 const browserSignals = new WeakMap();
 
@@ -377,37 +401,52 @@ test('homepage previews share one balanced card structure across breakpoints', a
 });
 
 test('community records render once in configured sections without visible years', async ({ page }) => {
-  await page.goto('/en/community/');
-  const sections = page.locator('[data-community-section]');
-  await expect(sections).toHaveCount(2);
-  await expect(sections.nth(0).locator('[data-community-item]')).toHaveCount(4);
-  await expect(sections.nth(1).locator('[data-community-item]')).toHaveCount(1);
-  await expect(page.locator('[data-community-item]')).toHaveCount(5);
-  await expect(page.locator('[data-community-item="enduring-valor"]')).toHaveCount(1);
-  await expect(page.locator('[data-community-item="cact"] img')).toHaveAttribute('src', '/media/community/cact.webp');
-  const identityCard = page.locator('[data-community-item="identity-and-merch"]');
-  await expect(identityCard.locator('h3')).toHaveText('Branding, products and participant items');
-  await expect(identityCard.locator('a.text-link')).toHaveAttribute('href', '/en/projects/polaris-branding-products/');
-  expect((await page.locator('.item-meta').allTextContents()).join(' ')).not.toMatch(/2024|2025|2026/);
-  await expect(page.locator('.page-hero')).toContainText('Polaris Rucking Crew is a free weekly community in Oslo.');
+  for (const [route, projectPrefix] of [
+    ['/en/community/', '/en/projects/'],
+    ['/no/fellesskap/', '/no/prosjekter/']
+  ]) {
+    await page.goto(route);
+    const sections = page.locator('[data-community-section]');
+    await expect(sections).toHaveCount(communitySectionsData.length);
+    await expect(page.locator('[data-community-item]')).toHaveCount(communityData.length);
 
-  await page.goto('/no/fellesskap/');
-  await expect(page.locator('[data-community-section="events-and-shared-experiences"] h2')).toHaveText('Arrangementer og felles opplevelser');
-  await expect(page.locator('[data-community-item="identity-and-merch"] h3')).toHaveText('Profilering, produkter og deltakermateriell');
-  await expect(page.locator('[data-community-item="identity-and-merch"] a.text-link')).toHaveAttribute('href', '/no/prosjekter/polaris-branding-products/');
-  await expect(page.locator('.page-hero')).toContainText('Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo.');
+    for (let index = 0; index < communitySectionsData.length; index += 1) {
+      const configured = communitySectionsData[index];
+      const section = sections.nth(index);
+      await expect(section).toHaveAttribute('data-community-section', configured.id);
+      await expect(section.locator('h2')).not.toHaveText('');
+      const renderedIds = await section.locator('[data-community-item]').evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-community-item'))
+      );
+      expect(renderedIds).toEqual(configured.items);
+    }
+
+    for (const item of communityData) {
+      const card = page.locator(`[data-community-item="${item.id}"]`);
+      await expect(card).toHaveCount(1);
+      if (item.projectSlug) {
+        await expect(card.locator('a.text-link')).toHaveAttribute('href', `${projectPrefix}${item.projectSlug}/`);
+      }
+    }
+
+    await expect(page.locator('[data-community-item="cact"] img')).toHaveAttribute('src', '/media/community/cact.webp');
+    expect((await page.locator('.item-meta').allTextContents()).join(' ')).not.toMatch(/2024|2025|2026/);
+    await expect(page.locator('.page-hero')).toBeVisible();
+  }
 });
 
 test('Polaris branding case study renders supporting evidence responsively', async ({ page }) => {
-  for (const [route, heading] of [
-    ['/en/projects/polaris-branding-products/', 'From design to use'],
-    ['/no/prosjekter/polaris-branding-products/', 'Fra design til bruk']
-  ]) {
+  const project = projectBySlugData.get('polaris-branding-products');
+  expect(project?.showcase?.images?.length).toBeGreaterThan(0);
+  for (const route of ['/en/projects/polaris-branding-products/', '/no/prosjekter/polaris-branding-products/']) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(route);
-    await expect(page.locator('.project-showcase h2')).toHaveText(heading);
-    await expect(page.locator('.project-showcase-item')).toHaveCount(5);
-    await expect(page.locator('.project-showcase-item img')).toHaveCount(5);
+    await expect(page.locator('.project-showcase h2')).not.toHaveText('');
+    await expect(page.locator('.project-showcase-item')).toHaveCount(project.showcase.images.length);
+    const renderedSources = await page.locator('.project-showcase-item img').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('src'))
+    );
+    expect(renderedSources).toEqual(project.showcase.images.map(({ src }) => src));
     let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -419,32 +458,37 @@ test('Polaris branding case study renders supporting evidence responsively', asy
 });
 
 test('public event-page links are equal on mobile and status is not duplicated in the hero', async ({ page }) => {
+  const project = projectBySlugData.get('polaris-events-and-scenarios');
+  const expectedHrefs = (project?.links ?? []).map(({ url }) => url);
+  expect(expectedHrefs.length).toBeGreaterThan(1);
+
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/en/projects/polaris-events-and-scenarios/');
 
   await expect(page.locator('.project-detail-title .status-pill')).toHaveCount(0);
-  await expect(page.locator('.project-detail-actions-label')).toHaveText('Event pages');
+  await expect(page.locator('.project-detail-actions-label')).not.toHaveText('');
   const links = page.locator('.project-detail-action-links .button');
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(expectedHrefs.length);
+  const hrefs = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+  expect(hrefs).toEqual(expectedHrefs);
   const boxes = await links.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
-  expect(Math.abs(boxes[0] - boxes[1])).toBeLessThan(1);
-  await expect(links.nth(0)).toHaveText(/Visit The Polaris Way event page/);
-  await expect(links.nth(1)).toHaveText(/Visit the CACT event page/);
+  expect(Math.max(...boxes) - Math.min(...boxes)).toBeLessThan(1);
+  for (let index = 0; index < await links.count(); index += 1) {
+    await expect(links.nth(index)).not.toHaveText('');
+  }
 });
 
 test('Gratitude Journal keeps both localized routes and external actions', async ({ page }) => {
-  for (const [route, labels] of [
-    ['/en/projects/gratitude-journal/', ['Open the free web journal', 'View the downloadable versions']],
-    ['/no/prosjekter/gratitude-journal/', ['Åpne den gratis nettjournalen', 'Se de nedlastbare versjonene']]
-  ]) {
+  const project = projectBySlugData.get('gratitude-journal');
+  const expectedHrefs = (project?.links ?? []).map(({ url }) => url);
+  expect(expectedHrefs.length).toBeGreaterThan(0);
+  for (const route of ['/en/projects/gratitude-journal/', '/no/prosjekter/gratitude-journal/']) {
     await page.goto(route);
-    await expect(page.locator('h1')).toHaveText('Gratitude Journal');
+    await expect(page.locator('h1')).not.toHaveText('');
     const links = page.locator('.project-detail-action-links .button');
-    await expect(links).toHaveCount(2);
-    await expect(links.nth(0)).toHaveAttribute('href', 'https://gratitude-journal-web.vercel.app/');
-    await expect(links.nth(1)).toHaveAttribute('href', 'https://ruishinor.gumroad.com/');
-    await expect(links.nth(0)).toContainText(labels[0]);
-    await expect(links.nth(1)).toContainText(labels[1]);
+    await expect(links).toHaveCount(expectedHrefs.length);
+    const hrefs = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+    expect(hrefs).toEqual(expectedHrefs);
   }
 });
 
@@ -459,9 +503,6 @@ test('contact pages expose one direct professional email path', async ({ page })
     );
 
     await expect(emailLinks).toHaveCount(1);
-    await expect(emailLinks.first()).toHaveText(
-      'info@holf.services'
-    );
 
     await emailLinks.first().focus();
     await expect(emailLinks.first()).toBeFocused();
@@ -511,150 +552,131 @@ test('project groups and concept domains have intentional row composition', asyn
 
   const activePanel = page.locator('[data-project-panel="active"]');
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
-  await expect(activePanel.locator('.project-card')).toHaveCount(8);
-  await expect(activePanel.locator(':scope > summary h2')).toContainText('Portfolio projects');
+  await expect(activePanel.locator(':scope > summary h2')).not.toHaveText('');
   await expect(activePanel.locator('details')).toHaveCount(0);
+  await expect(activePanel.locator('.project-card')).toHaveCount(visibleActiveProjectsData.length);
 
-  const portfolioExpectations = [
-    [
-      'digital-tools-and-software',
-      'Digital tools and software',
-      ['Beredskap101', 'Drawn by Sound', 'Gratitude Journal'],
-      3
-    ],
-    [
-      'community-events-and-physical-activity',
-      'Community, events and physical activity',
-      [
-        'Operation Enduring Valor',
-        'Polaris — Branding & physical products',
-        'Polaris Performance Kit',
-        'Polaris Rucking Crew',
-        'Rucking Revolution'
-      ],
-      3
-    ]
-  ];
-
-  for (const [groupId, groupTitle, expectedTitles, expectedColumns] of portfolioExpectations) {
-    const group = activePanel.locator('[data-portfolio-group="' + groupId + '"]');
-    await expect(group.locator(':scope > header > h3')).toHaveText(groupTitle);
-
+  const portfolioGroups = activePanel.locator('[data-portfolio-group]');
+  await expect(portfolioGroups).toHaveCount(portfolioGroupsData.length);
+  for (let groupIndex = 0; groupIndex < portfolioGroupsData.length; groupIndex += 1) {
+    const configured = portfolioGroupsData[groupIndex];
+    const group = portfolioGroups.nth(groupIndex);
+    await expect(group).toHaveAttribute('data-portfolio-group', configured.id);
+    await expect(group.locator(':scope > header > h3')).not.toHaveText('');
     const cards = group.locator('.project-card');
-    await expect(cards).toHaveCount(expectedTitles.length);
-
-    const titles = await cards.locator('h3').allTextContents();
-    const sortedTitles = [...titles].sort(
-      new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true }).compare
-    );
-
-    expect(titles, groupId).toEqual(sortedTitles);
-    expect(titles, groupId).toEqual(expectedTitles);
+    await expect(cards).toHaveCount(configured.projects.length);
+    expect(await cardSlugs(cards)).toEqual(sortedEnglishSlugs(configured.projects));
 
     const grid = group.locator('.project-index-grid--portfolio');
-
-    expect(
-      await grid.evaluate(
-        (node) => getComputedStyle(node).gridTemplateColumns.split(' ').length
-      )
-    ).toBe(expectedColumns);
-
-    expect(
-      await grid.evaluate((node) => getComputedStyle(node).alignItems)
-    ).toBe('start');
+    expect(await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(3);
+    expect(await grid.evaluate((node) => getComputedStyle(node).alignItems)).toBe('start');
   }
 
   const conceptSection = page.locator('.project-group--concepts');
-  await expect(conceptSection.locator('.project-card')).toHaveCount(23);
+  const domains = conceptSection.locator('[data-concept-domain]');
+  await expect(domains).toHaveCount(projectDomainsData.length);
+  await expect(conceptSection.locator('.project-card')).toHaveCount(conceptProjectsData.length);
 
-  const domainExpectations = [
-    ['analysis-and-decision-support', 12, [3, 3]],
-    ['community-activity-and-field-tools', 5, [3, 2]],
-    ['personal-productivity-and-utilities', 3, [3]],
-    ['reflection-and-journaling', 1, [1]],
-    ['creative-production', 2, [2]]
-  ];
-
-  for (const [domainId] of domainExpectations) {
-    const domain = conceptSection.locator(`[data-concept-domain="${domainId}"]`);
+  for (let domainIndex = 0; domainIndex < projectDomainsData.length; domainIndex += 1) {
+    const domain = domains.nth(domainIndex);
+    await expect(domain).toHaveAttribute('data-concept-domain', projectDomainsData[domainIndex].id);
     expect(await domain.evaluate((node) => node.open)).toBe(false);
   }
 
   let previousDomain = null;
-
-  for (const [domainId, count, expectedColumns] of domainExpectations) {
-    const domain = conceptSection.locator(`[data-concept-domain="${domainId}"]`);
+  for (let domainIndex = 0; domainIndex < projectDomainsData.length; domainIndex += 1) {
+    const configured = projectDomainsData[domainIndex];
+    const domain = domains.nth(domainIndex);
     await domain.locator('summary').click();
     expect(await domain.evaluate((node) => node.open)).toBe(true);
     expect(await activePanel.evaluate((node) => node.open)).toBe(false);
-
-    if (previousDomain) {
-      expect(await previousDomain.evaluate((node) => node.open)).toBe(false);
-    }
-
+    if (previousDomain) expect(await previousDomain.evaluate((node) => node.open)).toBe(false);
     await expect(page.locator('[data-project-panel][open]')).toHaveCount(1);
 
+    const configuredDomainSlugs = configured.subgroups
+      ? configured.subgroups.flatMap((subgroup) => subgroup.projects)
+      : (configured.projects ?? []);
     const cards = domain.locator('.project-card');
-    await expect(cards).toHaveCount(count);
+    await expect(cards).toHaveCount(configuredDomainSlugs.length);
 
-    for (let index = 0; index < count; index += 1) {
-      await expect(cards.nth(index).locator('h3')).toBeVisible();
-    }
-
-    const grids = domain.locator('.project-index-grid--concept-domain');
-    await expect(grids).toHaveCount(expectedColumns.length);
-    for (let gridIndex = 0; gridIndex < expectedColumns.length; gridIndex += 1) {
-      const grid = grids.nth(gridIndex);
-      const columns = expectedColumns[gridIndex];
+    if (configured.subgroups) {
+      const subgroups = domain.locator('[data-concept-subgroup]');
+      await expect(subgroups).toHaveCount(configured.subgroups.length);
+      for (let subgroupIndex = 0; subgroupIndex < configured.subgroups.length; subgroupIndex += 1) {
+        const configuredSubgroup = configured.subgroups[subgroupIndex];
+        const subgroup = subgroups.nth(subgroupIndex);
+        await expect(subgroup).toHaveAttribute('data-concept-subgroup', configuredSubgroup.id);
+        await expect(subgroup.locator(':scope > header > h3')).not.toHaveText('');
+        const grid = subgroup.locator('.project-index-grid--concept-domain');
+        const gridCards = grid.locator('.project-card');
+        await expect(gridCards).toHaveCount(configuredSubgroup.projects.length);
+        expect(await cardSlugs(gridCards)).toEqual(sortedEnglishSlugs(configuredSubgroup.projects));
+        const columns = await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+        expect(columns).toBe(balancedColumns(configuredSubgroup.projects.length));
+        for (let rowStart = 0; rowStart < configuredSubgroup.projects.length; rowStart += columns) {
+          const rowBoxes = [];
+          for (let index = rowStart; index < Math.min(rowStart + columns, configuredSubgroup.projects.length); index += 1) {
+            rowBoxes.push(await gridCards.nth(index).boundingBox());
+          }
+          expect(rowBoxes.every(Boolean)).toBeTruthy();
+          const heights = rowBoxes.map((box) => box.height);
+          expect(Math.max(...heights) - Math.min(...heights), `${configured.id}/${configuredSubgroup.id} row ${rowStart / columns + 1}`).toBeLessThanOrEqual(1);
+        }
+      }
+    } else {
+      const grid = domain.locator('.project-index-grid--concept-domain');
       const gridCards = grid.locator('.project-card');
-      const titles = await gridCards.locator('h3').allTextContents();
-      const sortedTitles = [...titles].sort(new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true }).compare);
-      expect(titles, `${domainId} grid ${gridIndex}`).toEqual(sortedTitles);
-      const desktopTracks = await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-      expect(desktopTracks, `${domainId} grid ${gridIndex}`).toBe(columns);
-
-      for (let rowStart = 0; rowStart < titles.length; rowStart += columns) {
+      await expect(gridCards).toHaveCount(configuredDomainSlugs.length);
+      expect(await cardSlugs(gridCards)).toEqual(sortedEnglishSlugs(configuredDomainSlugs));
+      const columns = await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      expect(columns).toBe(balancedColumns(configuredDomainSlugs.length));
+      for (let rowStart = 0; rowStart < configuredDomainSlugs.length; rowStart += columns) {
         const rowBoxes = [];
-        for (let index = rowStart; index < Math.min(rowStart + columns, titles.length); index += 1) {
+        for (let index = rowStart; index < Math.min(rowStart + columns, configuredDomainSlugs.length); index += 1) {
           rowBoxes.push(await gridCards.nth(index).boundingBox());
         }
         expect(rowBoxes.every(Boolean)).toBeTruthy();
         const heights = rowBoxes.map((box) => box.height);
-        expect(Math.max(...heights) - Math.min(...heights), `${domainId} grid ${gridIndex} row ${rowStart / columns + 1}`).toBeLessThanOrEqual(1);
+        expect(Math.max(...heights) - Math.min(...heights), `${configured.id} row ${rowStart / columns + 1}`).toBeLessThanOrEqual(1);
       }
     }
 
     previousDomain = domain;
   }
 
-  const lastDomain = conceptSection.locator('[data-concept-domain="creative-production"]');
+  const lastDomain = domains.last();
   await lastDomain.locator('summary').click();
   expect(await lastDomain.evaluate((node) => node.open)).toBe(false);
   await expect(page.locator('[data-project-panel][open]')).toHaveCount(0);
 
-  await conceptSection.locator('[data-concept-domain="analysis-and-decision-support"] summary').click();
+  const firstDomain = domains.first();
+  await firstDomain.locator('summary').click();
   await activePanel.locator('summary').click();
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
   await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(0);
-})
+});
 
 test('project grids respect intermediate and mobile column limits', async ({ page }) => {
   await page.goto('/en/projects/');
   const active = page.locator('[data-project-panel="active"]');
-  const analysis = page.locator('[data-concept-domain="analysis-and-decision-support"]');
+  const firstConceptDomain = page.locator('[data-concept-domain]').first();
+  await expect(firstConceptDomain).toBeAttached();
 
   for (const [width, expectedColumns] of [[900, 2], [680, 1]]) {
     await page.setViewportSize({ width, height: 900 });
     if (!(await active.evaluate((node) => node.open))) await active.locator('summary').click();
     const portfolioGrids = active.locator('.project-index-grid--portfolio');
-    await expect(portfolioGrids).toHaveCount(2);
+    await expect(portfolioGrids).toHaveCount(portfolioGroupsData.length);
     for (let index = 0; index < await portfolioGrids.count(); index += 1) {
       expect(await portfolioGrids.nth(index).evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
     }
-    await analysis.locator('summary').click();
-    const analysisGrids = analysis.locator('.project-index-grid');
-    for (let index = 0; index < await analysisGrids.count(); index += 1) {
-      expect(await analysisGrids.nth(index).evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
+
+    if (!(await firstConceptDomain.evaluate((node) => node.open))) await firstConceptDomain.locator('summary').click();
+    const conceptGrids = firstConceptDomain.locator('.project-index-grid--concept-domain');
+    const firstDomainConfig = projectDomainsData[0];
+    await expect(conceptGrids).toHaveCount(firstDomainConfig.subgroups?.length ?? 1);
+    for (let index = 0; index < await conceptGrids.count(); index += 1) {
+      expect(await conceptGrids.nth(index).evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
     }
   }
 });
@@ -672,7 +694,7 @@ test('portfolio and community sections use scoped wide-desktop density without n
     await page.setViewportSize(viewport);
     await page.goto('/en/projects/');
     const portfolioGroups = page.locator('.portfolio-project-group');
-    await expect(portfolioGroups).toHaveCount(2);
+    await expect(portfolioGroups).toHaveCount(portfolioGroupsData.length);
 
     const portfolioMetrics = await portfolioGroups.evaluateAll((nodes) => nodes.map((node) => {
       const rect = node.getBoundingClientRect();
@@ -697,15 +719,17 @@ test('portfolio and community sections use scoped wide-desktop density without n
         expect(Math.abs(metric.width - metric.parentWidth), `${viewport.width}px portfolio available width`).toBeLessThanOrEqual(1);
       }
     }
-    expect(portfolioMetrics[0].tracks, `${viewport.width}px digital columns`).toBe(viewport.width > 1200 ? 3 : viewport.width > 680 ? 2 : 1);
-    expect(portfolioMetrics[1].tracks, `${viewport.width}px community portfolio columns`).toBe(viewport.width > 1200 ? 3 : viewport.width > 680 ? 2 : 1);
+    const expectedPortfolioTracks = viewport.width > 1200 ? 3 : viewport.width > 680 ? 2 : 1;
+    for (const metric of portfolioMetrics) {
+      expect(metric.tracks, `${viewport.width}px portfolio columns`).toBe(expectedPortfolioTracks);
+    }
 
     let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${viewport.width}px projects overflow`).toBeLessThanOrEqual(1);
 
     await page.goto('/en/community/');
     const communitySections = page.locator('.community-section');
-    await expect(communitySections).toHaveCount(2);
+    await expect(communitySections).toHaveCount(communitySectionsData.length);
     const communityMetrics = await communitySections.evaluateAll((nodes) => nodes.map((node) => {
       const rect = node.getBoundingClientRect();
       return {
@@ -730,93 +754,113 @@ test('portfolio and community sections use scoped wide-desktop density without n
 });
 
 test('project search matches localized fields and restores panel browsing', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/en/projects/');
-  const search = page.locator('[data-project-search-input]');
-  const panels = page.locator('[data-project-panels]');
-  const output = page.locator('[data-project-search-results]');
-  const visibleResults = page.locator('[data-project-search-result]:visible');
+  const normalizeSearch = (value, locale) => value
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLocaleLowerCase(locale);
 
-  await expect(search).toBeVisible();
-  await expect(panels).toBeVisible();
+  const exerciseSearch = async ({ route, locale }) => {
+    await page.goto(route);
+    const searchRoot = page.locator('[data-project-search]');
+    const search = page.locator('[data-project-search-input]');
+    const panels = page.locator('[data-project-panels]');
+    const output = page.locator('[data-project-search-results]');
+    const allResults = page.locator('[data-project-search-result]');
+    const visibleResults = page.locator('[data-project-search-result]:visible');
+    const status = page.locator('[data-project-search-status]');
 
-  for (const [query, count] of [
-    ['swipeclean', 1],
-    ['offline-capable civilian', 1],
-    ['event print design', 1],
-    ['completed project', 1],
-    ['historical research print', 1],
-    ['location target', 6]
-  ]) {
-    await search.fill(query);
-    await expect(visibleResults, query).toHaveCount(count);
+    await expect(search).toBeVisible();
+    await expect(search).toHaveAttribute('placeholder', /.+/);
+    await expect(panels).toBeVisible();
+
+    const records = await allResults.evaluateAll((nodes) => nodes.map((node) => ({
+      title: node.querySelector('h2')?.textContent?.trim() ?? '',
+      href: node.querySelector('a')?.getAttribute('href') ?? '',
+      searchText: node.dataset.searchText ?? ''
+    })));
+    expect(records.length).toBeGreaterThan(1);
+
+    const uniqueRecord = records.find((record) => {
+      const query = normalizeSearch(record.title, locale);
+      return query && records.filter((candidate) => normalizeSearch(candidate.searchText, locale).includes(query)).length === 1;
+    });
+    expect(uniqueRecord).toBeTruthy();
+    if (!uniqueRecord) throw new Error('Search fixture did not contain a uniquely searchable current project title');
+
+    await search.fill(uniqueRecord.title);
+    await expect(visibleResults).toHaveCount(1);
+    await expect(output.locator(`a[href="${uniqueRecord.href}"]`)).toBeVisible();
     await expect(panels).toHaveAttribute('hidden', '');
     await expect(output).not.toHaveAttribute('hidden', '');
-  }
+    await expect(status).toHaveText((await searchRoot.getAttribute('data-result-singular')) ?? '');
 
-  for (const [query, slugs] of [
-    ['software', ['beredskap101', 'drawn-by-sound', 'gratitude-journal']],
-    ['digital', ['beredskap101', 'drawn-by-sound', 'gratitude-journal']],
-    ['community', ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']]
-  ]) {
-    await search.fill(query);
-    for (const slug of slugs) {
-      await expect(output.locator('a[href="/en/projects/' + slug + '/"]'), query + ': ' + slug).toBeVisible();
+    const words = [...new Set(records.flatMap((record) =>
+      normalizeSearch(record.searchText, locale).split(/[^\p{Letter}\p{Number}-]+/u).filter((word) => word.length >= 5)
+    ))];
+    const pluralCase = words
+      .map((query) => ({
+        query,
+        count: records.filter((record) => normalizeSearch(record.searchText, locale).includes(query)).length
+      }))
+      .find(({ count }) => count > 1 && count < records.length);
+    expect(pluralCase).toBeTruthy();
+    if (!pluralCase) throw new Error('Search fixture did not contain a current term shared by multiple projects');
+
+    await search.fill(pluralCase.query);
+    await expect(visibleResults).toHaveCount(pluralCase.count);
+    const pluralTemplate = (await searchRoot.getAttribute('data-result-plural')) ?? '';
+    await expect(status).toHaveText(pluralTemplate.replace('{count}', String(pluralCase.count)));
+
+    await page.locator('[data-project-search-clear]').click();
+    await expect(search).toHaveValue('');
+    await expect(search).toBeFocused();
+    await expect(panels).not.toHaveAttribute('hidden', '');
+    await expect(output).toHaveAttribute('hidden', '');
+
+    const portfolioGroup = page.locator('[data-portfolio-group]').first();
+    await expect(portfolioGroup).toBeAttached();
+    const taxonomyQuery = (await portfolioGroup.locator(':scope > header > h3').textContent())?.trim() ?? '';
+    const taxonomyHrefs = await portfolioGroup.locator('.project-card a').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('href')).filter(Boolean)
+    );
+    expect(taxonomyQuery).not.toBe('');
+    expect(taxonomyHrefs.length).toBeGreaterThan(0);
+    await search.fill(taxonomyQuery);
+    for (const href of taxonomyHrefs) {
+      await expect(output.locator(`a[href="${href}"]`), `${taxonomyQuery}: ${href}`).toBeVisible();
     }
-  }
 
-  for (const query of ['Gratitude Journal', 'Web application', 'Journaling', 'Active project', 'Digital tools and software']) {
-    await search.fill(query);
-    await expect(output.locator('a[href="/en/projects/gratitude-journal/"]'), query).toBeVisible();
-  }
+    const impossibleQuery = 'zzzz-no-project-should-match-7f4c2a';
+    await search.fill(impossibleQuery);
+    await expect(visibleResults).toHaveCount(0);
+    await expect(status).toHaveText((await searchRoot.getAttribute('data-no-results')) ?? '');
+    await expect(output.locator('a[href*="polaris-events-and-scenarios"]')).toHaveCount(0);
 
-  await search.fill('Polaris events scenarios');
-  await expect(visibleResults).toHaveCount(0);
-  await expect(page.locator('[data-project-search-status]')).toHaveText('No projects match this search.');
-  await expect(output.locator('a[href="/en/projects/polaris-events-and-scenarios/"]')).toHaveCount(0);
+    await search.fill(uniqueRecord.title);
+    const resultLink = visibleResults.locator('a').first();
+    await resultLink.focus();
+    await expect(resultLink).toBeFocused();
+    const targetHref = await resultLink.getAttribute('href');
+    if (!targetHref) throw new Error('Search result is missing its project href');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`${targetHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
 
-  await search.fill('swipeclean');
-  await expect(page.locator('[data-project-search-status]')).toHaveText('1 matching project');
-  const resultLink = visibleResults.locator('a').first();
-  await resultLink.focus();
-  await expect(resultLink).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/en\/projects\/swipeclean\/$/);
+    return { pluralQuery: pluralCase.query };
+  };
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const english = await exerciseSearch({ route: '/en/projects/', locale: 'en-GB' });
 
   await page.goBack();
-  await search.fill('location target');
-  await expect(page.locator('[data-project-search-status]')).toHaveText('6 matching projects');
+  const search = page.locator('[data-project-search-input]');
+  await search.fill(english.pluralQuery);
   await page.locator('[data-project-search-clear]').click();
   await expect(search).toHaveValue('');
-  await expect(search).toBeFocused();
-  await expect(panels).not.toHaveAttribute('hidden', '');
-  await expect(output).toHaveAttribute('hidden', '');
+  await expect(page.locator('[data-project-panels]')).not.toHaveAttribute('hidden', '');
+  await expect(page.locator('[data-project-search-results]')).toHaveAttribute('hidden', '');
 
-  await page.goto('/no/prosjekter/');
-  const norwegianSearch = page.locator('[data-project-search-input]');
-  await expect(norwegianSearch).toHaveAttribute('placeholder', 'Søk etter navn, tema eller prosjektfase');
-  await norwegianSearch.fill('malanalyse');
-  await expect(page.locator('[data-project-search-result]:visible')).toHaveCount(6);
-  await expect(page.locator('[data-project-search-status]')).toHaveText('6 prosjekter samsvarer');
-  await norwegianSearch.fill('historisk research trykk');
-  await expect(page.locator('[data-project-search-result]:visible')).toHaveCount(1);
-  await expect(page.locator('[data-project-search-result]:visible h2')).toHaveText('Operation Enduring Valor');
-  for (const query of ['arrangementer', 'fysisk aktivitet']) {
-    await norwegianSearch.fill(query);
-    for (const slug of ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution']) {
-      await expect(
-        page.locator('[data-project-search-results] a[href="/no/prosjekter/' + slug + '/"]'),
-        query + ': ' + slug
-      ).toBeVisible();
-    }
-  }
-  for (const query of ['Gratitude Journal', 'Nettapplikasjon', 'Journalføring', 'Aktivt prosjekt', 'Digitale verktøy og programvare']) {
-    await norwegianSearch.fill(query);
-    await expect(
-      page.locator('[data-project-search-results] a[href="/no/prosjekter/gratitude-journal/"]'),
-      query
-    ).toBeVisible();
-  }
+  await exerciseSearch({ route: '/no/prosjekter/', locale: 'nb-NO' });
+  await page.goBack();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });

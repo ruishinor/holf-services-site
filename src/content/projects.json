@@ -94,8 +94,8 @@
     },
     "title": "Polaris Rucking Crew",
     "summary": {
-      "en": "The Polaris Rucking Crew is a volunteer-run local organization in Oslo that uses rucking (hiking with a weighted backpack) to prevent loneliness, depression, and social isolation. We use physical activity and simple, shared challenges to cultivate a sense of accomplishment, togetherness, and team spirit.\n\nOur program is completely free, open to absolutely everyone, and we lend out all necessary equipment so that personal finances won't be a barrier. With us, the team comes before the individual, and in that, we see every individual.\n\n - **What you go through, you grow through**. More resilient, together.",
-      "no": "Polaris er en frivillig lokalforening i Oslo som bruker rucking (turmarsj med sekk og vekt) for å forebygge ensomhet, depresjon og utenforskap. Vi bruker fysisk aktivitet og enkle, felles utfordringer til å bygge mestring, samhold og lagånd. Tilbudet er helt gratis, åpent for absolutt alle, og vi låner ut alt av nødvendig utstyr slik at økonomi ikke skal være en hindring. Hos oss settes teamet foran individuell prestasjon, og gjennom det ser vi også hver enkelt person. Vi deler de tyngste byrdene – både de fysiske og de mentale.\n\n - **Det du går gjennom, vokser du av**. Mer robuste, sammen."
+      "en": "The Polaris Rucking Crew is a volunteer-run local organization in Oslo that uses rucking (hiking with a weighted backpack) to prevent loneliness, depression, and social isolation. We use physical activity and simple, shared challenges to cultivate a sense of accomplishment, togetherness, and team spirit.\n\nOur program is completely free, open to absolutely everyone, and we lend out all necessary equipment so that personal finances won't be a barrier. With us, the team comes before the individual, and in that, we see every individual.\n\n - **What you go through, you will grow through**. More resilient, together.",
+      "no": "Polaris er en frivillig lokalforening i Oslo som bruker rucking (turmarsj med sekk og vekt) for å forebygge ensomhet, depresjon og utenforskap. Vi bruker fysisk aktivitet og enkle, felles utfordringer til å bygge mestring, samhold og lagånd. Tilbudet er helt gratis, åpent for absolutt alle, og vi låner ut alt av nødvendig utstyr slik at økonomi ikke skal være en hindring. Hos oss settes teamet foran individuell prestasjon, og gjennom det ser vi også hver enkelt person. Vi deler de tyngste byrdene – både de fysiske og de mentale.\n\n - **Det du går gjennom, vil du vokse**. Mer robuste, sammen."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -2609,6 +2609,87 @@
         "Paneloppsett",
         "Stilkonsistens",
         "Eksport"
+      ]
+    }
+  },
+  {
+    "slug": "evigheklet-logo-design",
+    "featured": false,
+    "group": "active",
+    "status": "completed",
+    "year": "2026",
+    "stage": {
+      "en": "Completed project",
+      "no": "Fullført prosjekt"
+    },
+    "category": {
+      "en": "Logo design",
+      "no": "Logodesign"
+    },
+    "title": "Evigheklet - Logo design",
+    "summary": {
+      "en": "A completed client design project for Evigheklet, from an initial rose-and-yarn concept to a finished logo package for digital use and print.",
+      "no": "Et fullført designoppdrag for Evigheklet, fra et innledende rose- og garnuttrykk til en ferdig logopakke for digital bruk og trykk."
+    },
+    "image": "/media/projects/evigheklet-logo.webp",
+    "imageAlt": {
+      "en": "Final Evigheklet logo with a red rose, yarn-shaped infinity motif and wordmark",
+      "no": "Ferdig Evigheklet-logo med rød rose, garnformet evighetssymbol og navnetrekk"
+    },
+    "url": "",
+    "tags": [
+      "Logo design",
+      "Vector graphics",
+      "Print production",
+      "Client work"
+    ],
+    "details": {
+      "problem": {
+        "en": "Evigheklet needed a logo based on a rose, yarn/crochet expression and the Evigheklet name, with final assets suitable for both digital use and physical print.",
+        "no": "Evigheklet trengte en logo basert på en rose, et garn-/heklet uttrykk og navnet Evigheklet, med ferdige filer som kunne brukes både digitalt og i fysisk trykk."
+      },
+      "built": {
+        "en": "I developed and refined several directions around the rose-and-yarn motif, prepared the final vector artwork and delivered a structured logo package with full-colour, black, grey, white and watermark variants. The package includes SVG and PNG files for digital use and PDF files prepared for RGB and CMYK workflows, together with practical usage notes.",
+        "no": "Jeg utviklet og videreutviklet flere retninger rundt rose- og garnmotivet, ferdigstilte vektorgrafikken og leverte en strukturert logopakke med fullfarge-, sort-, grå-, hvit- og vannmerkevarianter. Pakken inneholder SVG- og PNG-filer for digital bruk og PDF-filer for RGB- og CMYK-arbeidsflyt, sammen med praktiske bruksinstruksjoner."
+      },
+      "role": {
+        "en": "I handled client dialogue, concept development, logo design, revisions, vector preparation, colour and format preparation, and delivery documentation.",
+        "no": "Jeg sto for kundedialog, konseptutvikling, logodesign, revisjoner, klargjøring av vektorgrafikk, farger og filformater samt dokumentasjon for overlevering."
+      },
+      "evidence": {
+        "en": "The completed logo package was delivered in May 2026. The supplied files include web-ready SVG and PNG assets, RGB and print-ready CMYK PDFs, multiple colour variants and written instructions covering file formats, colour profiles and use in digital and printed material.",
+        "no": "Den ferdige logopakken ble levert i mai 2026. Leveransen inneholder SVG- og PNG-filer for digital bruk, PDF-filer i RGB og trykklar CMYK, flere fargevarianter og skriftlige instruksjoner om filformater, fargeprofiler og bruk i digitale og trykte flater."
+      },
+      "limits": {
+        "en": "This portfolio entry documents the design and delivery work. It does not assess later brand use, customer response or business impact after handover.",
+        "no": "Denne porteføljeoppføringen dokumenterer design- og leveransearbeidet. Den vurderer ikke senere bruk av merkevaren, kundereaksjoner eller forretningsmessig effekt etter overlevering."
+      }
+    },
+    "displayTitle": {
+      "en": "Evigheklet - Logo design",
+      "no": "Evigheklet - Logodesign"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "tagsByLanguage": {
+      "en": [
+        "Logo design",
+        "Vector graphics",
+        "Print production",
+        "Client work"
+      ],
+      "no": [
+        "Logodesign",
+        "Vektorgrafikk",
+        "Trykkproduksjon",
+        "Kundearbeid"
       ]
     }
   },

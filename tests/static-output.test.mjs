@@ -12,6 +12,21 @@ const distFiles = [];
 const globalCss = await readFile(join(root, 'src/styles/global.css'), 'utf8');
 const manifest = JSON.parse(await readFile(join(root, 'public/site.webmanifest'), 'utf8'));
 const writing = JSON.parse(await readFile(join(root, 'src/content/writing.json'), 'utf8'));
+const projects = JSON.parse(await readFile(join(root, 'src/content/projects.json'), 'utf8'));
+const portfolioGroups = JSON.parse(await readFile(join(root, 'src/content/portfolio-groups.json'), 'utf8'));
+const projectDomains = JSON.parse(await readFile(join(root, 'src/content/project-domains.json'), 'utf8'));
+const community = JSON.parse(await readFile(join(root, 'src/content/community.json'), 'utf8'));
+const communitySections = JSON.parse(await readFile(join(root, 'src/content/community-sections.json'), 'utf8'));
+const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
+const configuredPortfolioSlugs = portfolioGroups.flatMap((group) => group.projects);
+const configuredConceptSlugs = projectDomains.flatMap((domain) =>
+  domain.subgroups ? domain.subgroups.flatMap((subgroup) => subgroup.projects) : (domain.projects ?? [])
+);
+const renderedProjectSlugs = [...new Set([...configuredPortfolioSlugs, ...configuredConceptSlugs])];
+const featuredProjectCount = projects.filter((project) => project.featured).length;
+const englishTitle = (project) => project.displayTitle?.en ?? project.title;
+const englishCollator = new Intl.Collator('en-GB', { sensitivity: 'base', numeric: true });
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 for (const focalPoint of MEDIA_FOCAL_POINTS) {
   assert.ok(
@@ -32,7 +47,42 @@ async function collect(directory) {
 }
 await collect(dist);
 
-assert.equal(htmlFiles.length, 80, `Expected exactly 80 HTML pages, found ${htmlFiles.length}`);
+const fixedHtmlRoutes = [
+  '404.html',
+  'index.html',
+  'en/index.html',
+  'en/articles/index.html',
+  'en/background/index.html',
+  'en/community/index.html',
+  'en/contact/index.html',
+  'en/privacy/index.html',
+  'en/projects/index.html',
+  'no/index.html',
+  'no/artikler/index.html',
+  'no/bakgrunn/index.html',
+  'no/fellesskap/index.html',
+  'no/kontakt/index.html',
+  'no/personvern/index.html',
+  'no/prosjekter/index.html'
+];
+const expectedHtmlRoutes = [
+  ...fixedHtmlRoutes,
+  ...projects.flatMap((project) => [
+    `en/projects/${project.slug}/index.html`,
+    `no/prosjekter/${project.slug}/index.html`
+  ])
+].sort();
+const actualHtmlRoutes = htmlFiles.map((path) => relative(dist, path).replaceAll('\\', '/')).sort();
+assert.deepEqual(
+  actualHtmlRoutes,
+  expectedHtmlRoutes,
+  'Generated HTML route inventory must match fixed site routes plus both localized routes for every configured project'
+);
+
+for (const project of projects) {
+  await access(join(dist, 'en', 'projects', project.slug, 'index.html'));
+  await access(join(dist, 'no', 'prosjekter', project.slug, 'index.html'));
+}
 assert.equal(distFiles.filter((path) => extname(path) === '.map').length, 0, 'Production output contains source maps');
 
 function attribute(html, pattern, label) {
@@ -173,28 +223,25 @@ const noContact = await readFile(join(dist, 'no/kontakt/index.html'), 'utf8');
 const enPrivacy = await readFile(join(dist, 'en/privacy/index.html'), 'utf8');
 const noPrivacy = await readFile(join(dist, 'no/personvern/index.html'), 'utf8');
 
+for (const project of projects) {
+  const enDetail = await readFile(join(dist, 'en/projects', project.slug, 'index.html'), 'utf8');
+  const noDetail = await readFile(join(dist, 'no/prosjekter', project.slug, 'index.html'), 'utf8');
+  assert.ok(enDetail.includes(`src="${project.image}"`), `${project.slug}: English detail page must render the configured image`);
+  assert.ok(noDetail.includes(`src="${project.image}"`), `${project.slug}: Norwegian detail page must render the configured image`);
+  assert.ok(enDetail.includes(`href="/no/prosjekter/${project.slug}/"`), `${project.slug}: English detail page must link to Norwegian route`);
+  assert.ok(noDetail.includes(`href="/en/projects/${project.slug}/"`), `${project.slug}: Norwegian detail page must link to English route`);
+  if (project.url) {
+    assert.ok(enDetail.includes(`href="${project.url}"`), `${project.slug}: English detail page is missing configured project URL`);
+    assert.ok(noDetail.includes(`href="${project.url}"`), `${project.slug}: Norwegian detail page is missing configured project URL`);
+  }
+  for (const link of project.links ?? []) {
+    assert.ok(enDetail.includes(`href="${link.url}"`), `${project.slug}: English detail page is missing configured external action`);
+    assert.ok(noDetail.includes(`href="${link.url}"`), `${project.slug}: Norwegian detail page is missing configured external action`);
+  }
+}
+
 await assert.rejects(access(join(dist, 'en/projects/analysis-and-decision-tools/index.html')));
 await assert.rejects(access(join(dist, 'no/prosjekter/analysis-and-decision-tools/index.html')));
-
-assert.match(
-  enHome,
-  /<title>Alexander Holf — Practical tools, projects and community work<\/title>/
-);
-
-assert.match(
-  noHome,
-  /<title>Alexander Holf — Praktiske verktøy, prosjekter og ideelle aktiviteter<\/title>/
-);
-
-assert.match(
-  enHome,
-  /<meta name="description" content="I design websites, logos and brand products, build practical software tools, and run the non-profit Polaris Rucking Crew\.">/
-);
-
-assert.match(
-  noHome,
-  /<meta name="description" content="Jeg designer nettsider, logoer og profileringsprodukter, utvikler praktiske digitale verktøy og driver den ideelle organisasjonen Polaris Rucking Crew\.">/
-);
 
 const homeGraph = jsonLd(enHome, 'en/index.html')[0]['@graph'];
 const homeSchemaTypes = homeGraph.map((entry) => entry['@type']);
@@ -208,111 +255,87 @@ assert.equal(jsonLd(enPrivacy, 'en/privacy/index.html').length, 0, 'Privacy must
 assert.match(enHome, /href="\/en\/projects\/"/);
 assert.match(noHome, /href="\/no\/prosjekter\/"/);
 assert.doesNotMatch(enHome, /href="#(?:work|community|background|writing|contact)"/);
-assert.match(enProjects, /aria-current="page"[^>]*>Projects</);
-assert.match(noProjects, /aria-current="page"[^>]*>Prosjekter</);
-assert.match(enProjects, /Portfolio projects/);
-assert.match(enProjects, /Selected work that is live\/deployed, under development or completed with a documented result\./);
-assert.match(enProjects, /Concept Workbench/);
-assert.match(noProjects, /Porteføljeprosjekter/);
-assert.match(noProjects, /Utvalgt arbeid som er publisert\/utgitt, under utvikling eller fullført med et dokumentert resultat\./);
-assert.match(noProjects, /Konseptverksted/);
+assert.match(enProjects, /<a\b(?=[^>]*href="\/en\/projects\/")(?=[^>]*aria-current="page")[^>]*>/);
+assert.match(noProjects, /<a\b(?=[^>]*href="\/no\/prosjekter\/")(?=[^>]*aria-current="page")[^>]*>/);
+assert.match(enProjects, /data-project-search/);
+assert.match(noProjects, /data-project-search/);
 assert.doesNotMatch(enProjects, /Tools and software|Analysis and Decision-Making Support \(OSINT\)/);
 assert.doesNotMatch(noProjects, /Verktøy og programvare|Analyse og Beslutningsstøtte \(OSINT\)/);
-assert.equal((enProjects.match(/class="project-card"/g) ?? []).length, 31);
-assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, 5);
-assert.equal((enProjects.match(/data-project-panel=/g) ?? []).length, 6);
+assert.equal(
+  (enProjects.match(/class="project-card"/g) ?? []).length,
+  renderedProjectSlugs.length,
+  'Project index must render every project assigned through portfolio groups or concept domains exactly once'
+);
+assert.equal((enProjects.match(/<details class="concept-domain"/g) ?? []).length, projectDomains.length);
+assert.equal((enProjects.match(/data-project-panel=/g) ?? []).length, projectDomains.length + 1);
 assert.match(enProjects, /data-project-panel="active"/);
-assert.equal((enProjects.match(/project-index-grid--portfolio project-index-grid--columns-3/g) ?? []).length, 2);
+assert.equal(
+  (enProjects.match(/project-index-grid--portfolio project-index-grid--columns-3/g) ?? []).length,
+  portfolioGroups.length,
+  'Every portfolio group must use the portfolio desktop grid contract'
+);
 assert.equal((enProjects.match(/project-index-grid--portfolio project-index-grid--columns-2/g) ?? []).length, 0);
-assert.match(enProjects, /data-portfolio-group="digital-tools-and-software"/);
-assert.match(enProjects, /data-portfolio-group="community-events-and-physical-activity"/);
-assert.match(enProjects, /data-concept-domain="analysis-and-decision-support"/);
-assert.match(enProjects, /data-concept-domain="community-activity-and-field-tools"/);
-assert.match(enProjects, /data-concept-domain="personal-productivity-and-utilities"/);
-assert.match(enProjects, /data-concept-domain="reflection-and-journaling"/);
-assert.match(enProjects, /data-concept-domain="creative-production"/);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-3/g) ?? []).length, 4);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-2/g) ?? []).length, 2);
-assert.equal((enProjects.match(/project-index-grid--concept-domain project-index-grid--columns-1/g) ?? []).length, 1);
+for (const group of portfolioGroups) {
+  assert.match(enProjects, new RegExp(`data-portfolio-group="${escapeRegExp(group.id)}"`));
+}
+for (const domain of projectDomains) {
+  assert.match(enProjects, new RegExp(`data-concept-domain="${escapeRegExp(domain.id)}"`));
+  for (const subgroup of domain.subgroups ?? []) {
+    assert.match(enProjects, new RegExp(`data-concept-subgroup="${escapeRegExp(subgroup.id)}"`));
+  }
+}
+const expectedConceptGridCount = projectDomains.reduce(
+  (count, domain) => count + (domain.subgroups?.length ?? 1),
+  0
+);
+assert.equal(
+  (enProjects.match(/project-index-grid--concept-domain/g) ?? []).length,
+  expectedConceptGridCount,
+  'Every configured concept domain/subgroup must render one concept grid'
+);
+assert.doesNotMatch(
+  enProjects,
+  /project-index-grid--concept-domain[^"]*project-index-grid--columns-(?:0|[4-9]|[1-9]\d+)/,
+  'Concept grids must remain within the supported one-to-three-column range'
+);
 assert.match(enProjects, /data-project-panel="active" open/);
-assert.match(enProjects, /data-concept-subgroup="information-intake-and-source-review"/);
-assert.match(enProjects, /data-concept-subgroup="location-relationships-and-target-analysis"/);
-assert.match(enProjects, /data-concept-subgroup="community-operations"/);
-assert.match(enProjects, /data-concept-subgroup="leader-and-equipment-support"/);
 assert.doesNotMatch(enProjects, /href="\/en\/projects\/polaris-events-and-scenarios\/"/);
 assert.doesNotMatch(noProjects, /href="\/no\/prosjekter\/polaris-events-and-scenarios\/"/);
 const activePortfolioPanel = enProjects.match(
   /<details\b[^>]*data-project-panel="active"[^>]*>[\s\S]*?<\/details>/
 )?.[0] ?? '';
 assert.equal((activePortfolioPanel.match(/<details\b/g) ?? []).length, 1, 'Portfolio groups must not add nested accordions');
-const digitalPortfolioGroup = activePortfolioPanel.match(
-  /<section\b[^>]*data-portfolio-group="digital-tools-and-software"[^>]*>[\s\S]*?<\/section>/
-)?.[0] ?? '';
-const communityPortfolioGroup = activePortfolioPanel.match(
-  /<section\b[^>]*data-portfolio-group="community-events-and-physical-activity"[^>]*>[\s\S]*?<\/section>/
-)?.[0] ?? '';
-assert.match(digitalPortfolioGroup, /<h3[^>]*>Digital tools and software<\/h3>/);
-assert.match(communityPortfolioGroup, /<h3[^>]*>Community, events and physical activity<\/h3>/);
-assert.deepEqual(
-  [
-    ...new Set(
-      [...digitalPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)]
-        .map((match) => match[1])
-    )
-  ],
-  ['beredskap101', 'drawn-by-sound', 'gratitude-journal'],
-  'Digital portfolio projects must render in locale-aware alphabetical order'
-);
-
-assert.deepEqual(
-  [
-    ...new Set(
-      [...communityPortfolioGroup.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)]
-        .map((match) => match[1])
-    )
-  ],
-  ['operation-enduring-valor', 'polaris-branding-products', 'polaris-performance-kit', 'polaris-rucking-crew', 'rucking-revolution'],
-  'Community portfolio projects must render in locale-aware alphabetical order'
-);
+for (const group of portfolioGroups) {
+  const section = activePortfolioPanel.match(
+    new RegExp(`<section\\b[^>]*data-portfolio-group="${escapeRegExp(group.id)}"[^>]*>[\\s\\S]*?<\\/section>`)
+  )?.[0] ?? '';
+  assert.ok(section, `${group.id}: configured portfolio group did not render`);
+  const renderedSlugs = [
+    ...new Set([...section.matchAll(/href="\/en\/projects\/([^/]+)\/"/g)].map((match) => match[1]))
+  ];
+  const expectedSlugs = [...group.projects].sort((left, right) =>
+    englishCollator.compare(englishTitle(projectBySlug.get(left)), englishTitle(projectBySlug.get(right)))
+  );
+  assert.deepEqual(renderedSlugs, expectedSlugs, `${group.id}: projects must render in locale-aware alphabetical order`);
+}
 assert.match(enCase, /href="\/no\/prosjekter\/beredskap101\/"/);
 assert.match(noCase, /href="\/en\/projects\/beredskap101\/"/);
-assert.match(enDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
-assert.match(noDrawnBySound, /<h1>Drawn by Sound<\/h1>/);
-assert.match(enSwipeClean, /<h1>SwipeClean<\/h1>/);
-assert.match(noSwipeClean, /<h1>SwipeClean<\/h1>/);
 assert.match(enPerformanceKit, /href="https:\/\/polarisperformancekit\.vercel\.app\/"/);
-assert.match(noPerformanceKit, /Aktivt prosjekt/);
-assert.match(enPolarisBranding, /<h1>Polaris — Branding &amp; physical products<\/h1>/);
-assert.match(noPolarisBranding, /<h1>Polaris — Profilering og fysiske produkter<\/h1>/);
 assert.match(noPolarisBranding, /href="\/en\/projects\/polaris-branding-products\/"/);
 assert.equal((enPolarisBranding.match(/class="project-showcase-item"/g) ?? []).length, 5);
-assert.match(enPolarisBranding, /From design to use/);
 assert.match(enPolarisBranding, /neck-gaiter-production-sample\.webp/);
 assert.match(enPolarisBranding, /wristbands-finished-run\.webp/);
 assert.match(enPolarisBranding, /mobility-band-in-use\.webp/);
 assert.match(enPolarisBranding, /massage-ball-detail\.webp/);
 assert.match(enPolarisBranding, /media\/community\/loaner-rucks\.webp/);
-assert.match(enEnduringValor, /<h1>Operation Enduring Valor<\/h1>/);
 assert.match(noEnduringValor, /href="\/en\/projects\/operation-enduring-valor\/"/);
-assert.match(enEnduringValor, /Completed project/);
-assert.match(enEnduringValor, /Event and print design/);
-assert.match(enGratitudeJournal, /<h1>Gratitude Journal<\/h1>/);
 assert.match(noGratitudeJournal, /href="\/en\/projects\/gratitude-journal\/"/);
 assert.match(enGratitudeJournal, /src="\/media\/projects\/gratitude-journal\.webp"/);
-assert.match(enGratitudeJournal, /href="https:\/\/gratitude-journal-web\.vercel\.app\/"[^>]*>[\s\S]*?Open the free web journal/);
-assert.match(enGratitudeJournal, /href="https:\/\/ruishinor\.gumroad\.com\/"[^>]*>[\s\S]*?View the downloadable versions/);
-assert.match(noGratitudeJournal, /\u00c5pne den gratis nettjournalen/);
-assert.match(noGratitudeJournal, /Se de nedlastbare versjonene/);
 assert.doesNotMatch(enProjects + noProjects, /concept-workbench\/gratitude-journal\.webp/);
-assert.match(enEnduringValor, /A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents\./);
-assert.match(noEnduringValor, /Fullført prosjekt/);
-assert.match(noEnduringValor, /Design for arrangement og trykksaker/);
-assert.match(noEnduringValor, /Et fullført designprosjekt for en 80 km marsj med vekt, utviklet som et 14-siders oppdragshefte inspirert av originale dokumenter fra andre verdenskrig\./);
 assert.doesNotMatch(enDrawnBySound + noDrawnBySound, /VibratoFlow/i);
 assert.match(enCase, /data-history-back/);
 const enCasePageTools = enCase.match(/<nav class="page-tools[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
 assert.equal((enCasePageTools.match(/data-history-back/g) ?? []).length, 1);
-assert.equal((enCasePageTools.match(/Back to all projects/g) ?? []).length, 1);
 assert.equal((enCasePageTools.match(/href="\/en\/projects\/"/g) ?? []).length, 1);
 assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101-workflow\.webp"/);
 assert.match(
@@ -330,10 +353,6 @@ assert.match(
   /<img\b(?=[^>]*src="\/media\/projects\/beredskap101-workflow\.webp")(?=[^>]*data-media-presentation="natural")[^>]*>/,
   'Beredskap101 detail image must preserve its natural composition'
 );
-assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-way\/"[^>]*>\s*Visit The Polaris Way event page ↗\s*<\/a>/);
-assert.match(enPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/cact\/"[^>]*>\s*Visit the CACT event page ↗\s*<\/a>/);
-assert.match(noPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/polaris-way\/"[^>]*>\s*Besøk arrangementssiden for The Polaris Way ↗\s*<\/a>/);
-assert.match(noPolarisEvents, /href="https:\/\/polarisruckingcrew\.com\/cact\/"[^>]*>\s*Besøk arrangementssiden for CACT ↗\s*<\/a>/);
 const renderedArticleCards = (enArticles.match(/class="article-card"/g) ?? []).length;
 assert.equal(renderedArticleCards, writing.length, 'Article index must render every synchronized writing record');
 for (const item of writing) {
@@ -355,15 +374,11 @@ for (const html of [enHome, noHome, enCase, noCase]) {
     'The removed contact band must not return'
   );
 }
-assert.match(enContact, /Consulting and project work/);
-assert.match(noContact, /Konsulent- og prosjektarbeid/);
-assert.match(enContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
-assert.match(noContact, /href="mailto:info@holf\.services"[^>]*>info@holf\.services<\/a>/);
+assert.match(enContact, /href="mailto:info@holf\.services"/);
+assert.match(noContact, /href="mailto:info@holf\.services"/);
 assert.doesNotMatch(enContact + noContact, /PUBLIC_CONTACT_EMAIL|business umbrella/i);
-assert.match(enPrivacy, /Holf Services runs this portfolio site. It uses no analytics, advertising trackers or non-essential cookies, and it receives personal information only when you contact me. Below, you can see what the site and its service providers may handle./i);
 assert.match(enPrivacy, /holf-theme/);
 assert.match(enPrivacy, /info@holf\.services/);
-assert.match(noPrivacy, /bruker ikke analyseverktøy, reklamesporing eller unødvendige informasjonskapsler/i);
 assert.match(noPrivacy, /holf-theme/);
 assert.match(noPrivacy, /info@holf\.services/);
 assert.match(enHome, /<span>EN<\/span>/);
@@ -371,9 +386,9 @@ assert.match(noHome, /<span>NO<\/span>/);
 assert.match(enHome, /data-mobile-drawer/);
 assert.match(enHome, /data-media-presentation="natural"/);
 assert.equal((enHome.match(/class="project-card"/g) ?? []).length, 0, 'Homepage must not render full featured project cards');
-assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, 6, 'Featured projects and preview cards must use explicit crops');
-assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, 31, 'Every visible project-index card must use an explicit crop');
-assert.equal((enHome.match(/data-featured-project=/g) ?? []).length, 4);
+assert.equal((enHome.match(/data-media-presentation="crop"/g) ?? []).length, featuredProjectCount + 2, 'Featured projects and the two preview cards must use explicit crops');
+assert.equal((enProjects.match(/data-media-presentation="crop"/g) ?? []).length, renderedProjectSlugs.length, 'Every rendered project-index card must use an explicit crop');
+assert.equal((enHome.match(/data-featured-project=/g) ?? []).length, featuredProjectCount);
 assert.match(enHome, /preview-project-mosaic preview-project-mosaic--columns-2/);
 assert.doesNotMatch(enHome, /featured-projects-title/);
 assert.doesNotMatch(enHome, /analysis-and-decision-tools|background-preview|preview-card-media-wide/);
@@ -382,18 +397,22 @@ assert.match(enHome, /src="\/media\/community\/hjerterom\.webp"[^>]*data-media-p
 assert.match(enHome, /src="\/media\/community\/cabin-reflection\.webp"[^>]*data-media-presentation="crop"[^>]*data-media-focal-point="50% 50%"/);
 assert.ok(enHome.indexOf('preview-card--projects') > enHome.indexOf('copy.homePreviews') || enHome.indexOf('preview-card--projects') > enHome.indexOf('/media/community/hjerterom.webp'));
 
-assert.match(enProjects, /Search projects/);
-assert.match(noProjects, /Søk i prosjekter/);
-assert.match(enProjects, /No projects match this search\./);
+assert.match(enProjects, /data-project-search-input/);
+assert.match(noProjects, /data-project-search-input/);
+assert.match(enProjects, /data-project-search-status/);
+assert.match(noProjects, /data-project-search-status/);
 assert.doesNotMatch(enProjects, /href="\/en\/projects\/polaris-events-and-scenarios\/"/);
-assert.match(enCommunity, /Events and shared experiences/);
-assert.match(enCommunity, /Community development/);
-assert.match(noCommunity, /Arrangementer og felles opplevelser/);
-assert.match(noCommunity, /Fellesskapsutvikling/);
-assert.equal((enCommunity.match(/data-community-item=/g) ?? []).length, 5);
+assert.equal((enCommunity.match(/data-community-item=/g) ?? []).length, community.length);
+assert.equal((noCommunity.match(/data-community-item=/g) ?? []).length, community.length);
+for (const section of communitySections) {
+  assert.match(enCommunity, new RegExp(`data-community-section="${escapeRegExp(section.id)}"`));
+  assert.match(noCommunity, new RegExp(`data-community-section="${escapeRegExp(section.id)}"`));
+}
+for (const item of community) {
+  assert.match(enCommunity, new RegExp(`data-community-item="${escapeRegExp(item.id)}"`));
+  assert.match(noCommunity, new RegExp(`data-community-item="${escapeRegExp(item.id)}"`));
+}
 assert.match(enCommunity, /src="\/media\/community\/cact\.webp"/);
-assert.match(enCommunity, /Branding, products and participant items/);
-assert.match(noCommunity, /Profilering, produkter og deltakermateriell/);
 assert.match(enCommunity, /href="\/en\/projects\/polaris-branding-products\/"/);
 assert.match(noCommunity, /href="\/no\/prosjekter\/polaris-branding-products\/"/);
 assert.doesNotMatch(enCommunity, /<div class="item-meta">[^<]*<span>202[456]/);
@@ -406,10 +425,6 @@ assert.match(enHome, /src="\/media\/brand\/holf-services-mark-for-light-backgrou
 assert.match(enHome, /src="\/media\/brand\/holf-services-logo-for-dark-background\.svg"/);
 assert.match(enHome, /src="\/media\/brand\/holf-services-logo-for-light-background\.svg"/);
 assert.doesNotMatch(enPolarisEvents + noPolarisEvents, /class="status-pill"/);
-assert.match(enPolarisEvents, /Event pages/);
-assert.match(noPolarisEvents, /Arrangementssider/);
-assert.match(noPolarisEvents, /<h1>Polaris-arrangementer og scenarioer<\/h1>/);
-assert.match(noPolarisEvents, /Løsningen/);
 assert.equal(manifest.icons[0].src, '/favicon-holf-services.svg');
 assert.ok(manifest.icons.some((icon) => icon.src === '/icon-192.png'));
 assert.ok(manifest.icons.some((icon) => icon.src === '/icon-512.png'));

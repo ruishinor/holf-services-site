@@ -32,5 +32,19 @@
       "polaris-rucking-crew",
       "rucking-revolution"
     ]
+  },
+  {
+    "id": "client-work",
+    "title": {
+      "en": "Client work",
+      "no": "Kundearbeid"
+    },
+    "intro": {
+      "en": "Completed work delivered for external clients.",
+      "no": "Fullførte oppdrag levert til eksterne kunder."
+    },
+    "projects": [
+      "evigheklet-logo-design"
+    ]
   }
 ]

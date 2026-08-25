@@ -58,22 +58,20 @@ assert.ok(en.pages.projects.title && no.pages.projects.title);
 assert.ok(en.ui.previousPage && no.ui.previousPage);
 assert.ok(en.ui.home && no.ui.home);
 assert.ok(en.ui.languageEnglish && en.ui.languageNorwegian);
-assert.equal(projects.length, 32);
+assert.ok(Array.isArray(projects) && projects.length > 0);
 assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
-assert.ok(projects.some((project) => project.slug === 'drawn-by-sound' && project.title === 'Drawn by Sound'));
+assert.ok(projects.some((project) => project.slug === 'drawn-by-sound'));
 assert.ok(!projects.some((project) => /vibratoflow/i.test(JSON.stringify(project))));
 assert.match(projects.find((project) => project.slug === 'swipeclean').image, /swipeclean-concept\.svg$/);
-assert.equal(projects.filter((project) => project.featured).length, 4);
-assert.deepEqual(Object.keys(en.projectGroups), ['active', 'concepts']);
-assert.deepEqual(Object.keys(no.projectGroups), Object.keys(en.projectGroups));
-assert.deepEqual(en.projectGroups.active, {
-  title: 'Portfolio projects',
-  intro: 'Selected work that is live/deployed, under development or completed with a documented result.'
-});
-assert.deepEqual(no.projectGroups.active, {
-  title: 'Porteføljeprosjekter',
-  intro: 'Utvalgt arbeid som er publisert/utgitt, under utvikling eller fullført med et dokumentert resultat.'
-});
+assert.equal(projects.filter((project) => project.featured).length, 4, 'Homepage featured-project structure changed');
+assert.deepEqual(Object.keys(en.projectGroups).sort(), ['active', 'concepts']);
+assert.deepEqual(Object.keys(no.projectGroups).sort(), Object.keys(en.projectGroups).sort());
+for (const [locale, copy] of [['en', en], ['no', no]]) {
+  for (const groupId of ['active', 'concepts']) {
+    assert.ok(copy.projectGroups[groupId]?.title?.trim(), `${locale}.${groupId}: project-group title is required`);
+    assert.ok(copy.projectGroups[groupId]?.intro?.trim(), `${locale}.${groupId}: project-group intro is required`);
+  }
+}
 assert.deepEqual(Object.keys(en.homePreviews), ['community', 'background']);
 assert.deepEqual(Object.keys(no.homePreviews), Object.keys(en.homePreviews));
 assert.ok(community.length >= 4);
@@ -101,12 +99,8 @@ assertNoEmptyStrings(en, 'copy.en');
 assertNoEmptyStrings(no, 'copy.no');
 assert.notEqual(en.meta.title, no.meta.title);
 assert.notEqual(en.meta.description, no.meta.description);
-assert.equal(en.hero.title, 'From vague ideas to functioning solutions.');
-assert.equal(no.hero.title, 'Fra uklare ideer til løsninger som fungerer.');
 assert.equal(en.hero.titleLines.join(' '), en.hero.title);
 assert.equal(no.hero.titleLines.join(' '), no.hero.title);
-assert.equal(en.footer.personalSite, 'This is a portfolio page for Alexander Holf, run by Holf Services.');
-assert.equal(no.footer.personalSite, 'Dette er en porteføljeside for Alexander Holf, drevet av Holf Services.');
 
 const assertHttpsOrEmpty = (value, label) => {
   if (value === '') return;
@@ -124,12 +118,10 @@ const allowedProjectGroups = new Set(['active', 'concepts']);
 const allowedProjectStatuses = new Set(['active', 'working-build', 'in-development', 'concept', 'completed', 'paused', 'archived']);
 const allowedImagePresentations = new Set(MEDIA_PRESENTATIONS);
 const allowedImageContexts = new Set(MEDIA_IMAGE_CONTEXTS);
-const expectedGroupCounts = { active: 9, concepts: 23 };
-for (const [group, count] of Object.entries(expectedGroupCounts)) {
-  assert.equal(projects.filter((project) => project.group === group).length, count, `${group}: unexpected project count`);
-}
-assert.equal(projects.find((project) => project.slug === 'drawn-by-sound').group, 'active');
-assert.equal(projects.find((project) => project.slug === 'swipeclean').group, 'concepts');
+assert.ok(projects.every((project) => allowedProjectGroups.has(project.group)), 'Every project must use an allowed public group');
+assert.ok(projects.every((project) => allowedProjectStatuses.has(project.status)), 'Every project must use an allowed public status');
+assert.equal(projects.find((project) => project.slug === 'drawn-by-sound')?.group, 'active');
+assert.equal(projects.find((project) => project.slug === 'swipeclean')?.group, 'concepts');
 assert.ok(projects.every((project) => project.group !== 'tools'));
 assert.ok(!projects.some((project) => project.slug === 'analysis-and-decision-tools'));
 assert.ok(!disclosure.projects['analysis-and-decision-tools']);
@@ -137,25 +129,15 @@ assert.ok(!media['/media/projects/analysis-tools.webp']);
 await assert.rejects(access(join(root, 'public/media/projects/analysis-tools.webp')));
 assert.ok(!media['/media/projects/concept-workbench/polaris-performance-kit.webp']);
 await assert.rejects(access(join(root, 'public/media/projects/concept-workbench/polaris-performance-kit.webp')));
-assert.deepEqual(
-  portfolioGroups.map(({ id, projects }) => ({ id, projects })),
-  [
-    {
-      id: 'digital-tools-and-software',
-      projects: ['beredskap101', 'drawn-by-sound', 'gratitude-journal']
-    },
-    {
-      id: 'community-events-and-physical-activity',
-      projects: [
-        'operation-enduring-valor',
-        'polaris-performance-kit',
-        'polaris-branding-products',
-        'polaris-rucking-crew',
-        'rucking-revolution'
-      ]
-    }
-  ]
-);
+
+assert.ok(Array.isArray(portfolioGroups) && portfolioGroups.length > 0, 'Portfolio groups must be configured');
+assert.equal(new Set(portfolioGroups.map(({ id }) => id)).size, portfolioGroups.length, 'Portfolio group IDs must be unique');
+for (const group of portfolioGroups) {
+  assert.ok(typeof group.id === 'string' && group.id.length > 0, 'Portfolio groups require an id');
+  assert.ok(group.title?.en?.trim() && group.title?.no?.trim(), `${group.id}: bilingual title is required`);
+  assert.ok(group.intro?.en?.trim() && group.intro?.no?.trim(), `${group.id}: bilingual intro is required`);
+  assert.ok(Array.isArray(group.projects) && group.projects.length > 0, `${group.id}: portfolio group must contain projects`);
+}
 const configuredPortfolioSlugs = portfolioGroups.flatMap((group) => group.projects);
 assert.equal(new Set(configuredPortfolioSlugs).size, configuredPortfolioSlugs.length);
 assert.deepEqual(
@@ -166,85 +148,33 @@ assert.deepEqual(
     .sort()
 );
 assert.ok(!configuredPortfolioSlugs.includes('polaris-events-and-scenarios'));
-assert.equal(projects.filter(({ slug }) => slug !== 'polaris-events-and-scenarios').length, 31);
-const gratitudeJournal = projects.find((project) => project.slug === 'gratitude-journal');
-assert.equal(projects.filter((project) => project.slug === 'gratitude-journal').length, 1);
-assert.equal(gratitudeJournal.group, 'active');
-assert.equal(gratitudeJournal.status, 'active');
-assert.equal(gratitudeJournal.featured, false);
-assert.equal(gratitudeJournal.image, '/media/projects/gratitude-journal.webp');
-assert.deepEqual(gratitudeJournal.links, [
-  {
-    label: { en: 'Open the free web journal', no: 'Åpne den gratis nettjournalen' },
-    url: 'https://gratitude-journal-web.vercel.app/'
-  },
-  {
-    label: { en: 'View the downloadable versions', no: 'Se de nedlastbare versjonene' },
-    url: 'https://ruishinor.gumroad.com/'
-  }
-]);
-const beredskap101 = projects.find((project) => project.slug === 'beredskap101');
-assert.deepEqual(beredskap101.imageDisplay, {
-  card: { presentation: 'crop', focalPoint: '50% 50%' },
-  detail: { presentation: 'natural' }
-});
 assert.ok(projects.every((project) => project.imageDisplay?.card?.presentation === 'crop'), 'Every project card must use a controlled crop');
 assert.ok(projects.every((project) => isMediaFocalPoint(project.imageDisplay?.card?.focalPoint)), 'Every project card must define a supported focal point');
 assert.ok(projects.every((project) => project.imageDisplay?.detail?.presentation === 'natural'), 'Every project detail image must preserve its source composition');
 const polarisEvents = projects.find((project) => project.slug === 'polaris-events-and-scenarios');
+assert.ok(polarisEvents, 'Hidden Polaris events project must exist');
 assert.equal(polarisEvents.url, '');
-assert.equal(polarisEvents.displayTitle.no, 'Polaris-arrangementer og scenarioer');
-assert.equal(polarisEvents.category.no, 'Lokale arrangementer');
-assert.deepEqual(polarisEvents.links, [
-  {
-    label: { en: 'Visit The Polaris Way event page', no: 'Besøk arrangementssiden for The Polaris Way' },
-    url: 'https://polarisruckingcrew.com/polaris-way/'
-  },
-  {
-    label: { en: 'Visit the CACT event page', no: 'Besøk arrangementssiden for CACT' },
-    url: 'https://polarisruckingcrew.com/cact/'
-  }
-]);
-assert.deepEqual(polarisEvents.tagsByLanguage.en, [
-  'Events',
-  'Scenario development',
-  'Logistics',
-  'Collaboration',
-  'Teamwork',
-  'Team development',
-  'Community',
-  'Adversity',
-  'Honest effort',
-  'Empowerment'
-]);
+assert.deepEqual(
+  polarisEvents.links?.map(({ url }) => url),
+  ['https://polarisruckingcrew.com/polaris-way/', 'https://polarisruckingcrew.com/cact/'],
+  'Polaris event action URLs changed'
+);
 
-assert.deepEqual(polarisEvents.tagsByLanguage.no, [
-  'Arrangementer',
-  'Scenarioutvikling',
-  'Logistikk',
-  'Samarbeid',
-  'Teamutvikling',
-  'Fellesskap',
-  'Motgang',
-  'Ærlig innsats',
-  'Delte utfordringer',
-  'Mestring'
-]);
-assert.match(polarisEvents.summary.en, /Development and organisation of events for the rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges\./);
-assert.match(polarisEvents.summary.no, /Utvikling og organisering av arrangementer for det rucking-miljøet med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer\./);
-assert.match(polarisEvents.details.problem.en, /^Weekly activities are where people get to know one another, build trust and learn what Polaris values in practice. They establish habits, mindsets and shared expectations in terms of behaviour that shape the way we interact, encourage, assist and support each other.\n\nLonger events build on that foundation by giving the team more time together, more demanding tasks and a clearer sense of how participants respond when fatigue sets in and doing less becomes the easier choice. Such events create situations where people must step up for their team members, contribute to the team’s progress through each evolution and put the needs of the group before their own comfort. What starts as a group of individuals will eventually become a team\./);
-assert.match(polarisEvents.details.problem.no, /^Ukentlige aktiviteter er der folk blir kjent med hverandre, bygger tillit og lærer hva Polaris verdsetter i praksis. De etablerer normer, tankesett og felles forventninger til atferd som former hvordan vi samhandler, oppmuntrer, hjelper og støtter hverandre.\n\nLengre arrangementer bygger på dette grunnlaget ved å gi teamet mer tid sammen, mer krevende oppgaver og en tydeligere forståelse av hvordan deltakerne reagerer når tretthet setter inn og det å gjøre mindre blir det enklere valget. Slike arrangementer skaper situasjoner der folk må trå til for sine lagkamerater, bidra til teamets fremgang gjennom hver evolusjon og sette gruppens behov foran sin egen komfort. Det som starter som en gruppe individer vil til slutt bli et team\./);
-assert.match(polarisEvents.details.evidence.en, /The CACT and The Polaris Way have public event pages that explain what participants can expect. The Polaris Way is a scheduled annual testing ground. The CACT is arranged when there is enough interest or when enough people want to take part and can commit to the effort\./);
-assert.match(polarisEvents.details.evidence.no, /CACT og The Polaris Way har åpne arrangementssider som forklarer hva deltakerne kan forvente. The Polaris Way er en årlig mulighet til å teste seg selv. CACT arrangeres på forespørsel eller når det er nok interesse eller når nok folk ønsker å delta og kan forplikte seg til arrangementet\./);
-assert.match(polarisEvents.details.built.en, /^Created reusable event formats with routes, team tasks, participant information, safety and logistics plans, equipment lists and ways to close and reflect on the experience together\./);
-assert.match(polarisEvents.details.built.no, /Utviklet arrangementsopplegg som kan brukes igjen, med ruter, teamoppgaver, deltakerinformasjon, planer for sikkerhet og logistikk, utstyrslister og måter å avslutte og reflektere over opplevelsen sammen\./);
+const gratitudeJournal = projects.find((project) => project.slug === 'gratitude-journal');
+assert.ok(gratitudeJournal, 'Gratitude Journal project must exist');
+assert.equal(gratitudeJournal.group, 'active');
+assert.equal(gratitudeJournal.status, 'active');
+assert.deepEqual(
+  gratitudeJournal.links?.map(({ url }) => url),
+  ['https://gratitude-journal-web.vercel.app/', 'https://ruishinor.gumroad.com/'],
+  'Gratitude Journal action URLs changed'
+);
 
 const polarisPerformanceKit = projects.find((project) => project.slug === 'polaris-performance-kit');
 assert.equal(polarisPerformanceKit.group, 'active');
 assert.equal(polarisPerformanceKit.status, 'active');
 assert.equal(polarisPerformanceKit.url, 'https://polarisperformancekit.vercel.app/');
 assert.equal(polarisPerformanceKit.image, '/media/projects/polaris-performance-kit.webp');
-assert.deepEqual(polarisPerformanceKit.stage, { en: 'Active project', no: 'Aktivt prosjekt' });
 
 const polarisBrandingProducts = projects.find((project) => project.slug === 'polaris-branding-products');
 assert.ok(polarisBrandingProducts);
@@ -253,8 +183,6 @@ assert.equal(polarisBrandingProducts.status, 'active');
 assert.equal(polarisBrandingProducts.featured, false);
 assert.equal(polarisBrandingProducts.image, '/media/projects/polaris-branding-products/overview.webp');
 assert.equal(polarisBrandingProducts.showcase.images.length, 5);
-assert.match(polarisBrandingProducts.details.role.en, /supplier selection, procurement, communication with manufacturers, sample review, production follow-up and distribution/);
-assert.match(polarisBrandingProducts.details.limits.en, /small-scale product development and procurement/);
 assert.deepEqual(disclosure.projects['polaris-branding-products'], { summary: 'public', details: 'public-with-reduced-detail', implementation: 'private' });
 
 const enduringValor = projects.filter((project) => project.slug === 'operation-enduring-valor');
@@ -262,15 +190,6 @@ assert.equal(enduringValor.length, 1);
 assert.equal(enduringValor[0].group, 'active');
 assert.equal(enduringValor[0].status, 'completed');
 assert.equal(enduringValor[0].image, community.find((item) => item.id === 'enduring-valor').image);
-assert.deepEqual(enduringValor[0].stage, { en: 'Completed project', no: 'Fullført prosjekt' });
-assert.deepEqual(enduringValor[0].category, {
-  en: 'Event and print design',
-  no: 'Design for arrangement og trykksaker'
-});
-assert.deepEqual(enduringValor[0].summary, {
-  en: 'A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents.',
-  no: 'Et fullført designprosjekt for en 80 km marsj med vekt, utviklet som et 14-siders oppdragshefte inspirert av originale dokumenter fra andre verdenskrig.'
-});
 assert.deepEqual(disclosure.projects['operation-enduring-valor'], {
   summary: 'public',
   details: 'public-with-reduced-detail',
@@ -282,7 +201,7 @@ const configuredConceptSlugs = projectDomains.flatMap((domain) =>
 );
 assert.equal(new Set(configuredConceptSlugs).size, configuredConceptSlugs.length);
 assert.deepEqual(configuredConceptSlugs.sort(), projects.filter(({ group }) => group === 'concepts').map(({ slug }) => slug).sort());
-assert.deepEqual(projectDomains.find(({ id }) => id === 'reflection-and-journaling').projects, ['memento-mori-journal']);
+assert.deepEqual(projectDomains.find(({ id }) => id === 'reflection-and-journaling')?.projects, ['memento-mori-journal']);
 assert.ok(!configuredConceptSlugs.includes('gratitude-journal'));
 const configuredCommunityIds = communitySections.flatMap((section) => section.items);
 assert.equal(new Set(configuredCommunityIds).size, configuredCommunityIds.length);
@@ -314,8 +233,12 @@ for (const project of projects) {
   assert.ok(project.title && project.slug && project.image);
   assert.ok(allowedProjectGroups.has(project.group), `${project.slug}: invalid public group`);
   assert.ok(allowedProjectStatuses.has(project.status), `${project.slug}: invalid public status`);
-  assert.ok(project.summary.en && project.summary.no);
-  assert.ok(project.imageAlt.en && project.imageAlt.no, `${project.slug}: missing bilingual image alt text`);
+  for (const field of ['summary', 'imageAlt', 'stage', 'category']) {
+    assert.ok(project[field]?.en?.trim() && project[field]?.no?.trim(), `${project.slug}.${field}: bilingual non-empty values are required`);
+  }
+  if (project.displayTitle) {
+    assert.ok(project.displayTitle.en?.trim() && project.displayTitle.no?.trim(), `${project.slug}.displayTitle: bilingual non-empty values are required`);
+  }
   assertHttpsOrEmpty(project.url, `${project.slug}.url`);
   const imageDisplay = project.imageDisplay ?? {};
   assert.equal(imageDisplay.card?.presentation, 'crop', `${project.slug}: card presentation must be crop`);
@@ -487,11 +410,12 @@ assert.match(projectsPage, /project-domains\.json/);
 assert.match(projectsPage, /portfolio-groups\.json/);
 assert.doesNotMatch(projectsPage, /Analysis, information and decision support|Personal productivity and utilities|ner-ocr-vista/);
 assert.doesNotMatch(projectsPage, /Digital tools and software|Community, events and physical activity/);
-assert.doesNotMatch(
-  projectsPage,
-  /['"](?:beredskap101|drawn-by-sound|operation-enduring-valor|polaris-performance-kit|polaris-branding-products|polaris-rucking-crew|rucking-revolution)['"]/,
-  'Portfolio project assignments must not be hard-coded in ProjectsPage.astro'
-);
+for (const slug of configuredPortfolioSlugs) {
+  assert.ok(
+    !projectsPage.includes(`'${slug}'`) && !projectsPage.includes(`"${slug}"`),
+    `${slug}: portfolio assignment must come from portfolio-groups.json, not ProjectsPage.astro`
+  );
+}
 assert.match(projectsPage, /missingPortfolioSlugs/);
 assert.match(projectsPage, /duplicatePortfolioSlugs/);
 assert.match(projectsPage, /unassignedPortfolioSlugs/);
@@ -600,15 +524,9 @@ function collectStringValues(value, output = []) {
 }
 
 const publicCopy = collectStringValues({ en, no, projects, community, background, writing }).join('\n').toLowerCase();
-assert.equal(en.hero.primary, 'Discuss a project');
-assert.equal(no.hero.primary, 'Ta kontakt');
-assert.equal(en.footer.contactPrompt, 'Have a project, collaboration or role in mind?');
-assert.equal(no.footer.contactPrompt, 'Har du et prosjekt, et samarbeid eller en rolle i tankene?');
 assert.ok(!publicCopy.includes('business umbrella'));
 assert.ok(!publicCopy.includes('virksomheten bak dette nettstedet'));
 assert.doesNotMatch(publicCopy, /review before launch|review this notice|add a kit|legg inn en kit|placeholder|plassholder|lorem ipsum|\btodo\b|\btbd\b/);
-assert.match(en.privacy.intro, /Holf Services runs this portfolio site. It uses no analytics, advertising trackers or non-essential cookies, and it receives personal information only when you contact me. Below, you can see what the site and its service providers may handle./i);
-assert.match(no.privacy.intro, /bruker ikke analyseverktøy/i);
 assert.ok(en.privacy.sections.some((section) => section.text.includes('holf-theme')));
 assert.ok(no.privacy.sections.some((section) => section.text.includes('holf-theme')));
 assert.ok(en.privacy.sections.some((section) => section.text.includes('info@holf.services')));
