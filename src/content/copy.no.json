@@ -112,37 +112,37 @@
     ]
   },
   "areas": {
-    "eyebrow": "Slik jobber jeg",
+    "eyebrow": "Et innblikk i hvordan jeg jobber og hva jeg kan bidra med",
     "title": "Programvare som verktøy, grafisk design og ideelt arbeid.",
     "intro": "Dette er det jeg primært jobber med - både i enkeltoppdrag og gjennom mine egne prosjekter.",
     "items": [
       {
         "number": "01",
-        "title": "Verktøy og systemer",
-        "text": "Programvare, prototyper og arbeidsflyt og -prosesser for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking. Jeg utvikler programvare som verktøy både for meg selv og for andre."
+        "title": "Digitale verktøy og programvareløsninger",
+        "text": "Programvare, prototyper og arbeidsflyt og -prosesser for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking. Jeg utvikler enkel programvare som verktøy både for meg selv og for andre."
       },
       {
         "number": "02",
         "title": "Nettsider og grafisk design",
-        "text": "Nettsider, layouts, logoer, patcher, merch og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
+        "text": "Nettsider, layouter, logoer, patcher, merch og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
       },
       {
         "number": "03",
         "title": "Fellesskap og arrangementer",
-        "text": "Planlegging og gjennomføring av ukentlige aktiviteter, arrangementer og ideelle prosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
+        "text": "Planlegging og gjennomføring av idrettsaktiviteter, arrangementer og ideelle prosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
       }
     ]
   },
   "work": {
     "eyebrow": "Utvalgte prosjekter",
     "title": "Prosjekter, verktøy og pågående arbeid.",
-    "intro": "Pågående arbeid og utvalgte prosjekter, alt fra tiltak for å bygge fellesskap og tilhørighet, til nettsider og logoer, til fungerende programvareverktøy og tidlig-fase konseptutvikling.",
+    "intro": "Her finner du alt fra nettsider, logoer og trykksaker til prosjekter for å bygge fellesskap, fungerende programvare og konsepter i tidlige faser.",
     "cta": "Se prosjektet"
   },
   "community": {
     "eyebrow": "Fellesskap og arrangementer",
     "title": "Endring starter med folk som stiller opp, og fellesskap vokser gjennom felles innsats.",
-    "intro": "Polaris Rucking Crew er et lavterskel aktivitetstilbud som har rucking som sosial trening som hovedfokus. Vi har fokus på ærlig innsats, inkludering, fysisk og psykisk helse, og meningsdanning gjennom delte utfordringer.",
+    "intro": "Polaris Rucking Crew er et gratis ukentlig fellesskap og lavterskel aktivitetstilbud i Oslo med rucking som 'sosial fitness'. Vi legger vekt på inkludering, felles innsats, fysisk aktivitet og på å gi folk en grunn til å fortsette å møte opp.",
     "imageAlt": "Deltakere i Polaris gjennomfører en team- og førstehjelpsøvelse utendørs",
     "quote": "Et fellesskap bygget på delte utfordringer, ærlig innsats og gjensidig støtte.",
     "cta": "Besøk nettsiden til Polaris Rucking Crew"
@@ -150,7 +150,7 @@
   "background": {
     "eyebrow": "Bakgrunn",
     "title": "Erfaring fra beredskap, sikkerhet, analyse og frivillig arbeid.",
-    "intro": "Bakgrunnen min har lært meg å utfordre antakelser, prioritere og lage verktøy som fortsatt er forståelige når folk er under press eller slitne.",
+    "intro": "Bakgrunnen min inkluderer beredskap og krisehåndtering, analyse og arbeid med åpne kilder, internasjonalt frivillig arbeid og teamledelse.",
     "caption": "Noen ganger er det beste steget framover å ta et skritt tilbake.",
     "imageAlt": "Silhuett av Alexander inne i en hytte i Alaska, bak et trebord med en stol på hver side, mens han ser ut mot den grønne skogen"
   },
@@ -167,7 +167,7 @@
   "writing": {
     "eyebrow": "Artikler",
     "title": "Artikler om rucking, fellesskap, tilhørighet, motgang og utvikling av team.",
-    "intro": "Jeg skriver om det jeg har lært av å lede aktiviteter og team: ubehag, deltakelse og hvorfor folk velger å komme tilbake.",
+    "intro": "Jeg skriver om det jeg har lært av å lede aktiviteter og team: verdien av motgang og utfordringer, mestringsfølelse, lavterskel deltakelse og hvorfor folk velger å komme tilbake.",
     "cta": "Les artikler",
     "all": "Se alle Polaris-artikler"
   },
@@ -227,7 +227,7 @@
       "intro": "Utvalgt arbeid som er publisert/utgitt, under utvikling eller fullført med et dokumentert resultat."
     },
     "concepts": {
-      "title": "Konseptverksted",
+      "title": "Idéutvikling og prototyper",
       "intro": "Konsepter, prototyper og utforskende løsninger. Oppføringene viser arbeid på ulike stadier, fra tidlige ideer og visuelle studier til fungerende prototyper som fortsatt testes eller videreutvikles."
     }
   },
