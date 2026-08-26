@@ -26,25 +26,25 @@
       "no": "Prosjekter utviklet rundt fellesskapsarbeid, arrangementer, rucking og praktisk aktivitet."
     },
     "projects": [
-      "operation-enduring-valor",
       "polaris-performance-kit",
-      "polaris-branding-products",
       "polaris-rucking-crew",
       "rucking-revolution"
     ]
   },
   {
-    "id": "client-work",
+    "id": "design-identity-and-print",
     "title": {
-      "en": "Client work",
-      "no": "Kundearbeid"
+      "en": "Design, identity and print",
+      "no": "Design, identitet og trykk"
     },
     "intro": {
-      "en": "Completed work delivered for external clients.",
-      "no": "Fullførte oppdrag levert til eksterne kunder."
+      "en": "Logo, identity and print work developed for client and independent projects.",
+      "no": "Logo-, identitets- og trykkarbeid utviklet for kundeoppdrag og egne prosjekter."
     },
     "projects": [
-      "evigheklet-logo-design"
+      "evigheklet-logo-design",
+      "operation-enduring-valor",
+      "polaris-branding-products"
     ]
   }
 ]

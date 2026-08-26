@@ -8,6 +8,7 @@ interface Props {
 type Segment = {
   text: string;
   strong: boolean;
+  emphasis?: boolean;
 };
 
 const { text } = Astro.props;
@@ -16,5 +17,7 @@ const segments = parseInlineStrong(text) as Segment[];
 {segments.map((segment) => (
   segment.strong
     ? <strong class="inline-strong">{segment.text}</strong>
-    : segment.text
+    : segment.emphasis
+      ? <em class="inline-emphasis">{segment.text}</em>
+      : segment.text
 ))}

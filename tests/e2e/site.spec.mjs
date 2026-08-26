@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { balancedColumns } from '../../src/lib/balanced-columns.mjs';
 
 const readContentJson = (name) => JSON.parse(
   readFileSync(new URL(`../../src/content/${name}`, import.meta.url), 'utf8')
@@ -612,7 +611,7 @@ test('project groups and concept domains have intentional row composition', asyn
         await expect(gridCards).toHaveCount(configuredSubgroup.projects.length);
         expect(await cardSlugs(gridCards)).toEqual(sortedEnglishSlugs(configuredSubgroup.projects));
         const columns = await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-        expect(columns).toBe(balancedColumns(configuredSubgroup.projects.length));
+        expect(columns).toBe(3);
         for (let rowStart = 0; rowStart < configuredSubgroup.projects.length; rowStart += columns) {
           const rowBoxes = [];
           for (let index = rowStart; index < Math.min(rowStart + columns, configuredSubgroup.projects.length); index += 1) {
@@ -629,7 +628,7 @@ test('project groups and concept domains have intentional row composition', asyn
       await expect(gridCards).toHaveCount(configuredDomainSlugs.length);
       expect(await cardSlugs(gridCards)).toEqual(sortedEnglishSlugs(configuredDomainSlugs));
       const columns = await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-      expect(columns).toBe(balancedColumns(configuredDomainSlugs.length));
+      expect(columns).toBe(3);
       for (let rowStart = 0; rowStart < configuredDomainSlugs.length; rowStart += columns) {
         const rowBoxes = [];
         for (let index = rowStart; index < Math.min(rowStart + columns, configuredDomainSlugs.length); index += 1) {

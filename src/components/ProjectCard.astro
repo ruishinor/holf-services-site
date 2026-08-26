@@ -21,6 +21,8 @@ interface Props {
 }
 const { lang, copy, project, href, eager = false } = Astro.props;
 const title = 'displayTitle' in project && project.displayTitle ? local(project.displayTitle, lang) : project.title;
+const [titlePrimary = title, ...titleSecondaryParts] = title.split('\n');
+const titleSecondary = titleSecondaryParts.join('\n').trim();
 const imageDisplay = ('imageDisplay' in project ? project.imageDisplay : undefined) as ImageDisplay | undefined;
 const cardDisplay = imageDisplay?.card;
 const summaryId = `project-summary-${project.slug}`;
@@ -42,14 +44,20 @@ const collapseLabel = lang === 'no' ? 'Skjul' : 'Collapse';
 
   <div class="project-card-copy">
     <a class="project-card-heading-link" href={href}>
-      <p class="project-card-category"><InlineStrong text={`${local(project.category, lang)} · ${local(project.stage, lang)}`} /></p>
-      <h3><InlineStrong text={title} /></h3>
+      <p class="project-card-category"><InlineStrong text={local(project.category, lang)} /><span class="project-card-stage">{' · '}<InlineStrong text={local(project.stage, lang)} /></span></p>
+      <h3>
+  <span class="project-card-title-primary"><InlineStrong text={titlePrimary} /></span>
+  {titleSecondary && (
+    <span class="project-card-title-secondary"><InlineStrong text={titleSecondary} /></span>
+  )}
+</h3>
     </a>
 
     <p id={summaryId} class="project-summary project-summary--collapsible" data-project-summary>
       <InlineStrong text={local(project.summary, lang)} />
     </p>
 
+    <div class="project-card-actions">
     <button
       class="project-summary-toggle"
       type="button"
@@ -67,6 +75,7 @@ const collapseLabel = lang === 'no' ? 'Skjul' : 'Collapse';
     <a class="project-link" href={href} aria-label={`${stripInlineStrong(copy.work.cta)}: ${stripInlineStrong(title)}`}>
       <span aria-hidden="true"></span><InlineStrong text={copy.work.cta} /><span aria-hidden="true">→</span>
     </a>
+  </div>
   </div>
 </article>
 

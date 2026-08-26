@@ -50,6 +50,16 @@ assert.deepEqual(parseInlineStrong('Empty **** marker'), [
 assert.equal(stripInlineStrong('Before **important** after'), 'Before important after');
 assert.equal(stripInlineStrong('Unmatched **marker'), 'Unmatched **marker');
 
+assert.deepEqual(parseInlineStrong('More resilient, *together*.'), [
+  { text: 'More resilient, ', strong: false },
+  { text: 'together', strong: false, emphasis: true },
+  { text: '.', strong: false }
+]);
+assert.equal(
+  stripInlineStrong('More resilient, *together*.'),
+  'More resilient, together.'
+);
+
 assert.deepEqual(
   Array.from({ length: 10 }, (_, count) => balancedColumns(count)),
   [1, 1, 2, 3, 2, 1, 3, 1, 2, 3]

@@ -89,13 +89,13 @@
       "no": "Aktivt prosjekt"
     },
     "category": {
-      "en": "Weekly community activities",
-      "no": "Ukentlige aktiviteter"
+      "en": "Community, events and physical activity",
+      "no": "Fellesskap, arrangementer og fysisk aktivitet"
     },
-    "title": "Polaris Rucking Crew",
+    "title": "Polaris Rucking Crew - About the community",
     "summary": {
-      "en": "The Polaris Rucking Crew is a volunteer-run local organization in Oslo that uses rucking (hiking with a weighted backpack) to prevent loneliness, depression, and social isolation. We use physical activity and simple, shared challenges to cultivate a sense of accomplishment, togetherness, and team spirit.\n\nOur program is completely free, open to absolutely everyone, and we lend out all necessary equipment so that personal finances won't be a barrier. With us, the team comes before the individual, and in that, we see every individual.\n\n - **What you go through, you will grow through**. More resilient, together.",
-      "no": "Polaris er en frivillig lokalforening i Oslo som bruker rucking (turmarsj med sekk og vekt) for å forebygge ensomhet, depresjon og utenforskap. Vi bruker fysisk aktivitet og enkle, felles utfordringer til å bygge mestring, samhold og lagånd. Tilbudet er helt gratis, åpent for absolutt alle, og vi låner ut alt av nødvendig utstyr slik at økonomi ikke skal være en hindring. Hos oss settes teamet foran individuell prestasjon, og gjennom det ser vi også hver enkelt person. Vi deler de tyngste byrdene – både de fysiske og de mentale.\n\n - **Det du går gjennom, vil du vokse**. Mer robuste, sammen."
+      "en": "The Polaris Rucking Crew is a volunteer-run local organization in Oslo that uses rucking (hiking with a weighted backpack) to prevent loneliness, depression, and social isolation.\n\nWe use social fitness and simple, shared challenges to cultivate a sense of accomplishment, togetherness, and team spirit.\n\nOur program is completely free, open to absolutely everyone, and we lend out all necessary equipment so that personal finances won't be a barrier. With us, the team comes before the individual, and in that, we see every individual.\n\n - **What you go through, you will grow through**.\n\nMore resilient, *together*.",
+      "no": "Polaris er en frivillig lokalforening i Oslo som bruker rucking (turmarsj med sekk og vekt) for å forebygge ensomhet, depresjon og utenforskap. Vi bruker fysisk aktivitet og enkle, felles utfordringer til å bygge mestring, samhold og lagånd. Tilbudet er helt gratis, åpent for absolutt alle, og vi låner ut alt av nødvendig utstyr slik at økonomi ikke skal være en hindring. Hos oss settes teamet foran individuell prestasjon, og gjennom det ser vi også hver enkelt person. Vi deler de tyngste byrdene – både de fysiske og de mentale.\n\n - **Det du går gjennom, vil du vokse gjennom**. Mer robuste, *sammen*."
     },
     "image": "/media/community/polaris-sunset.webp",
     "imageAlt": {
@@ -132,8 +132,8 @@
       }
     },
     "displayTitle": {
-      "en": "Polaris Rucking Crew",
-      "no": "Polaris Rucking Crew"
+      "en": "Polaris Rucking Crew\n- A Community for Everyone",
+      "no": "Polaris Rucking Crew\n- Et fellesskap for alle"
     },
     "imageDisplay": {
       "card": {
@@ -175,8 +175,8 @@
     },
     "title": "Branding & physical products - Example of work for Polaris Rucking Crew",
     "summary": {
-      "en": "Design, supplier sourcing and production follow-up for and the distribution of physical promotional items and participant materials developed for Polaris Rucking Crew; including, amongst other things, patches, stickers, business cards, neck gaiters, silicone wristbands, training equipment and other promotional items. Also included the design of the logo and visual identity for Polaris Rucking Crew.",
-      "no": "Design, leverandørvalg, produksjonsoppfølging og distribusjon av fysiske profileringsartikler og deltakermateriell utviklet for Polaris Rucking Crew; herunder blant annet patcher, klistremerker, visittkort, hals/buff, silikon-armbånd, treningsutstyr, og andre profileringsartikler. Omfattet også utforming av logoen og den visuelle identiteten til Polaris Rucking Crew."
+      "en": "Design, supplier sourcing and production follow-up for and the distribution of physical promotional items and participant materials developed for Polaris Rucking Crew.\n\nThis has included, amongst other things, patches, stickers, business cards, neck gaiters, silicone wristbands, training equipment and other promotional items. Also included the design of the logo and visual identity for Polaris Rucking Crew.",
+      "no": "Design, leverandørvalg, produksjonsoppfølging og distribusjon av fysiske profileringsartikler og deltakermateriell utviklet for Polaris Rucking Crew.\n\nDette har inkludert blant annet patcher, klistremerker, visittkort, hals/buff, silikon-armbånd, treningsutstyr, og andre profileringsartikler. Omfattet også utforming av logoen og den visuelle identiteten til Polaris Rucking Crew."
     },
     "image": "/media/projects/polaris-branding-products/overview.webp",
     "imageAlt": {
@@ -299,8 +299,8 @@
       ]
     },
     "displayTitle": {
-      "en": "Polaris — Branding & physical products",
-      "no": "Polaris — Profilering og fysiske produkter"
+      "en": "Polaris Rucking Crew\n - Branding & physical products",
+      "no": "Polaris Rucking Crew\n — Profilering og fysiske produkter"
     },
     "tagsByLanguage": {
       "en": [
@@ -331,7 +331,7 @@
       "en": "Community events",
       "no": "Lokale arrangementer"
     },
-    "title": "Polaris events and scenarios",
+    "title": "Polaris Rucking Crew - Events and scenarios",
     "summary": {
       "en": "Development and organisation of events for the rucking community, with a focus on fostering a sense of community, resilience and belonging amongst participants through shared effort and working together to overcome challenges.",
       "no": "Utvikling og organisering av arrangementer for det rucking-miljøet med fokus på å fremme fellesskapsfølelse, resiliens og tilhørighet blant deltakerne gjennom felles innsats og samarbeid for å overkomme utfordringer."
@@ -396,8 +396,8 @@
       }
     },
     "displayTitle": {
-      "en": "Polaris events and scenarios",
-      "no": "Polaris-arrangementer og scenarioer"
+      "en": "Polaris Rucking Crew - Events and scenarios",
+      "no": "Polaris Rucking Crew - Arrangementer og scenarioer"
     },
     "tagsByLanguage": {
       "en": [
@@ -2628,8 +2628,8 @@
     },
     "title": "Evigheklet - Logo design",
     "summary": {
-      "en": "A completed client design project for Evigheklet, from an initial rose-and-yarn concept to a finished logo package for digital use and print.",
-      "no": "Et fullført designoppdrag for Evigheklet, fra et innledende rose- og garnuttrykk til en ferdig logopakke for digital bruk og trykk."
+      "en": "Logo development for a new business selling crochet patterns and ready-made crocheted flowers.\n\nFrom the client’s initial infinity-rose-and-yarn direction through concept development, refinement and a production-ready set of variants for digital use, product marking and print.",
+      "no": "Logoutvikling for en ny virksomhet som skulle selge hekleoppskrifter og ferdig-heklede blomster.\n\nFra kundens første retning med evighetsrose og garn gjennom konseptutvikling og videre bearbeiding til et produksjonsklart sett med varianter for digital bruk, produktmerking og trykk."
     },
     "image": "/media/projects/evigheklet-logo.webp",
     "imageAlt": {
@@ -2645,24 +2645,24 @@
     ],
     "details": {
       "problem": {
-        "en": "Evigheklet needed a logo based on a rose, yarn/crochet expression and the Evigheklet name, with final assets suitable for both digital use and physical print.",
-        "no": "Evigheklet trengte en logo basert på en rose, et garn-/heklet uttrykk og navnet Evigheklet, med ferdige filer som kunne brukes både digitalt og i fysisk trykk."
+        "en": "The client was preparing to sell crochet patterns and ready-made crocheted flowers and needed a logo before launch. The same identity had to work on patterns and images, web and social channels, and small physical applications such as labels, bouquet patches and other product marking. That meant balancing a recognisable rose-and-yarn expression with versions simple enough for small or monochrome use.",
+        "no": "Kunden var i ferd med å starte salg av hekleoppskrifter og ferdig-heklede blomster og trengte en logo før lansering. Den samme identiteten måtte fungere på oppskrifter og bilder, på nett og i sosiale medier, og i små fysiske formater som merkelapper, patches på buketter og annen produktmerking. Det krevde et gjenkjennelig rose- og garnuttrykk som også kunne fungere enkelt og ensfarget i små formater."
       },
       "built": {
-        "en": "I developed and refined several directions around the rose-and-yarn motif, prepared the final vector artwork and delivered a structured logo package with full-colour, black, grey, white and watermark variants. The package includes SVG and PNG files for digital use and PDF files prepared for RGB and CMYK workflows, together with practical usage notes.",
-        "no": "Jeg utviklet og videreutviklet flere retninger rundt rose- og garnmotivet, ferdigstilte vektorgrafikken og leverte en strukturert logopakke med fullfarge-, sort-, grå-, hvit- og vannmerkevarianter. Pakken inneholder SVG- og PNG-filer for digital bruk og PDF-filer for RGB- og CMYK-arbeidsflyt, sammen med praktiske bruksinstruksjoner."
+        "en": "Exploration of four main visual directions with variations, then refined the selected route through the rose, yarn and infinity-form construction, composition, typography and colour. The final logo package was prepared in full-colour, black, grey, white and watermark variants, with SVG and transparent PNG files for digital use and RGB/CMYK PDFs for print and production.",
+        "no": "Utforsking av fire hovedretninger med flere varianter, og videreutviklet deretter den valgte retningen gjennom roseuttrykket, garnmotivet, evighetsformen, komposisjon, typografi og farger. Den ferdige logopakken ble klargjort i fullfarge, sort, grått, hvitt og vannmerkevarianter, med SVG- og transparente PNG-filer for digital bruk og PDF-filer i RGB og CMYK for trykk og produksjon."
       },
       "role": {
-        "en": "I handled client dialogue, concept development, logo design, revisions, vector preparation, colour and format preparation, and delivery documentation.",
-        "no": "Jeg sto for kundedialog, konseptutvikling, logodesign, revisjoner, klargjøring av vektorgrafikk, farger og filformater samt dokumentasjon for overlevering."
+        "en": "Led client dialogue, concept development, revisions, vector refinement, typography and colour decisions, production preparation, file organisation and handover documentation.",
+        "no": "Ledet kundedialog, konseptutvikling, revisjoner, videre bearbeiding av vektorgrafikken, typografi og fargevalg, produksjonsklargjøring, filstruktur og dokumentasjon for overlevering."
       },
       "evidence": {
-        "en": "The completed logo package was delivered in May 2026. The supplied files include web-ready SVG and PNG assets, RGB and print-ready CMYK PDFs, multiple colour variants and written instructions covering file formats, colour profiles and use in digital and printed material.",
-        "no": "Den ferdige logopakken ble levert i mai 2026. Leveransen inneholder SVG- og PNG-filer for digital bruk, PDF-filer i RGB og trykklar CMYK, flere fargevarianter og skriftlige instruksjoner om filformater, fargeprofiler og bruk i digitale og trykte flater."
+        "en": "The agreed logo package was completed and delivered in May 2026 with practical notes covering formats, scaling, colour profiles and use by print and production suppliers. After the contracted work and normal handover were complete, I also prepared and paid for a small sticker run using the finished logo and mailed it to the client without announcing it beforehand. The client received the unexpected extra after the weekend and responded that she was very pleased and grateful.",
+        "no": "Den avtalte logopakken ble ferdigstilt og levert i mai 2026, med praktiske bruksnotater om filformater, skalering, fargeprofiler og bruk hos trykkeri og produksjonsleverandører. Etter at det avtalte oppdraget og den ordinære overleveringen var avsluttet, klargjorde og betalte jeg også for et lite opplag klistremerker med den ferdige logoen og sendte dem til kunden uten å varsle om det på forhånd. Kunden mottok overraskelsen etter helgen og ga tilbakemelding om at hun var svært fornøyd og takknemlig."
       },
       "limits": {
-        "en": "This portfolio entry documents the design and delivery work. It does not assess later brand use, customer response or business impact after handover.",
-        "no": "Denne porteføljeoppføringen dokumenterer design- og leveransearbeidet. Den vurderer ikke senere bruk av merkevaren, kundereaksjoner eller forretningsmessig effekt etter overlevering."
+        "en": "This was a logo assignment rather than a full brand-identity, packaging, website or broader brand-strategy project. The project page documents the design process and delivered assets.",
+        "no": "Dette var et logooppdrag, ikke et komplett arbeid med visuell identitet, emballasje, nettside eller utarbeidelse av en overordnet merkevarestrategi. Prosjektsiden dokumenterer designprosessen og leveransen."
       }
     },
     "displayTitle": {
@@ -2677,6 +2677,66 @@
       "detail": {
         "presentation": "natural"
       }
+    },
+    "showcase": {
+      "title": {
+        "en": "From concepts to delivery",
+        "no": "Fra konsepter til levering"
+      },
+      "intro": {
+        "en": "Selected working material from the project: early concept directions, vector refinement, late-stage variations and the sticker artwork prepared after handover.",
+        "no": "Utvalgt arbeidsmateriale fra prosjektet: tidlige konseptretninger, videre bearbeiding av vektorgrafikken, senere varianter og klistremerkearbeidet som ble gjort etter overleveringen."
+      },
+      "images": [
+        {
+          "src": "/media/projects/evigheklet/evigheklet-concept-directions.webp",
+          "alt": {
+            "en": "Four Evigheklet logo concept directions combining roses, yarn or rope infinity forms and the wordmark",
+            "no": "Fire konseptretninger for Evigheklet-logoen med ulike kombinasjoner av rose, garn- eller tauformet evighetssymbol og navnetrekk"
+          },
+          "caption": {
+            "en": "Four concept directions explored before narrowing the work to the selected route.",
+            "no": "Fire konseptretninger som ble utforsket før arbeidet ble snevret inn mot den valgte retningen."
+          },
+          "presentation": "contain"
+        },
+        {
+          "src": "/media/projects/evigheklet/evigheklet-vector-refinement.webp",
+          "alt": {
+            "en": "Vector editing views showing refinement of the rose, yarn loop, leaf details and colour handling",
+            "no": "Arbeidsbilder fra vektorredigering med videre bearbeiding av rose, garnløkke, bladdetaljer og fargehåndtering"
+          },
+          "caption": {
+            "en": "Refinement moved from broad visual directions into cleaned vector shapes, small details and production-ready colour handling.",
+            "no": "Videre bearbeiding gikk fra overordnede visuelle retninger til ryddige vektorformer, små detaljer og fargehåndtering for produksjon."
+          },
+          "presentation": "contain"
+        },
+        {
+          "src": "/media/projects/evigheklet/evigheklet-late-stage-variations.webp",
+          "alt": {
+            "en": "Late-stage Evigheklet logo variations arranged together for comparison",
+            "no": "Senere Evigheklet-logovarianter samlet for sammenligning"
+          },
+          "caption": {
+            "en": "Late-stage variations tested composition, rose placement, typography, wordmark treatment and colour before the final version was locked.",
+            "no": "Senere varianter testet komposisjon, plassering av rosen, typografi, navnetrekk og farger før sluttversjonen ble fastsatt."
+          },
+          "presentation": "contain"
+        },
+        {
+          "src": "/media/projects/evigheklet/evigheklet-sticker-sheet.webp",
+          "alt": {
+            "en": "Sticker sheet artwork showing colour, black, grey and white Evigheklet logo variants",
+            "no": "Klistremerkeark med Evigheklet-logoen i fullfarge, sort, grått og hvitt"
+          },
+          "caption": {
+            "en": "Sticker artwork prepared for the post-handover print run that was mailed to the client as an unannounced gift to symbolize a significant milestone in the client's journey.",
+            "no": "Klistremerkearbeid klargjort for det mindre opplaget som ble produsert etter overleveringen og sendt til kunden som en overraskende gave for å symbolisere en vesentlig milepæl i kundens nye retning."
+          },
+          "presentation": "contain"
+        }
+      ]
     },
     "tagsByLanguage": {
       "en": [
@@ -2709,8 +2769,8 @@
     },
     "title": "Operation Enduring Valor",
   "summary": {
-    "en": "A completed design project for an 80 km ruck march, developed as a 14-page mission brief inspired by original Second World War documents.",
-    "no": "Et fullført designprosjekt for en 80 km marsj med vekt, utviklet som et 14-siders oppdragshefte inspirert av originale dokumenter fra andre verdenskrig."
+    "en": "A completed design project for an 80 km ruck march for the annual D-Day commemoration in Normandy, France.\n\nI developed a 14-page mission brief inspired by original Second World War documents, including a stand-alone adaptation of the original Eisenhower motivational speech to the Allied forces. \n\nIn this was also a historical route overview with gpx coordinates mapped throughout the march – all of which could be carried with you while completing the march.",
+    "no": "Et ferdigstilt designprosjekt for en 80 km lang marsj med vekt i sekk i forbindelse med den årlige D-Day-markeringen i Normandie, Frankrike.\n\nJeg utarbeidet en 14-siders oppdragsbeskrivelse inspirert av originale dokumenter fra andre verdenskrig, inkludert en egen tilpasning av Eisenhowers opprinnelige motivasjonstale til de allierte styrkene.\n\nHer inngikk også en historisk oversikt over ruten med GPX-koordinater kartlagt langs hele marsjen – alt utarbeidet slik at deltakerne kunne bære det gjennom marsjen."
     },
     "image": "/media/background/oev.webp",
     "imageAlt": {
@@ -2726,20 +2786,20 @@
     ],
     "details": {
     "problem": {
-      "en": "A long endurance event can easily become only a distance to finish. In practice, that was essentially all it was—without any context beyond what participants had read up on themselves. I wanted to give participants something that could shift their mindset, connect the march to its historical context, and make the experience something “more”.",
-      "no": "Et langt utholdenhetsarrangement kan lett bli redusert til en distanse som skal fullføres. Dette var i all praksis bare det, uten noe kontekstuelt rundt det man selv leste seg opp på. Jeg ønsket å gi deltakere noe som kunne endre tankesettet, knytte marsjen til den historiske rammen og gjøre opplevelsen til noe \"mer\"."
+      "en": "A long endurance event can easily become only a distance to finish. That was essentially all there was to it, with no contextual information to go alongside what you had to read up on yourself. As a participant myself, I was quite surprised and discouraged by such a significant and obvious shortcoming. I wanted to give participants something that could shift their mindset, connect the march to its historical context, and make the experience something “more”.",
+      "no": "Et langt utholdenhetsarrangement kan lett bli redusert til å være “bare en distanse som skal fullføres”. Dette var i all praksis bare det, uten noe kontekstuelt rundt det man selv leste seg opp på. Som deltaker selv, var jeg overrasket og ganske oppgitt over en så vesentlig og åpenbar mangel. Jeg ønsket å gi deltakere noe som kunne endre tankesettet, knytte marsjen til den historiske rammen og gjøre opplevelsen til noe \"mer\"."
     },
     "built": {
-      "en": "I researched original documents from the period (content, structure, the documents’ texture, and typography), adapted Eisenhower’s message for the group and designed a 14-page mission brief. For the historical route overview, I also mapped out the points of interest visually after creating the relevant GPX file. The package included the adapted letter, supporting material designed in the style of period documents and a separate two-sided version of the letter that could be carried during the march.",
-      "no": "Jeg undersøkte originale dokumenter fra perioden (innhold, oppbygging, dokumentenes tekstur og typograpfi), tilpasset Eisenhowers budskap til gruppen og utformet et 14-siders oppdragshefte. For oversikten over den historiske ruten kartla jeg også disse visuelt etter å ha laget den relevante GPX-filen. Pakken inneholdt det tilpassede brevet, støttemateriell utformet i samme stil som dokumenter fra perioden og en egen tosidig versjon av brevet som kunne tas med under marsjen."
+      "en": "Researched original documents from the period (content, structure, the documents’ texture, and typography), adaptation of the original Eisenhower message to the event and the target audience, as well as design of a 14-page mission brief. For the historical route overview, I also mapped out the points of interest visually after creating the relevant GPX file. The package included the adapted letter, supporting material designed in the style of period documents and a separate two-sided version of the letter that could be carried during the march.",
+      "no": "Undersøkelse av originale dokumenter fra perioden (innhold, oppbygging, dokumentenes tekstur og typografi), tilpassing av det originale budskapet fra Eisenhower til å passe arrangementet og målgruppen, samt utforming av et 14-siders oppdragshefte. For oversikten over den historiske ruten kartla jeg også disse visuelt etter å ha laget den relevante GPX-filen. Pakken inneholdt det tilpassede brevet, støttemateriell utformet i samme stil som dokumenter fra perioden og en egen tosidig versjon av brevet som kunne tas med under marsjen."
     },
     "role": {
-      "en": "I developed the idea, researched the source material, wrote and adapted the text content, designed the pages in Photoshop and arranged the printing.",
-      "no": "Jeg utviklet ideen, undersøkte kildematerialet, skrev og tilpasset teksten, utformet sidene i Photoshop og organiserte trykkingen."
+      "en": "Development of the concept, research into source material, writing and editing the text, involving the European rucking community in the design process, laying out the pages in Photoshop, organising and performing quality control for the printing, promotion, sales and distribution.",
+      "no": "Utvikling av idéen, undersøkelse av kildematerialet, skriving og tilpasning av teksten, inkludering av det europeiske rucking-miljøet i designprosessen, utforming av sidene i Photoshop, organisering og kvalitetssikring av trykkingen, promotering, salg og distribusjon."
     },
     "evidence": {
-      "en": "A limited print run of the full mission brief was produced for the 80 km group. The separate motivational letter was also produced as a durable physical item. Early feedback described the letter as motivating and well suited to the march.",
-      "no": "Et begrenset antall eksemplarer av hele oppdragsheftet ble produsert for 80 km-gruppen. Motivasjonsbrevet ble også laget som en egen og slitesterk trykksak. Tidlige tilbakemeldinger beskrev brevet som motiverende og godt egnet til marsjen."
+      "en": "A limited print run was produced of the entire mission booklet, as well as the individual motivation letter. Due to unexpectedly high interest from the rucking community, a couple of extra trips to the local printing press were required. The mission booklet and the motivation letter were produced as separate, hard-wearing ‘printed materials’, using a special type of material in line with the project’s aesthetic and purpose. Early feedback described the letter as motivating and well suited to the march. The finished product was sold as individual items (single page or full package) and delivered to participants well in advance of the march. It was also made available for sale to those interested in reading it outside the event itself or who wished to keep it as a memento of the community. The copies sold were sent by international post.",
+      "no": "Det ble produsert et begrenset opplag av hele oppdragsheftet, så vel som det enkelte motivasjonsbrevet. På grunn av uventet stor interesse fra rucking-miljøet, ble det et par ekstra turer til det lokale trykkeriet. Oppdragsheftet og motivasjonsbrevet ble laget som egne slitesterke \"trykksaker\", hvor det ble tatt i bruk spesielt materiale passende formålet. Tidlige tilbakemeldinger beskrev brevet som motiverende og godt egnet til marsjen. Det ferdige produktet ble solgt som enkeltartikler (én side eller hele pakken) og levert til deltakerne i god tid før marsjen. Det ble også lagt ut for salg til de som var interessert i å lese det utenfor selve arrangementet eller som ønsket å ha det som et minne fra fellesskapet. De solgte eksemplarene ble sendt med internasjonal post."
     },
     "limits": {
       "en": "This was an independent motivational and design project inspired by historical documents. It was not an official event publication, and the adapted material was not intended to reproduce the original documents word for word.",
