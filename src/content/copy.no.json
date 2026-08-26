@@ -81,7 +81,7 @@
   },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
-    "intro": "Holf Services er enkeltpersonforetaket mitt. Jeg designer nettsider, logoer og profileringsprodukter, og utvikler praktiske programvareverktøy for små og mellomstore prosjekter.\n\nJeg jobber vanligvis med små eller mellomstore prosjekter der tid, energi, penger og oppmerksomhet er begrenset.\n\nMitt salgsargument til deg er at **hvis det du bryr deg om er X**, bør du **ikke måtte bruke tid og energi på Y og Z.**\n\nMitt løfte er å gjøre det enklere for deg å **fokusere på det som betyr noe for deg** – slik at du får mer tid og energi til det du er best på og faktisk ønsker å bruke tid på.",
+    "intro": "Holf Services er enkeltpersonforetaket mitt. Gjennom dette tar jeg på meg oppdrag innen eksempelvis design av nettsider, logoer og profileringsprodukter, utvikling av digitale praktiske verktøy, og annen bistand med små til mellomstore prosjekter.\n\nJeg jobber særlig med små og mellomstore prosjekter, der løsningen må være praktisk, gjennomførbar og verdt tiden og pengene som brukes på den.\n\nHvis du har noe du vil få laget eller få til (X), bør du ikke måtte bruke mer tid og energi enn nødvendig på alt rundt selve jobben (Y, Z).\n\nMålet er å gjøre det **enklere for deg å fokusere på det som betyr noe for deg** – og bruke mindre tid på ting du helst skulle sluppet å holde styr på.",
     "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
@@ -91,15 +91,15 @@
     "focusItems": [
       "Nettsider og digitale verktøy",
       "Merkevarer og visuell identitet",
-      "Prosesser og praktiske systemer",
-      "Analyse og beslutningsstøtte",
-      "Fellesskap og utvikling av team"
+      "Trykksaker, merch og profileringsprodukter",
+      "Prototyper og praktisk programvare",
+      "Andre mindre og mellomstore prosjekter"
     ],
     "currentLabel": "Akkurat nå",
     "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
     "title": "Fra uklare idéer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
-    "sideIntro": "Konsulentoppdrag jeg tar på meg handler gjerne om nettsider, logoer og grafisk design. Egne prosjekter handler særlig om praktiske systemer og verktøy for beredskap og analyse, samt fokus på utvikling av Polaris Rucking Crew som en ideell organisasjon.",
+    "sideIntro": "Konsulentoppdrag jeg tar på meg handler gjerne om nettsider, logoer og grafisk design, samt utvikling av, eller bistand med, arrangementer.\nEgne prosjekter omfatter blant annet praktiske digitale verktøy for kunnskapsdeling, kompetanseutvikling og situasjonsforståelse innen beredskap, samt informasjonsinnhenting og -analyse, mens Polaris Rucking Crew er det største ideelle prosjektet mitt.",
     "sideItems": [
       "Beredskap og analyse",
       "Koordinering og drift",

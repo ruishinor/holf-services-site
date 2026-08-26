@@ -90,16 +90,16 @@
     "focusLabel": "Focus areas",
     "focusItems": [
       "Websites and digital tools",
-      "Brands and visual identity",
-      "Processes and operational systems",
-      "Analysis and decision-making support (OSINT)",
-      "Community and team development"
+      "Branding and visual identity",
+      "Printed materials, merchandise and promotional products",
+      "Prototypes and practical software",
+      "Other small to medium-sized projects"
     ],
     "currentLabel": "Currently",
     "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
     "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
-    "sideIntro": "Consultancy work I take on include websites, logos and graphic design. My own projects focus on practical systems for preparedness and analysis, while Polaris Rucking Crew is my main community project.",
+    "sideIntro": "The consultancy assignments I take on tend to involve websites, logos and graphic design, as well as organising or assisting with events.\n\nMy own projects include, amongst other things, practical tools for knowledge-sharing, skills development and situational awareness within the fields of emergency preparedness and information retrieval and analysis, whilst Polaris Rucking Crew is my most significant not-for-profit project.",
     "sideItems": [
       "Preparedness & analysis",
       "Coordination & operations",
