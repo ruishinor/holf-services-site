@@ -148,20 +148,26 @@
     "cta": "Visit The Polaris Rucking Crew website"
   },
   "background": {
-    "eyebrow": "Background",
-    "title": "Experience from preparedness, emergency management, analysis and volunteer work.",
-    "intro": "My background includes preparedness and emergency management, analysis and open-source research, international volunteer work and team leadership.",
-    "caption": "Taking a step back can be the best way forward.",
-    "imageAlt": "Silhouette of Alexander standing inside a wooden cabin in Alaska, looking out across a green forest."
+  "eyebrow": "Background",
+  "title": "Experience from preparedness, emergency management, analysis and volunteer work.",
+  "intro": "My background includes preparedness and emergency management, analysis and open-source research, international volunteer work and team leadership.",
+  "caption": "Taking a step back can be the best way forward.",
+  "imageAlt": "Silhouette of Alexander standing inside a wooden cabin in Alaska, looking out across a green forest."
+},
+  "bridge": {
+    "eyebrow": "How I got here",
+    "title": "A different route into this kind of work.",
+    "intro": "I didn't come into design, websites and digital tools through any traditional agency or tech career, although I did have a big brother who helped reinforce my interest in technology. He might be partly to blame.\nMy background is actually very much in practical project work, coordination, team-building and skills development, as well as work in contingency planning, incident management and analysis. Across these areas, I’ve often encountered the same pattern: something was missing, something was unclear or more difficult than it needed to be. I have usually (always) instinctively wanted to tackle challenges and problems head-on rather than sidestep or ignore them. Over time, this has reinforced a need to work creatively, and has developed into work on websites, software, printed materials, merchandise and other creative projects.\nunderstanding what is needed, figuring out the right way forward, and helping to bring a project to a successful conclusion that works well in practice."
   },
   "homePreviews": {
     "community": {
       "title": "Community built through shared effort.",
       "intro": "Polaris Rucking Crew is a free weekly community in Oslo built around rucking, inclusion and shared responsibility."
     },
+
     "background": {
       "title": "Preparedness, analysis and practical coordination.",
-      "intro": "My background includes preparedness and emergency management, open-source research, international volunteer work and event operations."
+      "intro": "My background includes preparedness and emergency management, open-source research, international volunteer work and team leadership."
     }
   },
   "writing": {
