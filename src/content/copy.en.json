@@ -129,7 +129,7 @@
       {
         "number": "03",
         "title": "Community, events and practical projects",
-        "text": "Planning and support for events, community activities and practical projects, including logistics, communication, materials, equipment and merch."
+        "text": "Planning and support for sports events, community activities and practical projects, including communication, safety, procedures and logistics relating to these, as well as the development and procurement of equipment and promotional items."
       }
     ]
   },
@@ -157,7 +157,7 @@
   "bridge": {
     "eyebrow": "How I got here",
     "title": "A different route into this kind of work.",
-    "intro": "I didn't come into design, websites and digital tools through any traditional agency or tech career, although I did have a big brother who helped reinforce my interest in technology. He might be partly to blame.\nMy background is actually very much in practical project work, coordination, team-building and skills development, as well as work in contingency planning, incident management and analysis. Across these areas, I’ve often encountered the same pattern: something was missing, something was unclear or more difficult than it needed to be. I have usually (always) instinctively wanted to tackle challenges and problems head-on rather than sidestep or ignore them. Over time, this has reinforced a need to work creatively, and has developed into work on websites, software, printed materials, merchandise and other creative projects.\nunderstanding what is needed, figuring out the right way forward, and helping to bring a project to a successful conclusion that works well in practice."
+    "intro": "I didn't come into design, websites and digital tools through any traditional agency or tech career, although I did have a big brother who helped reinforce my interest in technology. He might be *partly* to blame.\n\nMy background is actually very much in practical project work, coordination, team-building and skills development, as well as work in contingency planning, incident management and analysis.\n\nAcross these areas, I’ve often encountered the same pattern: something was missing, something was unclear or more difficult than it needed to be.\n\nI have always instinctively wanted to tackle challenges and problems head-on rather than sidestep or ignore them. Over time, this has reinforced a need to work creatively, and has developed into work on websites, software, printed materials, merchandise and other creative projects.\n\n Today, I use the same approach when working with clients and partners: understanding what is needed, figuring out the right way forward, and helping to bring a project to a successful conclusion that works well in practice."
   },
   "homePreviews": {
     "community": {
@@ -167,7 +167,7 @@
 
     "background": {
       "title": "Preparedness, analysis and practical coordination.",
-      "intro": "My background includes preparedness and emergency management, open-source research, international volunteer work and team leadership."
+      "intro": "My background includes preparedness and emergency management, open-source research, national and international volunteer work and team leadership."
     }
   },
   "writing": {
@@ -237,7 +237,7 @@
       "intro": "Concepts, prototypes and exploratory builds. These entries show work at different stages, from early ideas and visual studies to functioning prototypes still being tested or refined."
     }
   },
-  "projectNext": "The full project overview includes more tools, concepts and experiments.",
+  "projectNext": "The full project overview may include more tools, concepts and experiments.",
   "publicSite": "Visit website",
   "principles": {
     "items": [
@@ -266,7 +266,7 @@
     },
     "background": {
       "title": "Experience across preparedness, security, analysis and volunteer work.",
-      "intro": "A simplified overview of some of the studies, roles and practical experiences that shape how I approach analysis, coordination and development."
+      "intro": "A simplified overview of selected studies, roles and practical experience in the areas of contingency planning, analysis, coordination and volunteer work."
     },
     "articles": {
       "title": "Articles about rucking, community and practical leadership.",

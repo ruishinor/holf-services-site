@@ -97,7 +97,7 @@
     ],
     "currentLabel": "Akkurat nå",
     "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
-    "title": "Fra uklare ideer til løsninger som fungerer.",
+    "title": "Fra uklare idéer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
     "sideIntro": "Konsulentoppdrag jeg tar på meg handler gjerne om nettsider, logoer og grafisk design. Egne prosjekter handler særlig om praktiske systemer og verktøy for beredskap og analyse, samt fokus på utvikling av Polaris Rucking Crew som en ideell organisasjon.",
     "sideItems": [
@@ -107,29 +107,29 @@
       "Frivillighet og fellesskap"
     ],
     "titleLines": [
-      "Fra uklare ideer",
+      "Fra uklare idéer",
       "til løsninger som fungerer."
     ]
   },
   "areas": {
     "eyebrow": "Et innblikk i hvordan jeg jobber og hva jeg kan bidra med",
     "title": "Programvare som verktøy, grafisk design og ideelt arbeid.",
-    "intro": "Dette er det jeg primært jobber med - både i enkeltoppdrag og gjennom mine egne prosjekter.",
+    "intro": "Dette er noen av områdene jeg kan hjelpe til med, alt fra enkeltstående designoppdrag til nettsider, digitale verktøy og større, mer praktiske prosjekter.",
     "items": [
       {
         "number": "01",
-        "title": "Digitale verktøy og programvareløsninger",
-        "text": "Programvare, prototyper og arbeidsflyt og -prosesser for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking. Jeg utvikler enkel programvare som verktøy både for meg selv og for andre."
+        "title": "Nettsider og grafisk design",
+        "text": "Nettsider, layouter, logoer, patcher, profilering og merch, og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
       },
       {
         "number": "02",
-        "title": "Nettsider og grafisk design",
-        "text": "Nettsider, layouter, logoer, patcher, merch og annet visuelt materiale laget for et bestemt formål og en bestemt målgruppe."
+        "title": "Digitale verktøy og programvareløsninger",
+        "text": "Programvare, prototyper og arbeidsflyt og -prosesser for å organisere informasjon, analysere problemer og støtte opp under beslutningstaking."
       },
       {
         "number": "03",
         "title": "Fellesskap og arrangementer",
-        "text": "Planlegging og gjennomføring av idrettsaktiviteter, arrangementer og ideelle prosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
+        "text": "Planlegging og gjennomføring av sportsaktiviteter, arrangementer og ideelle prosjekter, herunder også kommunikasjon, sikkerhet, rutiner og logistikk rundt disse, og utvikling og anskaffelse av utstyr og profileringsartikler."
       }
     ]
   },
@@ -150,14 +150,14 @@
   "background": {
     "eyebrow": "Bakgrunn",
     "title": "Erfaring fra beredskap, krisehåndtering, analyse og frivillig arbeid.",
-    "intro": "Bakgrunnen min inkluderer beredskap og krisehåndtering, analyse og arbeid med åpne kilder, internasjonalt frivillig arbeid og teamledelse.",
+    "intro": "Bakgrunnen min inkluderer beredskap og krisehåndtering, analyse og arbeid med åpne kilder, nasjonalt og internasjonalt frivillig arbeid, og teamledelse.",
     "caption": "Noen ganger er det beste steget framover å ta et skritt tilbake.",
     "imageAlt": "Silhuett av Alexander inne i en hytte i Alaska, bak et trebord med en stol på hver side, mens han ser ut mot den grønne skogen"
   },
   "bridge": {
     "eyebrow": "Hvordan jeg havnet her",
     "title": "En litt annerledes inngang.",
-    "intro": "Jeg kom ikke inn i design, nettsider og digitale verktøy via noe tradisjonelt byrå eller en karriere innen teknologi, selv om jeg vokste opp med en storebror som i alle fall bidro til min interesse for teknologi. Han kan kanskje delvis klandres for det her.\n\nBakgrunnen min går egentlig mye i praktisk prosjektarbeid, koordinering, teambuilding og utvikling av ferdigheter, samt også arbeid med beredskap, hendelseshåndtering og analyse. På tvers av disse områdene har jeg ofte opplevd det samme mønsteret: noe manglet, noe var uklart eller vanskeligere enn det trengte å være. Jeg har vanligvis (alltid) instinktivt villet møte utfordringer og problemer i stedet for å omgå eller ignorere dem. Over tid har dette forsterket et behov for å jobbe kreativt, og utviklet seg til arbeid med nettsider, programvare, trykksaker, merch og andre kreative prosjekter.\nI dag bruker jeg den samme tilnærmingen i arbeidet med kunder og samarbeidspartnere: forstå hva som trengs, finne ut hva som er den riktige veien videre og bidra til å føre et prosjekt frem til et ferdig resultat som fungerer også i praksis."
+    "intro": "Jeg kom ikke inn i design, nettsider og digitale verktøy via noe tradisjonelt byrå eller en karriere innen teknologi, selv om jeg vokste opp med en storebror som i alle fall bidro til min interesse for teknologi. Han har kanskje *litt* av skylden.\n\nBakgrunnen min går egentlig mye i praktisk prosjektarbeid, koordinering, teambuilding og kompetanseutvikling, samt også arbeid med beredskap, hendelseshåndtering og analyse.\n\nPå tvers av disse områdene har jeg ofte opplevd det samme mønsteret: noe manglet, var unødvendig tungvint eller kunne ganske enkelt vært gjort bedre.\n\nDa fikk jeg som regel mer lyst til å fikse det enn å jobbe rundt det. Over tid har dette forsterket et behov for å jobbe kreativt, og utviklet seg til arbeid med nettsider, programvare, trykksaker, merch og andre kreative prosjekter.\n\nI dag bruker jeg den samme tilnærmingen i arbeid med kunder og samarbeidspartnere: forstå hva som trengs, finne ut hva som er den riktige veien videre og bidra til å føre et prosjekt frem til et ferdig resultat som fungerer også i praksis."
   },
   "homePreviews": {
     "community": {
@@ -166,7 +166,7 @@
     },
     "background": {
       "title": "Beredskap, analyse og praktisk koordinering.",
-      "intro": "Bakgrunnen min omfatter beredskap og krisehåndtering, arbeid med åpne kilder, internasjonalt frivillig arbeid og teamledelse."
+      "intro": "Bakgrunnen min inkluderer beredskap og krisehåndtering, analyse og arbeid med åpne kilder, internasjonalt frivillig arbeid og teamledelse."
     }
   },
   "writing": {
@@ -233,10 +233,10 @@
     },
     "concepts": {
       "title": "Idéutvikling og prototyper",
-      "intro": "Konsepter, prototyper og utforskende løsninger. Oppføringene viser arbeid på ulike stadier, fra tidlige ideer og visuelle studier til fungerende prototyper som fortsatt testes eller videreutvikles."
+      "intro": "Konsepter, prototyper og utforskende utkast. Disse prosjektsidene viser arbeid i ulike faser, fra tidlige idéer og visuelle utkast til fungerende prototyper som fortsatt er under testing eller videreutvikling."
     }
   },
-  "projectNext": "Den fullstendige prosjektoversikten inneholder flere verktøy, konsepter og eksperimenter som ikke nødvendigvis er listet her.",
+  "projectNext": "Den fullstendige prosjektoversikten kan inneholde flere verktøy, konsepter og eksperimenter som ikke nødvendigvis er listet her.",
   "publicSite": "Besøk nettsiden",
   "principles": {
     "items": [
@@ -261,15 +261,15 @@
     },
     "community": {
       "title": "Fellesskap og tilhørighet bygget gjennom ukentlige aktiviteter.",
-      "intro": "Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo. Denne siden dokumenterer de faste aktivitetene, større arrangementer, deltakermateriell og tilknyttede prosjekter som er utviklet rundt felles innsats, inkludering og ansvar."
+      "intro": "Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo. Denne siden gir et innblikk i de faste aktivitetene, større arrangementer, utviklet merch og deltakermateriell, og eventuelle tilknyttede prosjekter som er utviklet rundt felles innsats, inkludering og delt ansvar."
     },
     "background": {
-      "title": "Erfaring fra beredskap, sikkerhet, analyse og frivillig arbeid.",
-      "intro": "Bakgrunnen min har lært meg å utfordre antakelser, prioritere og lage verktøy som fortsatt er forståelige når folk er under press eller slitne."
+      "title": "Erfaring fra beredskap, sikkerhet, analyse og frivilligheten.",
+      "intro": "Bakgrunnen min går mye i praktisk prosjektarbeid, koordinering, teambuilding og kompetanseutvikling, samt også arbeid med beredskap, hendelseshåndtering og analyse."
     },
     "articles": {
       "title": "Artikler om rucking, fellesskapsfølelse, tilhørighet og ledelse i praksis",
-      "intro": "Jeg skriver om det jeg har lært av å lede aktiviteter og team: ubehag, deltakelse og hvorfor folk velger å komme tilbake."
+      "intro": "Jeg skriver om det jeg har lært av å lede aktiviteter og team: verdien av motgang og utfordringer, mestringsfølelse, lavterskel deltakelse og hvorfor folk velger å komme tilbake."
     },
     "contact": {
       "title": "Har du et relevant prosjekt, en rolle eller en idé?",

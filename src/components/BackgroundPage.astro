@@ -37,6 +37,23 @@ const backgroundSections = backgroundData.sections;
     </figure>
   </section>
 
+<section class="background-bridge section-shell" aria-labelledby="background-bridge-title">
+  <div class="background-bridge-copy" data-reveal>
+    <div class="background-bridge-heading">
+      <p class="eyebrow"><InlineStrong text={copy.bridge.eyebrow} /></p>
+      <h2 id="background-bridge-title">
+        <InlineStrong text={copy.bridge.title} />
+      </h2>
+    </div>
+
+    <div class="background-bridge-text">
+      {copy.bridge.intro
+        .split(/\n{2,}/)
+        .map((paragraph) => <p><InlineStrong text={paragraph} /></p>)}
+    </div>
+  </div>
+</section>
+
   <div class="background-groups">
     {backgroundSections.map((section) => {
       const headingId = `background-${section.id}`;
@@ -107,4 +124,49 @@ const backgroundSections = backgroundData.sections;
   font-weight: 650;
   line-height: 1.4;
   }
+
+.background-bridge {
+  padding-block: clamp(2.75rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.background-bridge-copy {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.background-bridge-heading {
+  max-width: 34rem;
+}
+
+.background-bridge-heading h2 {
+  margin: 1rem 0 0;
+  font-size: clamp(2rem, 3vw, 3.2rem);
+}
+
+.background-bridge-text {
+  display: grid;
+  gap: 1rem;
+  max-width: 70ch;
+}
+
+.background-bridge-text p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .background-bridge-copy {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .background-bridge-heading {
+    max-width: none;
+  }
+}
 </style>
