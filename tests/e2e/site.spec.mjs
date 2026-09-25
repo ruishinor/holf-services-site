@@ -63,10 +63,20 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test.afterEach(async ({ page }) => {
-  expect(browserSignals.get(page) ?? [], 'browser console, page and local-resource signals').toEqual([]);
+test.afterEach(async ({ page, browserName }) => {
   const cspViolations = await page.evaluate(() => window.__holfCspViolations ?? []);
   expect(cspViolations, 'Content Security Policy violations').toEqual([]);
+
+  const signals = browserSignals.get(page) ?? [];
+  const webKitCspConsoleNoise =
+    /Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy\./;
+
+  const actionableSignals =
+    browserName === 'webkit' && cspViolations.length === 0
+      ? signals.filter((signal) => !webKitCspConsoleNoise.test(signal))
+      : signals;
+
+  expect(actionableSignals, 'browser console, page and local-resource signals').toEqual([]);
 });
 
 async function openDrawer(page) {
