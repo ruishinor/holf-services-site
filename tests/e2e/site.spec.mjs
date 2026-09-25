@@ -1107,30 +1107,74 @@ test('native desktop reproduces the approved production density', async ({ page 
   }
 });
 
-test('desktop hero retains its explicit three-part composition', async ({ page }) => {
+test('desktop hero keeps stable three-part positioning across localized copy', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/en/');
-  const [copy, visual, profile] = await Promise.all([
-    page.locator('.hero-copy').boundingBox(),
-    page.locator('.hero-visual').boundingBox(),
-    page.locator('.hero-profile').boundingBox()
-  ]);
-  expect(copy && visual && profile).toBeTruthy();
-  expect(copy.x).toBeLessThan(visual.x);
-  expect(visual.x).toBeLessThan(profile.x);
-  // Top edges vary with platform font metrics. The layout contract is that
-  // the three desktop columns remain vertically centred against each other.
-  const copyCenterY = copy.y + copy.height / 2;
-  const visualCenterY = visual.y + visual.height / 2;
-  const profileCenterY = profile.y + profile.height / 2;
 
-  expect(
-    Math.abs(copyCenterY - visualCenterY)
-  ).toBeLessThanOrEqual(1);
+  const layouts = [];
 
-  expect(
-    Math.abs(visualCenterY - profileCenterY)
-  ).toBeLessThanOrEqual(1);
+  for (const route of ['/en/', '/no/']) {
+    await page.goto(route);
+
+    const metrics = await page.evaluate(() => {
+      const box = (selector) => {
+        const rect = document.querySelector(selector).getBoundingClientRect();
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height
+        };
+      };
+
+      const shell = box('.hero-shell');
+      const copy = box('.hero-copy');
+      const visual = box('.hero-visual');
+      const profile = box('.hero-profile');
+
+      return {
+        shell,
+        copy,
+        visual,
+        profile,
+        offsets: {
+          copy: copy.y - shell.y,
+          visual: visual.y - shell.y,
+          profile: profile.y - shell.y
+        }
+      };
+    });
+
+    expect(
+      metrics.copy.x + metrics.copy.width,
+      `${route}: hero copy must remain left of the portrait`
+    ).toBeLessThanOrEqual(metrics.visual.x + 1);
+
+    expect(
+      metrics.visual.x + metrics.visual.width,
+      `${route}: portrait must remain left of the profile`
+    ).toBeLessThanOrEqual(metrics.profile.x + 1);
+
+    expect(
+      Math.abs(metrics.offsets.copy - metrics.offsets.profile),
+      `${route}: copy and profile must share the same desktop top anchor`
+    ).toBeLessThanOrEqual(1);
+
+    expect(
+      metrics.offsets.visual,
+      `${route}: portrait must retain its intentional lower desktop offset`
+    ).toBeGreaterThan(metrics.offsets.copy);
+
+    layouts.push({ route, ...metrics });
+  }
+
+  const [english, norwegian] = layouts;
+
+  for (const part of ['copy', 'visual', 'profile']) {
+    expect(
+      Math.abs(english.offsets[part] - norwegian.offsets[part]),
+      `${part}: localized copy length must not change desktop vertical positioning`
+    ).toBeLessThanOrEqual(1);
+  }
 });
 
 test('intermediate hero profile gives its list the full profile width', async ({ page }) => {
