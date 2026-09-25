@@ -1092,7 +1092,22 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
       minmax(0, 1.05fr)
       minmax(288px, 0.8fr)
       minmax(216px, 0.48fr);
+    align-items: start;
     padding-block: 2rem;
+  }
+
+  .hero-copy {
+    align-self: start;
+    padding-top: 3.75rem;
+  }
+
+  .hero-visual {
+    align-self: start;
+    margin-top: 10rem;
+  }
+
+  .hero-profile {
+    align-self: start;
   }
 
   .profile-location svg,
