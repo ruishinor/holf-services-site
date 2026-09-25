@@ -540,12 +540,12 @@
         "no": "Lydvisualiseringer legger ofte mest vekt på visuelle effekter og mindre på tydelige kontroller, stabil bruk på mobil og tilgjengelighet for ulike brukere."
       },
       "built": {
-        "en": "I built a visualiser that responds to live microphone input, uploaded audio files or a built-in demonstration. It includes several pre-made visual styles, adjustable settings and information that helps the user understand whether the audio and graphics are working.",
-        "no": "Jeg bygget en visualisering som reagerer på lyd fra mikrofon, opplastede lydfiler eller en innebygd demonstrasjon. Den har flere ulike forhåndsdefinerte visuelle uttrykk, justerbare innstillinger og informasjon som hjelper brukeren med å se om lyd og grafikk fungerer."
+        "en": "Developed a visualiser-program that responds to live microphone input, uploaded audio files or a built-in demonstration. It includes several pre-made visual styles, adjustable settings and information that helps the user understand whether the audio and graphics are working.",
+        "no": "Utviklet et visualiseringsprogram som reagerer på lyd fra mikrofon, opplastede lydfiler eller en innebygd demonstrasjon. Den har flere ulike forhåndsdefinerte visuelle uttrykk, justerbare innstillinger og informasjon som hjelper brukeren med å se om lyd og grafikk fungerer."
       },
       "role": {
-        "en": "I defined the product direction, shaped the controls and user experience, set accessibility requirements, reviewed the implementation, and improved the tool over several rounds of testing.",
-        "no": "Jeg definerte retningen for produktet, utformet kontrollene og brukeropplevelsen, satte krav til tilgjengelighet, gjennomgikk implementeringen og testet og forbedret verktøyet gjennom flere runder."
+        "en": "Defined the product direction, shaped the controls and user experience, set accessibility requirements, reviewed the implementation, and improved the tool over several rounds of testing.",
+        "no": "Definerte retningen for produktet, utformet kontrollene og brukeropplevelsen, satte krav til tilgjengelighet, gjennomgikk implementeringen og testet og forbedret verktøyet gjennom flere runder."
       },
       "evidence": {
         "en": "Automated tests cover important parts of the code and browser behaviour. I have also tested microphone input, audio files and the main controls on a physical mobile device.",
@@ -601,8 +601,8 @@
     },
     "image": "/media/projects/swipeclean-concept.svg",
     "imageAlt": {
-      "en": "Concept visual of a photo stack reviewed with keep and remove choices",
-      "no": "Konseptillustrasjon av en bildestabel som gjennomgås med behold- og fjernvalg"
+      "en": "Concept visual of a photo stack reviewed with choices for either keep or remove",
+      "no": "Konseptillustrasjon av en gruppe bilder som gjennomgås med alternativer for å beholde eller fjerne dem"
     },
     "url": "",
     "tags": [
@@ -617,12 +617,12 @@
         "no": "Større bildebiblioteker krever mye tid og oppmerksomhet å gå gjennom, og spesielt skjermbilder kan enkelt komme opp i flere tusener. Mange ryddetjenester legger til brukerkontoer, skybehandling eller automatiske valg som er unødvendige når oppgaven omfatter private bilder og permanent sletting."
       },
       "built": {
-        "en": "I am developing an Android prototype for reviewing photos, sorting them into user-defined categories and preparing selected images for moving or deletion. The application is designed to work locally with the phone’s media library, without accounts, analytics or photo uploads.",
-        "no": "Jeg utviklet en Android-prototype for å gjennomgå bilder, sortere dem i brukerdefinerte kategorier og klargjøre valgte bilder for flytting eller sletting. Applikasjonen er utformet for å arbeide lokalt med telefonens mediebibliotek, uten brukerkontoer, analyseverktøy eller opplasting av bilder."
+        "en": "Developed an Android prototype for reviewing photos, sorting them into user-defined categories and preparing selected images for moving or deletion. The application is designed to work locally with the phone’s media library, without accounts, analytics or photo uploads.",
+        "no": "Utviklet en Android-prototype for å gjennomgå bilder, sortere dem i brukerdefinerte kategorier og klargjøre valgte bilder for flytting eller sletting. Applikasjonen er utformet for å arbeide lokalt med telefonens mediebibliotek, uten brukerkontoer, analyseverktøy eller opplasting av bilder."
       },
       "role": {
-        "en": "Define the product, privacy boundaries and deletion safeguards, design the main interactions, review the implementation and tests, and develop the phased plan for preserving, stabilizing and validating the application before release.",
-        "no": "Definere produktet, personverngrensene og sikkerhetsmekanismene rundt sletting, utforme de viktigste brukerhandlingene, gjennomgå implementeringen og testene, og utvikle den trinnvise planen for å bevare, stabilisere og validere applikasjonen før utgivelse."
+        "en": "Defined the product, privacy boundaries and deletion safeguards, designed the main interactions, reviewed the implementation and tests, and developed the phased plan for preserving, stabilizing and validating the application before release.",
+        "no": "Definert produktet, personverngrensene og sikkerhetsmekanismene rundt sletting, utformet de viktigste brukerhandlingene, gjennomgått implementeringen og testene, og utviklet den trinnvise planen for å bevare, stabilisere og validere applikasjonen før utgivelse."
       },
       "evidence": {
         "en": "An earlier prototype was built, installed and launched on a physical Android device, and its available automated checks and builds passed at that stage. The project has since entered a stricter stabilization process. The initial archive and preservation method has passed controlled validation, but repository review, fresh implementation, destructive-operation testing and release qualification are not yet complete.",
@@ -673,8 +673,8 @@
     },
     "title": "NER/OCR Vista",
     "summary": {
-      "en": "A concept for turning documents into structured data while keeping the source text, extracted entities and confidence visible.",
-      "no": "Et konsept for å gjøre dokumenter om til strukturerte data, samtidig som kildetekst, uttrekk og usikkerhet forblir synlig."
+      "en": "A solution for extracting structured data from unstructured documents, whilst ensuring that traceability is maintained by making source references (page numbers, paragraphs) visible.",
+      "no": "En løsning for å hente ut strukturerte data fra ustrukturerte dokumenter, samtidig som sporbarhet opprettholdes ved å synliggjøre kildehenvisninger (sidenummer, avsnitt, paragrafer)."
     },
     "image": "/media/projects/concept-workbench/ner-ocr-vista.webp",
     "imageAlt": {
@@ -690,24 +690,24 @@
     ],
     "details": {
       "problem": {
-        "en": "Text extraction can save time, but it can also separate names, places and other details from the source and make uncertain results look final.",
-        "no": "Tekstuttrekk kan spare tid, men kan også skille navn, steder og andre opplysninger fra kilden og få usikre resultater til å se endelige ut."
+        "en": "Extracting text variables (names, places and other specified information) from unstructured data sources (longer documents) is a labour-intensive and time-consuming process. Real value is only realised when one is able to extract these variables, demonstrate traceability and export structured data.",
+        "no": "Uthenting av tekst-variabler (navn, steder og andre spesifiserte opplysninger) fra ustrukturerte datakilder (lengre dokumenter) er en tung prosess i både tid og innsats. Faktisk verdi oppnås først når man i en og samme arbeidsflyt klarer å hente ut disse variablene, dokumentere sporbarhet og eksportere strukturerte data."
       },
       "built": {
-        "en": "Develop a concept for importing a document, review OCR and entity extraction with the intention of keeping source origin and confidence visible, and a feature for exporting structured results.",
-        "no": "Utvikle et konsept for å importere et dokument, gjennomgå OCR/tekstgjenkjenning og uthenting av tekst. Fokus på at kildeopprinnelse og konfidens-nivået (hvor trygg man er på datamaterialet) og eventuell usikkerhetsgrad skal være synlig. Muligheter for å eksportere strukturerte data."
+        "en": "Development of a solution for a workflow for importing a document, performing OCR and entity extraction with the intention of keeping source origin and confidence visible, and a feature for exporting structured results.",
+        "no": "Utvikling av en løsning med en arbeidsflyt for importering et dokument, OCR/tekstgjenkjenning og uthenting av spesifikk tekst. Fokus på at kildeopprinnelse og konfidens-nivået (hvor trygg man er på datamaterialet) og eventuell usikkerhetsgrad skal være synlig. Muligheter for å eksportere strukturerte data."
       },
       "role": {
-        "en": "Define the problem, the main workflow and the information the concept should show.",
-        "no": "Definere problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Defined the problem, the user journey and the interaction design between the user and the system.",
+        "no": "Avgrenset problemstillingen, brukerreisen og interaksjonsdesignet mellom brukeren og systemet."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "A MVP has been built and it is currently undergoing user testing.",
+        "no": "En MVP er utviklet og er i testingsfase."
       },
       "limits": {
         "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
-        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke ferdig validert."
       }
     },
     "displayTitle": {
@@ -754,13 +754,13 @@
     },
     "title": "Source-Linked Operations Map",
     "summary": {
-      "en": "A map concept that links incidents and areas to their sources and turns selected information into short briefings.",
-      "no": "Et kartkonsept som kobler hendelser og områder til kildene og gjør utvalgt informasjon om til korte briefinger."
+      "en": "A mapping concept for linking events and areas to data sources, which also generates brief summaries of selected information.",
+      "no": "Et kartleggingskonsept for å knytte hendelser og områder til datakilder, som også genererer korte sammendrag av utvalgt informasjon."
     },
     "image": "/media/projects/concept-workbench/source-linked-operations-map.webp",
     "imageAlt": {
-      "en": "Map interface with layered incident areas, a source marker and a briefing document",
-      "no": "Kartgrensesnitt med lagdelte hendelsesområder, kildemarkør og briefingdokument"
+      "en": "Map interface with layered incident areas, source markers and a briefing document",
+      "no": "Kartgrensesnitt med hendelsesområder inndelt i ulike lag, med kildemarkører og produksjon av et briefingdokument"
     },
     "url": "",
     "tags": [
@@ -775,20 +775,20 @@
         "no": "Kart kan vise hvor noe har skjedd, men skjule hvor informasjonen kommer fra, hvor oppdatert den er og hva som bør tas med i en briefing."
       },
       "built": {
-        "en": "To develop a concept for layered incident mapping with source-linked records, selected areas and briefing output.",
-        "no": "Å utvikle et konsept for lagdelt hendelseskartlegging med kildekoblede registreringer, utvalgte områder og briefing som resultat."
+        "en": "Development of a solution for layered incident mapping with source-linked records, selected areas and briefing output.",
+        "no": "Utvikling av en løsning for kartlegging av hendelser i flere lag med kildebaserte oppføringer, utvalgte områder og briefing."
       },
       "role": {
-        "en": "Define the problem, the main workflow and what information the conceptual tool should show.",
-        "no": "Definere problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Defined the problem and the user journey.",
+        "no": "Avgrenset problemstillingen og brukerreisen."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "A MVP has yet to be built.",
+        "no": "En MVP er ennå ikke ferdigstilt."
       },
       "limits": {
         "en": "This is an early concept. The workflow, technical approach and usefulness have not been validated.",
-        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke validert."
+        "no": "Dette er et tidlig konsept. Arbeidsflyten, den tekniske løsningen og nytteverdien er ikke ferdig validert."
       }
     },
     "displayTitle": {
@@ -2203,13 +2203,13 @@
       "no": "Utgivelseskandidat under validering"
     },
     "category": {
-      "en": "Local-first tool for gamified progress tracking",
-      "no": "Lokalt spillbasert produktivitetsverktøy med fokus på fremdrift"
+      "en": "Solution for gamified progress tracking in long-term projects such as study programmes, writing projects and training",
+      "no": "Spillbasert produktivitetsverktøy med fokus på fremdrift i lengre prosesser som studieløp, skriveprosjekter og trening"
     },
     "title": "ProgressPal",
     "summary": {
-      "en": "A goal-tracking tool that turns progress on long-term projects into experience points, levels, milestones and achievements.",
-      "no": "Et spillbasert produktivitetsverktøy som gjør fremgang i langsiktige prosjekter om til XP, nivåer og milepæler. "
+      "en": "A goal-tracking tool that encourages progress in long-term projects through experience points, levels, milestones and achievements.",
+      "no": "Et spillbasert produktivitetsverktøy som oppmuntrer til fremgang i lengre prosjekter om til XP, nivåer og milepæler. "
     },
     "image": "/media/projects/concept-workbench/progresspal.webp",
     "imageAlt": {
@@ -2229,12 +2229,12 @@
         "no": "Langsiktige mål som å skrive en masteroppgave, fullføre en sertifisering eller å trene til et utholdenhetsløp kan føles overveldende. Fremdriften er ofte langsom, vanskelig å se og for langt unna den endelige belønningen til å gi jevnlig motivasjon."
       },
       "built": {
-        "en": "I built a working version that turns completed work and training into experience points, levels, achievements, milestones and visible progress. The current implementation applies the system to CS50 studies, while the broader concept is intended for multiple paths, e.g., writing projects, education, professional development and physical training.",
-        "no": "Jeg bygget en fungerende versjon som gjør fullført arbeid og trening om til erfaringspoeng, nivåer, utmerkelser, milepæler og synlig fremdrift. Den nåværende implementeringen bruker systemet på CS50-studier, mens det bredere konseptet er ment å kunne brukes på flere områder, for eksempel skriveprosjekter, utdanning, faglig utvikling og fysisk trening."
+        "en": "A web-based solution for converting real-world progress into experience points (XP), levels, achievements, milestones and visible progress. The current implementation applies the system to Harvard’s CS50 study programme, whilst the broader concept is intended to be applicable to a range of areas, such as writing projects, education, professional development and physical fitness.\n\nOnce a working solution had been produced, an RPG shell was built for the application. The application is now in a more advanced development phase focusing on standardising modules (and more) for transforming external study programmes and integrating these into the application.",
+        "no": "En web-basert løsning for å gjøre progresjon utenfor det digitale om til erfaringspoeng (XP), nivåer, utmerkelser, milepæler og synlig fremdrift. Den nåværende implementeringen bruker systemet på Harvard sitt CS50-studieprogram, mens det bredere konseptet er ment å kunne brukes på flere områder, for eksempel skriveprosjekter, utdanning, faglig utvikling og fysisk trening.\n\nEtter at en fungerende løsning var produsert, ble det bygget et RPG-skall for applikasjonen. Applikasjonen er nå i en videreutviklingsfase med fokus på standardisering av moduler (med mer) for transformering av eksterne studieprogrammer og å bygge disse inn i applikasjonen."
       },
       "role": {
-        "en": "I developed the original concept whilst I was writing my first Master’s thesis on societal safety a few years back. It was what I needed at the time, and on many occasions both before and since.\n\nGradually, over the years since then, I defined how the objectives should be broken down into manageable steps, and designed the systems for experience points, levels, achievements and progress feedback. I have also designed the user experience, overseen the implementation and led repeated rounds of testing and improvement, which are still ongoing.",
-        "no": "Det opprinnelige konseptet ble utviklet mens jeg skrev min første masteroppgave om samfunnssikkerhet for noen år siden. Det var akkurat det jeg trengte den gangen, og noe jeg gjerne skulle hatt ved mange anledninger både før og siden.\n\nGradvis, over årene siden, definerte jeg hvordan målene skulle deles opp i håndterbare trinn, og utformet systemene for erfaringspoeng (XP), nivåer (levels), milepæler (achievements) og tilbakemelding på fremgang. Jeg utformet også brukeropplevelsen, gjennomgikk implementeringen og ledet flere runder med testing og forbedring, som fortsatt pågår."
+        "en": "The original concept has evolved over time. The idea came to me whilst I was working on my first Master’s thesis a few years ago. The concept represented something I would have loved to have had myself – both then and since – but which did not exist as envisioned.\n\nOver the years since, I defined how goals should be broken down into manageable steps, and designed the systems for experience points, levels, achievements and system responses to the user’s progress. I have also designed the user experience and the visual aspects, overseen the coding and implementation using artificial intelligence as a coding tool, and carried out repeated rounds of testing and improvement, which are still ongoing.",
+        "no": "Det opprinnelige konseptet har utviklet seg over tid. Idéen kom mens jeg holdt på med min første masteroppgave for noen år siden. Konseptet representerte noe jeg veldig gjerne skulle hatt selv - både før og siden - men som ikke eksisterte som tenkt.\n\nGjennom årene siden, definerte jeg hvordan mål skulle deles opp i håndterbare trinn, og utformet systemene for erfaringspoeng, nivåer, prestasjoner og systemreaksjoner på brukerens fremgang. Jeg har også utformet brukeropplevelsen, de visuelle aspektene, hatt tilsyn med koding og implementering ved hjelp av kunstig intelligens som kodingsverktøy og har gjennomført gjentatte runder med testing og forbedring, som fortsatt pågår."
       },
       "evidence": {
         "en": "The current build supports progress tracking, study sessions, experience points, levels, achievements, summaries, backup and offline use. Its main functions have automated tests, but the broader concept has not yet been tested over time across the intended study, work and fitness use cases.",
@@ -2406,20 +2406,20 @@
         "no": "Oppgaver er enkle å utsette når frister kan flyttes gjentatte ganger og det ikke får noen synlig konsekvens å bryte dem."
       },
       "built": {
-        "en": "I developed a concept for one-time micro-deadlines with a visible countdown, a clear completion choice and an expired archive with no automatic revival.",
-        "no": "Jeg utviklet et konsept for engangsfrister med synlig nedtelling, et tydelig valg om fullføring og et arkiv for utløpte oppgaver uten automatisk gjenåpning."
+        "en": "Developed a concept centred on gamifying short, specific deadlines with a visible countdown timer that cannot be rescheduled. When the time runs out, the task is moved to an archive before being deleted, rather than reappearing automatically. A strict timer concept: start a task now, finish before the deadline or fail the task.",
+        "no": "Utviklet et konsept som gamifiserer korte, konkrete tidsfrister med en synlig nedtellingstimer som ikke kan redigeres etter oppretting. Når tiden er ute, flyttes oppgaven til et arkiv før den slettes, i stedet for å dukke opp igjen automatisk. Et  strengt tidskonsept: Start en oppgave nå, fullfør den før fristen, ellers blir oppgaven vurdert som mislykket."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Defined the problem, the user journey and the interaction design between the user and the system.",
+        "no": "Avgrenset problemstillingen, brukerreisen og interaksjonsdesignet mellom brukeren og systemet."
       },
       "evidence": {
-        "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
-        "no": "Det som finnes nå, er en konseptillustrasjon og en skriftlig skisse. Det finnes ennå ingen fungerende versjon eller brukertesting."
+        "en": "A finished working prototype has yet to be built.",
+        "no": "En fungerende prototype er ikke ennå ferdigstilt."
       },
       "limits": {
-        "en": "The strict design may create unnecessary pressure or encourage poor task choices. It has not been tested for usefulness or harmful effects.",
-        "no": "Det strenge designet kan skape unødvendig press eller føre til dårlige oppgavevalg. Det er ikke testet for nytte eller uheldige virkninger."
+        "en": "Functionality and features are limited by design.",
+        "no": "Funksjonalitet og funksjoner er begrenset med vilje/av natur."
       }
     },
     "displayTitle": {
@@ -2572,8 +2572,8 @@
         "no": "Jeg utviklet et konsept for å samle referansebilder, skisser, stilinnstillinger, paneloppsett og eksport i én produksjonsflyt."
       },
       "role": {
-        "en": "I defined the problem, the main workflow and the information the concept should show.",
-        "no": "Jeg avgrenset problemet, hovedflyten og informasjonen konseptet skal vise."
+        "en": "Defined the reason for the concept.",
+        "no": "Avgrenset formålet med konseptet."
       },
       "evidence": {
         "en": "The current material is a concept visual and written outline. There is no working build or user testing yet.",
