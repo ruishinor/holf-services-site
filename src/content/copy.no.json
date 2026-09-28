@@ -81,7 +81,7 @@
   },
   "hero": {
     "eyebrow": "Nettsider og visuell identitet · Praktiske digitale verktøy",
-    "intro": "Holf Services lager og utvikler digitale og fysiske løsninger for bedrifter, organisasjoner og egne prosjekter. Det kan være alt fra nettsider, logoer og visuell profil til profilerte produkter og programvare laget for et konkret behov.\n\nKort sagt er salgspitchen min dette: **Hvis det er X du egentlig bryr deg om, bør du slippe å bruke unødvendig tid og energi på Y og Z**.\n\n**Målet mitt er å gjøre det enklere for deg å bruke tiden på det som faktisk betyr noe** – og på det du er best på og helst vil bruke tiden din på.",
+    "intro": "Holf Services lager og utvikler digitale og fysiske løsninger for bedrifter, organisasjoner og enkeltstående prosjekter. Dette kan være nettsider, logoer, visuell profil og profileringsmateriell eller planlegging og gjennomføring av arrangementer.\n\nKort sagt er salgspitchen min dette:\n\n**Hvis det er X du egentlig bryr deg om, bør du slippe å bruke unødvendig tid og energi på Y og Z**.\n\n**Målet mitt er å gjøre det enklere for deg å bruke tiden på det som faktisk betyr noe** – og på det du er best på og helst vil bruke tiden din på.",
     "primary": "Ta kontakt",
     "secondary": "Se prosjekter",
     "imageAlt": "Alexander Holf står på en bro i Nydalen i Oslo",
@@ -99,11 +99,11 @@
     "currentValue": "Utvikler verktøy og systemer, samtidig som jeg driver Polaris Rucking Crew i Oslo.",
     "title": "Fra uklare idéer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
-    "sideIntro": "Holf Services tilbyr blant annet praktisk hjelp med design, digitale løsninger og prosjektarbeid. Det kan være nettsider, logoer og grafisk design, profileringsmateriell og planlegging eller gjennomføring av arrangementer.\n\nVed siden av kundeoppdrag har jeg sansen for å utvikle og jobbe med praktiske digitale verktøy for kunnskapsdeling, kompetanseutvikling og situasjonsforståelse innen beredskap, informasjonsinnhenting og -analyse. Jeg engasjerer meg enkelt i det å utforske nye ideer og teknologier gjennom prosjekter som starter fra blanke ark.\n\nJeg driver også Polaris Rucking Crew, et ideelt fellesskapsprosjekt med fokus på lav terskel for å delta i fysisk aktivitet, med fokus på ærlig innsats, samarbeid, ledelse, mestring og tilhørighet.",
+    "sideIntro": "Det skal ikke mye til for at jeg engasjerer meg i det å utforske nye ideer og teknologier gjennom prosjekter som starter fra blanke ark - så ta gjerne kontakt om dette treffer deg.\n\n",
     "sideItems": [
-      "Beredskap og analyse",
+      "Teknologi og programvareutvikling",
       "Koordinering og drift",
-      "Teknologi, systemer og verktøy",
+      "Beredskap og analyse",
       "Frivillighet og fellesskap"
     ],
     "titleLines": [

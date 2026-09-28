@@ -148,15 +148,16 @@ test.describe('mobile controls', () => {
     }
   });
 
-  test('mobile hero shows a centered portrait, profile and proposition in the approved order', async ({ page }) => {
+  test('mobile hero shows headline, centered portrait, profile and sales copy in the approved order', async ({ page }) => {
     await page.goto('/no/');
 
     const shell = await page.locator('.hero-shell').boundingBox();
+    const lead = await page.locator('.hero-lead').boundingBox();
     const visual = await page.locator('.hero-visual').boundingBox();
     const profile = await page.locator('.hero-profile').boundingBox();
-    const copy = await page.locator('.hero-copy').boundingBox();
+    const body = await page.locator('.hero-body').boundingBox();
 
-    expect(shell && visual && profile && copy).toBeTruthy();
+    expect(shell && lead && visual && profile && body).toBeTruthy();
 
     const portraitRatio =
       visual.width / shell.width;
@@ -171,8 +172,9 @@ test.describe('mobile controls', () => {
     expect(portraitRatio).toBeLessThan(0.77);
     expect(Math.abs(shellCenter - visualCenter)).toBeLessThanOrEqual(1);
 
-    expect(visual.y).toBeLessThan(profile.y);
-    expect(profile.y).toBeLessThan(copy.y);
+    expect(lead.y + lead.height).toBeLessThanOrEqual(visual.y + 1);
+    expect(visual.y + visual.height).toBeLessThanOrEqual(profile.y + 1);
+    expect(profile.y + profile.height).toBeLessThanOrEqual(body.y + 1);
   });
 });
 

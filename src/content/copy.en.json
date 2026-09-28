@@ -81,7 +81,7 @@
   },
   "hero": {
     "eyebrow": "Websites and branding · Practical digital tools",
-    "intro": "Holf Services designs and develops digital and physical solutions for businesses, organisations and independent projects. Services include websites, logos and visual identities, branded products, and purpose-built software tools.\n\nMy sales pitch to you is that **if what you care about is X, you shouldn't have to spend time and energy on Y and Z.**\n\n**My promise is to make it easier for you to focus on what matters** - leaving you with more time and energy for what you do best and actually want to spend time doing.",
+    "intro": "Holf Services designs and develops digital and physical solutions for businesses, organisations and independent projects. This may include purpose-built software tools, websites, logos, visual identities and promotional materials, or the planning and execution of events.\n\nMy sales pitch to you is that **if what you care about is X, you shouldn't have to spend time and energy on Y and Z.**\n\n**My promise is to make it easier for you to focus on what matters** - leaving you with more time and energy for what you do best and actually want to spend time doing.",
     "primary": "Discuss a project",
     "secondary": "See projects",
     "imageAlt": "Alexander Holf standing on a bridge in Nydalen, Oslo",
@@ -99,11 +99,11 @@
     "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
     "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
-    "sideIntro": "Holf Services can provide practical design, digital and project support, including websites, logos and visual design, branded materials, and event planning and coordination.\n\nAlongside client work, I develop independent projects focused on knowledge-sharing, skills development, preparedness, information retrieval and analysis. I easily engage in exploring new ideas and technologies through projects that start from scratch.\n\nI also run Polaris Rucking Crew, a community-based not-for-profit project built around accessibility, teamwork, leadership, effort and shared experience.",
+    "sideIntro": "It doesn't take much for me to engage in exploring new ideas and technologies through projects that start from scratch - so feel free to get in touch if this resonates with you.\n\n",
     "sideItems": [
-      "Preparedness & analysis",
+      "Technology & software development",
       "Coordination & operations",
-      "Technology, systems & tools",
+      "Preparedness & analysis",
       "Volunteering & community"
     ],
     "titleLines": [

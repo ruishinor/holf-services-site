@@ -31,22 +31,27 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
   <section class="hero">
     <div class="hero-shell">
       <div class="hero-copy" data-reveal>
-        <p class="eyebrow"><InlineStrong text={copy.hero.eyebrow} /></p>
-        <h1>
-          {copy.hero.titleLines.map((line) => <span><InlineStrong text={line} /></span>)}
-          <span class="hero-title-accent" aria-hidden="true"></span>
-        </h1>
-        <div class="hero-intro">
-          {copy.hero.intro
-            .split(/\n{2,}/)
-            .map((paragraph) => <p><InlineStrong text={paragraph} /></p>)}
+        <div class="hero-lead">
+          <p class="eyebrow"><InlineStrong text={copy.hero.eyebrow} /></p>
+          <h1>
+            {copy.hero.titleLines.map((line) => <span><InlineStrong text={line} /></span>)}
+            <span class="hero-title-accent" aria-hidden="true"></span>
+          </h1>
         </div>
-        <div class="button-row">
-          <a class="button button-primary" href="mailto:info@holf.services">
-            <InlineStrong text={copy.hero.primary} /><span aria-hidden="true">→</span>
-          </a>
-          <a class="button button-secondary" href={routes.projects}><InlineStrong text={copy.hero.secondary} /><span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href={routes.background}><InlineStrong text={copy.hero.tertiary} /><span aria-hidden="true">→</span></a>
+
+        <div class="hero-body">
+          <div class="hero-intro">
+            {copy.hero.intro
+              .split(/\n{2,}/)
+              .map((paragraph) => <p><InlineStrong text={paragraph} /></p>)}
+          </div>
+          <div class="button-row">
+            <a class="button button-primary" href="mailto:info@holf.services">
+              <InlineStrong text={copy.hero.primary} /><span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-secondary" href={routes.projects}><InlineStrong text={copy.hero.secondary} /><span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href={routes.background}><InlineStrong text={copy.hero.tertiary} /><span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
 
@@ -72,9 +77,9 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
         <ul class="profile-list">
           {copy.hero.sideItems.map((item, index) => (
             <li>
-              {index === 0 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z" /><path d="M9 12.5 11 15l4-6" /></svg>}
+              {index === 0 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 4 7 8-7 8M13 4l7 8-7 8" /></svg>}
               {index === 1 && <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 21v-2a6 6 0 0 1 12 0v2M15 15a5 5 0 0 1 6 4v2" /></svg>}
-              {index === 2 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 4 7 8-7 8M13 4l7 8-7 8" /></svg>}
+              {index === 2 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z" /><path d="M9 12.5 11 15l4-6" /></svg>}
               {index === 3 && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z" /></svg>}
               <span><InlineStrong text={item} /></span>
             </li>
