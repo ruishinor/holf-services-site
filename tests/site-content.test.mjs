@@ -339,19 +339,60 @@ for (const command of validationOrder) {
   previousValidationIndex = index;
 }
 
-const workflowOrder = [
-  'Install dependencies', 'Scan tracked files for sensitive content', 'Validate media registry and budgets',
-  'Validate content schemas', 'Run static analysis and Astro diagnostics', 'Run unit tests',
-  'Run public content tests', 'Build production output', 'Validate static production output',
-  'Install required browser matrix', 'Validate browser behavior, accessibility, console and page errors',
-  'Enforce built-asset budgets', 'Check public external links'
+// CI regression tests must enforce commands and safeguards, not cosmetic step names.
+// PRs run the focused browser tier; pushes run the full release matrix.
+const workflowSteps = workflow
+  .split(/\r?\n(?= {6}- name: )/)
+  .filter(step => /^ {6}- name: /.test(step));
+const stepFor = command => workflowSteps.findIndex(step =>
+  step.split(/\r?\n/).some(line => {
+    const value = line.trim();
+    return value === `run: ${command}` || value === command;
+  })
+);
+const requiredCommands = [
+  'npm ci',
+  'npm audit --audit-level=high',
+  'npm run security:scan',
+  'npm run articles:sync',
+  'npm run media:check',
+  'npm run content:schema',
+  'npm run check',
+  'npm run test:unit',
+  'node tests/diagrammaker-tests/smoke.mjs',
+  'node tests/diagrammaker-tests/service-worker.mjs',
+  'npm run test:content',
+  'npm run build:site',
+  'npm run test:dist',
+  'npx playwright install --with-deps chromium firefox webkit',
+  'npm run budget:check'
 ];
-let previousWorkflowIndex = -1;
-for (const step of workflowOrder) {
-  const index = workflow.indexOf(`name: ${step}`);
-  assert.ok(index > previousWorkflowIndex, `CI runs ${step} out of release order`);
-  previousWorkflowIndex = index;
+let previousCommandPosition = -1;
+for (const command of requiredCommands) {
+  const index = stepFor(command);
+  assert.ok(index >= 0, `CI must execute ${command}`);
+  const step = workflowSteps[index];
+  const position = workflow.indexOf(step) + step.indexOf(command);
+  assert.ok(position > previousCommandPosition, `CI must execute ${command} in release order`);
+  assert.doesNotMatch(step, /continue-on-error:\s*true/, `CI must not bypass ${command}`);
+  previousCommandPosition = position;
 }
+const browserGates = workflowSteps
+  .map((step, index) => ({step, index}))
+  .filter(({step}) => step.split(/\r?\n/).some(line => line.trim() === 'run: npm run test:e2e:matrix'));
+assert.equal(browserGates.length, 2, 'Separate PR and full-release browser gates are required');
+const prGate = browserGates.find(({step}) => /^\s*if:\s*github\.event_name\s*==\s*'pull_request'\s*$/m.test(step));
+const releaseGate = browserGates.find(({step}) => /^\s*if:\s*github\.event_name\s*!=\s*'pull_request'\s*$/m.test(step));
+assert.ok(prGate, 'PR browser gate is required');
+assert.ok(releaseGate, 'Non-PR full browser gate is required');
+assert.match(prGate.step, /^\s*HOLF_E2E_TIER:\s*pr\s*$/m, 'PR gate must select focused tier');
+assert.doesNotMatch(releaseGate.step, /HOLF_E2E_TIER:\s*pr/, 'Release gate must not inherit focused PR tier');
+for (const {step, index} of browserGates) {
+  assert.ok(index > stepFor('npm run test:dist') && index < stepFor('npm run budget:check'),
+    'Browser gates must follow built output validation and precede asset budgets');
+  assert.doesNotMatch(step, /continue-on-error:\s*true/, 'Browser gates must remain blocking');
+}
+
 const externalLinkStep =
   workflow.match(
     /- name: Check public external links[\s\S]*?(?=\n\s*-\s+name:|\n\s*$)/
