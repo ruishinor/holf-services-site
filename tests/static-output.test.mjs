@@ -63,7 +63,8 @@ const fixedHtmlRoutes = [
   'no/fellesskap/index.html',
   'no/kontakt/index.html',
   'no/personvern/index.html',
-  'no/prosjekter/index.html'
+  'no/prosjekter/index.html',
+  'utilities/diagrammaker/index.html'
 ];
 const expectedHtmlRoutes = [
   ...fixedHtmlRoutes,
@@ -133,6 +134,24 @@ async function assertLocalReference(value, pageName) {
 for (const path of htmlFiles) {
   const html = await readFile(path, 'utf8');
   const name = relative(dist, path).replaceAll('\\', '/');
+
+  if (name === 'utilities/diagrammaker/index.html') {
+    // Standalone static utility, not an Astro page: intentionally does not use
+    // global theme, SEO canonical, or inline hashed Astro scripts.
+    assert.match(html, /<title>Diagrammaker/);
+    assert.match(html, /<meta http-equiv="Content-Security-Policy"/i);
+    const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1] ?? '';
+    assert.match(policy, /script-src 'self'/);
+    assert.match(policy, /worker-src 'self'/);
+    assert.doesNotMatch(policy, /unsafe-eval|https:\/\/\*/);
+    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/i, 'Utility must not include inline executable JS');
+    for (const item of [
+      'app.js', 'extensions.js', 'app.css', 'manifest.webmanifest',
+      'service-worker.js', 'icons/icon-192.png', 'icons/icon-512.png'
+    ]) await access(join(dist, 'utilities', 'diagrammaker', item));
+    continue;
+  }
+
   assert.doesNotMatch(html, /href=""|src=""|>undefined<|\bundefined\b/, `${name}: empty or undefined output`);
   assert.doesNotMatch(html, /<img\b[^>]*\sstyle=/i, `${name}: image output contains a CSP-incompatible inline style`);
   const description = attribute(html, /<meta name="description" content="([^"]+)"/, `${name}: missing description`);

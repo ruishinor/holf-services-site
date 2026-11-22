@@ -448,7 +448,24 @@ assert.doesNotMatch(css, /#f58f7c|#f08d78|240\s*,\s*141\s*,\s*120/i);
 assert.match(css, /\.site-header[^}]*z-index:\s*200/s);
 assert.match(css, /\.menu-backdrop[^}]*z-index:\s*300/s);
 assert.match(css, /\.mobile-drawer[^}]*z-index:\s*310/s);
-assert.match(css, /grid-template-areas:\s*'visual'\s*'profile'\s*'copy'/s);
+// The current homepage intentionally places copy first on desktop and
+// separates the lead and body around the visual on smaller screens.
+// Verify the actual responsive contract instead of a superseded grid order.
+assert.match(
+  css,
+  /\.hero-shell\s*\{[^}]*grid-template-areas:\s*'copy visual profile'/s,
+  'Desktop hero must display copy, visual, and profile in that order'
+);
+assert.match(
+  css,
+  /@media\s*\(max-width:\s*1200px\)\s*\{\s*\.hero-shell\s*\{[^}]*grid-template-areas:\s*'copy visual'\s*'profile profile'/s,
+  'Medium viewport must retain two-column hero and full-width profile'
+);
+assert.match(
+  css,
+  /@media\s*\(max-width:\s*980px\)[\s\S]*?\.hero-shell\s*\{[^}]*grid-template-areas:\s*'lead'\s*'visual'\s*'profile'\s*'body'/s,
+  'Mobile hero must show lead, visual, profile, and body in order'
+);
 assert.match(css, /\.project-card\s*\{[^}]*align-self:\s*start/s);
 assert.match(
   css,

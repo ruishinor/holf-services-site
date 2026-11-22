@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagrammaker · diagramtyper og forhåndsvisning</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#1b1d1c">
+<meta name="description" content="Diagrammaker: lokalt diagramverktøy med UML, PDF, PNG, PPTX og Excel/Markdown-maler.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<main>
+  <nav class="holf-utility-nav" aria-label="Navigasjon"><a href="/" rel="home">← Holf.Services</a><span>Utilities / Diagrammaker</span></nav>
+  <div class="eyebrow">Programvareutvikling · Reverse engineering · Utvidet MVP</div>
+  <h1>Diagrammaker</h1>
+  <p class="lead">Lag diagrammet med beskrivelse eller strukturerte maler. Utforsk de visuelle eksemplene lenger ned på siden. Ingen konto eller AI-nøkkel kreves.</p>
+  <section class="controls" id="editor" aria-labelledby="editor-heading">
+    <div class="editor-title"><h2 id="editor-heading">Lag ditt diagram</h2><span class="selected-tag" id="selected-label">Systemarkitektur</span></div>
+    <label for="prompt">Beskrivelse / data</label>
+    <textarea id="prompt" maxlength="2200" spellcheck="false">Diagram my app: frontend, backend, database, Redis cache</textarea>
+    <p id="syntax" class="hint"></p>
+    <div class="actions">
+      <div class="selection"><label for="kind">Diagramtype</label><select id="kind"></select></div>
+      <button class="action" id="generate" type="button">Lag diagram</button>
+      <button class="action secondary" id="download" type="button" disabled>Last ned HTML</button>
+    </div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section class="preview" aria-labelledby="preview-heading">
+    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><span class="bar-note">SVG · ingen eksterne avhengigheter</span></div>
+    <div class="paper" id="rendered"></div>
+    <div class="caption">Beregnet lokalt i nettleseren · data sendes ikke ut · horisontal rulling ved behov</div>
+  </section>
+  <section class="controls transfer" id="transfer" aria-labelledby="transfer-heading">
+    <div class="editor-title"><h2 id="transfer-heading">Importer og eksporter</h2><span class="selected-tag">Lokale filer · uten skylagring</span></div>
+    <p class="transfer-intro">Lag ferdige diagramfiler eller fyll ut en strukturert mal. PNG, PDF og PPTX eksporteres lokalt. PDF og PPTX inneholder et bilde av diagrammet (ikke separat redigerbare former eller søkbar tekst).</p>
+    <div class="transfer-actions">
+      <button class="action" id="export-png" type="button">Last ned PNG</button>
+      <button class="action" id="export-pdf" type="button">Last ned PDF</button>
+      <button class="action" id="export-pptx" type="button">Last ned PPTX</button>
+      <button class="action secondary" id="print-diagram" type="button">Skriv ut</button>
+      <label for="pdf-page" class="sr-only">PDF-sidestørrelse</label>
+      <select id="pdf-page" title="Sidestørrelse for PDF">
+        <option value="remarkable">PDF · reMarkable 4:3</option>
+        <option value="a4-landscape">PDF · A4 liggende</option>
+        <option value="a4-portrait">PDF · A4 stående</option>
+      </select>
+    </div>
+    <div class="template-grid">
+      <div class="import-control">
+        <label>Maler med forhåndsdefinerte felt</label>
+        <div class="transfer-actions">
+          <button class="action secondary" id="template-xlsx" type="button">Excel-mal (.xlsx)</button>
+          <button class="action secondary" id="template-md" type="button">Markdown-mal (.md)</button>
+        </div>
+      </div>
+      <div class="import-control">
+        <label for="file-import">Importer utfylt mal</label>
+        <input id="file-import" type="file" accept=".xlsx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/markdown">
+        <p class="hint">Støtter kun Diagrammakers egne Excel- og Markdown-maler, maks 2 MB. Ingen makroer kjøres.</p>
+      </div>
+    </div>
+    <p class="field-help" id="template-fields"></p>
+    <div class="pwa-panel"><button class="action secondary" id="install-app" type="button" hidden>Installer app</button><p class="hint" id="pwa-status">PWA: installasjon og offline-cache krever HTTPS eller localhost. Diagramfunksjoner fungerer også lokalt.</p></div>
+    <p class="subtle-status" id="transfer-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="design-section" aria-labelledby="featured-heading">
+    <div class="section-head"><h2 id="featured-heading">5 anbefalte design</h2><p>Vanlige, lettleste valg til ulike formål</p></div>
+    <div id="featured-grid" class="design-grid"></div>
+  </section>
+  <section class="design-section" aria-labelledby="other-heading">
+    <div class="section-head other-head"><h2 id="other-heading">Andre design</h2><p>Flere diagramtyper med eksempler</p></div>
+    <div id="other-grid" class="design-grid"></div>
+  </section>
+  <p class="note"><strong>Avgrensning:</strong> En egen, regelbasert rekonstruksjon av Diagram Design-prinsippet. Diagramtypene har enkle inndataformater, ikke full AI-tolkning. Systemforbindelser kan være antatt når du ikke bruker <code>-&gt;</code>. Kontroller antakelser før diagrammet brukes til beslutninger.</p>
+</main>
+<script src="./app.js"></script>
+<script src="./extensions.js"></script>
+</body>
+</html>

@@ -14,7 +14,12 @@ const browserUse = executablePath
   : process.platform === 'win32'
     ? { channel: 'chrome' }
     : {};
-const runBrowserMatrix = process.env.PLAYWRIGHT_BROWSER_MATRIX === '1';
+// A risk-based PR tier: full functional coverage in Chromium and mobile Chromium,
+// while Firefox/WebKit run cross-engine security and utility smoke tests.
+// An unset tier retains the original full 4-engine matrix for releases and local use.
+const prTier = process.env.HOLF_E2E_TIER === 'pr';
+const runBrowserMatrix = process.env.PLAYWRIGHT_BROWSER_MATRIX === '1' || prTier;
+const crossBrowserSmoke = /(?:contact pages expose one direct professional email path|Diagrammaker is served as a self-contained utility|localized project pages link to Diagrammaker|Diagrammaker editor remains ahead)/;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -31,8 +36,8 @@ export default defineConfig({
   },
   projects: runBrowserMatrix ? [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'firefox', ...(prTier ? { grep: crossBrowserSmoke } : {}), use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', ...(prTier ? { grep: crossBrowserSmoke } : {}), use: { ...devices['Desktop Safari'] } },
     { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } }
   ] : undefined,
   webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER ? undefined : {
