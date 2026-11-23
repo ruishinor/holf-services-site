@@ -64,8 +64,8 @@ const fixedHtmlRoutes = [
   'no/kontakt/index.html',
   'no/personvern/index.html',
   'no/prosjekter/index.html',
-  'utilities/diagrammaker/index.html',
-  'utilities/diagrammaker/en/index.html'
+  'utilities/diagramstudio/index.html',
+  'utilities/diagramstudio/en/index.html'
 ];
 const expectedHtmlRoutes = [
   ...fixedHtmlRoutes,
@@ -136,7 +136,7 @@ for (const path of htmlFiles) {
   const html = await readFile(path, 'utf8');
   const name = relative(dist, path).replaceAll('\\', '/');
 
-  if (name.startsWith('utilities/diagrammaker/')) {
+  if (name.startsWith('utilities/diagramstudio/')) {
     assert.match(html, /<title>Diagramstudio/);
     assert.match(html, /class="site-header"/);
     assert.match(html, /class="site-footer/);
@@ -144,12 +144,12 @@ for (const path of htmlFiles) {
     assert.match(html, /data-mobile-drawer/);
     assert.match(html, /favicon-holf-services\.svg/);
     assert.match(html, /id="generate"/);
-    assert.match(html, /utilities\/diagrammaker\/app\.js/);
+    assert.match(html, /utilities\/diagramstudio\/app\.js/);
     assert.doesNotMatch(html, /Utvidet MVP|Reverse engineering|Avgrensning/);
     if (name.includes('/en/')) assert.match(html, /lang="en"/);
     else assert.match(html, /lang="nb"/);
     for (const item of ['app.js','extensions.js','manifest.webmanifest','service-worker.js'])
-      await access(join(dist,'utilities','diagrammaker',item));
+      await access(join(dist,'utilities','diagramstudio',item));
     // Check the Astro page policy; the previous special-case skipped it entirely.
     const utilityCsp = attribute(html, /<meta http-equiv="content-security-policy" content="([^"]+)"/, `${name}: missing CSP`);
     assert.match(utilityCsp, /worker-src 'self'/, `${name}: same-origin utility service worker must be allowed`);

@@ -10,7 +10,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const english = lang === 'en';
 const copy = english ? copyEn : copyNo;
-const alternateHref = english ? '/utilities/diagrammaker/' : '/utilities/diagrammaker/en/';
+const alternateHref = english ? '/utilities/diagramstudio/' : '/utilities/diagramstudio/en/';
 ---
 <SiteHeader lang={lang} copy={copy} currentPage="none" alternateHref={alternateHref} />
 <main id="main-content" class="section-shell ds-page">
@@ -78,5 +78,5 @@ const alternateHref = english ? '/utilities/diagrammaker/' : '/utilities/diagram
   </section>
 </main>
 <SiteFooter lang={lang} copy={copy} showContactCta={false} />
-<script is:inline src="/utilities/diagrammaker/app.js"></script>
-<script is:inline src="/utilities/diagrammaker/extensions.js"></script>
+<script is:inline src="/utilities/diagramstudio/app.js"></script>
+<script is:inline src="/utilities/diagramstudio/extensions.js"></script>

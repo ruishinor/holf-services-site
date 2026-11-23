@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
-const route = '/utilities/diagrammaker/';
+const route = '/utilities/diagramstudio/';
 
 test('Diagramstudio uses Holf.Services layout and creates functional diagrams', async ({ page }) => {
   const errors = [];
   await page.addInitScript(() => {
-    window.__diagrammakerCspIssues = [];
+    window.__diagramstudioCspIssues = [];
     document.addEventListener('securitypolicyviolation', event => {
-      window.__diagrammakerCspIssues.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'}`);
+      window.__diagramstudioCspIssues.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'}`);
     });
   });
   page.on('pageerror', error => errors.push(error.message));
@@ -23,7 +23,7 @@ test('Diagramstudio uses Holf.Services layout and creates functional diagrams', 
   await expect(page.locator('#status')).toContainText('UML use case');
   await page.locator('.design-card[data-kind="architecture"]').click();
   await expect(page.locator('#rendered svg')).toHaveCount(1);
-  const violations = await page.evaluate(() => window.__diagrammakerCspIssues ?? []);
+  const violations = await page.evaluate(() => window.__diagramstudioCspIssues ?? []);
   expect(violations).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -31,7 +31,7 @@ test('Diagramstudio uses Holf.Services layout and creates functional diagrams', 
 test('localized project pages link to Diagramstudio without disturbing portfolio cards', async ({ page }) => {
   for (const route of ['/en/projects/', '/no/prosjekter/']) {
     await page.goto(route);
-    const target = route.startsWith('/en/') ? '/utilities/diagrammaker/en/' : '/utilities/diagrammaker/';
+    const target = route.startsWith('/en/') ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/';
     const card = page.locator(`.holf-utility-entry a[href="${target}"]`);
     await expect(card).toHaveCount(1);
     await expect(card).toBeVisible();
@@ -115,9 +115,9 @@ test('Diagramstudio template import and PNG/PDF/PPTX export round trip', async (
 // CSP must allow the utility's own worker while keeping the registration scoped.
 test('Diagramstudio service worker becomes active within its own scope', async ({ page }) => {
   await page.goto(route);
-  const expected = new URL('/utilities/diagrammaker/', page.url()).href;
+  const expected = new URL('/utilities/diagramstudio/', page.url()).href;
   await expect.poll(async () => page.evaluate(async () => {
-    const registration = await navigator.serviceWorker.getRegistration('/utilities/diagrammaker/');
+    const registration = await navigator.serviceWorker.getRegistration('/utilities/diagramstudio/');
     return registration?.active?.state === 'activated' ? registration.scope : null;
   }), { timeout: 10_000 }).toBe(expected);
 });
@@ -127,7 +127,15 @@ test('Diagramstudio has site navigation, language/theme controls and input-order
   await page.goto(route);
   await expect(page.locator('.site-header')).toBeVisible();
   await expect(page.locator('.site-footer')).toBeVisible();
-  await expect(page.locator('[data-language-menu]')).toBeVisible();
+  const mobile = await page.locator('[data-menu-toggle]').isVisible();
+  if (mobile) {
+    await page.locator('[data-menu-toggle]').click();
+    await expect(page.locator('[data-mobile-drawer]')).toBeVisible();
+    await page.locator('[data-menu-close]').click();
+    await expect(page.locator('[data-mobile-drawer]')).toBeHidden();
+  } else {
+    await expect(page.locator('[data-language-menu]')).toBeVisible();
+  }
   await page.locator('#prompt').fill('Frontend, Backend, Database, Cache');
   await page.locator('#generate').click();
   const first = await page.locator('#rendered svg').innerHTML();
@@ -135,12 +143,22 @@ test('Diagramstudio has site navigation, language/theme controls and input-order
   await page.locator('#generate').click();
   const second = await page.locator('#rendered svg').innerHTML();
   expect(second).not.toEqual(first);
-  await page.locator('[data-language-menu] summary').click();
-  await page.locator('[data-language-menu] a[href="/utilities/diagrammaker/en/"]').click();
-  await expect(page).toHaveURL(/\/utilities\/diagrammaker\/en\/$/);
+  if (mobile) {
+    await page.locator('[data-menu-toggle]').click();
+    await page.locator('[data-mobile-drawer] a[href="/utilities/diagramstudio/en/"]').click();
+  } else {
+    await page.locator('[data-language-menu] summary').click();
+    await page.locator('[data-language-menu] a[href="/utilities/diagramstudio/en/"]').click();
+  }
+  await expect(page).toHaveURL(/\/utilities\/diagramstudio\/en\/$/);
   await expect(page.locator('h1')).toHaveText('Diagramstudio');
   await expect(page.locator('#generate')).toHaveText('Create diagram');
   await expect(page.locator('.design-card')).toHaveCount(19);
-  await page.locator('[data-theme-select="light"]').first().click();
+  if (mobile) {
+    await page.locator('[data-menu-toggle]').click();
+    await page.locator('[data-mobile-drawer] [data-theme-select="light"]').click();
+  } else {
+    await page.locator('.site-header [data-theme-select="light"]').click();
+  }
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });

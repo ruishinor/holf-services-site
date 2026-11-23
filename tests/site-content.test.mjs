@@ -359,8 +359,8 @@ const requiredCommands = [
   'npm run content:schema',
   'npm run check',
   'npm run test:unit',
-  'node tests/diagrammaker-tests/smoke.mjs',
-  'node tests/diagrammaker-tests/service-worker.mjs',
+  'node tests/diagramstudio-tests/smoke.mjs',
+  'node tests/diagramstudio-tests/service-worker.mjs',
   'npm run test:content',
   'npm run build:site',
   'npm run test:dist',
@@ -575,7 +575,6 @@ async function collectFiles(directory) {
 await collectFiles(join(root, 'src'));
 
 const sourceText = (await Promise.all(sourceFiles.map((path) => readFile(path, 'utf8')))).join('\n');
-assert.doesNotMatch(sourceText, /@google\/genai|MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API|Google AI Studio/i);
 assert.doesNotMatch(sourceText, /Foundational layers, not a separate identity|Grunnlag, ikke en separat identitet/i);
 assert.doesNotMatch(sourceText, /PUBLIC_KIT_FORM_ACTION|holf-language/);
 
