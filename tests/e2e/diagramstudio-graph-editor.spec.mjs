@@ -295,3 +295,57 @@ test('direct editing is available outside architecture and mind maps', async ({ 
   await expect(page.locator('#rendered svg')).toContainText('Scope');
   await expect(page.locator('#prompt')).toHaveValue(/Scope/);
 });
+
+// Canvas-first architecture editing: the external editor stays closed throughout.
+test('preview can connect multiple boxes, edit arrows, delete a box and undo', async ({ page }) => {
+  await page.goto(route);
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
+  await expect(page.locator('#canvas-graph-tools')).toBeVisible();
+  await page.locator('#canvas-node-select').selectOption('n0');
+  await page.locator('#canvas-connect').click();
+  await expect(page.locator('#canvas-connect')).toHaveAttribute('aria-pressed','true');
+  await page.locator('#rendered [data-graph-node="n2"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
+  await expect(page.locator('#canvas-inline-editor')).toBeHidden();
+
+  await page.locator('#canvas-node-select').selectOption('n0');
+  await page.locator('#canvas-connect').click();
+  await page.locator('#rendered [data-graph-node="n3"] rect').click();
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(5);
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Redis cache/);
+
+  await page.locator('#canvas-graph-more > summary').click();
+  await page.locator('#canvas-edge-select').selectOption('3');
+  await page.locator('#canvas-edge-label').fill('Reads');
+  await page.locator('#canvas-edge-update').click();
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Database \[Reads\]/);
+  await page.locator('#canvas-edge-delete').click();
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
+
+  await page.locator('#canvas-node-select').selectOption('n2');
+  await page.locator('#canvas-delete-node').click();
+  await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(3);
+  await expect(page.locator('#rendered svg')).not.toContainText('Database');
+  await page.locator('#canvas-undo').click();
+  await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(4);
+  await expect(page.locator('#rendered svg')).toContainText('Database');
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
+});
+
+test('preview box properties and rename work without expanding the external editor', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#canvas-node-select').selectOption('n1');
+  await page.locator('#canvas-rename').click();
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await page.locator('#canvas-value').fill('Service gateway');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#prompt')).toHaveValue(/Service gateway -> Database/);
+  await page.locator('#canvas-graph-more > summary').click();
+  await page.locator('#canvas-node-type').fill('API');
+  await page.locator('#canvas-save-type').click();
+  await expect(page.locator('#rendered svg')).toContainText('API');
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
+  const selectedColor=await page.locator('.ds-page .preview').evaluate(el=>getComputedStyle(el,'::selection').backgroundColor);
+  expect(selectedColor).not.toBe('rgb(139, 28, 28)');
+});
