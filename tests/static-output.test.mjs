@@ -229,6 +229,16 @@ for (const [label, html] of Object.entries({ enHome, noHome, enProjects, noProje
   assert.match(html, /data-github-activity/, `${label}: missing GitHub activity section`);
   assert.match(html, /https:\/\/github\.com\/ruishinor/, `${label}: missing GitHub profile link`);
 }
+for (const [label, html] of Object.entries({ enProjects, noProjects })) {
+  const support = html.indexOf('data-projects-support');
+  const studio = html.indexOf('class="diagramstudio-card"', support);
+  const activity = html.indexOf('data-github-activity', support);
+  const search = html.indexOf('data-project-search', support);
+  assert.ok(support > 0, `${label}: missing shared supporting section`);
+  assert.ok(studio > support && activity > studio && search > activity, `${label}: GitHub activity must sit after Diagramstudio and before project search`);
+  assert.match(html.slice(support, activity + 60), /github-activity--compact/, `${label}: missing compact GitHub activity variant`);
+  assert.equal(html.match(/data-github-activity/g)?.length, 1, `${label}: GitHub activity must be rendered exactly once`);
+}
 const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');
 const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'), 'utf8');
 const enPolarisEvents = await readFile(join(dist, 'en/projects/polaris-events-and-scenarios/index.html'), 'utf8');
