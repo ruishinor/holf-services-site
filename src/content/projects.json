@@ -2195,33 +2195,42 @@
   {
     "slug": "progresspal",
     "featured": false,
-    "group": "concepts",
+    "group": "active",
     "status": "working-build",
     "year": "2026–",
     "stage": {
-      "en": "Release candidate under validation",
-      "no": "Utgivelseskandidat under validering"
+      "en": "Working PWA · ongoing development",
+      "no": "Fungerende PWA · under videreutvikling"
     },
     "category": {
-      "en": "Solution for gamified progress tracking in long-term projects such as study programmes, writing projects and training",
-      "no": "Spillbasert produktivitetsverktøy med fokus på fremdrift i lengre prosesser som studieløp, skriveprosjekter og trening"
+      "en": "Programming education · installable PWA",
+      "no": "Programmeringslæring · installerbar PWA"
     },
     "title": "ProgressPal",
     "summary": {
-      "en": "A goal-tracking tool that encourages progress in long-term projects through experience points, levels, milestones and achievements.",
-      "no": "Et spillbasert produktivitetsverktøy som oppmuntrer til fremgang i lengre prosjekter om til XP, nivåer og milepæler. "
+      "en": "ProgressPal started as a CS50 tracker and is now a working, installable programming learning app (PWA). It combines lessons, exercises, short sessions and learning paths with XP and achievements. Progress is stored locally, with offline support. I designed the experience and led AI-assisted implementation and testing.",
+      "no": "ProgressPal startet som en CS50-tracker og er nå en fungerende, installerbar læringsapp (PWA) for programmering. Den kombinerer leksjoner, oppgaver, korte økter og læringsveier med XP og utmerkelser. Progresjonen lagres lokalt, med støtte for bruk uten nett. Jeg har utformet brukeropplevelsen og ledet AI-støttet implementering og testing."
     },
-    "image": "/media/projects/concept-workbench/progresspal.webp",
+    "image": "/media/projects/progresspal/home-current.webp",
     "imageAlt": {
-      "en": "Study tracker showing course progress, sessions, experience points, achievements and the next task",
-      "no": "Studieoversikt som viser kursfremdrift, økter, erfaringspoeng, utmerkelser og neste oppgave"
+      "en": "Actual ProgressPal RPG home screen showing current quest, programme progress, and Pathways, Technology Reference, Mikroøkt and Utviklerblikk",
+      "no": "Skjermbilde fra ProgressPal med aktivt oppdrag, programfremdrift og innganger til Pathways, Teknologioppslag, Mikroøkt og Utviklerblikk"
     },
-    "url": "",
+    "url": "https://progress-pal-seven.vercel.app/",
+    "links": [
+      {
+        "label": {
+          "en": "Source code on GitHub",
+          "no": "Kildekode på GitHub"
+        },
+        "url": "https://github.com/ruishinor/ProgressPal"
+      }
+    ],
     "tags": [
       "TypeScript",
-      "Productivity",
-      "Gamification",
-      "Progress tracking"
+      "PWA",
+      "Local-first",
+      "Programming education"
     ],
     "details": {
       "problem": {
