@@ -20,11 +20,14 @@
   color: var(--muted);
   font-size: 0.88rem;
 }
-.progresspal-comparison-figure { margin: 0; }
+.progresspal-comparison-figure {
+  margin: 0;
+  width: min(40%, 680px);
+}
 .progresspal-comparison-stage {
   --progresspal-comparison-position: 50%;
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 3;
   isolation: isolate;
   overflow: hidden;
   background: var(--bg-soft);
@@ -119,6 +122,9 @@
 .progresspal-comparison-originals a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+@media (max-width: 980px) {
+  .progresspal-comparison-figure { width: min(100%, 680px); }
 }
 @media (max-width: 600px) {
   .progresspal-comparison { padding-block: 1.5rem; }
