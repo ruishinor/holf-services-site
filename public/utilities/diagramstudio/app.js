@@ -479,6 +479,7 @@ function saveGraphHistory(snapshot){if(!snapshot||snapshot.kind!=='architecture'
 function restoreGraphHistory(from,to){if(!from.length||current?.kind!=='architecture')return;to.push(structuredClone(current));current=from.pop();syncGraphInput();refreshGraphEditor();graphMessage(ui('Forrige endring er gjenopprettet.','Graph edit restored.'));}
 function choose(kind,example,scroll=false){
  const d=getDesign(kind),previous=activeKind;
+  if(previous!==d.id)closeCanvasEditor();
  if(previous!==d.id){
   designDrafts.set(previous,{text:$('prompt').value,graph:current?.kind===previous?structuredClone(current):null});
  }
@@ -494,7 +495,7 @@ function choose(kind,example,scroll=false){
  if(scroll)document.querySelector('.ds-page .preview').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 function standaloneHtml(g){const svg=svgFor(g),name=getDesign(g.kind).name;return `<!doctype html>\n<html lang="${LANGUAGE==='en'?'en':'nb'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${E(name)}</title><style>body{margin:0;padding:24px;background:${C.paper};color:${C.ink};font-family:system-ui,sans-serif}.diagram{width:100%;max-width:1250px;margin:auto;overflow-x:auto}svg{max-width:none}@media print{body{padding:0}.diagram{overflow:visible}svg{min-width:0!important}}</style></head><body><main class="diagram">${svg}</main></body></html>`}
-function redrawGraph(){if(current&&current.kind==='architecture')$('rendered').innerHTML=svgFor(current,true);}
+function redrawGraph(){if(current&&current.kind==='architecture'){$('rendered').innerHTML=svgFor(current,true);decorateCanvas();}}
 function materializePositions(){if(current?.kind!=='architecture')return;
  const {pos}=graphLayout(current);
  current.positions=Object.fromEntries(Object.entries(pos).map(([id,{x,y}])=>[id,{x,y}]));
@@ -540,6 +541,162 @@ function createGraphConnection(from,to,label=''){
  materializePositions();g.edges=updated;
 }
 
+
+// Direct-on-canvas editing is model-backed, never a raw SVG text replacement.
+// The editor form is a sibling of #rendered, so a redraw cannot destroy or hide it.
+let canvasSlots = new Map(), canvasActiveSlot = null, canvasAdding = false, canvasWasDragged = false;
+function canvasSlotsFor(g){
+  const slots=[];
+  const add=(id,value,change,max=38)=>slots.push({id,value:String(value),change,max});
+  const renameReferences=(pairs,oldValue,newValue)=>{for(const item of pairs)for(const key of ['from','to'])if(item[key]===oldValue)item[key]=newValue;};
+  if(['architecture','flowchart','tree','state','uml-activity'].includes(g.kind)){
+    g.nodes.forEach((node,i)=>{
+      add('nodes:'+i,node.label,(d,value)=>{d.nodes[i].label=value;},38);
+      if(g.kind==='architecture'&&node.type)add('types:'+i,node.type,(d,value)=>{d.nodes[i].type=value;},24);
+    });
+    g.edges.forEach((edge,i)=>{if(edge.label)add('edges:'+i,edge.label,(d,value)=>{d.edges[i].label=value;},14);});
+  } else if(['process','cycle','layers','venn'].includes(g.kind)){
+    g.items.forEach((item,i)=>add('items:'+i,item,(d,value)=>{d.items[i]=value;},g.kind==='venn'?28:46));
+  } else if(g.kind==='mindmap'){
+    add('center',g.center,(d,value)=>{d.center=value;},28);
+    g.items.forEach((item,i)=>add('items:'+i,item,(d,value)=>{d.items[i]=value;},28));
+  } else if(g.kind==='timeline'){
+    g.items.forEach((e,i)=>{add('time:'+i,e.when,(d,v)=>{d.items[i].when=v;},24);add('event:'+i,e.what,(d,v)=>{d.items[i].what=v;},38);});
+  } else if(g.kind==='sequence'){
+    g.actors.forEach((a,i)=>add('actor:'+i,a,(d,v)=>{for(const e of d.events)for(const key of ['from','to'])if(e[key]===a)e[key]=v;},19));
+    g.events.forEach((e,i)=>add('message:'+i,e.message,(d,v)=>{d.events[i].message=v;},34));
+  } else if(g.kind==='uml-usecase'){
+    add('leftActor',g.leftActor,(d,v)=>{d.leftActor=v;},18);
+    add('rightActor',g.rightActor,(d,v)=>{d.rightActor=v;},18);
+    for(const key of ['leftCases','rightCases','sharedCases'])g[key].forEach((v,i)=>add(key+':'+i,v,(d,value)=>{d[key][i]=value;},28));
+  } else if(g.kind==='uml-usecase-advanced'){
+    add('system',g.system,(d,v)=>{d.system=v;},24);
+    g.actors.forEach((a,i)=>add('actor:'+i,a,(d,v)=>{d.actors[i]=v;for(const link of d.actorLinks)if(link.from===a)link.from=v;},18));
+    g.useCases.forEach((a,i)=>add('case:'+i,a,(d,v)=>{d.useCases[i]=v;renameReferences([...d.actorLinks,...d.includeLinks,...d.extendLinks],a,v);},28));
+  } else if(g.kind==='uml-class'){
+    g.classes.forEach((c,i)=>{
+      add('class:'+i,c.name,(d,v)=>{d.classes[i].name=v;renameReferences(d.relations,c.name,v);},18);
+      c.members.forEach((m,j)=>add('member:'+i+':'+j,m,(d,v)=>{d.classes[i].members[j]=v;},28));
+    });
+    g.relations.forEach((r,i)=>{if(r.label)add('relation:'+i,r.label,(d,v)=>{d.relations[i].label=v;},24);});
+  } else if(g.kind==='quadrant'){
+    g.items.forEach((e,i)=>add('item:'+i,e.name,(d,v)=>{d.items[i].name=v;},28));
+  } else if(g.kind==='swimlane'){
+    g.lanes.forEach((lane,i)=>add('lane:'+i,lane,(d,v)=>{for(const item of d.items)if(item.lane===lane)item.lane=v;d.lanes[i]=v;},20));
+    g.items.forEach((e,i)=>add('task:'+i,e.task,(d,v)=>{d.items[i].task=v;},28));
+  } else if(['kanban','comparison'].includes(g.kind)){
+    g.columns.forEach((c,i)=>{add('column:'+i,c.title,(d,v)=>{d.columns[i].title=v;},25);c.items.forEach((v,j)=>add('item:'+i+':'+j,v,(d,value)=>{d.columns[i].items[j]=value;},32));});
+  }
+  return slots;
+}
+function serializeCanvasGraph(g){
+  const k=g.kind;
+  const graphLine=()=>{
+    const names=Object.fromEntries(g.nodes.map(n=>[n.id,n.label]));
+    return g.edges.map(e=>names[e.from]+' -> '+names[e.to]+(e.label?' ['+e.label+']':'')).join('; ');
+  };
+  if(k==='architecture')return serializeArchitecture(g);
+  if(['flowchart','tree','state','uml-activity'].includes(k))return graphLine();
+  if(['process','cycle','layers'].includes(k))return g.items.join(', ');
+  if(k==='mindmap')return g.center+': '+g.items.join(', ');
+  if(k==='timeline')return g.items.map(e=>e.when+' | '+e.what).join('; ');
+  if(k==='sequence')return g.events.map(e=>e.from+' -> '+e.to+': '+e.message).join('; ');
+  if(k==='uml-usecase')return [g.leftActor,g.rightActor,g.leftCases.join(', '),g.rightCases.join(', '),g.sharedCases.join(', ')].join(' | ');
+  if(k==='uml-usecase-advanced')return [
+    'System: '+g.system,'Actors: '+g.actors.join(', '),'Use cases: '+g.useCases.join(', '),
+    'Links: '+g.actorLinks.map(e=>e.from+' -> '+e.to).join('; '),
+    'Include: '+g.includeLinks.map(e=>e.from+' -> '+e.to).join('; '),
+    'Extend: '+g.extendLinks.map(e=>e.from+' -> '+e.to).join('; ')
+  ].join('\n');
+  if(k==='uml-class')return g.classes.map(c=>c.name+': '+c.members.join(', ')).join('\n')+(g.relations.length?'\nRelations:\n'+g.relations.map(r=>r.from+' '+r.type+' '+r.to+(r.label?' : '+r.label:'')).join('\n'):'');
+  if(k==='quadrant')return g.items.map(e=>e.name+' | '+e.x+' | '+e.y).join('; ');
+  if(k==='swimlane')return g.items.map(e=>e.lane+' | '+e.task).join('; ');
+  if(k==='venn')return g.items.join(' | ');
+  if(['kanban','comparison'].includes(k))return g.columns.map(c=>c.title+': '+c.items.join(', ')).join('; ');
+  throw Error('Unsupported canvas diagram type: '+k);
+}
+function decorateCanvas(){
+  const svg=$('rendered').querySelector('svg');if(!svg||!current)return;
+  svg.dataset.canvasKind=current.kind;
+  const slots=canvasSlotsFor(current),used=new Set(),byId=new Map(slots.map(s=>[s.id,s]));canvasSlots=byId;
+  for(const text of svg.querySelectorAll('text')){
+    const label=text.textContent?.trim();if(!label)continue;
+    const matching=slots.filter(s=>[s.value,nodeLabel(s.value,16),nodeLabel(s.value,17),nodeLabel(s.value,18),nodeLabel(s.value,19),nodeLabel(s.value,20),nodeLabel(s.value,21),nodeLabel(s.value,22),nodeLabel(s.value,23),nodeLabel(s.value,24),nodeLabel(s.value,25),nodeLabel(s.value,26),nodeLabel(s.value,28),nodeLabel(s.value,30),nodeLabel(s.value,32),nodeLabel(s.value,35),nodeLabel(s.value,39),s.value.toUpperCase()].includes(label));
+    if(!matching.length)continue;
+    const slot=matching.find(s=>!used.has(s.id))||matching[0];used.add(slot.id);
+    text.dataset.canvasSlot=slot.id;
+    text.setAttribute('role','button');text.setAttribute('tabindex','0');
+    text.setAttribute('aria-label',ui('Rediger ','Edit ')+slot.value);
+    // Mind-map SVG labels intercept pointer clicks intended for the box beneath them.
+    // Make the actual rectangular box the hit target instead.
+    if(current.kind==='mindmap'){
+      const rect=text.previousElementSibling;
+      if(rect?.tagName.toLowerCase()==='rect'){
+        rect.dataset.canvasSlot=slot.id;rect.setAttribute('role','button');rect.setAttribute('tabindex','0');rect.setAttribute('aria-label',ui('Rediger ','Edit ')+slot.value);
+      }
+    }
+  }
+  const canAdd=current.kind==='architecture'||current.kind==='mindmap';
+  $('canvas-add').hidden=!canAdd;
+  $('canvas-add').textContent=current.kind==='architecture'?ui('Legg til boks','Add box'):ui('Legg til gren','Add branch');
+}
+function closeCanvasEditor(){
+  $('canvas-inline-editor').hidden=true;$('canvas-error').textContent='';canvasActiveSlot=null;canvasAdding=false;canvasWasDragged=false;
+}
+function showCanvasEditor(slotId=null,add=false){
+  if(!current)return;
+  const slot=add?null:canvasSlots.get(slotId);if(!add&&!slot)return;
+  canvasActiveSlot=slotId;canvasAdding=add;
+  const name=add?(current.kind==='mindmap'?ui('Ny gren','New branch'):ui('Ny boks','New box')):ui('Rediger ','Edit ')+slot.value;
+  $('canvas-label').textContent=name;
+  $('canvas-value').maxLength=add?(current.kind==='mindmap'?28:38):slot.max;
+  $('canvas-value').value=add?'':slot.value;
+  $('canvas-error').textContent='';$('canvas-inline-editor').hidden=false;
+  $('canvas-value').focus();$('canvas-value').select();
+}
+function applyCanvasValue(value){
+  const previous=structuredClone(current),g=structuredClone(current);
+  if(canvasAdding){
+    if(g.kind==='architecture'){
+      if(g.nodes.length>=9)throw Error(ui('Maks 9 bokser.','Maximum 9 boxes.'));
+      materializePositions();g.positions=structuredClone(current.positions);
+      g.nodes.push({id:'n'+g.nodes.length,label:value,type:''});activeGraphNode=g.nodes.at(-1).id;
+    }else if(g.kind==='mindmap'){
+      if(g.items.length>=8)throw Error(ui('Maks 8 grener.','Maximum 8 branches.'));
+      g.items.push(value);
+    }else throw Error('Cannot add this type of item.');
+  }else{
+    const slot=canvasSlots.get(canvasActiveSlot);if(!slot)throw Error('Select a label again.');slot.change(g,value);
+  }
+  const source=serializeCanvasGraph(g);
+  if(source.length>2200)throw Error(ui('Maks 2200 tegn.','Maximum 2200 characters.'));
+  const verified=parseInput(source,g.kind);
+  if(g.nodes&&verified.nodes.length!==g.nodes.length)throw Error(ui('Ugyldig navn eller navn som finnes fra før.','Duplicate or invalid node name.'));
+  if(g.kind==='architecture')verified.positions=g.positions;
+  if(g.kind==='architecture'&&JSON.stringify(previous)!==JSON.stringify(verified))saveGraphHistory(previous);
+  current=verified;$('prompt').value=source;currentSource=source;
+  $('prompt').dispatchEvent(new Event('input',{bubbles:true}));
+  generate();
+  if(typeof syncGuidedFields==='function')syncGuidedFields();
+}
+$('canvas-inline-editor').addEventListener('submit',event=>{
+  event.preventDefault();
+  try{applyCanvasValue(limit($('canvas-value').value,$('canvas-value').maxLength));closeCanvasEditor();}
+  catch(err){$('canvas-error').textContent=err.message||String(err);}
+});
+$('canvas-cancel').addEventListener('click',closeCanvasEditor);
+$('canvas-add').addEventListener('click',()=>showCanvasEditor(null,true));
+$('rendered').addEventListener('click',event=>{
+  if(canvasWasDragged){canvasWasDragged=false;return;}
+  const target=event.target.closest?.('[data-canvas-slot]');if(!target)return;
+  showCanvasEditor(target.dataset.canvasSlot);
+});
+$('rendered').addEventListener('keydown',event=>{
+  if(!['Enter',' '].includes(event.key))return;
+  const target=event.target.closest?.('[data-canvas-slot]');if(!target)return;
+  event.preventDefault();showCanvasEditor(target.dataset.canvasSlot);
+});
+
 function generate(){
  try{
   const d=getDesign($('kind').value),source=$('prompt').value;
@@ -557,7 +714,7 @@ function generate(){
   $('status').className='';
   const count=g.nodes?`${g.nodes.length} ${ui('noder','nodes')} · ${g.edges.length} ${ui('koblinger','links')}`:g.items?`${g.items.length} ${ui('elementer','items')}`:g.events?`${g.events.length} ${ui('meldinger','messages')}`:g.columns?`${g.columns.length} ${ui('kolonner','columns')}`:g.classes?`${g.classes.length} ${ui('klasser','classes')} · ${g.relations.length} ${ui('relasjoner','relations')}`:g.actors?`${g.actors.length} ${ui('aktører','actors')} · ${g.useCases.length} ${ui('brukstilfeller','use cases')}`:g.leftActor?`${g.leftActor} / ${g.rightActor} · ${g.leftCases.length+g.rightCases.length+g.sharedCases.length} brukstilfeller`:ui('Klar','Ready');
   $('status').textContent=`${d.name}: ${count}. `+(g.kind==='architecture'&&!g.edges.length?ui('Ingen forbindelser er antatt. Legg til koblinger i redigeringspanelet eller skriv ->.','No connections inferred. Add connections in the editor or use ->.'):ui('Forhåndsvisningen er oppdatert.','Preview updated.'));
-  $('preview-heading').textContent=d.name+'.html';refreshGraphEditor();
+  $('preview-heading').textContent=d.name+'.html';refreshGraphEditor();decorateCanvas();
  }catch(err){
   $('download').disabled=true;
   for(const id of ['export-png','export-pdf','export-pptx','print-diagram'])$(id).disabled=true;
@@ -572,8 +729,8 @@ function generate(){
 $('rendered').addEventListener('pointerdown',event=>{
  const target=event.target.closest?.('[data-graph-node]');
  if(!target||current?.kind!=='architecture'||event.button!==0)return;
- activeGraphNode=target.dataset.graphNode;
- if(connectSource){
+  activeGraphNode=target.dataset.graphNode;canvasWasDragged=false;
+  if(connectSource){
   const source=connectSource;connectSource='';
   if(source!==activeGraphNode)applyGraphEdit(()=>createGraphConnection(source,activeGraphNode));
   else graphMessage(ui('Velg en annen node.','Select another node.'));
@@ -582,17 +739,21 @@ $('rendered').addEventListener('pointerdown',event=>{
  const before=structuredClone(current);materializePositions();
  const position=current.positions[activeGraphNode],svg=$('rendered').querySelector('svg');
  const rect=svg.getBoundingClientRect(),ratio=svg.viewBox.baseVal.width/rect.width;
- pointerDrag={id:activeGraphNode,x:position.x,y:position.y,clientX:event.clientX,clientY:event.clientY,ratio,before};
- $('rendered').setPointerCapture(event.pointerId);refreshGraphEditor();
+ pointerDrag={id:activeGraphNode,x:position.x,y:position.y,clientX:event.clientX,clientY:event.clientY,ratio,before,editSlot:event.target.closest?.('[data-canvas-slot]')?.dataset.canvasSlot||'nodes:'+current.nodes.findIndex(n=>n.id===activeGraphNode)};
+ $('rendered').setPointerCapture(event.pointerId);
+  $('graph-node').value=activeGraphNode;
+  const selected=current.nodes.find(n=>n.id===activeGraphNode);
+  $('graph-name').value=selected.label;$('graph-type').value=selected.type||'';
 });
 $('rendered').addEventListener('pointermove',event=>{
  if(!pointerDrag||current?.kind!=='architecture')return;
  const {id,x,y,clientX,clientY,ratio}=pointerDrag;
- current.positions[id]={x:Math.min(2400,Math.max(24,Math.round(x+(event.clientX-clientX)*ratio))),y:Math.min(1800,Math.max(110,Math.round(y+(event.clientY-clientY)*ratio)))};
+ if(Math.hypot(event.clientX-clientX,event.clientY-clientY)>5)canvasWasDragged=true;
+  current.positions[id]={x:Math.min(2400,Math.max(24,Math.round(x+(event.clientX-clientX)*ratio))),y:Math.min(1800,Math.max(110,Math.round(y+(event.clientY-clientY)*ratio)))};
  redrawGraph();
 });
-function endDrag(){if(!pointerDrag)return;const {before,id,x,y}=pointerDrag;pointerDrag=null;const pos=current.positions[id];if(pos.x===x&&pos.y===y)return;if($('graph-snap').checked){pos.x=Math.max(24,Math.round(pos.x/20)*20);pos.y=Math.max(110,Math.round(pos.y/20)*20);redrawGraph();}saveGraphHistory(before);refreshGraphEditor();graphMessage(ui('Posisjonen er oppdatert. Last ned prosjektfilen for å lagre redigeringen.','Position updated. Download the project file to save the edit.'));}
-$('rendered').addEventListener('pointerup',endDrag);$('rendered').addEventListener('pointercancel',endDrag);
+function endDrag(cancelled=false){if(!pointerDrag)return;const {before,id,x,y,editSlot}=pointerDrag;pointerDrag=null;const pos=current.positions[id];if(pos.x===x&&pos.y===y){if(!cancelled)showCanvasEditor(editSlot);return;}if($('graph-snap').checked){pos.x=Math.max(24,Math.round(pos.x/20)*20);pos.y=Math.max(110,Math.round(pos.y/20)*20);redrawGraph();}saveGraphHistory(before);refreshGraphEditor();graphMessage(ui('Posisjonen er oppdatert. Last ned prosjektfilen for å lagre redigeringen.','Position updated. Download the project file to save the edit.'));}
+$('rendered').addEventListener('pointerup',()=>endDrag());$('rendered').addEventListener('pointercancel',()=>endDrag(true));
 $('rendered').addEventListener('keydown',event=>{
  const target=event.target.closest?.('[data-graph-node]');if(!target||current?.kind!=='architecture')return;
  activeGraphNode=target.dataset.graphNode;

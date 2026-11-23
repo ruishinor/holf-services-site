@@ -159,3 +159,51 @@ test('mobile preview offers fit toggle and does not cause document-wide horizont
   await page.locator('#preview-fit').click();
   await expect(page.locator('.preview')).toHaveClass(/is-fit/);
 });
+
+
+test('canvas architecture add stays open until committed; invalid rename keeps form visible', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#canvas-add').click();
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await page.locator('#canvas-value').fill('Worker');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(5);
+  await expect(page.locator('#rendered svg')).toContainText('Worker');
+  await page.locator('#rendered text[data-canvas-slot="nodes:4"]').click();
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await page.locator('#canvas-value').fill('Frontend');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await expect(page.locator('#canvas-error')).not.toBeEmpty();
+  await page.locator('#canvas-value').fill('Processing worker');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#canvas-inline-editor')).toBeHidden();
+  await expect(page.locator('#prompt')).toHaveValue(/Processing worker/);
+});
+
+test('mind-map labels edit from their boxes, including under overlapping SVG text', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#kind').selectOption('mindmap');
+  await expect(page.locator('#canvas-add')).toBeVisible();
+  const branch=page.locator('#rendered svg rect[data-canvas-slot="items:0"]');
+  await branch.click();
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await page.locator('#canvas-value').fill('Discovery');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#rendered svg')).toContainText('Discovery');
+  await page.locator('#canvas-add').click();
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await page.locator('#canvas-value').fill('Delivery');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#rendered svg')).toContainText('Delivery');
+});
+
+test('direct editing is available outside architecture and mind maps', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#kind').selectOption('process');
+  await page.locator('#rendered text[data-canvas-slot="items:0"]').click();
+  await page.locator('#canvas-value').fill('Scope');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#rendered svg')).toContainText('Scope');
+  await expect(page.locator('#prompt')).toHaveValue(/Scope/);
+});
