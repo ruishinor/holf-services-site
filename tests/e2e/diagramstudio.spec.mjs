@@ -38,11 +38,13 @@ test('localized project pages link to Diagramstudio without disturbing portfolio
   }
 });
 
-test('Diagramstudio editor remains ahead of the gallery on narrow screens', async ({ page }) => {
+test('Diagramstudio preview leads into editing before the gallery on narrow screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(route);
-  const editorY = await page.locator('#editor').evaluate(el => el.getBoundingClientRect().top + window.scrollY);
-  expect(editorY).toBeLessThan(680);
+  const topOf = async selector => page.locator(selector).evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+  const previewY = await topOf('.preview'), editorY = await topOf('#editor'), galleryY = await topOf('#featured-grid');
+  expect(previewY).toBeLessThan(editorY);
+  expect(editorY).toBeLessThan(galleryY);
 });
 
 
@@ -54,6 +56,10 @@ test('Diagramstudio template import and PNG/PDF/PPTX export round trip', async (
   await page.locator('.design-card[data-kind="uml-usecase-advanced"]').click();
   const expectedInput = await page.locator('#prompt').inputValue();
   await expect(page.locator('#rendered svg')).toHaveCount(1);
+  await expect(page.locator('#transfer')).not.toHaveAttribute('open');
+  await page.locator('#transfer > summary').click();
+  await page.locator('#source-editor > summary').click();
+  await expect(page.locator('#source-editor')).toHaveAttribute('open', '');
 
   const downloadFrom = async (button) => {
     const pending = page.waitForEvent('download', { timeout: 15000 });
@@ -79,8 +85,11 @@ test('Diagramstudio template import and PNG/PDF/PPTX export round trip', async (
       expect(file.bytes.subarray(0, 2).toString('ascii')).toBe('PK');
       expect(file.bytes.includes(Buffer.from('xl/worksheets/sheet1.xml'))).toBe(true);
     }
+    // Advanced text editing must not collapse between template round trips.
+    await expect(page.locator('#source-editor')).toHaveAttribute('open', '');
     await page.locator('#prompt').fill('Ugyldig testinnhold');
     await page.locator('#generate').click();
+    await expect(page.locator('#source-editor')).toHaveAttribute('open', '');
     await expect(page.locator('#status')).toHaveClass(/error/);
     await page.locator('#file-import').setInputFiles({
       name: file.name,
@@ -91,6 +100,7 @@ test('Diagramstudio template import and PNG/PDF/PPTX export round trip', async (
     });
     await expect(page.locator('#transfer-status')).toContainText('Importert');
     await expect(page.locator('#prompt')).toHaveValue(expectedInput);
+    await expect(page.locator('#source-editor')).toHaveAttribute('open', '');
     await expect(page.locator('#rendered svg')).toHaveCount(1);
   }
 
@@ -136,6 +146,7 @@ test('Diagramstudio has site navigation, language/theme controls and input-order
   } else {
     await expect(page.locator('[data-language-menu]')).toBeVisible();
   }
+  await page.locator('#source-editor > summary').click();
   await page.locator('#prompt').fill('Frontend, Backend, Database, Cache');
   await page.locator('#generate').click();
   const first = await page.locator('#rendered svg').innerHTML();
@@ -152,7 +163,7 @@ test('Diagramstudio has site navigation, language/theme controls and input-order
   }
   await expect(page).toHaveURL(/\/utilities\/diagramstudio\/en\/$/);
   await expect(page.locator('h1')).toHaveText('Diagramstudio');
-  await expect(page.locator('#generate')).toHaveText('Create diagram');
+  await expect(page.locator('#generate')).toHaveText('Update diagram');
   await expect(page.locator('.design-card')).toHaveCount(19);
   if (mobile) {
     await page.locator('[data-menu-toggle]').click();

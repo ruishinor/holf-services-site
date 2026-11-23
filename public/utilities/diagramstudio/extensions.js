@@ -215,7 +215,7 @@ async function importTemplate(file){
  const kind=fields.diagramtype;if(!DESIGNS.some(d=>d.id===kind))throw Error('Ukjent diagramtype i malen: '+String(kind));
  const expected=new Set(['diagramtype',...fieldsSpec(kind).map(([name])=>name)]);
  for(const key of Object.keys(fields))if(!expected.has(key))throw Error('Ukjent inndatafelt i malen: '+key);
- const raw=inputFromFields(kind,fields);choose(kind,false,false);$('prompt').value=raw;generate();updateFieldHelp();
+ const raw=inputFromFields(kind,fields);guidedDraftByKind.delete(kind);choose(kind,false,false);$('prompt').value=raw;generate();updateFieldHelp();syncGuidedFields();
  reportTransfer(`Importert «${file.name}» som ${getDesign(kind).name}. Kontroller diagrammet før bruk.`);
 }
 
@@ -238,16 +238,77 @@ async function pptxExport(){
 }
 
 // Hook the existing diagram selection without changing the original parser or renderer.
+// Use the existing validated template field schemas as guided, in-page editors.
+// Raw text syntax is still available in the collapsed Advanced section.
+const GUIDED_TYPES=new Set(['uml-usecase','uml-usecase-advanced','uml-class','mindmap','venn']);
+const GUIDED_NAMES_EN={
+ venstre_aktor:'Left actor',hoyre_aktor:'Right actor',venstre_handlinger:'Left use cases',
+ hoyre_handlinger:'Right use cases',felles_handlinger:'Shared use cases',
+ system:'System name',actors:'Actors',use_cases:'Use cases',links:'Actor to use-case connections',
+ include:'Required include relationships',extend:'Optional extend relationships',
+ klasser:'Classes and members',relasjoner:'Class relationships',tema:'Main topic',grener:'Branches',
+ venstre:'Left set',felles:'Shared attributes',hoyre:'Right set'
+};
+const MULTILINE_FIELDS=new Set(['klasser','relasjoner','links','include','extend','use_cases']);
+let guidedEditing=false;
+let lastGuidedSourceKind=null;
+const guidedDraftByKind=new Map();
+const readGuidedFields=()=>Object.fromEntries([...$('guided-fields').querySelectorAll('[data-guided-key]')].map(control=>[control.dataset.guidedKey,control.value]));
+function syncGuidedFields(){
+ const kind=$('kind').value, guided=GUIDED_TYPES.has(kind), fields=$('guided-fields');
+ $('guided-editor').hidden=!guided;
+ // A user-opened advanced editor must stay open when regenerating or importing
+ // the same diagram type. Apply defaults only when the type actually changes.
+ if(lastGuidedSourceKind!==kind){
+  $('source-editor').open=!guided&&kind!=='architecture';
+  lastGuidedSourceKind=kind;
+ }
+ if(!guided){guidedEditing=false;fields.replaceChildren();return;}
+ const values={...extractFields(kind,$('prompt').value),...guidedDraftByKind.get(kind)};
+ fields.replaceChildren();
+ for(const [key,help] of fieldsSpec(kind)){
+  const group=document.createElement('div');group.className='guided-field';
+  const label=document.createElement('label');label.htmlFor='guided-'+key;
+  label.textContent=LANGUAGE==='en'?(GUIDED_NAMES_EN[key]||key):help;
+  const control=document.createElement(MULTILINE_FIELDS.has(key)?'textarea':'input');
+  control.id='guided-'+key;control.dataset.guidedKey=key;
+  control.value=values[key]||'';
+  control.spellcheck=false;
+  control.setAttribute('autocomplete','off');
+  if(control.tagName==='TEXTAREA')control.rows=key==='links'?3:2;
+  group.append(label,control);fields.appendChild(group);
+ }
+ guidedEditing=guidedDraftByKind.has(kind);
+}
 const previousChoose=choose;
-choose=(...args)=>{previousChoose(...args);updateFieldHelp();};
+choose=(...args)=>{if(args[1])guidedDraftByKind.delete(args[0]);previousChoose(...args);updateFieldHelp();syncGuidedFields();};
+$('guided-fields').addEventListener('input',()=>{guidedEditing=true;guidedDraftByKind.set($('kind').value,readGuidedFields());});
+$('prompt').addEventListener('input',()=>{guidedEditing=false;guidedDraftByKind.delete($('kind').value);});
+$('generate').addEventListener('click',event=>{
+ if(!GUIDED_TYPES.has($('kind').value)||!guidedEditing)return;
+ try{
+  const values=readGuidedFields();
+  $('prompt').value=inputFromFields($('kind').value,values);
+  guidedEditing=false;guidedDraftByKind.delete($('kind').value);
+ }catch(err){
+  event.stopImmediatePropagation();event.preventDefault();
+  $('status').className='error';
+  $('status').textContent=(err.message||String(err))+ui(' Rett feltet og prøv igjen.',' Correct the field and try again.');
+  $('download').disabled=true;
+  for(const id of ['export-png','export-pdf','export-pptx','print-diagram'])$(id).disabled=true;
+ }
+},true);
+$('generate').addEventListener('click',()=>{if(!guidedEditing&&GUIDED_TYPES.has($('kind').value))syncGuidedFields();});
 $('export-png').addEventListener('click',()=>runExport('PNG',pngExport));
 $('export-pdf').addEventListener('click',()=>runExport('PDF',pdfExport));
 $('export-pptx').addEventListener('click',()=>runExport('PPTX',pptxExport));
 $('print-diagram').addEventListener('click',()=>{if(current)window.print();else reportTransfer('Generer diagram før utskrift.',true);});
 $('template-xlsx').addEventListener('click',()=>{try{downloadBlob(createXlsxTemplate(),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','diagrammal-'+$('kind').value+'.xlsx');reportTransfer('Excel-mal lastet ned.');}catch(e){reportTransfer(e.message,true);}});
 $('template-md').addEventListener('click',()=>{try{downloadBlob(U8(markdownTemplate()),'text/markdown;charset=utf-8','diagrammal-'+$('kind').value+'.md');reportTransfer('Markdown-mal lastet ned.');}catch(e){reportTransfer(e.message,true);}});
+$('template-open').addEventListener('click',()=> $('file-import').click());
 $('file-import').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await importTemplate(file);}catch(err){reportTransfer('Import feilet: '+err.message,true);}finally{e.target.value='';}});
 updateFieldHelp();
+syncGuidedFields();
 if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))){navigator.serviceWorker.register('/utilities/diagramstudio/service-worker.js', { scope: '/utilities/diagramstudio/' }).then(()=>{$('pwa-status').textContent=LANGUAGE==='en'?'Available offline after your first visit.':'Tilgjengelig uten nett etter første besøk.';}).catch(err=>{$('pwa-status').textContent=LANGUAGE==='en'?'Offline mode unavailable.':'Frakoblet modus er utilgjengelig.';});}
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install-app').hidden=false;});
