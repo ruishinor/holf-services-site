@@ -2220,13 +2220,6 @@
     "links": [
       {
         "label": {
-          "en": "Open app",
-          "no": "Åpne appen"
-        },
-        "url": "https://progress-pal-seven.vercel.app/"
-      },
-      {
-        "label": {
           "en": "Source code on GitHub",
           "no": "Kildekode på GitHub"
         },
