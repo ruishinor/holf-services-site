@@ -9,7 +9,7 @@ const dir=path.join(root,'public','utilities','diagramstudio');
 const app=fs.readFileSync(path.join(dir,'app.js'),'utf8');
 const ext=fs.readFileSync(path.join(dir,'extensions.js'),'utf8');
 // Evaluate only pure functions. Registration/UI code is verified separately.
-const code=app.slice(0,app.lastIndexOf('addCards();'))+'\n'+ext.slice(0,ext.indexOf('// Hook the existing diagram selection'));
+const code=app.slice(0,app.indexOf("let activeKind='architecture';"))+'\n'+ext.slice(0,ext.indexOf('// Hook the existing diagram selection'));
 const context=vm.createContext({console,Blob,TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,DecompressionStream,Response,atob});
 vm.runInContext(code,context,{filename:'diagramstudio-bundle.js'});
 const evaluate=expression=>vm.runInContext(expression,context);
@@ -21,6 +21,49 @@ check('all diagram samples parse and render',()=>{
  for(const k of kinds){const sample=evaluate(`getDesign(${JSON.stringify(k)}).example`);context.kind=k;context.sample=sample;
   const svg=evaluate('svgFor(parseInput(sample,kind))');assert.match(svg,/^<svg /);assert.match(svg,/<\/svg>$/);assert.ok(!svg.includes('undefined'));
  }
+});
+check('architecture uses explicit connections and editable node types',()=>{
+ context.arch='Noder: Frontend {Grensesnitt}, Backend {Tjeneste}, Database {Database}, Redis cache {Cache}\nKoblinger: Frontend -> Backend; Backend -> Database; Backend -> Redis cache';
+ const graph=evaluate("parseInput(arch,'architecture')");
+ assert.equal(graph.nodes.length,4);
+ assert.equal(graph.edges.length,3);
+ assert.deepEqual(Array.from(graph.edges,e=>[e.from,e.to]),[['n0','n1'],['n1','n2'],['n1','n3']]);
+ assert.equal(graph.nodes[3].type,'Cache');
+ const svg=evaluate("svgFor(parseInput(arch,'architecture'))");
+ assert.match(svg,/>CACHE<\/text>/);
+ assert.doesNotMatch(svg,/>COMPONENT<\/text>/);
+});
+check('architecture comma-only input does not invent dependencies',()=>{
+ const graph=evaluate("parseInput('Frontend, Backend, Database, Redis cache','architecture')");
+ assert.equal(graph.edges.length,0);
+ const svg=evaluate("svgFor(parseInput('Frontend, Backend, Database, Redis cache','architecture'))");
+ assert.ok(!svg.includes('marker-end="url(#arr)"'));
+});
+check('manual positions alter exported SVG but not graph relationships',()=>{
+ context.g=evaluate("parseInput('Frontend -> Backend; Backend -> Database','architecture')");
+ const before=evaluate('svgFor(g)');
+ context.g.positions={n1:{x:800,y:600}};
+ const after=evaluate('svgFor(g)');
+ assert.notEqual(after,before);
+ assert.equal(context.g.edges.length,2);
+ assert.match(after,/x="800"/);
+ assert.equal((after.match(/marker-end="url\(#arr\)"/g)||[]).length,2);
+});
+check('editable architecture text and project input validation',()=>{
+ context.g=evaluate("parseInput('A {Interface} -> B {Service}; B -> C {Cache}','architecture')");
+ const text=evaluate('serializeArchitecture(g)');context.serialized=text;
+ const round=evaluate("parseInput(serialized,'architecture')");
+ assert.deepEqual(Array.from(round.edges,e=>e.from+'>'+e.to),Array.from(context.g.edges,e=>e.from+'>'+e.to));
+ assert.equal(round.nodes[2].type,'Cache');
+ const project={format:'diagramstudio-project',version:1,kind:'architecture',nodes:Array.from(context.g.nodes),edges:Array.from(context.g.edges),positions:{n1:{x:240,y:400}}};
+ context.project=project;
+ const restored=evaluate('validateProjectGraph(project)');
+ assert.equal(restored.positions.n1.y,400);
+ context.bad={...project,edges:[{from:'n0',to:'n1'},{from:'n1',to:'n0'}]};
+ assert.throws(()=>evaluate('validateProjectGraph(bad)'),/cyclic/i);
+ context.bad={...project,nodes:[{...project.nodes[0],label:'<svg onload=alert(1)>'},...project.nodes.slice(1)]};
+ const safe=evaluate('svgFor(validateProjectGraph(bad))');
+ assert.ok(!safe.includes('<svg onload='));
 });
 check('advanced UML associations attach at actor positions and case boundaries',()=>{
  const g=evaluate("parseInput(getDesign('uml-usecase-advanced').example,'uml-usecase-advanced')");context.g=g;
