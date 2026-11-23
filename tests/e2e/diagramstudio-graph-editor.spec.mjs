@@ -240,12 +240,18 @@ test('mobile preview offers fit toggle and does not cause document-wide horizont
 test('canvas architecture add stays open until committed; invalid rename keeps form visible', async ({ page }) => {
   await page.goto(route);
   await expect(page.locator('#editor')).not.toHaveAttribute('open');
+  // Select Backend using keyboard interaction, then create a connected child.
+  const sourceNode = page.locator('#rendered [data-graph-node="n1"]');
+  await sourceNode.focus();
+  await sourceNode.press('ArrowRight');
   await page.locator('#canvas-add').click();
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Worker');
   await page.locator('#canvas-save').click();
   await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(5);
   await expect(page.locator('#rendered svg')).toContainText('Worker');
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
+  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Worker/);
   await clickSvgLabel(page, page.locator('#rendered text[data-canvas-slot="nodes:4"]'));
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Frontend');
@@ -255,7 +261,8 @@ test('canvas architecture add stays open until committed; invalid rename keeps f
   await page.locator('#canvas-value').fill('Processing worker');
   await page.locator('#canvas-save').click();
   await expect(page.locator('#canvas-inline-editor')).toBeHidden();
-  await expect(page.locator('#prompt')).toHaveValue(/Processing worker/);
+  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Processing worker/);
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
 });
 
 test('mind-map labels edit from their boxes, including under overlapping SVG text', async ({ page }) => {

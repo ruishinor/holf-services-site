@@ -638,7 +638,7 @@ function decorateCanvas(){
   }
   const canAdd=current.kind==='architecture'||current.kind==='mindmap';
   $('canvas-add').hidden=!canAdd;
-  $('canvas-add').textContent=current.kind==='architecture'?ui('Legg til boks','Add box'):ui('Legg til gren','Add branch');
+  $('canvas-add').textContent=current.kind==='architecture'?ui('Legg til tilkoblet boks','Add connected box'):ui('Legg til gren','Add branch');
 }
 function closeCanvasEditor(){
   $('canvas-inline-editor').hidden=true;$('canvas-error').textContent='';canvasActiveSlot=null;canvasAdding=false;canvasWasDragged=false;
@@ -659,8 +659,15 @@ function applyCanvasValue(value){
   if(canvasAdding){
     if(g.kind==='architecture'){
       if(g.nodes.length>=9)throw Error(ui('Maks 9 bokser.','Maximum 9 boxes.'));
+      if(g.edges.length>=12)throw Error(ui('Maks 12 forbindelser.','Maximum 12 connections.'));
+      // A newly added architecture box is a child of the currently selected box.
+      // Preserve explicit relationships when parsing serialized diagram data.
+      const origin=g.nodes.some(n=>n.id===activeGraphNode)?activeGraphNode:g.nodes[0].id;
       materializePositions();g.positions=structuredClone(current.positions);
-      g.nodes.push({id:'n'+g.nodes.length,label:value,type:''});activeGraphNode=g.nodes.at(-1).id;
+      const newNodeId='n'+g.nodes.length;
+      g.nodes.push({id:newNodeId,label:value,type:''});
+      g.edges.push({from:origin,to:newNodeId,label:''});
+      activeGraphNode=newNodeId;
     }else if(g.kind==='mindmap'){
       if(g.items.length>=8)throw Error(ui('Maks 8 grener.','Maximum 8 branches.'));
       g.items.push(value);
