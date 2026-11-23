@@ -23,6 +23,12 @@ const initialArchitecture = english
   <p class="lead">{english ? 'Preview your diagram, then edit its content and connections below.' : 'Se diagrammet, og rediger deretter innhold og koblinger nedenfor.'}</p>
   <section class="preview" aria-labelledby="preview-heading">
     <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#editor">{english ? 'Edit diagram' : 'Rediger diagram'}</a><button type="button" id="preview-fit" class="preview-fit" aria-pressed="false">{english ? 'Fit width' : 'Tilpass bredde'}</button><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
+    <div class="canvas-toolbar" id="canvas-toolbar"><span>{english ? 'Select text in the diagram to edit it directly.' : 'Velg tekst i diagrammet for å redigere direkte.'}</span><button type="button" id="canvas-add" hidden>{english ? 'Add box' : 'Legg til boks'}</button></div>
+    <form id="canvas-inline-editor" class="canvas-inline-editor" hidden>
+      <label for="canvas-value" id="canvas-label">{english ? 'Edit diagram text' : 'Rediger diagramtekst'}</label>
+      <div class="canvas-form-row"><input id="canvas-value" required autocomplete="off" maxlength="46"/><button type="submit" id="canvas-save">{english ? 'Save' : 'Lagre'}</button><button type="button" id="canvas-cancel">{english ? 'Cancel' : 'Avbryt'}</button></div>
+      <p id="canvas-error" role="alert" aria-live="polite"></p>
+    </form>
     <div class="paper" id="rendered"></div>
     <div class="caption">{english ? 'Scroll sideways to view wide diagrams.' : 'Bla sidelengs for å se brede diagrammer.'}</div>
   </section>

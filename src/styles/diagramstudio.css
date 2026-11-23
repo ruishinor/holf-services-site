@@ -150,3 +150,21 @@
  .ds-page .design-card {scroll-snap-align:start;}
 }
 @media(max-width:390px){.ds-page .design-grid {grid-template-columns:none;grid-auto-columns:min(84vw,248px);}}
+
+/* Canvas editing lives outside #rendered: SVG redraws must not destroy an open form. */
+.ds-page .canvas-toolbar {display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.55rem 1rem;color:#425160;background:#f6f5f0;font-size:.84rem;border-bottom:1px solid #d1d6d4;}
+.ds-page .canvas-toolbar button,.ds-page .canvas-form-row button {min-height:38px;padding:.5rem .8rem;border:1px solid #8b1c1c;border-radius:5px;background:#8b1c1c;color:#fff;font:600 .86rem var(--font-sans);cursor:pointer;}
+.ds-page .canvas-inline-editor {background:#fff8f2;border-bottom:1px solid #d1d6d4;padding:.7rem 1rem;color:#27323d;}
+.ds-page .canvas-inline-editor[hidden],.ds-page .canvas-toolbar button[hidden] {display:none;}
+.ds-page .canvas-inline-editor label {color:#27323d;margin:0 0 .4rem;}
+.ds-page .canvas-form-row {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+.ds-page .canvas-form-row input {flex:1 1 185px;min-width:0;padding:.62rem .75rem;border:1px solid #718295;border-radius:5px;color:#27323d;background:white;font:inherit;}
+.ds-page .canvas-form-row #canvas-cancel {color:#27323d;background:transparent;border-color:#718295;}
+.ds-page #canvas-error {margin:.35rem 0 0;color:#9a1e1e;font-size:.85rem;}
+.ds-page #canvas-error:empty {display:none;}
+.ds-page #rendered [data-canvas-slot] {cursor:text;}
+.ds-page #rendered svg text[data-canvas-slot]:focus-visible,.ds-page #rendered svg rect[data-canvas-slot]:focus-visible {outline:3px solid #8b1c1c;outline-offset:3px;}
+/* SVG text occupies the clickable surface of mind-map nodes. Let the rect receive pointer events. */
+.ds-page #rendered svg[data-canvas-kind="mindmap"] text[data-canvas-slot] {pointer-events:none;}
+@media(max-width:700px){.ds-page .canvas-toolbar {align-items:flex-start;flex-wrap:wrap;}.ds-page .canvas-form-row button {flex:0 1 auto;}}
+@media print {.ds-page .canvas-toolbar,.ds-page .canvas-inline-editor{display:none!important;}}
