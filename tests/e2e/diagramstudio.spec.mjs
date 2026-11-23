@@ -58,6 +58,8 @@ test('Diagramstudio template import and PNG/PDF/PPTX export round trip', async (
   await expect(page.locator('#rendered svg')).toHaveCount(1);
   await expect(page.locator('#transfer')).not.toHaveAttribute('open');
   await page.locator('#transfer > summary').click();
+  await page.locator('#editor > summary').click();
+  await expect(page.locator('#editor')).toHaveAttribute('open', '');
   await page.locator('#source-editor > summary').click();
   await expect(page.locator('#source-editor')).toHaveAttribute('open', '');
 
@@ -146,6 +148,8 @@ test('Diagramstudio has site navigation, language/theme controls and input-order
   } else {
     await expect(page.locator('[data-language-menu]')).toBeVisible();
   }
+  await page.locator('#editor > summary').click();
+  await expect(page.locator('#editor')).toHaveAttribute('open', '');
   await page.locator('#source-editor > summary').click();
   await page.locator('#prompt').fill('Frontend, Backend, Database, Cache');
   await page.locator('#generate').click();

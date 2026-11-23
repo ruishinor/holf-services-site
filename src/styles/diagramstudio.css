@@ -88,8 +88,16 @@
 .ds-page .preview .bar {flex-wrap:wrap;}
 .ds-page .preview-fit {margin-left:auto;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:transparent;color:var(--text);padding:.4rem .65rem;cursor:pointer;font:inherit;min-height:36px;}
 .ds-page .preview-fit:focus-visible {outline:3px solid var(--focus);outline-offset:2px;}
-.ds-page .preview.is-fit #rendered svg {width:100%;height:auto;max-width:100%;}
-.ds-page #editor {margin-top:1rem;}
+.ds-page .preview.is-fit #rendered svg {width:auto;height:auto;max-width:min(100%,960px);max-height:min(58vh,520px);}
+.ds-page #editor {margin-top:1rem;padding:0;overflow:hidden;}
+/* External text and graph controls are optional; preview remains the primary workspace. */
+.ds-page #editor > .editor-summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;margin:0;padding:1.25rem 1.4rem;}
+.ds-page #editor > .editor-summary::-webkit-details-marker {display:none;}
+.ds-page #editor > .editor-summary:hover {background:var(--surface-strong);}
+.ds-page #editor > .editor-summary::after {content:'+';font-size:1.6rem;font-weight:500;line-height:1;margin-left:.4rem;}
+.ds-page #editor[open] > .editor-summary::after {content:'âˆ’';}
+.ds-page #editor[open] > .editor-summary {border-bottom:1px solid var(--line);}
+.ds-page #editor > .editor-content {padding:clamp(1.1rem,2.5vw,2rem);}
 .ds-page #editor .selection {width:100%;max-width:none;}
 .ds-page #editor .selection select {min-height:46px;}
 .ds-page .source-editor {margin-top:1rem;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;}
@@ -133,7 +141,9 @@
  .ds-page .preview .bar {gap:.55rem;font-size:.75rem;padding:.6rem .8rem;}
  .ds-page .preview-fit {min-height:40px;padding:.45rem .6rem;}
  .ds-page .paper {padding:.5rem;}
- .ds-page #editor {padding:1rem;}
+ .ds-page #editor {padding:0;}
+ .ds-page #editor > .editor-summary {padding:1rem;}
+ .ds-page #editor > .editor-content {padding:1rem;}
  .ds-page #editor .actions {margin-top:1rem;}
  .ds-page .guided-grid,.ds-page .graph-utility-grid {grid-template-columns:1fr;}
  .ds-page .graph-edge-actions {grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -168,3 +178,13 @@
 .ds-page #rendered svg[data-canvas-kind="mindmap"] text[data-canvas-slot] {pointer-events:none;}
 @media(max-width:700px){.ds-page .canvas-toolbar {align-items:flex-start;flex-wrap:wrap;}.ds-page .canvas-form-row button {flex:0 1 auto;}}
 @media print {.ds-page .canvas-toolbar,.ds-page .canvas-inline-editor{display:none!important;}}
+
+/* Prevent large diagrams from dominating the page. Default: fit both axes. */
+.ds-page .preview #rendered {display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;max-height:min(66vh,600px);overflow:auto;}
+.ds-page .preview:not(.is-fit) #rendered {justify-content:flex-start;}
+.ds-page .preview:fullscreen {display:flex;flex-direction:column;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#f6f5f0;}
+.ds-page .preview:fullscreen #rendered {flex:1 1 auto;min-height:0;max-height:none;}
+.ds-page .preview:fullscreen.is-fit #rendered svg {max-width:calc(100vw - 3rem);max-height:calc(100dvh - 12rem);}
+.ds-page .preview:fullscreen:not(.is-fit) #rendered svg {max-width:none;max-height:none;}
+.ds-page .preview:fullscreen :is(.bar,.canvas-toolbar,.canvas-inline-editor,.caption) {flex:0 0 auto;}
+.ds-page .preview-fit[hidden] {display:none;}

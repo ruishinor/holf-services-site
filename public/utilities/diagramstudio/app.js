@@ -638,7 +638,7 @@ function decorateCanvas(){
   }
   const canAdd=current.kind==='architecture'||current.kind==='mindmap';
   $('canvas-add').hidden=!canAdd;
-  $('canvas-add').textContent=current.kind==='architecture'?ui('Legg til boks','Add box'):ui('Legg til gren','Add branch');
+  $('canvas-add').textContent=current.kind==='architecture'?ui('Legg til tilkoblet boks','Add connected box'):ui('Legg til gren','Add branch');
 }
 function closeCanvasEditor(){
   $('canvas-inline-editor').hidden=true;$('canvas-error').textContent='';canvasActiveSlot=null;canvasAdding=false;canvasWasDragged=false;
@@ -659,8 +659,15 @@ function applyCanvasValue(value){
   if(canvasAdding){
     if(g.kind==='architecture'){
       if(g.nodes.length>=9)throw Error(ui('Maks 9 bokser.','Maximum 9 boxes.'));
+      if(g.edges.length>=12)throw Error(ui('Maks 12 forbindelser.','Maximum 12 connections.'));
+      // A newly added architecture box is a child of the currently selected box.
+      // Preserve explicit relationships when parsing serialized diagram data.
+      const origin=g.nodes.some(n=>n.id===activeGraphNode)?activeGraphNode:g.nodes[0].id;
       materializePositions();g.positions=structuredClone(current.positions);
-      g.nodes.push({id:'n'+g.nodes.length,label:value,type:''});activeGraphNode=g.nodes.at(-1).id;
+      const newNodeId='n'+g.nodes.length;
+      g.nodes.push({id:newNodeId,label:value,type:''});
+      g.edges.push({from:origin,to:newNodeId,label:''});
+      activeGraphNode=newNodeId;
     }else if(g.kind==='mindmap'){
       if(g.items.length>=8)throw Error(ui('Maks 8 grener.','Maximum 8 branches.'));
       g.items.push(value);
@@ -823,15 +830,32 @@ $('graph-project-load').addEventListener('change',async event=>{
 addCards();
 const previewRoot=document.querySelector('.ds-page .preview');
 const fitToggle=$('preview-fit');
+// The preview shortcut must reveal the closed external editor before navigating to it.
+$('graph-editor-link').addEventListener('click',()=>{$('editor').open=true;});
 function setPreviewFit(fit){
  previewRoot.classList.toggle('is-fit',fit);
  fitToggle.setAttribute('aria-pressed',String(fit));
- fitToggle.textContent=fit?ui('Vis full størrelse','Actual size'):ui('Tilpass bredde','Fit width');
+ fitToggle.textContent=fit?ui('Vis original størrelse','Actual size'):ui('Tilpass diagram','Fit diagram');
 }
-setPreviewFit(window.matchMedia('(max-width: 700px)').matches);
+setPreviewFit(true);
 fitToggle.addEventListener('click',()=>setPreviewFit(!previewRoot.classList.contains('is-fit')));
+const fullscreenToggle=$('preview-fullscreen');
+fullscreenToggle.hidden=typeof previewRoot.requestFullscreen!=='function'||typeof document.exitFullscreen!=='function';
+function syncPreviewFullscreen(){
+ const isFullscreen=document.fullscreenElement===previewRoot;
+ fullscreenToggle.setAttribute('aria-pressed',String(isFullscreen));
+ fullscreenToggle.textContent=isFullscreen?ui('Avslutt fullskjerm','Exit fullscreen'):ui('Fullskjerm','Fullscreen');
+}
+fullscreenToggle.addEventListener('click',async()=>{
+ try{
+  if(document.fullscreenElement===previewRoot)await document.exitFullscreen();
+  else if(!document.fullscreenElement)await previewRoot.requestFullscreen();
+ }catch(err){$('status').textContent=ui('Fullskjerm er ikke tilgjengelig i denne nettleseren.','Fullscreen is unavailable in this browser.');}
+});
+document.addEventListener('fullscreenchange',syncPreviewFullscreen);
+syncPreviewFullscreen();
 $('kind').addEventListener('change',e=>choose(e.target.value,false,false));
 $('generate').addEventListener('click',generate);
 $('prompt').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')generate()});
-$('download').addEventListener('click',()=>{if(!current)return;const blob=new Blob([standaloneHtml(current)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='diagram-'+current.kind+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('download').addEventListener('click',()=>{if(!current)return;const blob=new Blob([standaloneHtml(current)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='diagram-'+current.kind+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)});
 choose('architecture',true);
