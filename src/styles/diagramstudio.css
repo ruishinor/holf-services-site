@@ -88,14 +88,14 @@
 .ds-page .preview .bar {flex-wrap:wrap;}
 .ds-page .preview-fit {margin-left:auto;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:transparent;color:var(--text);padding:.4rem .65rem;cursor:pointer;font:inherit;min-height:36px;}
 .ds-page .preview-fit:focus-visible {outline:3px solid var(--focus);outline-offset:2px;}
-.ds-page .preview.is-fit #rendered svg {width:auto;height:auto;max-width:min(100%,960px);max-height:min(58vh,520px);}
+.ds-page .preview:not(:fullscreen).is-fit #rendered svg {width:auto;height:auto;max-width:min(100%,760px);max-height:min(40vh,340px);}
 .ds-page #editor {margin-top:1rem;padding:0;overflow:hidden;}
 /* External text and graph controls are optional; preview remains the primary workspace. */
 .ds-page #editor > .editor-summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;margin:0;padding:1.25rem 1.4rem;}
 .ds-page #editor > .editor-summary::-webkit-details-marker {display:none;}
 .ds-page #editor > .editor-summary:hover {background:var(--surface-strong);}
 .ds-page #editor > .editor-summary::after {content:'+';font-size:1.6rem;font-weight:500;line-height:1;margin-left:.4rem;}
-.ds-page #editor[open] > .editor-summary::after {content:'âˆ’';}
+.ds-page #editor[open] > .editor-summary::after {content:'−';}
 .ds-page #editor[open] > .editor-summary {border-bottom:1px solid var(--line);}
 .ds-page #editor > .editor-content {padding:clamp(1.1rem,2.5vw,2rem);}
 .ds-page #editor .selection {width:100%;max-width:none;}
@@ -218,3 +218,17 @@
 .ds-page #rendered [data-graph-edge-index]:focus-visible {outline:3px solid #3f779b;outline-offset:2px;}
 @media(max-width:700px){.ds-page .canvas-graph-tools{padding:.6rem .7rem;}.ds-page .canvas-graph-primary{gap:.35rem;}.ds-page .canvas-graph-primary button{flex:0 0 auto;}.ds-page #canvas-node-select{max-width:100%;}}
 @media print {.ds-page .canvas-graph-tools{display:none!important;}}
+/* DiagramStudio simplified, direct-manipulation controls. */
+.ds-page #canvas-graph-primary {gap:.45rem;}
+.ds-page #canvas-graph-primary #canvas-add {background:#8b1c1c;color:#fff;border-color:#8b1c1c;}
+.ds-page #canvas-graph-primary #canvas-connect[aria-pressed="true"],
+.ds-page #canvas-graph-primary #canvas-edge-delete[aria-pressed="true"] {background:#dceaf7;color:#164b78;border-color:#3970a0;}
+.ds-page #canvas-graph-primary #canvas-cancel-action {border-color:#657588;}
+.ds-page #canvas-graph-primary #canvas-cancel-action[hidden] {display:none;}
+.ds-page .canvas-selection {margin:.4rem 0 .1rem;color:#334b61;font-size:.86rem;font-weight:600;}
+.ds-page #rendered [data-graph-node].canvas-selected-box > rect {stroke:#316d9c;stroke-width:3;}
+.ds-page #rendered [data-graph-edge-index].canvas-selected-arrow {stroke:#316d9c;stroke-width:5;pointer-events:stroke;}
+.ds-page #rendered [data-graph-edge-index] {cursor:pointer;}
+.ds-page .canvas-graph-tools button:focus-visible,.ds-page #rendered [data-graph-edge-index]:focus-visible {outline:3px solid #316d9c;outline-offset:3px;}
+.ds-page .canvas-graph-more {margin-top:.35rem;}
+.ds-page .canvas-graph-more > summary {font-weight:500;font-size:.8rem;}
