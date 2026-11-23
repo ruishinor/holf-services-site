@@ -1,4 +1,4 @@
-/* Diagrammaker v4 — simple browser-native file interchange; no external JS runtime. */
+/* Diagramstudio — simple browser-native file interchange; no external JS runtime. */
 'use strict';
 const U8 = value => typeof value === 'string' ? new TextEncoder().encode(value) : value;
 const JOIN = arrays => { const n = arrays.reduce((s,x)=>s+x.length,0), out=new Uint8Array(n);let i=0;for(const a of arrays){out.set(a,i);i+=a.length;}return out;};
@@ -7,10 +7,22 @@ const XML = text => String(text).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;'
 const SLUG = () => 'diagram-'+(current?.kind||activeKind);
 const MAX_ZIP = 2_000_000;
 function downloadBlob(bytes,mime,name){const blob=bytes instanceof Blob?bytes:new Blob([bytes],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
-function reportTransfer(message,error=false){const el=$('transfer-status');el.textContent=message;el.style.color=error?'#ffb6a8':'#d0dad2';}
+function reportTransfer(message,error=false){const el=$('transfer-status');el.textContent=LANGUAGE==='en'?englishTransfer(message):message;el.classList.toggle('error',error);}
 function transferBusy(disabled){for(const id of ['export-png','export-pdf','export-pptx','template-xlsx','template-md'])$(id).disabled=disabled;}
 async function runExport(name,func){if(!current){reportTransfer('Generer et gyldig diagram først.',true);return;}transferBusy(true);try{await func();reportTransfer(name+' er eksportert.');}catch(e){reportTransfer(name+': '+(e.message||e),true);}finally{transferBusy(false);}}
 
+function englishTransfer(message){
+ if(message.startsWith('Importert «')) return 'Template imported. Review the diagram before using it.';
+ if(message.endsWith(' er eksportert.')) return 'File downloaded.';
+ if(message.startsWith('Import feilet:')) return 'Could not import the file. Check that it uses a template from this tool.';
+ const translations={
+  'Generer et gyldig diagram først.':'Create a diagram first.',
+  'Generer diagram før utskrift.':'Create a diagram before printing.',
+  'Excel-mal lastet ned.':'Excel template downloaded.',
+  'Markdown-mal lastet ned.':'Markdown template downloaded.'
+ };
+ return translations[message]||'Please check the file and try again.';
+}
 // PNG: rasterize the existing escaped inline SVG locally, without fetching fonts or images.
 async function renderedImage(scale=2){
  if(!current)throw Error('Ingen gyldig forhåndsvisning.');
@@ -19,8 +31,9 @@ async function renderedImage(scale=2){
  const canvas=document.createElement('canvas');canvas.width=Math.round(w*factor);canvas.height=Math.round(h*factor);
  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Nettleseren støtter ikke Canvas 2D.');
  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
- const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));const img=new Image();
- try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Kunne ikke tegne SVG på Canvas.'));img.src=url;});ctx.drawImage(img,0,0,canvas.width,canvas.height);}finally{URL.revokeObjectURL(url);}
+ const imageUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);const img=new Image();
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Kunne ikke lage bilde.'));img.src=imageUrl;});
+ ctx.drawImage(img,0,0,canvas.width,canvas.height);
  return {canvas,w,h};
 }
 const blobFromCanvas=(canvas,type,quality)=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Canvas-eksport ble avvist.')),type,quality));
@@ -38,7 +51,7 @@ function pdfFromJpeg(jpeg,iw,ih,pageW,pageH){
   JOIN([U8(`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`),jpeg,U8('\nendstream')]),
   U8(`<< /Length ${U8(content).length} >>\nstream\n${content}endstream`)
  ];
- const pieces=[U8('%PDF-1.4\n%Diagrammaker\n')],offsets=[0];let offset=pieces[0].length;
+ const pieces=[U8('%PDF-1.4\n%Diagramstudio\n')],offsets=[0];let offset=pieces[0].length;
  objs.forEach((obj,i)=>{offsets.push(offset);const entry=JOIN([U8(`${i+1} 0 obj\n`),obj,U8('\nendobj\n')]);pieces.push(entry);offset+=entry.length;});
  const xref=offset;
  let ending=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
@@ -144,7 +157,7 @@ function dataForTemplate(){
 }
 function updateFieldHelp(){const spec=fieldsSpec($('kind').value);$('template-fields').textContent='Felt i valgt mal: '+spec.map(([key])=>key).join(', ')+'. Excel og Markdown har samme feltnavn. Importert diagramtype overstyrer valgt type.';}
 function markdownTemplate(){
- const {kind,fields}=dataForTemplate(),lines=[`# Diagrammaker · ${getDesign(kind).name}`,'# Rediger verdiene under. Behold feltnavnene uendret.','',`diagramtype: ${kind}`];
+ const {kind,fields}=dataForTemplate(),lines=[`# Diagramstudio · ${getDesign(kind).name}`,'# Rediger verdiene under. Behold feltnavnene uendret.','',`diagramtype: ${kind}`];
  for(const [key] of fieldsSpec(kind)) { const value=String(fields[key]||''); if(value.includes('\n')){lines.push(`${key}: |`,...value.split(/\r?\n/).map(line=>'  '+line));}else lines.push(`${key}: ${value}`); }
  return lines.join('\n')+'\n';
 }
@@ -162,7 +175,7 @@ function readMarkdown(text){
 }
 function xlsxCell(address,value){return `<c r="${address}" t="inlineStr"><is><t xml:space="preserve">${XML(value)}</t></is></c>`;}
 function createXlsxTemplate(){
- const {kind,fields}=dataForTemplate(),rows=[['Felt','Verdi','Forklaring'],['diagramtype',kind,'Velg en diagramtype fra Diagrammaker']];
+ const {kind,fields}=dataForTemplate(),rows=[['Felt','Verdi','Forklaring'],['diagramtype',kind,'Velg en diagramtype fra Diagramstudio']];
  for(const [key,help] of fieldsSpec(kind))rows.push([key,fields[key]||'',help]);
  const sheetRows=rows.map((row,i)=>`<row r="${i+1}">${row.map((v,j)=>xlsxCell(String.fromCharCode(65+j)+(i+1),v)).join('')}</row>`).join('');
  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:C${rows.length}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="2" width="74" customWidth="1"/><col min="3" max="3" width="64" customWidth="1"/></cols><sheetData>${sheetRows}</sheetData></worksheet>`;
@@ -178,7 +191,7 @@ function createXlsxTemplate(){
 }
 function parseXml(bytes){const doc=new DOMParser().parseFromString(UTF8(bytes),'application/xml');if(doc.querySelector('parsererror'))throw Error('Ødelagt Excel-XML.');return doc;}
 function xlsxValues(entries){
- const xml=entries['xl/worksheets/sheet1.xml'];if(!xml)throw Error('Fant ikke første Excel-ark. Importer en Diagrammaker-mal.');
+ const xml=entries['xl/worksheets/sheet1.xml'];if(!xml)throw Error('Fant ikke første Excel-ark. Importer en Diagramstudio-mal.');
  const ss=entries['xl/sharedStrings.xml']?Array.from(parseXml(entries['xl/sharedStrings.xml']).getElementsByTagNameNS('*','si')).map(x=>x.textContent):[];
  const doc=parseXml(xml),out=[];
  for(const row of doc.getElementsByTagNameNS('*','row')){
@@ -235,8 +248,8 @@ $('template-xlsx').addEventListener('click',()=>{try{downloadBlob(createXlsxTemp
 $('template-md').addEventListener('click',()=>{try{downloadBlob(U8(markdownTemplate()),'text/markdown;charset=utf-8','diagrammal-'+$('kind').value+'.md');reportTransfer('Markdown-mal lastet ned.');}catch(e){reportTransfer(e.message,true);}});
 $('file-import').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await importTemplate(file);}catch(err){reportTransfer('Import feilet: '+err.message,true);}finally{e.target.value='';}});
 updateFieldHelp();
-if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))){navigator.serviceWorker.register('./service-worker.js').then(()=>{$('pwa-status').textContent='Appen kan installeres fra nettleseren. Filene mellomlagres for offline-bruk.';}).catch(err=>{$('pwa-status').textContent='PWA-registrering feilet: '+err.message;});}
+if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))){navigator.serviceWorker.register('/utilities/diagrammaker/service-worker.js', { scope: '/utilities/diagrammaker/' }).then(()=>{$('pwa-status').textContent=LANGUAGE==='en'?'Available offline after your first visit.':'Tilgjengelig uten nett etter første besøk.';}).catch(err=>{$('pwa-status').textContent=LANGUAGE==='en'?'Offline mode unavailable.':'Frakoblet modus er utilgjengelig.';});}
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install-app').hidden=false;});
 $('install-app').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install-app').hidden=true;});
-window.addEventListener('appinstalled',()=>{$('pwa-status').textContent='Appen er installert.';});
+window.addEventListener('appinstalled',()=>{$('pwa-status').textContent=LANGUAGE==='en'?'App installed.':'Appen er installert.';});

@@ -64,7 +64,8 @@ const fixedHtmlRoutes = [
   'no/kontakt/index.html',
   'no/personvern/index.html',
   'no/prosjekter/index.html',
-  'utilities/diagrammaker/index.html'
+  'utilities/diagrammaker/index.html',
+  'utilities/diagrammaker/en/index.html'
 ];
 const expectedHtmlRoutes = [
   ...fixedHtmlRoutes,
@@ -135,20 +136,25 @@ for (const path of htmlFiles) {
   const html = await readFile(path, 'utf8');
   const name = relative(dist, path).replaceAll('\\', '/');
 
-  if (name === 'utilities/diagrammaker/index.html') {
-    // Standalone static utility, not an Astro page: intentionally does not use
-    // global theme, SEO canonical, or inline hashed Astro scripts.
-    assert.match(html, /<title>Diagrammaker/);
-    assert.match(html, /<meta http-equiv="Content-Security-Policy"/i);
-    const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1] ?? '';
-    assert.match(policy, /script-src 'self'/);
-    assert.match(policy, /worker-src 'self'/);
-    assert.doesNotMatch(policy, /unsafe-eval|https:\/\/\*/);
-    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/i, 'Utility must not include inline executable JS');
-    for (const item of [
-      'app.js', 'extensions.js', 'app.css', 'manifest.webmanifest',
-      'service-worker.js', 'icons/icon-192.png', 'icons/icon-512.png'
-    ]) await access(join(dist, 'utilities', 'diagrammaker', item));
+  if (name.startsWith('utilities/diagrammaker/')) {
+    assert.match(html, /<title>Diagramstudio/);
+    assert.match(html, /class="site-header"/);
+    assert.match(html, /class="site-footer/);
+    assert.match(html, /data-language-menu/);
+    assert.match(html, /data-mobile-drawer/);
+    assert.match(html, /favicon-holf-services\.svg/);
+    assert.match(html, /id="generate"/);
+    assert.match(html, /utilities\/diagrammaker\/app\.js/);
+    assert.doesNotMatch(html, /Utvidet MVP|Reverse engineering|Avgrensning/);
+    if (name.includes('/en/')) assert.match(html, /lang="en"/);
+    else assert.match(html, /lang="nb"/);
+    for (const item of ['app.js','extensions.js','manifest.webmanifest','service-worker.js'])
+      await access(join(dist,'utilities','diagrammaker',item));
+    // Check the Astro page policy; the previous special-case skipped it entirely.
+    const utilityCsp = attribute(html, /<meta http-equiv="content-security-policy" content="([^"]+)"/, `${name}: missing CSP`);
+    assert.match(utilityCsp, /worker-src 'self'/, `${name}: same-origin utility service worker must be allowed`);
+    assert.match(utilityCsp, /img-src 'self' data:/, `${name}: SVG rasterization needs data: images`);
+    assert.doesNotMatch(utilityCsp, /unsafe-inline|unsafe-eval/, `${name}: CSP must not allow unsafe inline code`);
     continue;
   }
 

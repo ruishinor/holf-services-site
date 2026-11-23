@@ -18,7 +18,7 @@ export default defineConfig({
         "connect-src 'self'",
         "media-src 'self'",
         "manifest-src 'self'",
-        "worker-src 'none'",
+        "worker-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'"

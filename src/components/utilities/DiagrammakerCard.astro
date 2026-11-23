@@ -4,12 +4,12 @@ interface Props { lang: 'no' | 'en' }
 const { lang } = Astro.props;
 const english = lang === 'en';
 ---
-<a class="diagrammaker-card" href="/utilities/diagrammaker/" aria-label={english ? 'Open Diagrammaker' : 'Åpne Diagrammaker'}>
+<a class="diagrammaker-card" href={english ? '/utilities/diagrammaker/en/' : '/utilities/diagrammaker/'} aria-label={english ? 'Open Diagramstudio' : 'Åpne Diagramstudio'}>
   <span class="diagrammaker-card-symbol" aria-hidden="true">◇</span>
   <span class="diagrammaker-card-copy">
-    <strong>Diagrammaker</strong>
+    <strong>Diagramstudio</strong>
     <span>{english ? 'Create diagrams and UML. Import structured Excel/Markdown templates; export HTML, PNG, PDF or PowerPoint.' : 'Lag diagrammer og UML. Importer strukturerte Excel-/Markdown-maler; eksporter HTML, PNG, PDF eller PowerPoint.'}</span>
-    <small>{english ? 'Browser-based tool · Editor available in Norwegian' : 'Verktøy i nettleseren · Ingen innlogging'}</small>
+    <small>{english ? 'Create diagrams in your browser' : 'Verktøy i nettleseren · Ingen innlogging'}</small>
   </span>
   <span class="diagrammaker-card-arrow" aria-hidden="true">↗</span>
 </a>
