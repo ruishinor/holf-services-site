@@ -6,7 +6,6 @@ import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import MediaImage from './MediaImage.astro';
 import InlineStrong from './InlineStrong.astro';
-import ProgressPalComparison from './ProgressPalComparison.astro';
 import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
@@ -45,6 +44,7 @@ const tagsByLanguage = ('tagsByLanguage' in project ? project.tagsByLanguage : u
 const tags = tagsByLanguage?.[lang] ?? project.tags;
 const showcase = ('showcase' in project ? project.showcase : undefined) as Showcase | undefined;
 const hasProjectLinks = Boolean(project.url || externalLinks.length > 0);
+const isProgressPal = project.slug === 'progresspal';
 const fields = [
   ['problem', copy.ui.problem],
   ['evidence', copy.ui.evidence],
@@ -75,11 +75,11 @@ const fields = [
       <p><InlineStrong text={local(project.summary, lang)} /></p>
       {hasProjectLinks && (
         <div class="project-detail-actions">
-          {externalLinks.length > 0 && <p class="project-detail-actions-label"><InlineStrong text={copy.ui.publicEventPages} /></p>}
+          {externalLinks.length > 0 && !isProgressPal && <p class="project-detail-actions-label"><InlineStrong text={copy.ui.publicEventPages} /></p>}
           <div class="project-detail-action-links">
-            {project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.publicSite} /> ↗</a>}
-            {externalLinks.map((link) => (
-              <a class="button button-secondary" href={link.url} target="_blank" rel="noopener noreferrer">
+            {project.url && <a class:list={['button', isProgressPal ? 'button-primary' : 'button-secondary']} href={project.url} target="_blank" rel="noopener noreferrer">{isProgressPal ? (lang === 'no' ? 'Åpne appen' : 'Open app') : <InlineStrong text={copy.publicSite} />} ↗</a>}
+            {externalLinks.map((link, index) => (
+              <a class:list={["button", isProgressPal && index === 0 ? "button-primary" : "button-secondary"]} href={link.url} target="_blank" rel="noopener noreferrer">
                 <InlineStrong text={local(link.label, lang)} /> ↗
               </a>
             ))}
@@ -89,8 +89,7 @@ const fields = [
     </div>
   </section>
 
-  {project.slug === 'progresspal' && <ProgressPalComparison lang={lang} />}
-
+  {!isProgressPal && (
   <section class="project-detail-body section-shell">
     <aside data-reveal>
       <span><InlineStrong text={copy.ui.status} /></span>
@@ -110,6 +109,7 @@ const fields = [
       ))}
     </div>
   </section>
+  )}
 
   {showcase && (
     <section class="project-showcase section-shell" aria-labelledby={`project-showcase-${project.slug}`}>
@@ -137,6 +137,7 @@ const fields = [
     </section>
   )}
 
+  {!isProgressPal && (
   <section class="project-next section-shell" data-reveal>
     <p><InlineStrong text={copy.projectNext} /></p>
     <div class="button-row">
@@ -144,5 +145,6 @@ const fields = [
       <a class="button button-secondary" href={homeHrefFor(lang)}><InlineStrong text={copy.ui.home} /></a>
     </div>
   </section>
+  )}
 </main>
 <SiteFooter lang={lang} copy={copy} />
