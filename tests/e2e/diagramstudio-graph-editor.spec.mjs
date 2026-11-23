@@ -3,6 +3,19 @@ import { test, expect } from '@playwright/test';
 
 const route = '/utilities/diagramstudio/';
 
+// Older Playwright/WebKit builds can misplace SVG <text> locator click coordinates.
+// Click using the browser's actual DOMRect to preserve real pointer hit-testing.
+async function clickSvgLabel(page, locator) {
+  await locator.scrollIntoViewIfNeeded();
+  const bounds = await locator.evaluate(element => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return { x, y, width, height };
+  });
+  expect(bounds.width).toBeGreaterThan(0);
+  expect(bounds.height).toBeGreaterThan(0);
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+}
+
 test('architecture graph editor preserves typed nodes, explicit edges and editable positions', async ({ page }) => {
   await page.goto(route);
   await expect(page.locator('#graph-editor')).toBeVisible();
@@ -169,7 +182,7 @@ test('canvas architecture add stays open until committed; invalid rename keeps f
   await page.locator('#canvas-save').click();
   await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(5);
   await expect(page.locator('#rendered svg')).toContainText('Worker');
-  await page.locator('#rendered text[data-canvas-slot="nodes:4"]').click();
+  await clickSvgLabel(page, page.locator('#rendered text[data-canvas-slot="nodes:4"]'));
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Frontend');
   await page.locator('#canvas-save').click();
@@ -201,7 +214,7 @@ test('mind-map labels edit from their boxes, including under overlapping SVG tex
 test('direct editing is available outside architecture and mind maps', async ({ page }) => {
   await page.goto(route);
   await page.locator('#kind').selectOption('process');
-  await page.locator('#rendered text[data-canvas-slot="items:0"]').click();
+  await clickSvgLabel(page, page.locator('#rendered text[data-canvas-slot="items:0"]'));
   await page.locator('#canvas-value').fill('Scope');
   await page.locator('#canvas-save').click();
   await expect(page.locator('#rendered svg')).toContainText('Scope');
