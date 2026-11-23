@@ -270,6 +270,27 @@ test('architecture positions survive a switch to another diagram type and back',
   expect(Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'))).toBe(movedX);
 });
 
+test('architecture preview is compact by default and actual-size mode still works', async ({ page }) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(route);
+  await expect(page.locator('.preview')).toHaveClass(/is-fit/);
+  const svg=page.locator('#rendered svg');
+  const compact=await svg.boundingBox();
+  expect(compact).toBeTruthy();
+  expect(compact.width).toBeLessThanOrEqual(761);
+  expect(compact.height).toBeLessThanOrEqual(341);
+  await page.locator('#preview-fit').click();
+  await expect(page.locator('.preview')).not.toHaveClass(/is-fit/);
+  const actual=await svg.boundingBox();
+  expect(actual).toBeTruthy();
+  expect(actual.height).toBeGreaterThan(compact.height+30);
+  await page.locator('#preview-fit').click();
+  await expect(page.locator('.preview')).toHaveClass(/is-fit/);
+  const restored=await svg.boundingBox();
+  expect(restored).toBeTruthy();
+  expect(restored.height).toBeLessThanOrEqual(341);
+});
+
 test('compact preview fits larger swimlane diagrams without page overflow', async ({ page }) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto(route);
@@ -279,8 +300,8 @@ test('compact preview fits larger swimlane diagrams without page overflow', asyn
   await page.locator('#editor > summary').click();
   const bounds=await page.locator('#rendered svg').boundingBox();
   expect(bounds).toBeTruthy();
-  expect(bounds.width).toBeLessThanOrEqual(961);
-  expect(bounds.height).toBeLessThanOrEqual(521);
+  expect(bounds.width).toBeLessThanOrEqual(761);
+  expect(bounds.height).toBeLessThanOrEqual(341);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   await expect(page.locator('#editor')).not.toHaveAttribute('open');
 });

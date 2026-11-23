@@ -88,7 +88,7 @@
 .ds-page .preview .bar {flex-wrap:wrap;}
 .ds-page .preview-fit {margin-left:auto;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:transparent;color:var(--text);padding:.4rem .65rem;cursor:pointer;font:inherit;min-height:36px;}
 .ds-page .preview-fit:focus-visible {outline:3px solid var(--focus);outline-offset:2px;}
-.ds-page .preview.is-fit #rendered svg {width:auto;height:auto;max-width:min(100%,960px);max-height:min(58vh,520px);}
+.ds-page .preview:not(:fullscreen).is-fit #rendered svg {width:auto;height:auto;max-width:min(100%,760px);max-height:min(40vh,340px);}
 .ds-page #editor {margin-top:1rem;padding:0;overflow:hidden;}
 /* External text and graph controls are optional; preview remains the primary workspace. */
 .ds-page #editor > .editor-summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;margin:0;padding:1.25rem 1.4rem;}
