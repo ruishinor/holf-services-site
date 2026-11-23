@@ -2221,7 +2221,7 @@
       {
         "label": {
           "en": "Open app",
-          "no": "?pne appen"
+          "no": "Åpne appen"
         },
         "url": "https://progress-pal-seven.vercel.app/"
       },
@@ -2241,24 +2241,24 @@
     ],
     "details": {
       "problem": {
-        "en": "Long-term goals such as writing a thesis, completing a qualification or training for an endurance event can feel overwhelming. Progress is often slow, difficult to see and too far removed from the final reward to provide consistent motivation.",
-        "no": "Langsiktige mål som å skrive en masteroppgave, fullføre en sertifisering eller å trene til et utholdenhetsløp kan føles overveldende. Fremdriften er ofte langsom, vanskelig å se og for langt unna den endelige belønningen til å gi jevnlig motivasjon."
+        "en": "Learning programming means switching between explanations, exercises and new tools. I wanted a clearer way to see what comes next and recognise progress along the way.",
+        "no": "Programmeringslæring veksler mellom teori, oppgaver og nye verktøy. Det kan være vanskelig å se hva som er neste steg, og om arbeidet faktisk gir fremgang."
       },
       "built": {
-        "en": "A web-based solution for converting real-world progress into experience points (XP), levels, achievements, milestones and visible progress. The current implementation applies the system to Harvard’s CS50 study programme, whilst the broader concept is intended to be applicable to a range of areas, such as writing projects, education, professional development and physical fitness.\n\nOnce a working solution had been produced, an RPG shell was built for the application. The application is now in a more advanced development phase focusing on standardising modules (and more) for transforming external study programmes and integrating these into the application.",
-        "no": "En web-basert løsning for å gjøre progresjon utenfor det digitale om til erfaringspoeng (XP), nivåer, utmerkelser, milepæler og synlig fremdrift. Den nåværende implementeringen bruker systemet på Harvard sitt CS50-studieprogram, mens det bredere konseptet er ment å kunne brukes på flere områder, for eksempel skriveprosjekter, utdanning, faglig utvikling og fysisk trening.\n\nEtter at en fungerende løsning var produsert, ble det bygget et RPG-skall for applikasjonen. Applikasjonen er nå i en videreutviklingsfase med fokus på standardisering av moduler (med mer) for transformering av eksterne studieprogrammer og å bygge disse inn i applikasjonen."
+        "en": "ProgressPal brings learning paths, lessons, practical tasks and short study sessions together in an installable web app. XP, levels and achievements make progress visible while practical learning stays at the centre.",
+        "no": "ProgressPal samler læringsveier, leksjoner, praktiske oppgaver og korte økter i en installerbar webapp. XP, nivåer og utmerkelser gjør fremgangen synlig, mens det praktiske læringsarbeidet står i sentrum."
       },
       "role": {
-        "en": "The original concept has evolved over time. The idea came to me whilst I was working on my first Master’s thesis a few years ago. The concept represented something I would have loved to have had myself – both then and since – but which did not exist as envisioned.\n\nOver the years since, I defined how goals should be broken down into manageable steps, and designed the systems for experience points, levels, achievements and system responses to the user’s progress. I have also designed the user experience and the visual aspects, overseen the coding and implementation using artificial intelligence as a coding tool, and carried out repeated rounds of testing and improvement, which are still ongoing.",
-        "no": "Det opprinnelige konseptet har utviklet seg over tid. Idéen kom mens jeg holdt på med min første masteroppgave for noen år siden. Konseptet representerte noe jeg veldig gjerne skulle hatt selv - både før og siden - men som ikke eksisterte som tenkt.\n\nGjennom årene siden, definerte jeg hvordan mål skulle deles opp i håndterbare trinn, og utformet systemene for erfaringspoeng, nivåer, prestasjoner og systemreaksjoner på brukerens fremgang. Jeg har også utformet brukeropplevelsen, de visuelle aspektene, hatt tilsyn med koding og implementering ved hjelp av kunstig intelligens som kodingsverktøy og har gjennomført gjentatte runder med testing og forbedring, som fortsatt pågår."
+        "en": "I developed the concept, learning flows, interface and progression system. I coordinate AI-assisted implementation, test features and refine the app through ongoing iterations.",
+        "no": "Jeg har utviklet konseptet, læringsflytene, grensesnittet og progresjonssystemet. Jeg leder AI-støttet implementering, tester funksjoner og forbedrer appen gjennom fortløpende iterasjoner."
       },
       "evidence": {
-        "en": "The current build supports progress tracking, study sessions, experience points, levels, achievements, summaries, backup and offline use. Its main functions have automated tests, but the broader concept has not yet been tested over time across the intended study, work and fitness use cases. An RPG shell was implemented around the progression system to make it visually appealing.",
-        "no": "Den nåværende versjonen støtter sporing av fremdrift, studieøkter, erfaringspoeng, nivåer, milepæler, oversikter, sikkerhetskopiering og bruk uten nett. Hovedfunksjonene har automatiserte tester, men det bredere konseptet er ennå ikke testet over tid på tvers av de planlagte bruksområdene innen studier, arbeid og trening. Et RPG-skall ble implementert rundt progresjonssystemet for å gjøre det visuelt appellerende."
+        "en": "The app supports guided lessons, practical tasks, short study sessions, local progress storage and offline use. Features are continually tested and improved; long-term learning outcomes have not yet been assessed.",
+        "no": "Appen har leksjoner, praktiske oppgaver, korte økter og lokal lagring av fremdrift med støtte for bruk uten nett. Funksjonene testes og forbedres fortløpende; læringsutbytte over tid er ennå ikke undersøkt."
       },
       "limits": {
-        "en": "The current version demonstrates the progression system through a specific, study-oriented case study: The 10-week long edX CS50 course from Harvard. At present, it does not support a broad range of flexible projects and training plans, but the potential exists. Future development could also consider more advanced game mechanics. Whilst I was initially unsure how this could be adapted to other subjects, I am now well underway with generalising the code structure for importing and transforming other study programmes.",
-        "no": "Den nåværende versjonen demonstrerer progresjonssystemet gjennom et konkret studieorientert caseeksempel: det 10-uker lange studieløpet for edX CS50 fra Harvard. Per nå støtter den ikke et bredt spekter av fleksible prosjekter og opplæringsplaner, men potensialet er der. Det er også potensiale for mer avanserte spillmekanismer.\n\nMens jeg var usikker på hvordan dette ville kunne overføres til flere temaer, er jeg nå godt i gang med generalisering av kodestruktur for import og transformering av andre studieprogrammer."
+        "en": "This is a working PWA, but not a fully validated learning product. The content and workflows are still evolving, and it has not been established that the game mechanics improve learning outcomes.",
+        "no": "Dette er en fungerende PWA, men ikke et ferdig utprøvd læringsprodukt. Innhold og brukerflyter utvikles fortsatt, og det er ikke dokumentert at spillmekanikkene gir bedre læringsutbytte."
       }
     },
     "imageDisplay": {
@@ -2273,15 +2273,15 @@
     "tagsByLanguage": {
       "en": [
         "TypeScript",
-        "Productivity",
-        "Gamification",
-        "Progress tracking"
+        "PWA",
+        "Local-first",
+        "Learning design"
       ],
       "no": [
         "TypeScript",
-        "Produktivitet",
-        "Spillbasert",
-        "Progresjon"
+        "PWA",
+        "Lokal lagring",
+        "Læringsdesign"
       ]
     }
   },
