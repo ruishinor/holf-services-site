@@ -274,6 +274,20 @@
     "height": 720,
     "presentation": "natural"
   },
+  "/media/projects/progresspal/v1-classic.png": {
+    "width": 895,
+    "height": 843,
+    "type": "png",
+    "bytes": 117112,
+    "presentation": "natural"
+  },
+  "/media/projects/progresspal/v2-current.png": {
+    "width": 1198,
+    "height": 909,
+    "type": "png",
+    "bytes": 136789,
+    "presentation": "natural"
+  },
   "/media/projects/evigheklet-logo.webp": {
     "width": 1200,
     "height": 750,
