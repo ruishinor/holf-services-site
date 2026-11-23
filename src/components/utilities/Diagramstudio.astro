@@ -20,26 +20,31 @@ const initialArchitecture = english
 
   <div class="eyebrow">{english ? 'TOOLS' : 'VERKTØY'}</div>
   <h1>Diagramstudio</h1>
-  <p class="lead">{english ? 'Choose a diagram type, enter the details and see the result.' : 'Velg en diagramtype, skriv inn innholdet og se resultatet.'}</p>
-  <section class="controls" id="editor" aria-labelledby="editor-heading">
-    <div class="editor-title"><h2 id="editor-heading">{english ? 'Create a diagram' : 'Lag et diagram'}</h2><span class="selected-tag" id="selected-label">Systemarkitektur</span></div>
-    <label for="prompt">{english ? 'Content' : 'Innhold'}</label>
-    <textarea id="prompt" maxlength="2200" spellcheck="false">{initialArchitecture}</textarea>
-    <p id="syntax" class="hint"></p>
-    <div class="actions">
-      <div class="selection"><label for="kind">{english ? 'Diagram type' : 'Diagramtype'}</label><select id="kind"></select></div>
-      <button class="action" id="generate" type="button">{english ? 'Create diagram' : 'Lag diagram'}</button>
-      <button class="action secondary" id="download" type="button" disabled>{english ? 'Download HTML' : 'Last ned HTML'}</button>
-    </div>
-  </section>
-  <p id="status" role="status" aria-live="polite"></p>
+  <p class="lead">{english ? 'Preview your diagram, then edit its content and connections below.' : 'Se diagrammet, og rediger deretter innhold og koblinger nedenfor.'}</p>
   <section class="preview" aria-labelledby="preview-heading">
-    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#graph-editor" hidden>{english ? 'Edit layout and connections' : 'Rediger plassering og koblinger'}</a><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
+    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#editor">{english ? 'Edit diagram' : 'Rediger diagram'}</a><button type="button" id="preview-fit" class="preview-fit" aria-pressed="false">{english ? 'Fit width' : 'Tilpass bredde'}</button><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
     <div class="paper" id="rendered"></div>
     <div class="caption">{english ? 'Scroll sideways to view wide diagrams.' : 'Bla sidelengs for å se brede diagrammer.'}</div>
   </section>
-  <section class="controls graph-editor" id="graph-editor" aria-labelledby="graph-heading" hidden>
-    <div class="editor-title"><h2 id="graph-heading">{english ? 'Edit layout and connections' : 'Rediger plassering og koblinger'}</h2></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section class="controls" id="editor" aria-labelledby="editor-heading">
+    <div class="editor-title"><h2 id="editor-heading">{english ? 'Create and edit diagram' : 'Lag og rediger diagram'}</h2><span class="selected-tag" id="selected-label">{english ? 'System architecture' : 'Systemarkitektur'}</span></div>
+    <div class="selection"><label for="kind">{english ? 'Diagram type' : 'Diagramtype'}</label><select id="kind"></select></div>
+    <div id="guided-editor" class="guided-editor" hidden>
+      <p class="hint">{english ? 'Fill in the named fields, then update the preview. Text syntax is available under Advanced.' : 'Fyll ut feltene og oppdater diagrammet. Tekstsyntaks finnes under Avansert.'}</p>
+      <div id="guided-fields" class="guided-grid"></div>
+    </div>
+    <details class="source-editor" id="source-editor">
+      <summary>{english ? 'Edit using text syntax (advanced)' : 'Rediger med tekstsyntaks (avansert)'}</summary>
+      <div class="source-editor-content">
+        <label for="prompt">{english ? 'Diagram data' : 'Diagramdata'}</label>
+        <textarea id="prompt" maxlength="2200" spellcheck="false">{initialArchitecture}</textarea>
+        <p id="syntax" class="hint"></p>
+      </div>
+    </details>
+    <div class="actions"><button class="action" id="generate" type="button">{english ? 'Update diagram' : 'Oppdater diagram'}</button></div>
+  <div class="graph-editor" id="graph-editor" aria-labelledby="graph-heading" hidden>
+    <div class="graph-heading"><h3 id="graph-heading">{english ? 'Edit layout and connections' : 'Rediger plassering og koblinger'}</h3></div>
     <p class="hint">{english ? 'Drag a box, or focus it and use arrow keys. Shift + arrow moves farther. Types are optional. Changes to names and links update the text editor; use the project file to preserve positions.' : 'Dra en boks, eller fokuser den og bruk piltastene. Shift + pil flytter lenger. Type er valgfri. Navn og koblinger oppdaterer tekstfeltet; lagre prosjektfilen for å bevare plasseringene.'}</p>
     <div class="graph-editor-grid">
       <div class="graph-editor-group">
@@ -47,32 +52,37 @@ const initialArchitecture = english
         <label for="graph-name">{english ? 'Node name' : 'Navn'}</label><input id="graph-name" maxlength="38"/>
         <label for="graph-type">{english ? 'Node type (optional)' : 'Type (valgfritt)'}</label><input id="graph-type" maxlength="24" list="diagramstudio-node-types" placeholder={english ? 'e.g. Service' : 'f.eks. Tjeneste'}/>
         <datalist id="diagramstudio-node-types"><option value="Interface"/><option value="Service"/><option value="API"/><option value="Database"/><option value="Cache"/><option value="External system"/></datalist>
-        <button class="action secondary" id="graph-connect" type="button">{english ? 'Connect selected node…' : 'Koble fra valgt node…'}</button>
+        <button class="action graph-connect-cta" id="graph-connect" type="button">{english ? 'Connect selected node to…' : 'Koble valgt node til …'}</button>
       </div>
       <div class="graph-editor-group">
         <label for="graph-from">{english ? 'From' : 'Fra'}</label><select id="graph-from"></select>
         <label for="graph-to">{english ? 'To' : 'Til'}</label><select id="graph-to"></select>
         <label for="graph-link-label">{english ? 'Connection label (optional)' : 'Koblingsetikett (valgfritt)'}</label><input id="graph-link-label" maxlength="14"/>
         <button class="action secondary" id="graph-add" type="button">{english ? 'Add connection' : 'Legg til kobling'}</button>
-        <label for="graph-edge">{english ? 'Existing connection' : 'Eksisterende kobling'}</label><select id="graph-edge"></select>
-        <div class="transfer-actions"><button class="action secondary" id="graph-update" type="button">{english ? 'Update selected connection' : 'Oppdater valgt kobling'}</button><button class="action secondary" id="graph-reverse" type="button">{english ? 'Reverse direction' : 'Snu retning'}</button><button class="action secondary" id="graph-delete" type="button">{english ? 'Remove connection' : 'Fjern kobling'}</button></div>
+        <div class="graph-edge-tools"><label for="graph-edge">{english ? 'Existing connection' : 'Eksisterende kobling'}</label><select id="graph-edge"></select>
+        <div class="graph-edge-actions"><button class="action secondary" id="graph-update" type="button">{english ? 'Update selected connection' : 'Oppdater valgt kobling'}</button><button class="action secondary" id="graph-reverse" type="button">{english ? 'Reverse direction' : 'Snu retning'}</button><button class="action secondary" id="graph-delete" type="button">{english ? 'Remove connection' : 'Fjern kobling'}</button></div></div>
       </div>
     </div>
-    <div class="transfer-actions">
+    <div class="graph-utility-grid"><div class="graph-layout-tools">
       <button class="action secondary" id="graph-undo" type="button" disabled>{english ? 'Undo' : 'Angre'}</button>
       <button class="action secondary" id="graph-redo" type="button" disabled>{english ? 'Redo' : 'Gjør om'}</button>
       <label class="graph-snap-label" for="graph-snap"><input id="graph-snap" type="checkbox" /> {english ? 'Snap to grid (20 px)' : 'Fest til rutenett (20 px)'}</label>
       <button class="action secondary" id="graph-layout-reset" type="button">{english ? 'Reset layout' : 'Tilbakestill plassering'}</button>
+    </div><div class="graph-project-tools">
       <button class="action secondary" id="graph-project-save" type="button">{english ? 'Save editable project (.json)' : 'Lagre redigerbart prosjekt (.json)'}</button>
-      <label class="project-file-label" for="graph-project-load">{english ? 'Open project' : 'Åpne prosjekt'}</label>
-      <input id="graph-project-load" type="file" accept=".json,application/json" aria-label={english ? 'Open Diagramstudio project JSON file' : 'Åpne Diagramstudio-prosjektfil i JSON'}/>
+      <button class="action secondary" id="graph-project-open" type="button">{english ? 'Open project (.json)' : 'Åpne prosjekt (.json)'}</button>
+      <input class="sr-only" id="graph-project-load" type="file" accept=".json,application/json" aria-label={english ? 'Open Diagramstudio project JSON file' : 'Åpne Diagramstudio-prosjektfil i JSON'}/>
+    </div>
     </div>
     <p id="graph-status" class="hint" role="status" aria-live="polite"></p>
+  </div>
   </section>
-  <section class="controls transfer" id="transfer" aria-labelledby="transfer-heading">
-    <div class="editor-title"><h2 id="transfer-heading">{english ? 'Files' : 'Filer'}</h2><span class="selected-tag">{english ? 'On your device' : 'På enheten din'}</span></div>
+  <details class="controls transfer" id="transfer" aria-labelledby="transfer-heading">
+    <summary id="transfer-heading" class="transfer-summary"><span>{english ? 'Files and export' : 'Filer og eksport'}</span><span class="transfer-meta">{english ? 'Download, import and print' : 'Last ned, importer og skriv ut'}</span></summary>
+    <div class="transfer-content">
     <p class="transfer-intro">{english ? 'Download your diagram as an image, PDF or PowerPoint, or use an Excel or Markdown template.' : 'Last ned som bilde, PDF eller PowerPoint, eller bruk en Excel- eller Markdown-mal.'}</p>
     <div class="transfer-actions">
+      <button class="action secondary" id="download" type="button" disabled>{english ? 'Download HTML' : 'Last ned HTML'}</button>
       <button class="action" id="export-png" type="button">{english ? 'Download PNG' : 'Last ned PNG'}</button>
       <button class="action" id="export-pdf" type="button">{english ? 'Download PDF' : 'Last ned PDF'}</button>
       <button class="action" id="export-pptx" type="button">{english ? 'Download PowerPoint' : 'Last ned PowerPoint'}</button>
@@ -94,14 +104,16 @@ const initialArchitecture = english
       </div>
       <div class="import-control">
         <label for="file-import">{english ? 'Open a completed template' : 'Åpne en utfylt mal'}</label>
-        <input id="file-import" type="file" accept=".xlsx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/markdown">
+        <button class="action secondary" id="template-open" type="button">{english ? 'Choose template file' : 'Velg malfil'}</button>
+        <input class="sr-only" id="file-import" type="file" accept=".xlsx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/markdown">
         <p class="hint">{english ? 'Use a template from this tool (up to 2 MB).' : 'Bruk en mal fra dette verktøyet (maks 2 MB).'}</p>
       </div>
     </div>
     <p class="field-help" id="template-fields"></p>
     <div class="pwa-panel"><button class="action secondary" id="install-app" type="button" hidden>{english ? 'Install app' : 'Installer app'}</button><p class="hint" id="pwa-status"></p></div>
     <p class="subtle-status" id="transfer-status" role="status" aria-live="polite"></p>
-  </section>
+    </div>
+  </details>
   <section class="design-section" aria-labelledby="featured-heading">
     <div class="section-head"><h2 id="featured-heading">{english ? 'Popular diagrams' : 'Populære diagrammer'}</h2><p>{english ? 'Pick an example to get started' : 'Velg et eksempel for å begynne'}</p></div>
     <div id="featured-grid" class="design-grid"></div>

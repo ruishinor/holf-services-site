@@ -106,6 +106,7 @@ function graphInput(source,kind,allowCycles=false){
  const addEdge=(a,b,label='')=>{if(a!==b&&!edges.some(e=>e.from===a&&e.to===b))edges.push({from:a,to:b,label})};
  const readEdges=value=>{
   for(const clause of sep(value)){
+   if(/^(?:->|→)|(?:->|→)$|(?:->|→)\s*(?:->|→)/.test(clause.trim()))throw Error(ui('Koblingen mangler en node før eller etter pilen.','A connection needs a node on both sides of the arrow.'));
    const parts=clause.split(/\s*(?:->|→)\s*/).filter(Boolean);
    if(parts.length<2)throw Error('Bruk «A -> B; B -> C».');
    const segments=parts.map(x=>{const m=x.match(/^(.*?)\s*\[([^\]]{1,14})\]\s*$/);return {name:m?m[1]:x,edgeLabel:m?m[2]:''}});
@@ -123,7 +124,12 @@ function graphInput(source,kind,allowCycles=false){
    sections[key]=m[2];
   }
   if(!sections.nodes)throw Error('Legg inn minst to noder.');
-  for(const n of sep(sections.nodes))add(n);
+  const declared=new Set();
+  for(const n of sep(sections.nodes)){
+   const id=add(n);
+   if(declared.has(id))throw Error(ui('Samme node er oppført flere ganger.','A node was listed more than once.'));
+   declared.add(id);
+  }
   if(sections.links)readEdges(sections.links);
  }else if(/(?:->|→)/.test(text))readEdges(text);
  else if(kind==='tree'||kind==='flowchart'||kind==='state')throw Error('Denne typen krever forbindelser med -> (se eksempelet).');
@@ -468,15 +474,24 @@ let activeGraphNode='';
 let connectSource='';
 let pointerDrag=null;
 const graphUndoStack=[],graphRedoStack=[];
+const designDrafts=new Map();
 function saveGraphHistory(snapshot){if(!snapshot||snapshot.kind!=='architecture')return;graphUndoStack.push(structuredClone(snapshot));if(graphUndoStack.length>40)graphUndoStack.shift();graphRedoStack.length=0;}
 function restoreGraphHistory(from,to){if(!from.length||current?.kind!=='architecture')return;to.push(structuredClone(current));current=from.pop();syncGraphInput();refreshGraphEditor();graphMessage(ui('Forrige endring er gjenopprettet.','Graph edit restored.'));}
 function choose(kind,example,scroll=false){
- const d=getDesign(kind);activeKind=d.id;$('kind').value=d.id;
+ const d=getDesign(kind),previous=activeKind;
+ if(previous!==d.id){
+  designDrafts.set(previous,{text:$('prompt').value,graph:current?.kind===previous?structuredClone(current):null});
+ }
+ activeKind=d.id;$('kind').value=d.id;
  $('selected-label').textContent=d.name;$('syntax').textContent=d.syntax;
  document.querySelectorAll('.design-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
- if(example)$('prompt').value=d.example;
+ if(previous!==d.id || example){
+  const draft=example?null:designDrafts.get(d.id);
+  $('prompt').value=draft?.text??d.example;
+  if(draft?.graph && draft.text===$('prompt').value){current=structuredClone(draft.graph);currentSource=draft.text;}
+ }
  generate();
- if(scroll)$('editor').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ if(scroll)document.querySelector('.ds-page .preview').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 function standaloneHtml(g){const svg=svgFor(g),name=getDesign(g.kind).name;return `<!doctype html>\n<html lang="${LANGUAGE==='en'?'en':'nb'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${E(name)}</title><style>body{margin:0;padding:24px;background:${C.paper};color:${C.ink};font-family:system-ui,sans-serif}.diagram{width:100%;max-width:1250px;margin:auto;overflow-x:auto}svg{max-width:none}@media print{body{padding:0}.diagram{overflow:visible}svg{min-width:0!important}}</style></head><body><main class="diagram">${svg}</main></body></html>`}
 function redrawGraph(){if(current&&current.kind==='architecture')$('rendered').innerHTML=svgFor(current,true);}
@@ -492,7 +507,7 @@ function syncGraphInput(){
 }
 function refillOptions(select,items,getLabel){const old=select.value;select.replaceChildren();for(const item of items){const opt=document.createElement('option');opt.value=item.id;opt.textContent=getLabel(item);select.appendChild(opt);}if(items.some(i=>i.id===old))select.value=old;}
 function refreshGraphEditor(){
- const enabled=current?.kind==='architecture';$('graph-editor').hidden=!enabled;$('graph-editor-link').hidden=!enabled;
+ const enabled=current?.kind==='architecture';$('graph-editor').hidden=!enabled;$('graph-editor-link').hidden=false;
  if(!enabled)return;
  const nodes=current.nodes,edges=current.edges;
  if(!nodes.some(n=>n.id===activeGraphNode))activeGraphNode=nodes[0].id;
@@ -509,8 +524,9 @@ function refreshGraphEditor(){
 }
 function applyGraphEdit(fn){
  if(!current||current.kind!=='architecture')return;
- try{const before=structuredClone(current);fn();if(JSON.stringify(before)!==JSON.stringify(current))saveGraphHistory(before);syncGraphInput();refreshGraphEditor();graphMessage(ui('Diagrammet er oppdatert. Lagre en prosjektfil for å beholde plasseringene.','Diagram updated. Save a project file to retain positions.'));}
- catch(err){graphMessage(err.message||String(err),true);}
+ const before=structuredClone(current);
+ try{fn();if(JSON.stringify(before)!==JSON.stringify(current))saveGraphHistory(before);syncGraphInput();refreshGraphEditor();graphMessage(ui('Diagrammet er oppdatert. Lagre en prosjektfil for å beholde plasseringene.','Diagram updated. Save a project file to retain positions.'));}
+ catch(err){current=before;refreshGraphEditor();graphMessage(err.message||String(err),true);}
 }
 function createGraphConnection(from,to,label=''){
  if(from===to)throw Error(ui('Velg to forskjellige noder.','Choose two different nodes.'));
@@ -536,11 +552,21 @@ function generate(){
   if(g!==current){graphUndoStack.length=0;graphRedoStack.length=0;connectSource='';}
   current=g;currentSource=source;
   $('rendered').innerHTML=svgFor(g,g.kind==='architecture');
-  $('download').disabled=false;$('status').className='';
+  $('download').disabled=false;
+  for(const id of ['export-png','export-pdf','export-pptx','print-diagram'])$(id).disabled=false;
+  $('status').className='';
   const count=g.nodes?`${g.nodes.length} ${ui('noder','nodes')} · ${g.edges.length} ${ui('koblinger','links')}`:g.items?`${g.items.length} ${ui('elementer','items')}`:g.events?`${g.events.length} ${ui('meldinger','messages')}`:g.columns?`${g.columns.length} ${ui('kolonner','columns')}`:g.classes?`${g.classes.length} ${ui('klasser','classes')} · ${g.relations.length} ${ui('relasjoner','relations')}`:g.actors?`${g.actors.length} ${ui('aktører','actors')} · ${g.useCases.length} ${ui('brukstilfeller','use cases')}`:g.leftActor?`${g.leftActor} / ${g.rightActor} · ${g.leftCases.length+g.rightCases.length+g.sharedCases.length} brukstilfeller`:ui('Klar','Ready');
   $('status').textContent=`${d.name}: ${count}. `+(g.kind==='architecture'&&!g.edges.length?ui('Ingen forbindelser er antatt. Legg til koblinger i redigeringspanelet eller skriv ->.','No connections inferred. Add connections in the editor or use ->.'):ui('Forhåndsvisningen er oppdatert.','Preview updated.'));
   $('preview-heading').textContent=d.name+'.html';refreshGraphEditor();
- }catch(err){current=null;$('download').disabled=true;$('rendered').textContent='';$('status').className='error';$('status').textContent=LANGUAGE==='en'?englishError(err.message):err.message||'Kunne ikke lage diagram.';$('graph-editor').hidden=true;}
+ }catch(err){
+  $('download').disabled=true;
+  for(const id of ['export-png','export-pdf','export-pptx','print-diagram'])$(id).disabled=true;
+  $('status').className='error';
+  const message=LANGUAGE==='en'?englishError(err.message):err.message||'Kunne ikke lage diagram.';
+  $('status').textContent=message+(current?ui(' Siste gyldige diagram vises fortsatt, men eksport er deaktivert til feilen er rettet.',' The last valid diagram is still displayed; exports are disabled until the error is fixed.'):'');
+  if(!current){$('rendered').textContent='';$('preview-heading').textContent=ui('Ingen gyldig forhåndsvisning','No valid preview');}
+  $('graph-editor').hidden=true;
+ }
 }
 // SVG pointer coordinates are scaled from the current viewBox; the persistent host owns pointer capture.
 $('rendered').addEventListener('pointerdown',event=>{
@@ -622,6 +648,7 @@ $('graph-project-save').addEventListener('click',()=>{
  a.href=url;a.download='diagramstudio-project.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  graphMessage(ui('Prosjektfilen er lastet ned.','Project file downloaded.'));
 });
+$('graph-project-open').addEventListener('click',()=> $('graph-project-load').click());
 $('graph-project-load').addEventListener('change',async event=>{
  const file=event.target.files?.[0];event.target.value='';if(!file)return;
  try{
@@ -633,7 +660,16 @@ $('graph-project-load').addEventListener('change',async event=>{
  }catch(err){graphMessage(err.message||String(err),true);}
 });
 addCards();
-$('kind').addEventListener('change',e=>{const sample=$('prompt').value===getDesign(activeKind).example;choose(e.target.value,sample,false)});
+const previewRoot=document.querySelector('.ds-page .preview');
+const fitToggle=$('preview-fit');
+function setPreviewFit(fit){
+ previewRoot.classList.toggle('is-fit',fit);
+ fitToggle.setAttribute('aria-pressed',String(fit));
+ fitToggle.textContent=fit?ui('Vis full størrelse','Actual size'):ui('Tilpass bredde','Fit width');
+}
+setPreviewFit(window.matchMedia('(max-width: 700px)').matches);
+fitToggle.addEventListener('click',()=>setPreviewFit(!previewRoot.classList.contains('is-fit')));
+$('kind').addEventListener('change',e=>choose(e.target.value,false,false));
 $('generate').addEventListener('click',generate);
 $('prompt').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')generate()});
 $('download').addEventListener('click',()=>{if(!current)return;const blob=new Blob([standaloneHtml(current)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='diagram-'+current.kind+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});

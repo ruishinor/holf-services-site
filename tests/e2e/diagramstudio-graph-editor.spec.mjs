@@ -11,6 +11,7 @@ test('architecture graph editor preserves typed nodes, explicit edges and editab
   await expect(page.locator('#rendered svg')).not.toContainText('COMPONENT');
 
   // A node list alone is not a dependency chain.
+  await page.locator('#source-editor > summary').click();
   await page.locator('#prompt').fill('Frontend, Backend, Database');
   await page.locator('#generate').click();
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(0);
@@ -39,6 +40,7 @@ test('architecture graph editor preserves typed nodes, explicit edges and editab
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(1);
 
   // Standalone output uses the edited graph, not a newly inferred layout.
+  await page.locator('#transfer > summary').click();
   const htmlDownload = page.waitForEvent('download');
   await page.locator('#download').click();
   const exported = await htmlDownload;
@@ -81,4 +83,79 @@ test('architecture node can be dragged without losing its connections', async ({
   const xAfter = Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'));
   expect(xAfter).toBeGreaterThan(xBefore + 20);
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(3);
+});
+
+test('diagram-first workflow keeps Files collapsed and places editing below preview', async ({ page }) => {
+  await page.goto(route);
+  const previewY = await page.locator('.preview').evaluate(el => el.getBoundingClientRect().top + scrollY);
+  const editorY = await page.locator('#editor').evaluate(el => el.getBoundingClientRect().top + scrollY);
+  expect(previewY).toBeLessThan(editorY);
+  await expect(page.locator('#transfer')).not.toHaveAttribute('open');
+  await expect(page.locator('#source-editor')).not.toHaveAttribute('open');
+  await expect(page.locator('#graph-editor')).toBeVisible();
+  await expect(page.locator('#graph-connect')).toContainText(/Koble valgt node til|Connect selected node to/);
+  await page.locator('#transfer > summary').click();
+  await expect(page.locator('#transfer')).toHaveAttribute('open', '');
+  await expect(page.locator('#export-png')).toBeVisible();
+});
+
+test('guided UML fields update the diagram and preserve unsaved fields across kind switches', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#kind').selectOption('uml-usecase-advanced');
+  await expect(page.locator('#guided-editor')).toBeVisible();
+  await expect(page.locator('#source-editor')).not.toHaveAttribute('open');
+  await expect(page.locator('#guided-fields [data-guided-key]')).toHaveCount(6);
+  await page.locator('#guided-system').fill('Operations portal');
+  await page.locator('#kind').selectOption('architecture');
+  await page.locator('#kind').selectOption('uml-usecase-advanced');
+  await expect(page.locator('#guided-system')).toHaveValue('Operations portal');
+  await page.locator('#generate').click();
+  await expect(page.locator('#rendered svg')).toContainText('Operations portal');
+  await expect(page.locator('#prompt')).toHaveValue(/System: Operations portal/);
+});
+
+test('invalid text retains the last valid graph and disables export until corrected', async ({ page }) => {
+  await page.goto(route);
+  const node = page.locator('#rendered [data-graph-node="n1"]');
+  await node.focus();
+  await node.press('ArrowRight');
+  const movedX = Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'));
+  await page.locator('#source-editor > summary').click();
+  await page.locator('#prompt').fill('Noder: Frontend, Backend\nKoblinger: Backend ->');
+  await page.locator('#generate').click();
+  await expect(page.locator('#status')).toHaveClass(/error/);
+  await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(4);
+  expect(Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'))).toBe(movedX);
+  await expect(page.locator('#download')).toBeDisabled();
+  await expect(page.locator('#export-png')).toBeDisabled();
+  await page.locator('#prompt').fill('Noder: Frontend, Backend\nKoblinger: Frontend -> Backend');
+  await page.locator('#generate').click();
+  await expect(page.locator('#status')).not.toHaveClass(/error/);
+  await expect(page.locator('#download')).toBeEnabled();
+  await expect(page.locator('#export-png')).toBeEnabled();
+});
+
+test('architecture positions survive a switch to another diagram type and back', async ({ page }) => {
+  await page.goto(route);
+  const node = page.locator('#rendered [data-graph-node="n1"]');
+  await node.focus();
+  await node.press('ArrowRight');
+  const movedX = Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'));
+  await page.locator('#kind').selectOption('uml-usecase-advanced');
+  await expect(page.locator('#guided-editor')).toBeVisible();
+  await page.locator('#kind').selectOption('architecture');
+  expect(Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'))).toBe(movedX);
+});
+
+test('mobile preview offers fit toggle and does not cause document-wide horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(route);
+  await expect(page.locator('.preview')).toHaveClass(/is-fit/);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  await expect(page.locator('#graph-editor')).toBeVisible();
+  await page.locator('#preview-fit').click();
+  await expect(page.locator('.preview')).not.toHaveClass(/is-fit/);
+  await page.locator('#preview-fit').click();
+  await expect(page.locator('.preview')).toHaveClass(/is-fit/);
 });

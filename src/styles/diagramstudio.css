@@ -81,3 +81,72 @@
 
 .ds-page #graph-editor-link {color:var(--text);text-underline-offset:3px;font-weight:600;}
 .ds-page #graph-editor-link[hidden] {display:none;}
+
+/* Diagram-first workspace: one editing panel beneath the preview. */
+.ds-page .lead {margin-bottom:1.6rem;}
+.ds-page .preview {scroll-margin-top:calc(var(--header-h) + .75rem);}
+.ds-page .preview .bar {flex-wrap:wrap;}
+.ds-page .preview-fit {margin-left:auto;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:transparent;color:var(--text);padding:.4rem .65rem;cursor:pointer;font:inherit;min-height:36px;}
+.ds-page .preview-fit:focus-visible {outline:3px solid var(--focus);outline-offset:2px;}
+.ds-page .preview.is-fit #rendered svg {width:100%;height:auto;max-width:100%;}
+.ds-page #editor {margin-top:1rem;}
+.ds-page #editor .selection {width:100%;max-width:none;}
+.ds-page #editor .selection select {min-height:46px;}
+.ds-page .source-editor {margin-top:1rem;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;}
+.ds-page .source-editor > summary {padding:.85rem 1rem;cursor:pointer;font-weight:650;color:var(--text);}
+.ds-page .source-editor > summary:hover {background:var(--surface-strong);}
+.ds-page .source-editor[open] > summary {border-bottom:1px solid var(--line);}
+.ds-page .source-editor-content {padding:1rem;}
+.ds-page .source-editor-content textarea {min-height:8.2rem;}
+.ds-page .guided-editor[hidden] {display:none;}
+.ds-page .guided-editor {margin-top:1.1rem;}
+.ds-page .guided-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.1rem;}
+.ds-page .guided-field {min-width:0;}
+.ds-page .guided-field :is(textarea,input) {display:block;width:100%;min-height:46px;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);padding:.7rem .85rem;font:inherit;}
+.ds-page .guided-field textarea {resize:vertical;min-height:5.5rem;}
+.ds-page .graph-editor {border-top:1px solid var(--line-strong);padding-top:1.4rem;margin-top:1.5rem;}
+.ds-page .graph-editor .graph-heading h3 {font-size:clamp(1.15rem,2vw,1.4rem);margin:0;}
+.ds-page button.action.graph-connect-cta {background:var(--accent);color:white;border-color:var(--accent);font-weight:750;}
+.ds-page button.action.graph-connect-cta:hover {background:var(--accent-hover);}
+.ds-page .graph-edge-tools {margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:var(--radius-sm);display:grid;gap:.6rem;}
+.ds-page .graph-edge-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+.ds-page .graph-edge-actions button {min-width:0;padding:.65rem .4rem;white-space:normal;}
+.ds-page .graph-utility-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1.35rem;}
+.ds-page .graph-layout-tools,.ds-page .graph-project-tools {border:1px solid var(--line);border-radius:var(--radius-sm);padding:1rem;display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:.6rem;min-width:0;}
+.ds-page .graph-layout-tools button,.ds-page .graph-project-tools button {min-height:43px;}
+.ds-page .graph-project-tools input {min-width:0;max-width:100%;}
+.ds-page .graph-project-tools .project-file-label {font-weight:600;}
+.ds-page .transfer {padding:0;overflow:hidden;}
+.ds-page .transfer > summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:1rem;padding:1.25rem 1.4rem;color:var(--text);}
+.ds-page .transfer > summary::-webkit-details-marker {display:none;}
+.ds-page .transfer > summary > span:first-child {font-size:clamp(1.25rem,2vw,1.55rem);font-weight:750;}
+.ds-page .transfer .transfer-meta {margin-left:auto;color:var(--muted);font-size:.85rem;}
+.ds-page .transfer > summary::after {content:'+';font-size:1.6rem;font-weight:500;line-height:1;}
+.ds-page .transfer[open] > summary::after {content:'−';}
+.ds-page .transfer > summary:hover {background:var(--surface-strong);}
+.ds-page .transfer[open] > summary {border-bottom:1px solid var(--line);}
+.ds-page .transfer-content {padding:1.2rem 1.4rem 1.5rem;}
+.ds-page .transfer-content .transfer-intro {margin-top:0;}
+@media(max-width:700px){
+ .ds-page h1 {font-size:clamp(2.15rem,10vw,3.35rem);}
+ .ds-page .lead {margin-bottom:1.2rem;}
+ .ds-page .preview .bar {gap:.55rem;font-size:.75rem;padding:.6rem .8rem;}
+ .ds-page .preview-fit {min-height:40px;padding:.45rem .6rem;}
+ .ds-page .paper {padding:.5rem;}
+ .ds-page #editor {padding:1rem;}
+ .ds-page #editor .actions {margin-top:1rem;}
+ .ds-page .guided-grid,.ds-page .graph-utility-grid {grid-template-columns:1fr;}
+ .ds-page .graph-edge-actions {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .ds-page .graph-edge-actions #graph-update {grid-column:1/-1;}
+ .ds-page .graph-editor-grid {gap:1rem;}
+ .ds-page .graph-layout-tools,.ds-page .graph-project-tools {padding:.75rem;}
+ .ds-page .graph-edge-tools {padding:.75rem;}
+ .ds-page .transfer > summary {padding:1rem;}
+ .ds-page .transfer .transfer-meta {font-size:.72rem;}
+ .ds-page .transfer-content {padding:1rem;}
+ .ds-page .transfer-content .transfer-actions button {flex:1 1 135px;}
+ .ds-page .design-section {margin-top:1.5rem;}
+ .ds-page .design-grid {display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(75vw,260px);gap:.75rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:.3rem .2rem .75rem;}
+ .ds-page .design-card {scroll-snap-align:start;}
+}
+@media(max-width:390px){.ds-page .design-grid {grid-template-columns:none;grid-auto-columns:min(84vw,248px);}}

@@ -39,6 +39,17 @@ check('architecture comma-only input does not invent dependencies',()=>{
  const svg=evaluate("svgFor(parseInput('Frontend, Backend, Database, Redis cache','architecture'))");
  assert.ok(!svg.includes('marker-end="url(#arr)"'));
 });
+check('structured architecture input rejects duplicate nodes and incomplete connections',()=>{
+ for(const text of [
+  'Noder: Frontend, Backend, Backend\nKoblinger: Frontend -> Backend',
+  'Noder: Frontend, Backend\nKoblinger: Frontend ->',
+  'Noder: Frontend, Backend\nKoblinger: -> Backend',
+  'Noder: Frontend, Backend\nKoblinger: Frontend -> -> Backend'
+ ]){
+  context.invalid=text;
+  assert.throws(()=>evaluate("parseInput(invalid,'architecture')"));
+ }
+});
 check('manual positions alter exported SVG but not graph relationships',()=>{
  context.g=evaluate("parseInput('Frontend -> Backend; Backend -> Database','architecture')");
  const before=evaluate('svgFor(g)');
