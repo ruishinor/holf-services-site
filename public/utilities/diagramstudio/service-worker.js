@@ -1,6 +1,6 @@
 /* Diagramstudio only: never read/delete/intercept another Holf.Services cache or route. */
 const CACHE_PREFIX = 'holf-diagramstudio-';
-const CACHE_NAME = CACHE_PREFIX + 'v7-astro-shell';
+const CACHE_NAME = CACHE_PREFIX + 'v8-architecture-editor';
 const ASSETS = [
   './', './en/', './app.js', './extensions.js', './manifest.webmanifest'
 ];

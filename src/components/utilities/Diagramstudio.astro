@@ -11,6 +11,9 @@ const { lang } = Astro.props;
 const english = lang === 'en';
 const copy = english ? copyEn : copyNo;
 const alternateHref = english ? '/utilities/diagramstudio/' : '/utilities/diagramstudio/en/';
+const initialArchitecture = english
+  ? 'Nodes: Frontend {Interface}, Backend {Service}, Database {Database}, Redis cache {Cache}\nLinks: Frontend -> Backend; Backend -> Database; Backend -> Redis cache'
+  : 'Noder: Frontend {Grensesnitt}, Backend {Tjeneste}, Database {Database}, Redis cache {Cache}\nKoblinger: Frontend -> Backend; Backend -> Database; Backend -> Redis cache';
 ---
 <SiteHeader lang={lang} copy={copy} currentPage="none" alternateHref={alternateHref} />
 <main id="main-content" class="section-shell ds-page">
@@ -21,7 +24,7 @@ const alternateHref = english ? '/utilities/diagramstudio/' : '/utilities/diagra
   <section class="controls" id="editor" aria-labelledby="editor-heading">
     <div class="editor-title"><h2 id="editor-heading">{english ? 'Create a diagram' : 'Lag et diagram'}</h2><span class="selected-tag" id="selected-label">Systemarkitektur</span></div>
     <label for="prompt">{english ? 'Content' : 'Innhold'}</label>
-    <textarea id="prompt" maxlength="2200" spellcheck="false">Frontend, Backend, Database, Redis cache</textarea>
+    <textarea id="prompt" maxlength="2200" spellcheck="false">{initialArchitecture}</textarea>
     <p id="syntax" class="hint"></p>
     <div class="actions">
       <div class="selection"><label for="kind">{english ? 'Diagram type' : 'Diagramtype'}</label><select id="kind"></select></div>
@@ -31,9 +34,40 @@ const alternateHref = english ? '/utilities/diagramstudio/' : '/utilities/diagra
   </section>
   <p id="status" role="status" aria-live="polite"></p>
   <section class="preview" aria-labelledby="preview-heading">
-    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
+    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#graph-editor" hidden>{english ? 'Edit layout and connections' : 'Rediger plassering og koblinger'}</a><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
     <div class="paper" id="rendered"></div>
     <div class="caption">{english ? 'Scroll sideways to view wide diagrams.' : 'Bla sidelengs for å se brede diagrammer.'}</div>
+  </section>
+  <section class="controls graph-editor" id="graph-editor" aria-labelledby="graph-heading" hidden>
+    <div class="editor-title"><h2 id="graph-heading">{english ? 'Edit layout and connections' : 'Rediger plassering og koblinger'}</h2></div>
+    <p class="hint">{english ? 'Drag a box, or focus it and use arrow keys. Shift + arrow moves farther. Types are optional. Changes to names and links update the text editor; use the project file to preserve positions.' : 'Dra en boks, eller fokuser den og bruk piltastene. Shift + pil flytter lenger. Type er valgfri. Navn og koblinger oppdaterer tekstfeltet; lagre prosjektfilen for å bevare plasseringene.'}</p>
+    <div class="graph-editor-grid">
+      <div class="graph-editor-group">
+        <label for="graph-node">{english ? 'Selected node' : 'Valgt node'}</label><select id="graph-node"></select>
+        <label for="graph-name">{english ? 'Node name' : 'Navn'}</label><input id="graph-name" maxlength="38"/>
+        <label for="graph-type">{english ? 'Node type (optional)' : 'Type (valgfritt)'}</label><input id="graph-type" maxlength="24" list="diagramstudio-node-types" placeholder={english ? 'e.g. Service' : 'f.eks. Tjeneste'}/>
+        <datalist id="diagramstudio-node-types"><option value="Interface"/><option value="Service"/><option value="API"/><option value="Database"/><option value="Cache"/><option value="External system"/></datalist>
+        <button class="action secondary" id="graph-connect" type="button">{english ? 'Connect selected node…' : 'Koble fra valgt node…'}</button>
+      </div>
+      <div class="graph-editor-group">
+        <label for="graph-from">{english ? 'From' : 'Fra'}</label><select id="graph-from"></select>
+        <label for="graph-to">{english ? 'To' : 'Til'}</label><select id="graph-to"></select>
+        <label for="graph-link-label">{english ? 'Connection label (optional)' : 'Koblingsetikett (valgfritt)'}</label><input id="graph-link-label" maxlength="14"/>
+        <button class="action secondary" id="graph-add" type="button">{english ? 'Add connection' : 'Legg til kobling'}</button>
+        <label for="graph-edge">{english ? 'Existing connection' : 'Eksisterende kobling'}</label><select id="graph-edge"></select>
+        <div class="transfer-actions"><button class="action secondary" id="graph-update" type="button">{english ? 'Update selected connection' : 'Oppdater valgt kobling'}</button><button class="action secondary" id="graph-reverse" type="button">{english ? 'Reverse direction' : 'Snu retning'}</button><button class="action secondary" id="graph-delete" type="button">{english ? 'Remove connection' : 'Fjern kobling'}</button></div>
+      </div>
+    </div>
+    <div class="transfer-actions">
+      <button class="action secondary" id="graph-undo" type="button" disabled>{english ? 'Undo' : 'Angre'}</button>
+      <button class="action secondary" id="graph-redo" type="button" disabled>{english ? 'Redo' : 'Gjør om'}</button>
+      <label class="graph-snap-label" for="graph-snap"><input id="graph-snap" type="checkbox" /> {english ? 'Snap to grid (20 px)' : 'Fest til rutenett (20 px)'}</label>
+      <button class="action secondary" id="graph-layout-reset" type="button">{english ? 'Reset layout' : 'Tilbakestill plassering'}</button>
+      <button class="action secondary" id="graph-project-save" type="button">{english ? 'Save editable project (.json)' : 'Lagre redigerbart prosjekt (.json)'}</button>
+      <label class="project-file-label" for="graph-project-load">{english ? 'Open project' : 'Åpne prosjekt'}</label>
+      <input id="graph-project-load" type="file" accept=".json,application/json" aria-label={english ? 'Open Diagramstudio project JSON file' : 'Åpne Diagramstudio-prosjektfil i JSON'}/>
+    </div>
+    <p id="graph-status" class="hint" role="status" aria-live="polite"></p>
   </section>
   <section class="controls transfer" id="transfer" aria-labelledby="transfer-heading">
     <div class="editor-title"><h2 id="transfer-heading">{english ? 'Files' : 'Filer'}</h2><span class="selected-tag">{english ? 'On your device' : 'På enheten din'}</span></div>

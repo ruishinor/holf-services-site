@@ -60,3 +60,24 @@
 @media(max-width:390px) { .ds-page .design-grid{grid-template-columns:1fr;} }
 @media(prefers-reduced-motion:reduce) {.ds-page .design-card{transition:none;} }
 @media print { .site-header,.site-footer,.ds-page > .eyebrow,.ds-page > h1,.ds-page > .lead,.ds-page .controls,.ds-page .design-section,.ds-page #status,.ds-page .bar,.ds-page .caption{display:none!important;} .ds-page{padding:0;width:100%;} .ds-page .preview{border:0;} .ds-page .paper{padding:0;} .ds-page #rendered{overflow:visible;} .ds-page #rendered svg{min-width:0!important;} }
+
+/* Interactive architecture editor. No inline styles (Astro CSP). */
+.ds-page .graph-editor {margin-top:1.4rem;}
+.ds-page .graph-editor[hidden] {display:none;}
+.ds-page .graph-editor-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.2rem;}
+.ds-page .graph-editor-group {display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.5rem;}
+.ds-page .graph-editor-group label {margin-top:.5rem;margin-bottom:0;}
+.ds-page .graph-editor-group input {color:var(--text);background:var(--bg-elevated);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:.85rem;width:100%;font:inherit;}
+.ds-page .graph-editor-group .transfer-actions {margin-top:.25rem;}
+.ds-page #graph-status.error {color:#f6a0a0;}
+.ds-page #rendered [data-graph-node] {cursor:grab;touch-action:none;}
+.ds-page #rendered [data-graph-node]:focus-visible {outline:3px solid #8b1c1c;outline-offset:4px;}
+.ds-page #rendered:active [data-graph-node] {cursor:grabbing;}
+.ds-page .project-file-label {border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:.85rem;color:var(--text);margin-bottom:0;}
+.ds-page #graph-project-load {max-width:220px;}
+@media(max-width:700px){.ds-page .graph-editor-grid{grid-template-columns:1fr;}}
+
+.ds-page .graph-snap-label {display:inline-flex;gap:.45rem;align-items:center;margin:0;font-size:.85rem;}
+
+.ds-page #graph-editor-link {color:var(--text);text-underline-offset:3px;font-weight:600;}
+.ds-page #graph-editor-link[hidden] {display:none;}

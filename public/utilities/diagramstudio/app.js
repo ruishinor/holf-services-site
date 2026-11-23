@@ -10,7 +10,7 @@ const C={paper:'#f6f5f0',white:'#ffffff',ink:'#27323d',muted:'#647385',accent:'#
 const DESIGNS=[
 {id:'flowchart',name:'Flytskjema',why:'Vis beslutninger, alternativer og konsekvenser.',syntax:'Bruk A -> B; for grener: A -> B [Ja]; A -> C [Nei]. Spørsmål slutter på ?.',example:'Start -> Har brukeren tilgang?; Har brukeren tilgang? -> Vis innhold [Ja]; Har brukeren tilgang? -> Be om innlogging [Nei]; Vis innhold -> Slutt; Be om innlogging -> Slutt',group:'featured'},
 {id:'process',name:'Prosess / steg',why:'Forklar rekkefølge, fremgangsmåter og arbeidsflyt.',syntax:'Skriv stegene i riktig rekkefølge, adskilt med komma.',example:'Prosess: Planlegg, Utfør, Kontroller, Forbedre',group:'featured'},
-{id:'architecture',name:'Systemarkitektur',why:'Vis programvarekomponenter og hvordan de henger sammen.',syntax:'Skriv komponenter med komma i ønsket rekkefølge, eller angi koblinger med ->.',example:'Frontend, Backend, Database, Redis cache',group:'featured'},
+{id:'architecture',name:'Systemarkitektur',why:'Vis systemdeler og eksplisitte forbindelser.',syntax:'Bruk Noder: og Koblinger: for å beskrive typer og relasjoner, eller bruk A -> B. Kommalister oppretter ingen forbindelser.',example:'Noder: Frontend {Grensesnitt}, Backend {Tjeneste}, Database {Database}, Redis cache {Cache}\nKoblinger: Frontend -> Backend; Backend -> Database; Backend -> Redis cache',group:'featured'},
 {id:'timeline',name:'Tidslinje',why:'Presenter hendelser, milepæler og utvikling over tid.',syntax:'Skriv «Tidspunkt | Hendelse» for hver hendelse, adskilt med semikolon.',example:'2024 | Idé; 2025 | Prototype; 2026 | Pilot; 2027 | Lansering',group:'featured'},
 {id:'mindmap',name:'Tankekart',why:'Utforsk et tema, ideer og mulige delområder.',syntax:'Skriv «Hovedtema: Gren 1, Gren 2, Gren 3».',example:'Ny tjeneste: Målgruppe, Funksjoner, Sikkerhet, Design, Lansering',group:'featured'},
 {id:'sequence',name:'Sekvensdiagram',why:'Forklar hvem som sender hva til hvem, i hvilken rekkefølge.',syntax:'Skriv «Avsender -> Mottaker: Melding» for hvert steg, adskilt med semikolon.',example:'Bruker -> Nettsted: Logg inn; Nettsted -> API: Valider; API -> Nettsted: Godkjent; Nettsted -> Bruker: Vis forsiden',group:'other'},
@@ -32,7 +32,7 @@ const LANGUAGE = typeof document !== 'undefined' && document.documentElement.lan
 const EN_DESIGNS = {
  flowchart:['Flowchart','Show decisions and alternative paths.','Use A -> B; for branches: A -> B [Yes]; A -> C [No]. End questions with ?.'],
  process:['Process / steps','Show steps in the order they happen.','Separate the steps with commas.'],
- architecture:['System architecture','Show components and how they connect.','Separate components with commas to keep their order, or use A -> B for explicit connections.'],
+ architecture:['System architecture','Show systems, services and explicit connections.','Use Nodes: and Links: for node types and connections, or use A -> B. Comma lists do not imply links.'],
  timeline:['Timeline','Show events and milestones over time.','Use Year | Event for each milestone, separated by semicolons.'],
  mindmap:['Mind map','Explore ideas and related topics.','Use Topic: Branch 1, Branch 2.'],
  sequence:['Sequence diagram','Show who sends what to whom, and when.','Use Sender -> Recipient: Message, separated by semicolons.'],
@@ -53,7 +53,7 @@ const EN_DESIGNS = {
 const EN_EXAMPLES = {
  flowchart:'Start -> Has access?; Has access? -> Show content [Yes]; Has access? -> Sign in [No]; Show content -> End; Sign in -> End',
  process:'Process: Plan, Build, Test, Launch',
- architecture:'Frontend, Backend, Database, Cache',
+ architecture:'Nodes: Frontend {Interface}, Backend {Service}, Database {Database}, Redis cache {Cache}\nLinks: Frontend -> Backend; Backend -> Database; Backend -> Redis cache',
  timeline:'2024 | Idea; 2025 | Prototype; 2026 | Pilot; 2027 | Launch',
  mindmap:'New service: Audience, Features, Security, Design, Launch',
  sequence:'User -> Website: Sign in; Website -> API: Check; API -> Website: Approved; Website -> User: Show homepage',
@@ -89,19 +89,85 @@ function englishError(message){
  return 'Check the input format shown above and try again.';
 }
 const getDesign=id=>DESIGNS.find(d=>d.id===id)||DESIGNS[2];
+// Architecture annotations use {type}; connection labels retain the existing [label] syntax.
 function graphInput(source,kind,allowCycles=false){
- const text=body(source),nodes=[],edges=[],ids=new Map();
- const add=raw=>{const label=limit(raw);const key=normal(label);if(!ids.has(key)){const id='n'+nodes.length;ids.set(key,id);nodes.push({id,label:upper(label)})}return ids.get(key)};
- const addEdge=(a,b,label='')=>{if(a!==b&&!edges.some(e=>e.from===a&&e.to===b&&e.label===label))edges.push({from:a,to:b,label})};
- const explicit=/(?:->|→)/.test(text);
- if(explicit){for(const clause of sep(text)){const parts=clause.split(/\s*(?:->|→)\s*/).filter(Boolean);if(parts.length<2)throw Error('Bruk «A -> B; B -> C».');const segments=parts.map(x=>{const m=x.match(/^(.*?)\s*\[([^\]]{1,14})\]\s*$/);return {name:m?m[1]:x,edgeLabel:m?m[2]:''}});for(let i=1;i<segments.length;i++)addEdge(add(segments[i-1].name),add(segments[i].name),segments[i].edgeLabel)}}
+ const text=kind==='architecture' && /^(?:Nodes|Noder):/i.test(source.trim()) ? source.trim() : body(source),nodes=[],edges=[],ids=new Map();
+ const add=raw=>{
+  const match=kind==='architecture'?raw.trim().match(/^(.*?)\s*\{([^{}]{1,24})\}\s*$/):null;
+  const label=limit(match?match[1]:raw),type=match?limit(match[2],24):'';
+  if(kind==='architecture' && /[{},;\n]|(?:->|→)/.test(label))throw Error('Node names cannot contain commas, braces, arrows or semicolons.');
+  const key=normal(label);
+  if(!ids.has(key)){
+   const id='n'+nodes.length;ids.set(key,id);
+   nodes.push({id,label:upper(label),type});
+  }else if(type){nodes.find(n=>n.id===ids.get(key)).type=type;}
+  return ids.get(key);
+ };
+ const addEdge=(a,b,label='')=>{if(a!==b&&!edges.some(e=>e.from===a&&e.to===b))edges.push({from:a,to:b,label})};
+ const readEdges=value=>{
+  for(const clause of sep(value)){
+   const parts=clause.split(/\s*(?:->|→)\s*/).filter(Boolean);
+   if(parts.length<2)throw Error('Bruk «A -> B; B -> C».');
+   const segments=parts.map(x=>{const m=x.match(/^(.*?)\s*\[([^\]]{1,14})\]\s*$/);return {name:m?m[1]:x,edgeLabel:m?m[2]:''}});
+   for(let i=1;i<segments.length;i++)addEdge(add(segments[i-1].name),add(segments[i].name),segments[i].edgeLabel);
+  }
+ };
+ const structured=kind==='architecture'&&/^(?:Nodes|Noder):/im.test(text);
+ if(structured){
+  const sections={};
+  for(const line of text.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)){
+   const m=line.match(/^(Nodes|Noder|Links|Koblinger):\s*(.*)$/i);
+   if(!m)throw Error('Bruk linjene Noder: og Koblinger:.');
+   const key=/^(Nodes|Noder)$/i.test(m[1])?'nodes':'links';
+   if(sections[key]!==undefined)throw Error('Bruk hver overskrift én gang.');
+   sections[key]=m[2];
+  }
+  if(!sections.nodes)throw Error('Legg inn minst to noder.');
+  for(const n of sep(sections.nodes))add(n);
+  if(sections.links)readEdges(sections.links);
+ }else if(/(?:->|→)/.test(text))readEdges(text);
  else if(kind==='tree'||kind==='flowchart'||kind==='state')throw Error('Denne typen krever forbindelser med -> (se eksempelet).');
- else{const names=sep(text.replace(/\s+og\s+|\s+and\s+/gi,','));names.forEach(add);if(kind==='architecture'){for(let i=1;i<nodes.length;i++)addEdge(nodes[i-1].id,nodes[i].id); }else for(let i=1;i<nodes.length;i++)addEdge(nodes[i-1].id,nodes[i].id)}
- if(nodes.length<2||nodes.length>9)throw Error('Denne diagramtypen krever 2–9 unike elementer.');if(edges.length>12)throw Error('Maks 12 forbindelser. Del opp diagrammet.');
- if(!allowCycles){const deg=Object.fromEntries(nodes.map(n=>[n.id,0]));edges.forEach(e=>deg[e.to]++);const queue=nodes.filter(n=>deg[n.id]===0).map(n=>n.id);for(let i=0;i<queue.length;i++)for(const e of edges.filter(e=>e.from===queue[i]))if(--deg[e.to]===0)queue.push(e.to);if(queue.length!==nodes.length)throw Error('Syklus ikke støttet her. Velg «Tilstandsmaskin» for overganger som går tilbake.')}
- return {nodes,edges,inferred:!explicit};
+ else for(const name of sep(text.replace(/\s+og\s+|\s+and\s+/gi,',')))add(name);
+ if(nodes.length<2||nodes.length>9)throw Error('Denne diagramtypen krever 2–9 unike elementer.');
+ if(edges.length>12)throw Error('Maks 12 forbindelser. Del opp diagrammet.');
+ if(!allowCycles && !graphIsAcyclic(nodes,edges))throw Error('Syklus ikke støttet her. Velg «Tilstandsmaskin» for overganger som går tilbake.');
+ return {nodes,edges,inferred:false};
+}
+function graphIsAcyclic(nodes,edges){
+ const indeg=Object.fromEntries(nodes.map(n=>[n.id,0]));
+ const adj=Object.fromEntries(nodes.map(n=>[n.id,[]]));
+ for(const e of edges){if(!(e.from in adj)||!(e.to in indeg))return false;indeg[e.to]++;adj[e.from].push(e.to);}
+ const q=nodes.filter(n=>indeg[n.id]===0).map(n=>n.id);
+ for(let i=0;i<q.length;i++)for(const to of adj[q[i]])if(--indeg[to]===0)q.push(to);
+ return q.length===nodes.length;
+}
+// Editable text representation; keeps relationships independent from visual positions.
+function serializeArchitecture(g){
+ const item=n=>n.label+(n.type?' {'+n.type+'}':'');
+ const labelById=Object.fromEntries(g.nodes.map(n=>[n.id,n.label]));
+ const nodeLine=ui('Noder: ','Nodes: ')+g.nodes.map(item).join(', ');
+ const edges=g.edges.map(e=>labelById[e.from]+' -> '+labelById[e.to]+(e.label?' ['+e.label+']':''));
+ return nodeLine+'\n'+ui('Koblinger: ','Links: ')+edges.join('; ');
 }
 
+function validateProjectGraph(data){
+ if(!data||data.format!=='diagramstudio-project'||data.version!==1||data.kind!=='architecture')throw Error('Unsupported Diagramstudio project.');
+ if(!Array.isArray(data.nodes)||data.nodes.length<2||data.nodes.length>9||!Array.isArray(data.edges)||data.edges.length>12)throw Error('Invalid node or connection count.');
+ const nodes=data.nodes.map((n,i)=>({id:'n'+i,label:upper(limit(String(n.label||''))),type:n.type?limit(String(n.type),24):''}));
+ if(nodes.some(n=>/[{},;\n]|(?:->|→)/.test(n.label)||/[{}\n]/.test(n.type)))throw Error('Invalid node name or type.');
+ if(new Set(nodes.map(n=>normal(n.label))).size!==nodes.length)throw Error('Duplicate node names.');
+ const edges=data.edges.map(e=>({from:String(e.from),to:String(e.to),label:e.label?limit(String(e.label),14):''}));
+ const ids=new Set(nodes.map(n=>n.id));
+ if(edges.some(e=>!ids.has(e.from)||!ids.has(e.to)||e.from===e.to||/[;\n\[\]]/.test(e.label)))throw Error('Invalid connection.');
+ if(new Set(edges.map(e=>e.from+'|'+e.to)).size!==edges.length||!graphIsAcyclic(nodes,edges))throw Error('Duplicate or cyclic connections.');
+ const positions={};
+ if(data.positions && typeof data.positions==='object' && !Array.isArray(data.positions))for(const n of nodes){
+  const p=data.positions[n.id];if(!p)continue;
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>2400||p.y<0||p.y>1800)throw Error('Invalid node position.');
+  positions[n.id]={x:p.x,y:p.y};
+ }
+ return {kind:'architecture',nodes,edges,positions,inferred:false};
+}
 function parseSimpleUml(text){
  const parts=text.split('|').map(v=>v.trim());
  if(parts.length<4||parts.length>5)throw Error('Bruk «Venstre rolle | Høyre rolle | venstre handlinger | høyre handlinger | felles handlinger».');
@@ -186,12 +252,78 @@ function rect(x,y,w,h,fill=C.white,stroke=C.rule,r=7,strokeW=1.5){return `<rect 
 function path(d,color=C.line,dashed=false,width=1.7,arrow=true){return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${dashed?'stroke-dasharray="5 4"':''} ${arrow?'marker-end="url(#arr)"':''}/>`}
 function nodeLabel(s,max=30){const n=[...s];return n.length>max?n.slice(0,max-1).join('')+'…':s}
 function sheet(kind,w,h,content,details=''){const id=E(getDesign(kind).name);return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramtitle diagramdesc" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><title id="diagramtitle">${id}</title><desc id="diagramdesc">${E(details||'Diagram tegnet av lokal JavaScript-generator.')}</desc><defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,8 3.5,0 7" fill="${C.line}"/></marker><marker id="uml-dependency" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M 0 0 L 8 4.5 L 0 9" stroke="${C.line}" stroke-width="1.4" fill="none"/></marker></defs><rect width="100%" height="100%" fill="${C.paper}"/>${t(42,49,getDesign(kind).name,30,C.ink,'start','font-family="Georgia,serif" font-style="italic"')}${t(43,73,'DIAGRAMSTUDIO · '+kind.toUpperCase(),10,C.muted,'start','letter-spacing="1.6" font-family="ui-monospace,monospace"')}${content}</svg>`}
-function renderGraph(g){const {nodes,edges,kind}=g,indeg=Object.fromEntries(nodes.map(n=>[n.id,0])),out=Object.fromEntries(nodes.map(n=>[n.id,[]])),inc=Object.fromEntries(nodes.map(n=>[n.id,[]]));edges.forEach(e=>{indeg[e.to]++;out[e.from].push(e);inc[e.to].push(e)});const queue=nodes.filter(n=>!indeg[n.id]).map(n=>n.id),rank=Object.fromEntries(nodes.map(n=>[n.id,0]));for(let i=0;i<queue.length;i++)for(const e of out[queue[i]]){rank[e.to]=Math.max(rank[e.to],rank[e.from]+1);if(!--indeg[e.to])queue.push(e.to)};let cols=[];nodes.forEach(n=>(cols[rank[n.id]]??=[]).push(n));const maxRow=Math.max(...cols.map(c=>c.length)),boxW=188,boxH=76,stepX=256,stepY=140,w=Math.max(810,100+(cols.length-1)*stepX+boxW+70),h=Math.max(390,180+maxRow*boxH+(maxRow-1)*64);const pos={};cols.forEach((col,c)=>col.forEach((n,r)=>{const total=col.length*boxH+(col.length-1)*64,big=maxRow*boxH+(maxRow-1)*64;pos[n.id]={x:58+c*stepX,y:115+(big-total)/2+r*(boxH+64),w:boxW,h:boxH}}));
+// Keep the existing flowchart presentation unchanged.
+function renderFlowchartLegacy(g){const {nodes,edges,kind}=g,indeg=Object.fromEntries(nodes.map(n=>[n.id,0])),out=Object.fromEntries(nodes.map(n=>[n.id,[]])),inc=Object.fromEntries(nodes.map(n=>[n.id,[]]));edges.forEach(e=>{indeg[e.to]++;out[e.from].push(e);inc[e.to].push(e)});const queue=nodes.filter(n=>!indeg[n.id]).map(n=>n.id),rank=Object.fromEntries(nodes.map(n=>[n.id,0]));for(let i=0;i<queue.length;i++)for(const e of out[queue[i]]){rank[e.to]=Math.max(rank[e.to],rank[e.from]+1);if(!--indeg[e.to])queue.push(e.to)};let cols=[];nodes.forEach(n=>(cols[rank[n.id]]??=[]).push(n));const maxRow=Math.max(...cols.map(c=>c.length)),boxW=188,boxH=76,stepX=256,stepY=140,w=Math.max(810,100+(cols.length-1)*stepX+boxW+70),h=Math.max(390,180+maxRow*boxH+(maxRow-1)*64);const pos={};cols.forEach((col,c)=>col.forEach((n,r)=>{const total=col.length*boxH+(col.length-1)*64,big=maxRow*boxH+(maxRow-1)*64;pos[n.id]={x:58+c*stepX,y:115+(big-total)/2+r*(boxH+64),w:boxW,h:boxH}}));
  const index={},idxIn={};nodes.forEach(n=>{out[n.id].sort((a,b)=>pos[a.to].y-pos[b.to].y).forEach((e,i)=>index[`${e.from}|${e.to}`]=[i,out[n.id].length]);inc[n.id].sort((a,b)=>pos[a.from].y-pos[b.from].y).forEach((e,i)=>idxIn[`${e.from}|${e.to}`]=[i,inc[n.id].length])});
  let lines='';for(const e of edges){const a=pos[e.from],b=pos[e.to],key=`${e.from}|${e.to}`,o=index[key],ii=idxIn[key],sx=a.x+a.w+(kind==='flowchart'&&nodes.find(n=>n.id===e.from).label.endsWith('?')?15:0),ex=b.x-(kind==='flowchart'&&nodes.find(n=>n.id===e.to).label.endsWith('?')?15:0),sy=a.y+a.h*(o[0]+1)/(o[1]+1),ey=b.y+b.h*(ii[0]+1)/(ii[1]+1),mid=(sx+ex)/2,sign=ey>sy?1:-1;
  const d=Math.abs(sy-ey)<1?`M ${sx} ${sy} H ${ex}`:`M ${sx} ${sy} H ${mid-9} Q ${mid} ${sy} ${mid} ${sy+sign*9} V ${ey-sign*9} Q ${mid} ${ey} ${mid+9} ${ey} H ${ex}`;lines+=path(d);if(e.label){const labelX=mid,labelY=Math.min(sy,ey)-10;lines+=rect(labelX-21,labelY-15,42,20,C.paper,'none',2,0)+t(labelX,labelY,e.label,11,C.accent,'middle')}}
  let boxes='';for(const n of nodes){const q=pos[n.id],decision=kind==='flowchart'&&n.label.endsWith('?'),focus=decision||/back|api|database|redis/i.test(n.label);if(decision){const cx=q.x+94,cy=q.y+38;boxes+=`<polygon points="${cx},${q.y-11} ${q.x+q.w+15},${cy} ${cx},${q.y+q.h+11} ${q.x-15},${cy}" fill="${C.accentLight}" stroke="${C.accent}" stroke-width="2"/>`+t(cx,cy+4,nodeLabel(n.label,22),12,C.ink,'middle','font-weight="700"')}else{boxes+=rect(q.x,q.y,q.w,q.h,C.white,focus?C.accent:C.ink,6,focus?2:1.4)+t(q.x+14,q.y+34,nodeLabel(n.label,25),[...n.label].length>22?12:15,focus?C.accent:C.ink,'start','font-weight="700"')+t(q.x+14,q.y+56,kind==='flowchart'?ui('HANDLING','ACTION'):ui('KOMPONENT','COMPONENT'),9,C.muted,'start','font-family="ui-monospace,monospace" letter-spacing=".9"')}}
  return sheet(kind,w,h,lines+boxes,`${nodes.length} noder og ${edges.length} forbindelser`)}
+// A derived layout is only a starting point. Edited positions remain graph data.
+function graphLayout(g){
+ const {nodes,edges,kind}=g;
+ const indeg=Object.fromEntries(nodes.map(n=>[n.id,0]));
+ const out=Object.fromEntries(nodes.map(n=>[n.id,[]]));
+ for(const e of edges){indeg[e.to]++;out[e.from].push(e.to);}
+ const queue=nodes.filter(n=>!indeg[n.id]).map(n=>n.id),rank=Object.fromEntries(nodes.map(n=>[n.id,0]));
+ for(let i=0;i<queue.length;i++)for(const to of out[queue[i]]){rank[to]=Math.max(rank[to],rank[queue[i]]+1);if(!--indeg[to])queue.push(to);}
+ const cols=[];
+ nodes.forEach((n,i)=>(cols[edges.length?rank[n.id]:Math.floor(i/2)]??=[]).push(n));
+ const maxRow=Math.max(...cols.map(c=>c.length)),w=188,h=76,pos={};
+ cols.forEach((col,c)=>col.forEach((n,r)=>{
+  const total=col.length*h+(col.length-1)*64,big=maxRow*h+(maxRow-1)*64;
+  pos[n.id]={x:58+c*256,y:115+(big-total)/2+r*(h+64),w,h};
+ }));
+ if(kind==='architecture'&&g.positions)for(const n of nodes){
+  const override=g.positions[n.id];
+  if(override&&Number.isFinite(override.x)&&Number.isFinite(override.y)){
+   pos[n.id].x=Math.min(2400,Math.max(24,override.x));
+   pos[n.id].y=Math.min(1800,Math.max(110,override.y));
+  }
+ }
+ return {pos,w:Math.max(810,100+cols.length*256, ...Object.values(pos).map(p=>p.x+p.w+62)),h:Math.max(390,180+maxRow*h+(maxRow-1)*64,...Object.values(pos).map(p=>p.y+p.h+75))};
+}
+function routeGraphEdge(a,b){
+ const ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;
+ let sx,sy,ex,ey,d,lx,ly;
+ if(b.x>a.x+a.w+12 || a.x>b.x+b.w+12){
+  const forward=bx>ax;sx=forward?a.x+a.w:a.x;ex=forward?b.x:b.x+b.w;
+  sy=ay;ey=by;const mid=(sx+ex)/2;
+  d=Math.abs(sy-ey)<1?`M ${sx} ${sy} H ${ex}`:`M ${sx} ${sy} H ${mid} V ${ey} H ${ex}`;
+  lx=mid;ly=(sy+ey)/2;
+ }else{
+  const downward=by>=ay;sx=ax;ex=bx;sy=downward?a.y+a.h:a.y;ey=downward?b.y:b.y+b.h;
+  const mid=(sy+ey)/2;
+  d=Math.abs(sx-ex)<1?`M ${sx} ${sy} V ${ey}`:`M ${sx} ${sy} V ${mid} H ${ex} V ${ey}`;
+  lx=(sx+ex)/2;ly=mid;
+ }
+ return {d,lx,ly};
+}
+function renderGraph(g,interactive=false){
+ const {nodes,edges,kind}=g,{pos,w,h}=graphLayout(g);
+ let lines='';
+ for(const e of edges){
+  const {d,lx,ly}=routeGraphEdge(pos[e.from],pos[e.to]);
+  lines+=path(d);
+  if(e.label){const width=Math.max(45,e.label.length*7+12);lines+=rect(lx-width/2,ly-17,width,20,C.paper,'none',2,0)+t(lx,ly-3,e.label,11,C.accent,'middle');}
+ }
+ let boxes='';
+ for(const n of nodes){
+  const q=pos[n.id],decision=kind==='flowchart'&&n.label.endsWith('?'),focus=decision||n.id==='n0';
+  const named=kind==='architecture'&&interactive;
+  if(named)boxes+=`<g data-graph-node="${E(n.id)}" role="button" tabindex="0" aria-label="${E(ui('Flytt eller rediger ','Move or edit ')+n.label)}">`;
+  if(decision){const cx=q.x+94,cy=q.y+38;boxes+=`<polygon points="${cx},${q.y-11} ${q.x+q.w+15},${cy} ${cx},${q.y+q.h+11} ${q.x-15},${cy}" fill="${C.accentLight}" stroke="${C.accent}" stroke-width="2"/>`+t(cx,cy+4,nodeLabel(n.label,22),12,C.ink,'middle','font-weight="700"');}
+  else{
+   boxes+=rect(q.x,q.y,q.w,q.h,C.white,focus?C.accent:C.ink,6,focus?2:1.4)
+    +t(q.x+14,q.y+34,nodeLabel(n.label,25),[...n.label].length>22?12:15,focus?C.accent:C.ink,'start','font-weight="700"');
+   const subtitle=kind==='flowchart'?ui('HANDLING','ACTION'):String(n.type||'');
+   if(subtitle)boxes+=t(q.x+14,q.y+56,nodeLabel(subtitle,26).toUpperCase(),9,C.muted,'start','font-family="ui-monospace,monospace" letter-spacing=".9"');
+  }
+  if(named)boxes+='</g>';
+ }
+ return sheet(kind,w,h,lines+boxes,`${nodes.length} noder og ${edges.length} forbindelser`);
+}
+
 function renderProcess(g){const n=g.items.length,w=Math.max(790,90+n*208),h=365,y=166,bw=174;let art='';for(let i=0;i<n;i++){let x=44+i*208;if(i<n-1)art+=path(`M ${x+bw} ${y+44} H ${x+207}`);art+=rect(x,y,bw,95,i===0?C.accentLight:C.white,i===0?C.accent:C.ink,7)+t(x+16,y+25,`0${i+1}`,13,C.accent,'start','font-family="ui-monospace,monospace" font-weight="700"')+t(x+16,y+63,nodeLabel(g.items[i],21),16,C.ink,'start','font-weight="700"')}return sheet(g.kind,w,h,art)}
 function renderTimeline(g){const n=g.items.length,w=Math.max(820,100+n*220),h=370,y=224;let art=path(`M 60 ${y} H ${w-55}`,C.line,false,2.5,false);g.items.forEach((item,i)=>{const x=91+i*220;art+=`<circle cx="${x}" cy="${y}" r="8" fill="${i===0?C.accent:C.ink}" stroke="${C.paper}" stroke-width="3"/>`+t(x,y-71,item.when,14,C.accent,'middle','font-weight="700"')+t(x,y-41,nodeLabel(item.what,23),14,C.ink,'middle','font-weight="650"')+t(x,y+36,String(i+1).padStart(2,'0'),11,C.muted,'middle')});return sheet(g.kind,w,h,art)}
 function renderMindmap(g){const n=g.items.length,w=950,h=Math.max(500,140+Math.ceil(n/2)*112),cx=475,cy=h/2+30;let art='',nodes='';g.items.forEach((item,i)=>{const side=i%2===0?-1:1,index=Math.floor(i/2),rows=Math.ceil(n/2),y=150+(index+.5)*((h-210)/rows),x=side===-1?60:692,ex=side===-1?x+200:x;art+=path(`M ${cx+side*108} ${cy} H ${cx+side*170} Q ${cx+side*196} ${cy} ${cx+side*196} ${y+32} H ${side===-1?ex:ex}`,C.line,false,1.6,false);nodes+=rect(x,y,198,62,C.white,i===0?C.accent:C.ink,7)+t(x+99,y+38,nodeLabel(item,23),15,C.ink,'middle','font-weight="650"')});art+=nodes+rect(cx-111,cy-44,222,88,C.accentLight,C.accent,8,2)+t(cx,cy+5,nodeLabel(g.center,21),18,C.ink,'middle','font-weight="750"');return sheet(g.kind,w,h,art)}
@@ -305,7 +437,7 @@ function renderUmlUsecaseAdvanced(g){
  for(const name of g.useCases){const p=casePos[normal(name)];art+=renderUseCase(p.x,p.y,name,false);}
  return sheet(g.kind,w,h,art,`${g.actors.length} aktører, ${g.useCases.length} brukstilfeller`);
 }
-function svgFor(g){switch(g.kind){case 'architecture':case 'flowchart':return renderGraph(g);case 'process':return renderProcess(g);case 'timeline':return renderTimeline(g);case 'mindmap':return renderMindmap(g);case 'sequence':return renderSequence(g);case 'uml-usecase':return renderUmlUsecase(g);case 'uml-usecase-advanced':return renderUmlUsecaseAdvanced(g);case 'uml-class':return renderClassDiagram(g);case 'uml-activity':return renderActivity(g);case 'quadrant':return renderQuadrant(g);case 'tree':return renderTree(g);case 'swimlane':return renderSwimlane(g);case 'cycle':return renderCycle(g);case 'venn':return renderVenn(g);case 'kanban':return renderKanban(g);case 'layers':return renderLayers(g);case 'comparison':return renderComparison(g);case 'state':return renderState(g);default:throw Error('Ukjent diagramtype.') }}
+function svgFor(g,interactive=false){switch(g.kind){case 'architecture':return renderGraph(g,interactive);case 'flowchart':return renderFlowchartLegacy(g);case 'process':return renderProcess(g);case 'timeline':return renderTimeline(g);case 'mindmap':return renderMindmap(g);case 'sequence':return renderSequence(g);case 'uml-usecase':return renderUmlUsecase(g);case 'uml-usecase-advanced':return renderUmlUsecaseAdvanced(g);case 'uml-class':return renderClassDiagram(g);case 'uml-activity':return renderActivity(g);case 'quadrant':return renderQuadrant(g);case 'tree':return renderTree(g);case 'swimlane':return renderSwimlane(g);case 'cycle':return renderCycle(g);case 'venn':return renderVenn(g);case 'kanban':return renderKanban(g);case 'layers':return renderLayers(g);case 'comparison':return renderComparison(g);case 'state':return renderState(g);default:throw Error('Ukjent diagramtype.') }}
 // Miniatures: deliberately simple, schematic examples sized for the selection cards.
 function thumbnail(kind){const r=(x,y,w,h,accent=false)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${accent?'#f6e4e4':'#fff'}" stroke="${accent?'#8b1c1c':'#566474'}" stroke-width="1.7"/>`,l=(d)=>`<path d="${d}" stroke="#788b99" stroke-width="2" fill="none" stroke-linejoin="round"/>`,circle=(x,y,rad=7)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="#8b1c1c"/>`,tx=(x,y,v)=>t(x,y,v,12,C.ink,'middle','font-weight="650"');let a='';
  switch(kind){case 'architecture':a=r(20,64,83,46)+r(143,64,83,46,true)+r(267,22,73,40)+r(267,103,73,40)+l('M 103 87 H 143 M 226 87 H 245 V 42 H 267 M 245 87 V 123 H 267')+tx(61,92,'Frontend')+tx(184,92,'Backend')+tx(304,47,'Database')+tx(304,127,'Cache');break;
@@ -330,8 +462,179 @@ function thumbnail(kind){const r=(x,y,w,h,accent=false)=>`<rect x="${x}" y="${y}
  }return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 172" aria-hidden="true" focusable="false">${a}</svg>`}
 function addCards(){for(const d of DESIGNS){const el=document.createElement('button');el.type='button';el.className='design-card';el.dataset.kind=d.id;el.setAttribute('aria-pressed',d.id==='architecture'?'true':'false');el.setAttribute('aria-label',`${ui('Velg','Choose')} ${d.name}. ${d.why}`);el.innerHTML=`<div class="mini">${thumbnail(d.id)}</div><div class="card-body"><span class="card-index">${d.group==='featured'?ui('ANBEFALT','POPULAR'):ui('DIAGRAMTYPE','TYPE')}</span><span class="card-title">${E(d.name)}</span><span class="card-description">${E(d.why)}</span><span class="card-action">${ui('Velg og prøv','Choose and try')} →</span></div>`;el.addEventListener('click',()=>choose(d.id,true,true));$(d.group==='featured'?'featured-grid':'other-grid').appendChild(el);const opt=document.createElement('option');opt.value=d.id;opt.textContent=d.name;$('kind').appendChild(opt)}}
 let activeKind='architecture';
-function choose(kind,example,scroll=false){const d=getDesign(kind);activeKind=d.id;$('kind').value=d.id;$('selected-label').textContent=d.name;$('syntax').textContent=d.syntax;document.querySelectorAll('.design-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));if(example)$('prompt').value=d.example;generate();if(scroll)$('editor').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-function standaloneHtml(g){const svg=svgFor(g),name=getDesign(g.kind).name;return `<!doctype html>\n<html lang="${LANGUAGE==='en'?'en':'nb'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${E(name)}</title><style>body{margin:0;padding:24px;background:${C.paper};color:${C.ink};font-family:system-ui,sans-serif}.diagram{width:100%;max-width:1250px;margin:auto;overflow-x:auto}svg{max-width:none}@media print{body{padding:0}.diagram{overflow:visible}svg{min-width:0!important}}</style></head><body><main class="diagram">${svg}</main></body></html>`}
 let current=null;
-function generate(){try{const d=getDesign($('kind').value),g=parseInput($('prompt').value,d.id);const svg=svgFor(g);$('rendered').innerHTML=svg;current=g;$('download').disabled=false;$('status').className='';const count=g.nodes?`${g.nodes.length} ${ui('noder','nodes')} · ${g.edges.length} ${ui('koblinger','links')}`:g.items?`${g.items.length} ${ui('elementer','items')}`:g.events?`${g.events.length} ${ui('meldinger','messages')}`:g.columns?`${g.columns.length} ${ui('kolonner','columns')}`:g.classes?`${g.classes.length} ${ui('klasser','classes')} · ${g.relations.length} ${ui('relasjoner','relations')}`:g.actors?`${g.actors.length} ${ui('aktører','actors')} · ${g.useCases.length} ${ui('brukstilfeller','use cases')}`:g.leftActor?`${g.leftActor} / ${g.rightActor} · ${g.leftCases.length+g.rightCases.length+g.sharedCases.length} brukstilfeller`:ui('Klar','Ready');$('status').textContent=`${d.name}: ${count}. `+(g.inferred?ui('Kommarekkefølgen bestemmer koblingene. Bruk -> for egne forbindelser.','Comma order sets the connections. Use -> to connect explicitly.'):ui('Forhåndsvisningen er oppdatert.','Preview updated.'));$('preview-heading').textContent=d.name+'.html'}catch(err){current=null;$('download').disabled=true;$('rendered').textContent='';$('status').className='error';$('status').textContent=LANGUAGE==='en'?englishError(err.message):err.message||'Kunne ikke lage diagram.'}}
-addCards();$('kind').addEventListener('change',e=>{const sample=$('prompt').value===getDesign(activeKind).example;choose(e.target.value,sample,false)});$('generate').addEventListener('click',generate);$('prompt').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')generate()});$('download').addEventListener('click',()=>{if(!current)return;const blob=new Blob([standaloneHtml(current)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='diagram-'+current.kind+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});choose('architecture',false);
+let currentSource='';
+let activeGraphNode='';
+let connectSource='';
+let pointerDrag=null;
+const graphUndoStack=[],graphRedoStack=[];
+function saveGraphHistory(snapshot){if(!snapshot||snapshot.kind!=='architecture')return;graphUndoStack.push(structuredClone(snapshot));if(graphUndoStack.length>40)graphUndoStack.shift();graphRedoStack.length=0;}
+function restoreGraphHistory(from,to){if(!from.length||current?.kind!=='architecture')return;to.push(structuredClone(current));current=from.pop();syncGraphInput();refreshGraphEditor();graphMessage(ui('Forrige endring er gjenopprettet.','Graph edit restored.'));}
+function choose(kind,example,scroll=false){
+ const d=getDesign(kind);activeKind=d.id;$('kind').value=d.id;
+ $('selected-label').textContent=d.name;$('syntax').textContent=d.syntax;
+ document.querySelectorAll('.design-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
+ if(example)$('prompt').value=d.example;
+ generate();
+ if(scroll)$('editor').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+function standaloneHtml(g){const svg=svgFor(g),name=getDesign(g.kind).name;return `<!doctype html>\n<html lang="${LANGUAGE==='en'?'en':'nb'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${E(name)}</title><style>body{margin:0;padding:24px;background:${C.paper};color:${C.ink};font-family:system-ui,sans-serif}.diagram{width:100%;max-width:1250px;margin:auto;overflow-x:auto}svg{max-width:none}@media print{body{padding:0}.diagram{overflow:visible}svg{min-width:0!important}}</style></head><body><main class="diagram">${svg}</main></body></html>`}
+function redrawGraph(){if(current&&current.kind==='architecture')$('rendered').innerHTML=svgFor(current,true);}
+function materializePositions(){if(current?.kind!=='architecture')return;
+ const {pos}=graphLayout(current);
+ current.positions=Object.fromEntries(Object.entries(pos).map(([id,{x,y}])=>[id,{x,y}]));
+}
+function graphMessage(text,error=false){$('graph-status').textContent=text;$('graph-status').classList.toggle('error',error);}
+function syncGraphInput(){
+ if(!current||current.kind!=='architecture')return;
+ $('prompt').value=serializeArchitecture(current);currentSource=$('prompt').value;
+ $('status').textContent=getDesign(current.kind).name+': '+current.nodes.length+' '+ui('noder','nodes')+' · '+current.edges.length+' '+ui('koblinger','links')+'.';
+}
+function refillOptions(select,items,getLabel){const old=select.value;select.replaceChildren();for(const item of items){const opt=document.createElement('option');opt.value=item.id;opt.textContent=getLabel(item);select.appendChild(opt);}if(items.some(i=>i.id===old))select.value=old;}
+function refreshGraphEditor(){
+ const enabled=current?.kind==='architecture';$('graph-editor').hidden=!enabled;$('graph-editor-link').hidden=!enabled;
+ if(!enabled)return;
+ const nodes=current.nodes,edges=current.edges;
+ if(!nodes.some(n=>n.id===activeGraphNode))activeGraphNode=nodes[0].id;
+ for(const id of ['graph-node','graph-from','graph-to'])refillOptions($(id),nodes,n=>n.label);
+ $('graph-node').value=activeGraphNode;
+ if($('graph-from').value===$('graph-to').value&&nodes.length>1)$('graph-to').value=nodes[1].id;
+ $('graph-name').value=nodes.find(n=>n.id===activeGraphNode).label;
+ $('graph-type').value=nodes.find(n=>n.id===activeGraphNode).type||'';
+ const options=edges.map((e,i)=>({id:String(i),label:nodes.find(n=>n.id===e.from).label+' → '+nodes.find(n=>n.id===e.to).label+(e.label?' ('+e.label+')':'')}));
+ refillOptions($('graph-edge'),options,e=>e.label);
+ $('graph-delete').disabled=!edges.length;$('graph-reverse').disabled=!edges.length;$('graph-update').disabled=!edges.length;
+ $('graph-undo').disabled=!graphUndoStack.length;$('graph-redo').disabled=!graphRedoStack.length;
+ redrawGraph();
+}
+function applyGraphEdit(fn){
+ if(!current||current.kind!=='architecture')return;
+ try{const before=structuredClone(current);fn();if(JSON.stringify(before)!==JSON.stringify(current))saveGraphHistory(before);syncGraphInput();refreshGraphEditor();graphMessage(ui('Diagrammet er oppdatert. Lagre en prosjektfil for å beholde plasseringene.','Diagram updated. Save a project file to retain positions.'));}
+ catch(err){graphMessage(err.message||String(err),true);}
+}
+function createGraphConnection(from,to,label=''){
+ if(from===to)throw Error(ui('Velg to forskjellige noder.','Choose two different nodes.'));
+ const g=current;
+ if(!g.nodes.some(n=>n.id===from)||!g.nodes.some(n=>n.id===to))throw Error('Invalid node.');
+ if(/[;\n\[\]]/.test(label))throw Error('Invalid connection label.');
+ if(g.edges.some(e=>e.from===from&&e.to===to))throw Error(ui('Forbindelsen finnes allerede.','Connection already exists.'));
+ if(g.edges.length>=12)throw Error(ui('Maks 12 forbindelser.','Maximum 12 connections.'));
+ const updated=[...g.edges,{from,to,label}];
+ if(!graphIsAcyclic(g.nodes,updated))throw Error(ui('Forbindelsen skaper en syklus.','Connection would create a cycle.'));
+ materializePositions();g.edges=updated;
+}
+
+function generate(){
+ try{
+  const d=getDesign($('kind').value),source=$('prompt').value;
+  let g;
+  if(current?.kind===d.id && currentSource===source)g=current;
+  else{
+   g=parseInput(source,d.id);
+   if(current?.kind==='architecture'&&g.kind==='architecture'&&current.positions&&g.nodes.length===current.nodes.length&&g.nodes.every((n,i)=>normal(n.label)===normal(current.nodes[i].label)))g.positions=current.positions;
+  }
+  if(g!==current){graphUndoStack.length=0;graphRedoStack.length=0;connectSource='';}
+  current=g;currentSource=source;
+  $('rendered').innerHTML=svgFor(g,g.kind==='architecture');
+  $('download').disabled=false;$('status').className='';
+  const count=g.nodes?`${g.nodes.length} ${ui('noder','nodes')} · ${g.edges.length} ${ui('koblinger','links')}`:g.items?`${g.items.length} ${ui('elementer','items')}`:g.events?`${g.events.length} ${ui('meldinger','messages')}`:g.columns?`${g.columns.length} ${ui('kolonner','columns')}`:g.classes?`${g.classes.length} ${ui('klasser','classes')} · ${g.relations.length} ${ui('relasjoner','relations')}`:g.actors?`${g.actors.length} ${ui('aktører','actors')} · ${g.useCases.length} ${ui('brukstilfeller','use cases')}`:g.leftActor?`${g.leftActor} / ${g.rightActor} · ${g.leftCases.length+g.rightCases.length+g.sharedCases.length} brukstilfeller`:ui('Klar','Ready');
+  $('status').textContent=`${d.name}: ${count}. `+(g.kind==='architecture'&&!g.edges.length?ui('Ingen forbindelser er antatt. Legg til koblinger i redigeringspanelet eller skriv ->.','No connections inferred. Add connections in the editor or use ->.'):ui('Forhåndsvisningen er oppdatert.','Preview updated.'));
+  $('preview-heading').textContent=d.name+'.html';refreshGraphEditor();
+ }catch(err){current=null;$('download').disabled=true;$('rendered').textContent='';$('status').className='error';$('status').textContent=LANGUAGE==='en'?englishError(err.message):err.message||'Kunne ikke lage diagram.';$('graph-editor').hidden=true;}
+}
+// SVG pointer coordinates are scaled from the current viewBox; the persistent host owns pointer capture.
+$('rendered').addEventListener('pointerdown',event=>{
+ const target=event.target.closest?.('[data-graph-node]');
+ if(!target||current?.kind!=='architecture'||event.button!==0)return;
+ activeGraphNode=target.dataset.graphNode;
+ if(connectSource){
+  const source=connectSource;connectSource='';
+  if(source!==activeGraphNode)applyGraphEdit(()=>createGraphConnection(source,activeGraphNode));
+  else graphMessage(ui('Velg en annen node.','Select another node.'));
+  refreshGraphEditor();return;
+ }
+ const before=structuredClone(current);materializePositions();
+ const position=current.positions[activeGraphNode],svg=$('rendered').querySelector('svg');
+ const rect=svg.getBoundingClientRect(),ratio=svg.viewBox.baseVal.width/rect.width;
+ pointerDrag={id:activeGraphNode,x:position.x,y:position.y,clientX:event.clientX,clientY:event.clientY,ratio,before};
+ $('rendered').setPointerCapture(event.pointerId);refreshGraphEditor();
+});
+$('rendered').addEventListener('pointermove',event=>{
+ if(!pointerDrag||current?.kind!=='architecture')return;
+ const {id,x,y,clientX,clientY,ratio}=pointerDrag;
+ current.positions[id]={x:Math.min(2400,Math.max(24,Math.round(x+(event.clientX-clientX)*ratio))),y:Math.min(1800,Math.max(110,Math.round(y+(event.clientY-clientY)*ratio)))};
+ redrawGraph();
+});
+function endDrag(){if(!pointerDrag)return;const {before,id,x,y}=pointerDrag;pointerDrag=null;const pos=current.positions[id];if(pos.x===x&&pos.y===y)return;if($('graph-snap').checked){pos.x=Math.max(24,Math.round(pos.x/20)*20);pos.y=Math.max(110,Math.round(pos.y/20)*20);redrawGraph();}saveGraphHistory(before);refreshGraphEditor();graphMessage(ui('Posisjonen er oppdatert. Last ned prosjektfilen for å lagre redigeringen.','Position updated. Download the project file to save the edit.'));}
+$('rendered').addEventListener('pointerup',endDrag);$('rendered').addEventListener('pointercancel',endDrag);
+$('rendered').addEventListener('keydown',event=>{
+ const target=event.target.closest?.('[data-graph-node]');if(!target||current?.kind!=='architecture')return;
+ activeGraphNode=target.dataset.graphNode;
+ const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(!dirs[event.key])return;event.preventDefault();
+ saveGraphHistory(current);materializePositions();const p=current.positions[activeGraphNode],step=event.shiftKey?20:5,[dx,dy]=dirs[event.key];
+ p.x=Math.min(2400,Math.max(24,p.x+dx*step));p.y=Math.min(1800,Math.max(110,p.y+dy*step));
+ refreshGraphEditor();$('rendered').querySelector(`[data-graph-node="${activeGraphNode}"]`)?.focus();
+});
+$('graph-undo').addEventListener('click',()=>restoreGraphHistory(graphUndoStack,graphRedoStack));
+$('graph-redo').addEventListener('click',()=>restoreGraphHistory(graphRedoStack,graphUndoStack));
+$('graph-node').addEventListener('change',event=>{activeGraphNode=event.target.value;refreshGraphEditor()});
+$('graph-type').addEventListener('change',()=>applyGraphEdit(()=>{
+ const value=$('graph-type').value.trim();if(value){limit(value,24);if(/[{}\n]/.test(value))throw Error('Node type cannot contain braces.');}
+ current.nodes.find(n=>n.id===activeGraphNode).type=value;
+}));
+$('graph-name').addEventListener('change',()=>applyGraphEdit(()=>{
+ const name=upper(limit($('graph-name').value));
+ if(current.nodes.some(n=>n.id!==activeGraphNode&&normal(n.label)===normal(name)))throw Error('Duplicate node name.');
+ current.nodes.find(n=>n.id===activeGraphNode).label=name;
+}));
+$('graph-add').addEventListener('click',()=>applyGraphEdit(()=>createGraphConnection($('graph-from').value,$('graph-to').value,($('graph-link-label').value||'').trim())));
+$('graph-edge').addEventListener('change',()=>{
+ const e=current?.edges?.[Number($('graph-edge').value)];if(!e)return;
+ $('graph-from').value=e.from;$('graph-to').value=e.to;$('graph-link-label').value=e.label||'';
+});
+$('graph-update').addEventListener('click',()=>applyGraphEdit(()=>{
+ const i=Number($('graph-edge').value),old=current.edges[i];if(!old)throw Error('Select a connection.');
+ const from=$('graph-from').value,to=$('graph-to').value,label=$('graph-link-label').value.trim();
+ if(from===to||/[;\n\[\]]/.test(label))throw Error('Invalid connection.');
+ const updated=current.edges.map((e,k)=>k===i?{from,to,label}:e);
+ if(new Set(updated.map(e=>e.from+'|'+e.to)).size!==updated.length||!graphIsAcyclic(current.nodes,updated))throw Error(ui('Duplisert kobling eller syklus.','Duplicate or cyclic connection.'));
+ materializePositions();current.edges=updated;
+}));
+$('graph-delete').addEventListener('click',()=>applyGraphEdit(()=>{
+ const i=Number($('graph-edge').value);if(!Number.isInteger(i)||i<0||i>=current.edges.length)throw Error('Select a connection.');
+ materializePositions();current.edges.splice(i,1);
+}));
+$('graph-reverse').addEventListener('click',()=>applyGraphEdit(()=>{
+ const i=Number($('graph-edge').value),e=current.edges[i];if(!e)throw Error('Select a connection.');
+ const updated=current.edges.map((r,k)=>k===i?{...r,from:r.to,to:r.from}:r);
+ if(!graphIsAcyclic(current.nodes,updated))throw Error(ui('Dette ville skape en syklus.','This would create a cycle.'));
+ materializePositions();current.edges=updated;
+}));
+$('graph-connect').addEventListener('click',()=>{
+ connectSource=activeGraphNode;graphMessage(ui('Velg en annen node i diagrammet for å koble dem sammen.','Select another node in the diagram to connect them.'));
+});
+$('graph-layout-reset').addEventListener('click',()=>applyGraphEdit(()=>{delete current.positions;}));
+$('graph-project-save').addEventListener('click',()=>{
+ if(current?.kind!=='architecture')return;
+ const data={format:'diagramstudio-project',version:1,kind:'architecture',nodes:current.nodes,edges:current.edges,positions:current.positions||{}};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='diagramstudio-project.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ graphMessage(ui('Prosjektfilen er lastet ned.','Project file downloaded.'));
+});
+$('graph-project-load').addEventListener('change',async event=>{
+ const file=event.target.files?.[0];event.target.value='';if(!file)return;
+ try{
+  if(file.size>100_000)throw Error('Project file is too large.');
+  const project=validateProjectGraph(JSON.parse(await file.text()));
+  $('kind').value='architecture';activeKind='architecture';current=project;
+  $('prompt').value=serializeArchitecture(project);currentSource=$('prompt').value;
+  activeGraphNode=project.nodes[0].id;graphUndoStack.length=0;graphRedoStack.length=0;generate();graphMessage(ui('Prosjektet er lastet inn.','Project loaded.'));
+ }catch(err){graphMessage(err.message||String(err),true);}
+});
+addCards();
+$('kind').addEventListener('change',e=>{const sample=$('prompt').value===getDesign(activeKind).example;choose(e.target.value,sample,false)});
+$('generate').addEventListener('click',generate);
+$('prompt').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')generate()});
+$('download').addEventListener('click',()=>{if(!current)return;const blob=new Blob([standaloneHtml(current)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='diagram-'+current.kind+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+choose('architecture',true);
