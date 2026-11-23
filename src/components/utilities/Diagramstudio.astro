@@ -20,9 +20,9 @@ const initialArchitecture = english
 
   <div class="eyebrow">{english ? 'TOOLS' : 'VERKTØY'}</div>
   <h1>Diagramstudio</h1>
-  <p class="lead">{english ? 'Preview your diagram, then edit its content and connections below.' : 'Se diagrammet, og rediger deretter innhold og koblinger nedenfor.'}</p>
+  <p class="lead">{english ? 'Edit labels directly in the preview. Open additional editing controls below when needed.' : 'Rediger tekst direkte i forhÃ¥ndsvisningen. Ã…pne flere redigeringsverktÃ¸y nedenfor ved behov.'}</p>
   <section class="preview" aria-labelledby="preview-heading">
-    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#editor">{english ? 'Edit diagram' : 'Rediger diagram'}</a><button type="button" id="preview-fit" class="preview-fit" aria-pressed="false">{english ? 'Fit width' : 'Tilpass bredde'}</button><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
+    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#editor">{english ? 'Edit diagram' : 'Rediger diagram'}</a><button type="button" id="preview-fit" class="preview-fit" aria-pressed="false">{english ? 'Fit width' : 'Tilpass bredde'}</button><button type="button" id="preview-fullscreen" class="preview-fit" aria-pressed="false">{english ? 'Fullscreen' : 'Fullskjerm'}</button><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
     <div class="canvas-toolbar" id="canvas-toolbar"><span>{english ? 'Select text in the diagram to edit it directly.' : 'Velg tekst i diagrammet for å redigere direkte.'}</span><button type="button" id="canvas-add" hidden>{english ? 'Add box' : 'Legg til boks'}</button></div>
     <form id="canvas-inline-editor" class="canvas-inline-editor" hidden>
       <label for="canvas-value" id="canvas-label">{english ? 'Edit diagram text' : 'Rediger diagramtekst'}</label>
@@ -33,8 +33,9 @@ const initialArchitecture = english
     <div class="caption">{english ? 'Scroll sideways to view wide diagrams.' : 'Bla sidelengs for å se brede diagrammer.'}</div>
   </section>
   <p id="status" role="status" aria-live="polite"></p>
-  <section class="controls" id="editor" aria-labelledby="editor-heading">
-    <div class="editor-title"><h2 id="editor-heading">{english ? 'Create and edit diagram' : 'Lag og rediger diagram'}</h2><span class="selected-tag" id="selected-label">{english ? 'System architecture' : 'Systemarkitektur'}</span></div>
+  <details class="controls editor-controls" id="editor" aria-labelledby="editor-heading">
+    <summary class="editor-title editor-summary"><h2 id="editor-heading">{english ? 'Create and edit diagram' : 'Lag og rediger diagram'}</h2><span class="selected-tag" id="selected-label">{english ? 'System architecture' : 'Systemarkitektur'}</span></summary>
+    <div class="editor-content">
     <div class="selection"><label for="kind">{english ? 'Diagram type' : 'Diagramtype'}</label><select id="kind"></select></div>
     <div id="guided-editor" class="guided-editor" hidden>
       <p class="hint">{english ? 'Fill in the named fields, then update the preview. Text syntax is available under Advanced.' : 'Fyll ut feltene og oppdater diagrammet. Tekstsyntaks finnes under Avansert.'}</p>
@@ -82,7 +83,8 @@ const initialArchitecture = english
     </div>
     <p id="graph-status" class="hint" role="status" aria-live="polite"></p>
   </div>
-  </section>
+    </div>
+  </details>
   <details class="controls transfer" id="transfer" aria-labelledby="transfer-heading">
     <summary id="transfer-heading" class="transfer-summary"><span>{english ? 'Files and export' : 'Filer og eksport'}</span><span class="transfer-meta">{english ? 'Download, import and print' : 'Last ned, importer og skriv ut'}</span></summary>
     <div class="transfer-content">

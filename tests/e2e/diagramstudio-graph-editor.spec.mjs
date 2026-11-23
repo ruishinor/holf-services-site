@@ -7,17 +7,28 @@ const route = '/utilities/diagramstudio/';
 // Click using the browser's actual DOMRect to preserve real pointer hit-testing.
 async function clickSvgLabel(page, locator) {
   await locator.scrollIntoViewIfNeeded();
-  const bounds = await locator.evaluate(element => {
-    const { x, y, width, height } = element.getBoundingClientRect();
-    return { x, y, width, height };
+  // A collapsed editor can move the SVG underneath the site's fixed header.
+  // Bring the actual label to the viewport center, then verify real hit-testing.
+  const target = await locator.evaluate(element => {
+    element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const { left, top, width, height } = element.getBoundingClientRect();
+    for (const [fx, fy] of [[.5, .5], [.25, .5], [.75, .5], [.5, .3], [.5, .7]]) {
+      const x = left + width * fx, y = top + height * fy;
+      const hit = document.elementFromPoint(x, y);
+      if (hit === element || element.contains(hit)) return { x, y, width, height };
+    }
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+    return { x: -1, y: -1, width, height, blocker: hit?.tagName || 'none' };
   });
-  expect(bounds.width).toBeGreaterThan(0);
-  expect(bounds.height).toBeGreaterThan(0);
-  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  expect(target.width, 'SVG label must have nonzero width').toBeGreaterThan(0);
+  expect(target.height, 'SVG label must have nonzero height').toBeGreaterThan(0);
+  expect(target.x, `SVG label is obscured by ${target.blocker || 'another element'}`).toBeGreaterThanOrEqual(0);
+  await page.mouse.click(target.x, target.y);
 }
 
 test('architecture graph editor preserves typed nodes, explicit edges and editable positions', async ({ page }) => {
   await page.goto(route);
+  await page.locator('#editor > summary').click();
   await expect(page.locator('#graph-editor')).toBeVisible();
   await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(4);
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(3);
@@ -54,9 +65,13 @@ test('architecture graph editor preserves typed nodes, explicit edges and editab
 
   // Standalone output uses the edited graph, not a newly inferred layout.
   await page.locator('#transfer > summary').click();
-  const htmlDownload = page.waitForEvent('download');
-  await page.locator('#download').click();
-  const exported = await htmlDownload;
+  await expect(page.locator('#transfer')).toHaveAttribute('open', '');
+  await expect(page.locator('#download')).toBeVisible();
+  await expect(page.locator('#download')).toBeEnabled();
+  const [exported] = await Promise.all([
+    page.waitForEvent('download', { timeout: 15000 }),
+    page.locator('#download').click()
+  ]);
   const html = await readFile(await exported.path(), 'utf8');
   expect(html).toContain(`x="${movedX}"`);
   expect(html).toContain('SERVICE');
@@ -103,8 +118,12 @@ test('diagram-first workflow keeps Files collapsed and places editing below prev
   const previewY = await page.locator('.preview').evaluate(el => el.getBoundingClientRect().top + scrollY);
   const editorY = await page.locator('#editor').evaluate(el => el.getBoundingClientRect().top + scrollY);
   expect(previewY).toBeLessThan(editorY);
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
+  await expect(page.locator('#kind')).toBeHidden();
   await expect(page.locator('#transfer')).not.toHaveAttribute('open');
   await expect(page.locator('#source-editor')).not.toHaveAttribute('open');
+  await page.locator('#graph-editor-link').click();
+  await expect(page.locator('#editor')).toHaveAttribute('open', '');
   await expect(page.locator('#graph-editor')).toBeVisible();
   await expect(page.locator('#graph-connect')).toContainText(/Koble valgt node til|Connect selected node to/);
   await page.locator('#transfer > summary').click();
@@ -114,6 +133,7 @@ test('diagram-first workflow keeps Files collapsed and places editing below prev
 
 test('guided UML fields update the diagram and preserve unsaved fields across kind switches', async ({ page }) => {
   await page.goto(route);
+  await page.locator('#editor > summary').click();
   await page.locator('#kind').selectOption('uml-usecase-advanced');
   await expect(page.locator('#guided-editor')).toBeVisible();
   await expect(page.locator('#source-editor')).not.toHaveAttribute('open');
@@ -129,6 +149,7 @@ test('guided UML fields update the diagram and preserve unsaved fields across ki
 
 test('invalid text retains the last valid graph and disables export until corrected', async ({ page }) => {
   await page.goto(route);
+  await page.locator('#editor > summary').click();
   const node = page.locator('#rendered [data-graph-node="n1"]');
   await node.focus();
   await node.press('ArrowRight');
@@ -150,6 +171,7 @@ test('invalid text retains the last valid graph and disables export until correc
 
 test('architecture positions survive a switch to another diagram type and back', async ({ page }) => {
   await page.goto(route);
+  await page.locator('#editor > summary').click();
   const node = page.locator('#rendered [data-graph-node="n1"]');
   await node.focus();
   await node.press('ArrowRight');
@@ -160,12 +182,53 @@ test('architecture positions survive a switch to another diagram type and back',
   expect(Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'))).toBe(movedX);
 });
 
+test('compact preview fits larger swimlane diagrams without page overflow', async ({ page }) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(route);
+  await expect(page.locator('.preview')).toHaveClass(/is-fit/);
+  await page.locator('#editor > summary').click();
+  await page.locator('#kind').selectOption('swimlane');
+  await page.locator('#editor > summary').click();
+  const bounds=await page.locator('#rendered svg').boundingBox();
+  expect(bounds).toBeTruthy();
+  expect(bounds.width).toBeLessThanOrEqual(961);
+  expect(bounds.height).toBeLessThanOrEqual(521);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
+});
+
+test('fullscreen preview preserves editability and supports exit', async ({ page, browserName }) => {
+  test.skip(browserName!=='chromium', 'Fullscreen integration is covered with Chromium; WebKit runs the compact layout and canvas suites.');
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(route);
+  await page.locator('#editor > summary').click();
+  await page.locator('#kind').selectOption('swimlane');
+  await page.locator('#editor > summary').click();
+  await page.locator('#preview-fullscreen').click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.classList.contains('preview')===true)).toBe(true);
+  await expect(page.locator('#preview-fullscreen')).toHaveAttribute('aria-pressed','true');
+  await clickSvgLabel(page,page.locator('#rendered text[data-canvas-slot="task:0"]'));
+  await expect(page.locator('#canvas-inline-editor')).toBeVisible();
+  await page.locator('#canvas-value').fill('Registrer ordre');
+  await page.locator('#canvas-save').click();
+  await expect(page.locator('#rendered svg')).toContainText('Registrer ordre');
+  await page.locator('#preview-fullscreen').click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement===null)).toBe(true);
+  await expect(page.locator('#preview-fullscreen')).toHaveAttribute('aria-pressed','false');
+  await page.locator('#preview-fit').click();
+  await expect(page.locator('.preview')).not.toHaveClass(/is-fit/);
+  await page.locator('#preview-fit').click();
+  await expect(page.locator('.preview')).toHaveClass(/is-fit/);
+});
+
 test('mobile preview offers fit toggle and does not cause document-wide horizontal scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(route);
   await expect(page.locator('.preview')).toHaveClass(/is-fit/);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
+  await page.locator('#graph-editor-link').click();
   await expect(page.locator('#graph-editor')).toBeVisible();
   await page.locator('#preview-fit').click();
   await expect(page.locator('.preview')).not.toHaveClass(/is-fit/);
@@ -176,6 +239,7 @@ test('mobile preview offers fit toggle and does not cause document-wide horizont
 
 test('canvas architecture add stays open until committed; invalid rename keeps form visible', async ({ page }) => {
   await page.goto(route);
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
   await page.locator('#canvas-add').click();
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Worker');
@@ -196,6 +260,7 @@ test('canvas architecture add stays open until committed; invalid rename keeps f
 
 test('mind-map labels edit from their boxes, including under overlapping SVG text', async ({ page }) => {
   await page.goto(route);
+  await page.locator('#editor > summary').click();
   await page.locator('#kind').selectOption('mindmap');
   await expect(page.locator('#canvas-add')).toBeVisible();
   const branch=page.locator('#rendered svg rect[data-canvas-slot="items:0"]');
@@ -213,7 +278,10 @@ test('mind-map labels edit from their boxes, including under overlapping SVG tex
 
 test('direct editing is available outside architecture and mind maps', async ({ page }) => {
   await page.goto(route);
+  await page.locator('#editor > summary').click();
   await page.locator('#kind').selectOption('process');
+  await page.locator('#editor > summary').click();
+  await expect(page.locator('#editor')).not.toHaveAttribute('open');
   await clickSvgLabel(page, page.locator('#rendered text[data-canvas-slot="items:0"]'));
   await page.locator('#canvas-value').fill('Scope');
   await page.locator('#canvas-save').click();
