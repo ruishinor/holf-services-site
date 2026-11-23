@@ -51,6 +51,9 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
+      - name: Validate GitHub activity snapshot
+        run: node --test tests/github-activity.test.mjs
+
       - name: Validate Diagramstudio logic, UML, XLSX limits and scoped PWA cache
         run: |
           node tests/diagramstudio-tests/smoke.mjs

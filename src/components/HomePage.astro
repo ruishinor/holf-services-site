@@ -6,6 +6,7 @@ import communityItems from '../content/community.json';
 import writingItems from '../content/writing.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import GitHubActivity from './GitHubActivity.astro';
 import ArticleCard from './ArticleCard.astro';
 import MediaImage from './MediaImage.astro';
 import InlineStrong from './InlineStrong.astro';
@@ -180,6 +181,8 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB',
       </article>
     </div>
   </section>
+
+  <GitHubActivity lang={lang} />
 
   <section class="home-section section-shell" aria-labelledby="recent-articles-title">
     <div class="section-bar" data-reveal>
