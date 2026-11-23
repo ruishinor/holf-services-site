@@ -308,9 +308,10 @@ function routeGraphEdge(a,b){
 function renderGraph(g,interactive=false){
  const {nodes,edges,kind}=g,{pos,w,h}=graphLayout(g);
  let lines='';
- for(const e of edges){
+ for(const [edgeIndex,e] of edges.entries()){
   const {d,lx,ly}=routeGraphEdge(pos[e.from],pos[e.to]);
   lines+=path(d);
+  if(interactive&&kind==='architecture')lines+=`<path data-graph-edge-index="${edgeIndex}" d="${E(d)}" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke" role="button" tabindex="0" aria-label="${E(ui('Rediger pil','Edit arrow'))}"/>`;
   if(e.label){const width=Math.max(45,e.label.length*7+12);lines+=rect(lx-width/2,ly-17,width,20,C.paper,'none',2,0)+t(lx,ly-3,e.label,11,C.accent,'middle');}
  }
  let boxes='';
@@ -500,7 +501,10 @@ function materializePositions(){if(current?.kind!=='architecture')return;
  const {pos}=graphLayout(current);
  current.positions=Object.fromEntries(Object.entries(pos).map(([id,{x,y}])=>[id,{x,y}]));
 }
-function graphMessage(text,error=false){$('graph-status').textContent=text;$('graph-status').classList.toggle('error',error);}
+function graphMessage(text,error=false){
+ $('graph-status').textContent=text;$('graph-status').classList.toggle('error',error);
+ const inline=$('canvas-graph-status');if(inline){inline.textContent=text;inline.classList.toggle('error',error);}
+}
 function syncGraphInput(){
  if(!current||current.kind!=='architecture')return;
  $('prompt').value=serializeArchitecture(current);currentSource=$('prompt').value;
@@ -521,6 +525,7 @@ function refreshGraphEditor(){
  refillOptions($('graph-edge'),options,e=>e.label);
  $('graph-delete').disabled=!edges.length;$('graph-reverse').disabled=!edges.length;$('graph-update').disabled=!edges.length;
  $('graph-undo').disabled=!graphUndoStack.length;$('graph-redo').disabled=!graphRedoStack.length;
+ syncCanvasGraphTools();
  redrawGraph();
 }
 function applyGraphEdit(fn){
@@ -637,6 +642,7 @@ function decorateCanvas(){
     }
   }
   const canAdd=current.kind==='architecture'||current.kind==='mindmap';
+  $('canvas-graph-tools').hidden=current.kind!=='architecture';
   $('canvas-add').hidden=!canAdd;
   $('canvas-add').textContent=current.kind==='architecture'?ui('Legg til tilkoblet boks','Add connected box'):ui('Legg til gren','Add branch');
 }
@@ -693,13 +699,107 @@ $('canvas-inline-editor').addEventListener('submit',event=>{
 });
 $('canvas-cancel').addEventListener('click',closeCanvasEditor);
 $('canvas-add').addEventListener('click',()=>showCanvasEditor(null,true));
+
+// Canvas controls use the same graph model and undo history as the advanced editor.
+// Keep the controls inside .preview so fullscreen retains all editing capabilities.
+let ignoreCanvasClick=false;
+function syncCanvasEdgeControls(){
+ const i=Number($('canvas-edge-select').value),edge=current?.edges?.[i];
+ $('canvas-edge-label').value=edge?.label||'';
+ for(const id of ['canvas-edge-label','canvas-edge-update','canvas-edge-reverse','canvas-edge-delete'])$(id).disabled=!edge;
+}
+function syncCanvasGraphTools(){
+ if(current?.kind!=='architecture'){ $('canvas-graph-tools').hidden=true;return; }
+ $('canvas-graph-tools').hidden=false;
+ const selected=current.nodes.find(n=>n.id===activeGraphNode)||current.nodes[0];
+ activeGraphNode=selected.id;
+ refillOptions($('canvas-node-select'),current.nodes,n=>n.label);
+ $('canvas-node-select').value=selected.id;
+ $('canvas-node-type').value=selected.type||'';
+ const selectedEdge=$('canvas-edge-select').value;
+ const options=current.edges.map((edge,i)=>({id:String(i),label:current.nodes.find(n=>n.id===edge.from).label+' → '+current.nodes.find(n=>n.id===edge.to).label+(edge.label?' ('+edge.label+')':'')}));
+ refillOptions($('canvas-edge-select'),options,e=>e.label);
+ if(options.some(e=>e.id===selectedEdge))$('canvas-edge-select').value=selectedEdge;
+ syncCanvasEdgeControls();
+ $('canvas-delete-node').disabled=current.nodes.length<=2;
+ $('canvas-undo').disabled=!graphUndoStack.length;$('canvas-redo').disabled=!graphRedoStack.length;
+ $('canvas-connect').setAttribute('aria-pressed',String(Boolean(connectSource)));
+ $('canvas-connect').textContent=connectSource?ui('Avbryt kobling','Cancel connection'):ui('Koble til …','Connect to…');
+ $('canvas-snap').checked=$('graph-snap').checked;
+}
+function removeCanvasNode(){
+ if(current?.kind!=='architecture')return;
+ applyGraphEdit(()=>{
+  if(current.nodes.length<=2)throw Error(ui('Minst to bokser må beholdes.','Keep at least two boxes.'));
+  const removed=activeGraphNode;
+  materializePositions();
+  const remaining=current.nodes.filter(n=>n.id!==removed);
+  const idMap=Object.fromEntries(remaining.map((n,i)=>[n.id,'n'+i]));
+  const positions=Object.fromEntries(remaining.map(n=>[idMap[n.id],current.positions[n.id]]));
+  const edges=current.edges.filter(e=>e.from!==removed&&e.to!==removed).map(e=>({...e,from:idMap[e.from],to:idMap[e.to]}));
+  current.nodes=remaining.map(n=>({...n,id:idMap[n.id]}));
+  current.edges=edges;current.positions=positions;
+  activeGraphNode=current.nodes[0].id;connectSource='';
+ });
+ closeCanvasEditor();
+}
+$('canvas-node-select').addEventListener('change',event=>{activeGraphNode=event.target.value;connectSource='';refreshGraphEditor();});
+$('canvas-rename').addEventListener('click',()=>showCanvasEditor('nodes:'+current.nodes.findIndex(n=>n.id===activeGraphNode)));
+$('canvas-connect').addEventListener('click',()=>{
+ connectSource=connectSource?'':activeGraphNode;
+ graphMessage(connectSource?ui('Velg målboksen i diagrammet. Du kan koble flere bokser fra samme kilde.','Choose a destination box in the diagram. Each box may have several connections.'):ui('Kobling avbrutt.','Connection cancelled.'));
+ syncCanvasGraphTools();
+});
+$('canvas-delete-node').addEventListener('click',removeCanvasNode);
+$('canvas-undo').addEventListener('click',()=>restoreGraphHistory(graphUndoStack,graphRedoStack));
+$('canvas-redo').addEventListener('click',()=>restoreGraphHistory(graphRedoStack,graphUndoStack));
+$('canvas-save-type').addEventListener('click',()=>{
+ $('graph-type').value=$('canvas-node-type').value;
+ $('graph-type').dispatchEvent(new Event('change',{bubbles:true}));
+});
+$('canvas-edge-select').addEventListener('change',syncCanvasEdgeControls);
+function selectLegacyEdge(){
+ const i=$('canvas-edge-select').value;
+ if(!current?.edges?.[Number(i)])return false;
+ $('graph-edge').value=i;
+ $('graph-edge').dispatchEvent(new Event('change'));
+ return true;
+}
+$('canvas-edge-update').addEventListener('click',()=>{
+ if(!selectLegacyEdge())return;
+ $('graph-link-label').value=$('canvas-edge-label').value;
+ $('graph-update').click();
+});
+$('canvas-edge-reverse').addEventListener('click',()=>{if(selectLegacyEdge())$('graph-reverse').click();});
+$('canvas-edge-delete').addEventListener('click',()=>{if(selectLegacyEdge())$('graph-delete').click();});
+$('canvas-snap').addEventListener('change',e=>{$('graph-snap').checked=e.target.checked;});
+$('canvas-layout-reset').addEventListener('click',()=>$('graph-layout-reset').click());
+$('canvas-project-save').addEventListener('click',()=>$('graph-project-save').click());
+$('canvas-project-open').addEventListener('click',()=>$('graph-project-open').click());
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&connectSource){connectSource='';syncCanvasGraphTools();graphMessage(ui('Kobling avbrutt.','Connection cancelled.'));}
+});
 $('rendered').addEventListener('click',event=>{
-  if(canvasWasDragged){canvasWasDragged=false;return;}
-  const target=event.target.closest?.('[data-canvas-slot]');if(!target)return;
-  showCanvasEditor(target.dataset.canvasSlot);
+ if(ignoreCanvasClick){ignoreCanvasClick=false;return;}
+ if(canvasWasDragged){canvasWasDragged=false;return;}
+ const edge=event.target.closest?.('[data-graph-edge-index]');
+ if(edge&&current?.kind==='architecture'){
+  $('canvas-edge-select').value=edge.dataset.graphEdgeIndex;
+  syncCanvasEdgeControls();$('canvas-graph-more').open=true;
+  $('canvas-edge-label').focus();return;
+ }
+ const target=event.target.closest?.('[data-canvas-slot]');if(!target)return;
+ showCanvasEditor(target.dataset.canvasSlot);
 });
 $('rendered').addEventListener('keydown',event=>{
   if(!['Enter',' '].includes(event.key))return;
+  if(connectSource&&current?.kind==='architecture')return;
+  const edge=event.target.closest?.('[data-graph-edge-index]');
+  if(edge&&current?.kind==='architecture'){
+   event.preventDefault();$('canvas-edge-select').value=edge.dataset.graphEdgeIndex;
+   syncCanvasEdgeControls();$('canvas-graph-more').open=true;$('canvas-edge-label').focus();return;
+  }
   const target=event.target.closest?.('[data-canvas-slot]');if(!target)return;
   event.preventDefault();showCanvasEditor(target.dataset.canvasSlot);
 });
@@ -738,6 +838,7 @@ $('rendered').addEventListener('pointerdown',event=>{
  if(!target||current?.kind!=='architecture'||event.button!==0)return;
   activeGraphNode=target.dataset.graphNode;canvasWasDragged=false;
   if(connectSource){
+  ignoreCanvasClick=true;
   const source=connectSource;connectSource='';
   if(source!==activeGraphNode)applyGraphEdit(()=>createGraphConnection(source,activeGraphNode));
   else graphMessage(ui('Velg en annen node.','Select another node.'));
@@ -748,6 +849,7 @@ $('rendered').addEventListener('pointerdown',event=>{
  const rect=svg.getBoundingClientRect(),ratio=svg.viewBox.baseVal.width/rect.width;
  pointerDrag={id:activeGraphNode,x:position.x,y:position.y,clientX:event.clientX,clientY:event.clientY,ratio,before,editSlot:event.target.closest?.('[data-canvas-slot]')?.dataset.canvasSlot||'nodes:'+current.nodes.findIndex(n=>n.id===activeGraphNode)};
  $('rendered').setPointerCapture(event.pointerId);
+  syncCanvasGraphTools();
   $('graph-node').value=activeGraphNode;
   const selected=current.nodes.find(n=>n.id===activeGraphNode);
   $('graph-name').value=selected.label;$('graph-type').value=selected.type||'';
@@ -764,6 +866,14 @@ $('rendered').addEventListener('pointerup',()=>endDrag());$('rendered').addEvent
 $('rendered').addEventListener('keydown',event=>{
  const target=event.target.closest?.('[data-graph-node]');if(!target||current?.kind!=='architecture')return;
  activeGraphNode=target.dataset.graphNode;
+ if(connectSource&&['Enter',' '].includes(event.key)){
+  event.preventDefault();const source=connectSource;connectSource='';
+  if(source!==activeGraphNode)applyGraphEdit(()=>createGraphConnection(source,activeGraphNode));
+  else graphMessage(ui('Velg en annen boks.','Choose another box.'));
+  syncCanvasGraphTools();return;
+ }
+ if(event.key==='Delete') {event.preventDefault();removeCanvasNode();return;}
+ syncCanvasGraphTools();
  const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
  if(!dirs[event.key])return;event.preventDefault();
  saveGraphHistory(current);materializePositions();const p=current.positions[activeGraphNode],step=event.shiftKey?20:5,[dx,dy]=dirs[event.key];

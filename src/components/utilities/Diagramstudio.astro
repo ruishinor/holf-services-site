@@ -24,6 +24,37 @@ const initialArchitecture = english
   <section class="preview" aria-labelledby="preview-heading">
     <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><a id="graph-editor-link" href="#editor">{english ? 'Edit diagram' : 'Rediger diagram'}</a><button type="button" id="preview-fit" class="preview-fit" aria-pressed="false">{english ? 'Fit width' : 'Tilpass bredde'}</button><button type="button" id="preview-fullscreen" class="preview-fit" aria-pressed="false">{english ? 'Fullscreen' : 'Fullskjerm'}</button><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
     <div class="canvas-toolbar" id="canvas-toolbar"><span>{english ? 'Select text in the diagram to edit it directly.' : 'Velg tekst i diagrammet for å redigere direkte.'}</span><button type="button" id="canvas-add" hidden>{english ? 'Add box' : 'Legg til boks'}</button></div>
+    <div class="canvas-graph-tools" id="canvas-graph-tools" hidden>
+      <div class="canvas-graph-primary">
+        <label for="canvas-node-select">{english ? 'Selected box' : 'Valgt boks'}</label>
+        <select id="canvas-node-select" aria-label={english ? 'Selected box' : 'Valgt boks'}></select>
+        <button type="button" id="canvas-rename">{english ? 'Rename' : 'Endre navn'}</button>
+        <button type="button" id="canvas-connect" aria-pressed="false">{english ? 'Connect to…' : 'Koble til …'}</button>
+        <button type="button" id="canvas-delete-node">{english ? 'Delete box' : 'Slett boks'}</button>
+        <button type="button" id="canvas-undo">{english ? 'Undo' : 'Angre'}</button>
+        <button type="button" id="canvas-redo">{english ? 'Redo' : 'Gjør om'}</button>
+      </div>
+      <details class="canvas-graph-more" id="canvas-graph-more">
+        <summary>{english ? 'Box properties, connections and layout' : 'Boksegenskaper, forbindelser og plassering'}</summary>
+        <div class="canvas-graph-fields">
+          <label for="canvas-node-type">{english ? 'Box type' : 'Bokstype'}</label>
+          <input id="canvas-node-type" maxlength="24" list="diagramstudio-node-types" />
+          <button type="button" id="canvas-save-type">{english ? 'Save type' : 'Lagre type'}</button>
+          <label for="canvas-edge-select">{english ? 'Connection' : 'Forbindelse'}</label>
+          <select id="canvas-edge-select"></select>
+          <label for="canvas-edge-label">{english ? 'Connection label' : 'Koblingsetikett'}</label>
+          <input id="canvas-edge-label" maxlength="14" />
+          <button type="button" id="canvas-edge-update">{english ? 'Save label' : 'Lagre etikett'}</button>
+          <button type="button" id="canvas-edge-reverse">{english ? 'Reverse arrow' : 'Snu pil'}</button>
+          <button type="button" id="canvas-edge-delete">{english ? 'Delete arrow' : 'Slett pil'}</button>
+          <label class="canvas-snap" for="canvas-snap"><input id="canvas-snap" type="checkbox" />{english ? 'Snap (20 px)' : 'Fest til rutenett (20 px)'}</label>
+          <button type="button" id="canvas-layout-reset">{english ? 'Reset layout' : 'Tilbakestill plassering'}</button>
+          <button type="button" id="canvas-project-save">{english ? 'Save project' : 'Lagre prosjekt'}</button>
+          <button type="button" id="canvas-project-open">{english ? 'Open project' : 'Åpne prosjekt'}</button>
+        </div>
+      </details>
+      <p id="canvas-graph-status" role="status" aria-live="polite"></p>
+    </div>
     <form id="canvas-inline-editor" class="canvas-inline-editor" hidden>
       <label for="canvas-value" id="canvas-label">{english ? 'Edit diagram text' : 'Rediger diagramtekst'}</label>
       <div class="canvas-form-row"><input id="canvas-value" required autocomplete="off" maxlength="46"/><button type="submit" id="canvas-save">{english ? 'Save' : 'Lagre'}</button><button type="button" id="canvas-cancel">{english ? 'Cancel' : 'Avbryt'}</button></div>
