@@ -52,6 +52,7 @@ const fields = [
   ['built', copy.ui.built],
   ['limits', copy.ui.limits]
 ] as const;
+const visibleFields = isProgressPal ? [fields[0], fields[3], fields[2], fields[4]] : fields;
 ---
 <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
@@ -89,7 +90,6 @@ const fields = [
     </div>
   </section>
 
-  {!isProgressPal && (
   <section class="project-detail-body section-shell">
     <aside data-reveal>
       <span><InlineStrong text={copy.ui.status} /></span>
@@ -97,7 +97,7 @@ const fields = [
       <ul>{tags.map((tag) => <li><InlineStrong text={tag} /></li>)}</ul>
     </aside>
     <div class="project-detail-list">
-      {fields.map(([key, label]) => (
+      {visibleFields.map(([key, label]) => (
         <article data-reveal>
           <h2><InlineStrong text={label} /></h2>
           <div class="project-detail-copy">
@@ -109,7 +109,6 @@ const fields = [
       ))}
     </div>
   </section>
-  )}
 
   {showcase && (
     <section class="project-showcase section-shell" aria-labelledby={`project-showcase-${project.slug}`}>
