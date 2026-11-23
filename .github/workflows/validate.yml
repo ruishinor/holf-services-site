@@ -24,11 +24,14 @@ jobs:
       - name: Use Node.js 22
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 22.14.0
+          node-version: 22.23.5
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Audit high and critical dependency advisories
+        run: npm audit --audit-level=high
 
       - name: Scan tracked files for sensitive content
         run: npm run security:scan
@@ -48,8 +51,12 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
+      - name: Validate Diagrammaker logic, UML, XLSX limits and scoped PWA cache
+        run: |
+          node tests/diagrammaker-tests/smoke.mjs
+          node tests/diagrammaker-tests/service-worker.mjs
+
       - name: Run public content tests
-        continue-on-error: true
         run: npm run test:content
 
       - name: Build production output
@@ -61,7 +68,16 @@ jobs:
       - name: Install required browser matrix
         run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Validate browser behavior, accessibility, console and page errors
+      # PR: 2 full-engine profiles + Firefox/WebKit security/utility smoke.
+      # Push/release: preserve the full four-engine test matrix and viewport sweep.
+      - name: Validate PR browser behavior and security contracts
+        if: github.event_name == 'pull_request'
+        env:
+          HOLF_E2E_TIER: pr
+        run: npm run test:e2e:matrix
+
+      - name: Validate full release browser matrix
+        if: github.event_name != 'pull_request'
         run: npm run test:e2e:matrix
 
       - name: Enforce built-asset budgets

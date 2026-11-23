@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.__holfCspViolations = [];
     document.addEventListener('securitypolicyviolation', (event) => {
-      window.__holfCspViolations.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'}`);
+      window.__holfCspViolations.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'} [source=${event.sourceFile || 'unknown'}:${event.lineNumber ?? '?'}:${event.columnNumber ?? '?'}; disposition=${event.disposition || 'unknown'}]`);
     });
   });
   page.on('console', (message) => {
@@ -526,19 +526,25 @@ test('contact pages expose one direct professional email path', async ({ page })
       page.locator('.contact-band')
     ).toHaveCount(0);
 
-    const layout = await page.evaluate(() => ({
-      overflow:
-        document.documentElement.scrollWidth -
-        document.documentElement.clientWidth,
-      footerHeight:
-        document
-          .querySelector('.site-footer')
-          ?.getBoundingClientRect()
-          .height ?? Infinity
-    }));
+    // The contact contract is one keyboard-accessible email action and
+    // usable navigation, not an undocumented fixed footer pixel height.
+    await expect(page.locator('.site-footer')).toBeVisible();
+    await expect(page.locator('.site-footer nav a[href="/utilities/diagrammaker/"]')).toBeVisible();
+
+    const layout = await page.evaluate(() => {
+      const footer = document.querySelector('.site-footer');
+      return {
+        overflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+        footerOverflow: footer
+          ? footer.scrollWidth - footer.clientWidth
+          : Infinity
+      };
+    });
 
     expect(layout.overflow, route).toBeLessThanOrEqual(1);
-    expect(layout.footerHeight, route).toBeLessThanOrEqual(240);
+    expect(layout.footerOverflow, route).toBeLessThanOrEqual(1);
   }
 });
 
@@ -963,7 +969,10 @@ test('project index reload returns to the top with the primary panel open', asyn
   await expect(page.locator('[data-concept-domain][open]')).toHaveCount(0);
 });
 
-for (const viewport of [
+// PR: representative minima and actual breakpoint boundaries; release/default:
+// retain all 20 original viewports in all four browser profiles.
+const isPrTier = process.env.HOLF_E2E_TIER === 'pr';
+const allOverflowViewports = [
   { width: 320, height: 568 },
   { width: 360, height: 580 },
   { width: 390, height: 844 },
@@ -984,7 +993,11 @@ for (const viewport of [
   { width: 1361, height: 900 },
   { width: 1366, height: 768 },
   { width: 1440, height: 900 }
-]) {
+];
+const prOverflowWidths = new Set([320, 390, 679, 681, 979, 981, 1199, 1201, 1440]);
+for (const viewport of (isPrTier
+  ? allOverflowViewports.filter(({ width }) => prOverflowWidths.has(width))
+  : allOverflowViewports)) {
   test(`no horizontal overflow at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/en/');

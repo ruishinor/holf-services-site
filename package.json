@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.3",
-    "astro": "7.0.9"
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
@@ -41,6 +41,6 @@
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": "22.x"
+    "node": ">=22.23.5 <23"
   }
 }

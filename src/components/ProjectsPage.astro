@@ -7,6 +7,7 @@ import portfolioGroupsData from '../content/portfolio-groups.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
+import DiagrammakerCard from './utilities/DiagrammakerCard.astro';
 import ProjectCard from './ProjectCard.astro';
 import InlineStrong from './InlineStrong.astro';
 
@@ -236,6 +237,11 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
     <p class="eyebrow"><InlineStrong text={copy.work.eyebrow} /></p>
     <h1><InlineStrong text={copy.pages.projects.title} /></h1>
     <p><InlineStrong text={copy.pages.projects.intro} /></p>
+  </section>
+
+  <section class="section-shell holf-utility-entry" aria-label={lang === 'no' ? 'Verktøy' : 'Utilities'}>
+    <p class="eyebrow">{lang === 'no' ? 'VERKTØY' : 'UTILITY'}</p>
+    <DiagrammakerCard lang={lang} />
   </section>
 
   <section
