@@ -1,0 +1,128 @@
+/* ProgressPal-only version comparison. Uses the site's theme tokens, with no promotional styling. */
+.progresspal-comparison {
+  padding-block: clamp(1.8rem, 3vw, 3.2rem);
+  border-bottom: 1px solid var(--line);
+}
+.progresspal-comparison-heading {
+  display: flex;
+  gap: 0.75rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.progresspal-comparison-heading h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+}
+.progresspal-comparison-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.progresspal-comparison-figure { margin: 0; }
+.progresspal-comparison-stage {
+  --progresspal-comparison-position: 50%;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+.progresspal-comparison-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.progresspal-comparison-layer--classic {
+  z-index: 1;
+  background: #242b2f;
+  clip-path: inset(0 calc(100% - var(--progresspal-comparison-position)) 0 0);
+}
+.progresspal-comparison-layer--current { background: #172431; }
+.progresspal-comparison-layer .media-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+.progresspal-comparison-divider {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--progresspal-comparison-position);
+  transform: translateX(-50%);
+  width: 2px;
+  background: #fff;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.progresspal-comparison-knob {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  color: #13212b;
+  background: #fff;
+  border: 1px solid #9aa9b4;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+.progresspal-comparison-range {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.progresspal-comparison-range:focus-visible ~ .progresspal-comparison-divider .progresspal-comparison-knob {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.progresspal-comparison-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.7rem;
+  color: var(--text);
+  font-weight: 650;
+  font-size: 0.85rem;
+}
+.progresspal-comparison-originals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.6rem;
+}
+.progresspal-comparison-originals a {
+  color: var(--muted);
+  font-size: 0.83rem;
+  text-underline-offset: 0.2rem;
+}
+.progresspal-comparison-originals a:hover { color: var(--text); }
+.progresspal-comparison-originals a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .progresspal-comparison { padding-block: 1.5rem; }
+  .progresspal-comparison-heading { gap: 0.35rem; }
+  .progresspal-comparison-heading p { width: 100%; }
+  .progresspal-comparison-knob { width: 2.75rem; height: 2.75rem; }
+}

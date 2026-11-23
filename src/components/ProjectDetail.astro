@@ -6,6 +6,7 @@ import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
 import MediaImage from './MediaImage.astro';
 import InlineStrong from './InlineStrong.astro';
+import ProgressPalComparison from './ProgressPalComparison.astro';
 import { stripInlineStrong } from '../lib/inline-strong.mjs';
 
 type SiteCopy = typeof import('../content/copy.en.json');
@@ -87,6 +88,8 @@ const fields = [
       )}
     </div>
   </section>
+
+  {project.slug === 'progresspal' && <ProgressPalComparison lang={lang} />}
 
   <section class="project-detail-body section-shell">
     <aside data-reveal>

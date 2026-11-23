@@ -1,0 +1,77 @@
+---
+import MediaImage from './MediaImage.astro';
+import '../styles/progresspal-comparison.css';
+
+interface Props { lang: 'en' | 'no' }
+const { lang } = Astro.props;
+const english = lang === 'en';
+const classicSrc = '/media/projects/progresspal/v1-classic.png';
+const currentSrc = '/media/projects/progresspal/v2-current.png';
+---
+<section class="progresspal-comparison section-shell" data-progresspal-comparison aria-labelledby="progresspal-comparison-heading">
+  <div class="progresspal-comparison-heading">
+    <h2 id="progresspal-comparison-heading">ProgressPal · v1 → v2</h2>
+    <p id="progresspal-comparison-instructions">{english ? 'Drag the divider, or use the arrow keys.' : 'Dra skillelinjen, eller bruk piltastene.'}</p>
+  </div>
+  <figure class="progresspal-comparison-figure">
+    <div class="progresspal-comparison-stage" data-comparison-stage>
+      <div class="progresspal-comparison-layer progresspal-comparison-layer--classic">
+        <MediaImage
+          src={classicSrc}
+          alt={english ? 'ProgressPal version 1: original CS50 dashboard' : 'ProgressPal versjon 1: opprinnelig CS50-oversikt'}
+          presentation="contain"
+          loading="lazy"
+        />
+      </div>
+      <div class="progresspal-comparison-layer progresspal-comparison-layer--current">
+        <MediaImage
+          src={currentSrc}
+          alt={english ? 'ProgressPal version 2: updated RPG-inspired dashboard' : 'ProgressPal versjon 2: oppdatert RPG-inspirert oversikt'}
+          presentation="contain"
+          loading="lazy"
+        />
+      </div>
+      <input
+        class="progresspal-comparison-range"
+        data-comparison-range
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        step="1"
+        aria-label={english ? 'Compare ProgressPal versions: move right for more v1, left for more v2' : 'Sammenlign ProgressPal-versjoner: flytt mot høyre for mer v1, mot venstre for mer v2'}
+        aria-describedby="progresspal-comparison-instructions"
+        aria-valuetext={english ? '50 percent version 1' : '50 prosent versjon 1'}
+      />
+      <span class="progresspal-comparison-divider" aria-hidden="true">
+        <span class="progresspal-comparison-knob">↔</span>
+      </span>
+    </div>
+    <figcaption class="progresspal-comparison-caption">
+      <span>{english ? 'v1 · Classic' : 'v1 · Klassisk'}</span>
+      <span>{english ? 'v2 · Current' : 'v2 · Nåværende'}</span>
+    </figcaption>
+  </figure>
+  <div class="progresspal-comparison-originals">
+    <a href={classicSrc} target="_blank" rel="noopener noreferrer">{english ? 'Open full v1 image' : 'Åpne hele v1-bildet'}</a>
+    <a href={currentSrc} target="_blank" rel="noopener noreferrer">{english ? 'Open full v2 image' : 'Åpne hele v2-bildet'}</a>
+  </div>
+</section>
+
+<script>
+  for (const comparison of document.querySelectorAll('[data-progresspal-comparison]')) {
+    const range = comparison.querySelector('[data-comparison-range]');
+    const stage = comparison.querySelector('[data-comparison-stage]');
+    if (!(range instanceof HTMLInputElement) || !(stage instanceof HTMLElement)) continue;
+
+    const update = () => {
+      const value = Math.max(0, Math.min(100, Number(range.value) || 0));
+      stage.style.setProperty('--progresspal-comparison-position', `${value}%`);
+      range.setAttribute('aria-valuetext', document.documentElement.lang === 'nb'
+        ? `${value} prosent versjon 1`
+        : `${value} percent version 1`);
+    };
+    range.addEventListener('input', update);
+    update();
+  }
+</script>
