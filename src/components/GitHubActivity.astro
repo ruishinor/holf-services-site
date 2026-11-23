@@ -30,9 +30,9 @@ const formattedDate = (date: string) => new Intl.DateTimeFormat(locale, {
 const formattedMonth = (date: string) => new Intl.DateTimeFormat(locale, {
   month: 'short', timeZone: 'UTC'
 }).format(new Date(`${date}T12:00:00Z`));
-const firstX = 29;
-const firstY = 27;
-const step = 14;
+const firstX = compact ? 24 : 29;
+const firstY = compact ? 18 : 27;
+const step = compact ? 12 : 14;
 const chartWidth = firstX + (activity?.weeks.length ?? 53) * step + 10;
 const chartHeight = firstY + 7 * step + 4;
 const totalLabel = activity
@@ -42,27 +42,44 @@ const totalLabel = activity
   : null;
 ---
 <section class:list={["github-activity", compact ? "github-activity--compact" : "section-shell"]} aria-labelledby={headingId} data-github-activity>
-  <div class="activity-header">
-    <div>
-      <p class="eyebrow">{norwegian ? 'UTVIKLING' : 'DEVELOPMENT'}</p>
-      <h2 id={headingId}>{norwegian ? 'GitHub-aktivitet' : 'GitHub activity'}</h2>
-      <p class="activity-intro">
-        {norwegian
-          ? 'Et innblikk i bidrag registrert på GitHub det siste året — ikke et mål på arbeidsmengde eller kvalitet.'
-          : 'A view of contributions recorded by GitHub over the past year — not a measure of workload or quality.'}
-      </p>
+  {compact ? (
+    <p class="eyebrow activity-compact-category">{norwegian ? 'UTVIKLING' : 'DEVELOPMENT'}</p>
+  ) : (
+    <div class="activity-header">
+      <div>
+        <p class="eyebrow">{norwegian ? 'UTVIKLING' : 'DEVELOPMENT'}</p>
+        <h2 id={headingId}>{norwegian ? 'GitHub-aktivitet' : 'GitHub activity'}</h2>
+        <p class="activity-intro">
+          {norwegian
+            ? 'Et innblikk i bidrag registrert på GitHub det siste året — ikke et mål på arbeidsmengde eller kvalitet.'
+            : 'A view of contributions recorded by GitHub over the past year — not a measure of workload or quality.'}
+        </p>
+      </div>
+      <a class="activity-profile-link" href={github} target="_blank" rel="noopener noreferrer">
+        {norwegian ? 'Se GitHub-profil' : 'View GitHub profile'} <span aria-hidden="true">↗</span>
+      </a>
     </div>
-    <a class="activity-profile-link" href={github} target="_blank" rel="noopener noreferrer">
-      {norwegian ? 'Se GitHub-profil' : 'View GitHub profile'} <span aria-hidden="true">↗</span>
-    </a>
-  </div>
+  )}
 
   <div class="activity-panel">
+    {compact && (
+      <div class="activity-compact-heading">
+        <span class="activity-compact-symbol" aria-hidden="true">▦</span>
+        <h2 id={headingId}>{norwegian ? 'GitHub-aktivitet' : 'GitHub activity'}</h2>
+        <a
+          class="activity-compact-link"
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={norwegian ? 'Se GitHub-profilen (åpnes i ny fane)' : 'View GitHub profile (opens in a new tab)'}
+        ><span aria-hidden="true">↗</span></a>
+      </div>
+    )}
     {activity ? (
       <>
         <div class="activity-summary">
           <strong>{totalLabel}</strong>
-          {activity.updatedAt && (
+          {activity.updatedAt && !compact && (
             <span>{norwegian ? 'Oppdatert' : 'Updated'} <time datetime={activity.updatedAt}>{formattedDate(activity.updatedAt)}</time></span>
           )}
         </div>
@@ -70,7 +87,9 @@ const totalLabel = activity
           class="activity-scroll"
           tabindex="0"
           role="region"
-          aria-label={norwegian ? 'Aktivitetskalender. Rull sidelengs for tidligere uker.' : 'Activity calendar. Scroll horizontally for earlier weeks.'}
+          aria-label={compact
+            ? (norwegian ? 'GitHub-aktivitetskalender' : 'GitHub contribution calendar')
+            : (norwegian ? 'Aktivitetskalender. Rull sidelengs for tidligere uker.' : 'Activity calendar. Scroll horizontally for earlier weeks.')}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -96,8 +115,8 @@ const totalLabel = activity
               <rect
                 x={firstX + index * step}
                 y={firstY + day.weekday * step}
-                width="10"
-                height="10"
+                width={compact ? 9 : 10}
+                height={compact ? 9 : 10}
                 rx="2"
                 class={`activity-square activity-square--${day.level}`}
               >
@@ -107,7 +126,9 @@ const totalLabel = activity
           </svg>
         </div>
         <div class="activity-bottom">
-          <span class="activity-note">{norwegian ? 'Viser det GitHub registrerer som bidrag.' : 'Shows contributions counted by GitHub.'}</span>
+          <span class="activity-note">{compact && activity.updatedAt ? (
+            <>{norwegian ? 'Oppdatert' : 'Updated'} <time datetime={activity.updatedAt}>{formattedDate(activity.updatedAt)}</time></>
+          ) : (norwegian ? 'Viser det GitHub registrerer som bidrag.' : 'Shows contributions counted by GitHub.')}</span>
           <div class="activity-legend" aria-hidden="true">
             <span>{norwegian ? 'Færre' : 'Less'}</span>
             {[0, 1, 2, 3, 4].map((level) => <i class={`activity-key activity-square--${level}`}></i>)}
@@ -120,9 +141,11 @@ const totalLabel = activity
         <p>{norwegian
           ? 'Aktivitetskalenderen er ennå ikke synkronisert. Bidragsdata vises her etter første vellykkede oppdatering.'
           : 'The activity calendar has not been synchronized yet. Contribution data will appear here after the first successful update.'}</p>
-        <a href={github} target="_blank" rel="noopener noreferrer">
-          {norwegian ? 'Se aktivitet på GitHub' : 'See activity on GitHub'} <span aria-hidden="true">↗</span>
-        </a>
+        {!compact && (
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            {norwegian ? 'Se aktivitet på GitHub' : 'See activity on GitHub'} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
     )}
   </div>
@@ -202,24 +225,101 @@ const totalLabel = activity
   .activity-legend span:last-child { margin-left: 0.3rem; }
   .activity-unavailable { display: flex; gap: 0.5rem 1.5rem; align-items: center; flex-wrap: wrap; }
   .activity-unavailable p { max-width: 60ch; margin: 0; font-size: 0.9rem; }
-  /* Compact Projects-page variant; homepage retains the original full-width design. */
+  /* Projects support-card composition. The homepage variant is unchanged. */
   .github-activity--compact {
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    height: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  .github-activity--compact .activity-header { margin-bottom: 0.7rem; align-items: start; }
-  .github-activity--compact .activity-header h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); margin: 0.25rem 0; }
-  .github-activity--compact .activity-intro { display: none; }
-  .github-activity--compact .activity-profile-link { font-size: 0.8rem; }
-  .github-activity--compact .activity-panel { width: 100%; max-width: none; padding: 0.85rem 1rem; }
-  .github-activity--compact .activity-summary { margin-bottom: 0.45rem; }
-  .github-activity--compact .activity-scroll { padding-block: 0 0.4rem; }
-  .github-activity--compact .activity-scroll svg { width: 100%; height: auto; min-width: 600px; }
-  .github-activity--compact .activity-bottom { margin-top: 0.35rem; }
+  .github-activity--compact > .activity-compact-category { margin-bottom: 0.8rem; }
+  .github-activity--compact .activity-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--radius);
+  }
+  .activity-compact-heading {
+    display: grid;
+    grid-template-columns: 1.65rem minmax(0, 1fr) 2.75rem;
+    align-items: start;
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+  }
+  .activity-compact-heading h2 {
+    margin: 0;
+    font-size: 1.13rem;
+    font-weight: 750;
+    letter-spacing: normal;
+    line-height: 1.45;
+  }
+  .activity-compact-symbol { font-size: 1.65rem; line-height: 1.1; color: var(--text); }
+  .activity-compact-link {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin: -0.65rem -0.55rem -0.35rem 0;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--text);
+    border-radius: var(--radius-sm);
+  }
+  .activity-compact-link:hover { color: var(--accent-hover); background: var(--surface-strong); }
+  .github-activity--compact .activity-summary {
+    margin: 0 0 0.35rem;
+    padding-left: 2.65rem;
+  }
+  .github-activity--compact .activity-summary strong { font-size: 0.92rem; font-weight: 650; }
+  .github-activity--compact .activity-scroll {
+    width: 100%;
+    min-width: 0;
+    direction: ltr;
+    overflow-x: clip;
+    padding: 0;
+  }
+  .github-activity--compact .activity-scroll svg {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .github-activity--compact .activity-bottom { margin-top: auto; padding-top: 0.3rem; }
+  .github-activity--compact .activity-note { font-size: 0.73rem; }
+  .github-activity--compact .activity-legend { font-size: 0.73rem; }
+  .github-activity--compact .activity-square--0 { --activity-tone: #29343e; }
+  .github-activity--compact .activity-square--1 { --activity-tone: #70434b; }
+  .github-activity--compact .activity-square--2 { --activity-tone: #a85558; }
+  .github-activity--compact .activity-square--3 { --activity-tone: #db6666; }
+  .github-activity--compact .activity-square--4 { --activity-tone: #ff9289; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--0 { --activity-tone: #dbe4e9; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--1 { --activity-tone: #efb7b7; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--2 { --activity-tone: #d67f7f; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--3 { --activity-tone: #aa3636; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--4 { --activity-tone: #721a1a; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--0 { --activity-tone: #353535; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--1 { --activity-tone: #71464a; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--2 { --activity-tone: #ad5558; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--3 { --activity-tone: #dd6e6e; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--4 { --activity-tone: #ff9a90; }
+  .github-activity--compact .activity-unavailable { flex: 1; }
   @media (max-width: 680px) {
+    .github-activity--compact .activity-scroll { overflow-x: auto; direction: rtl; }
+    .github-activity--compact .activity-scroll svg {
+      width: 670px;
+      min-width: 670px;
+      max-width: none;
+      direction: ltr;
+    }
+    .github-activity--compact .activity-summary { padding-left: 0; }
+    .github-activity--compact .activity-compact-heading { gap: 0.65rem; }
     .activity-header { align-items: start; flex-direction: column; }
     .activity-bottom { align-items: start; }
     .activity-scroll { overscroll-behavior-x: contain; }
