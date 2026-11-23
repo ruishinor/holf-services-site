@@ -6,6 +6,7 @@ import projectDomains from '../content/project-domains.json';
 import portfolioGroupsData from '../content/portfolio-groups.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import GitHubActivity from './GitHubActivity.astro';
 import PageTools from './PageTools.astro';
 import DiagramstudioCard from './utilities/DiagramstudioCard.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -404,6 +405,7 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
       </div>
     </section>
   </div>
+  <GitHubActivity lang={lang} />
 </main>
 
 <SiteFooter lang={lang} copy={copy} />

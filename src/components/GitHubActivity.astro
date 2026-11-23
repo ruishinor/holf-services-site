@@ -1,0 +1,210 @@
+---
+import site from '../content/site.json';
+import rawActivity from '../content/github-activity.json';
+import { prepareGitHubActivity } from '../lib/github-activity.mjs';
+
+type Day = { date: string; count: number; level: number };
+type Snapshot = {
+  updatedAt: string | null;
+  totalContributions: number | null;
+  weeks: { days: Day[] }[];
+};
+type PreparedActivity = {
+  weeks: { days: (Day & { weekday: number })[] }[];
+  months: { index: number; date: string }[];
+  totalContributions: number;
+  updatedAt: string | null;
+};
+interface Props { lang: 'en' | 'no'; }
+const { lang } = Astro.props;
+const activity = prepareGitHubActivity(rawActivity as Snapshot) as PreparedActivity | null;
+const github = site.links.github;
+const norwegian = lang === 'no';
+const locale = norwegian ? 'nb-NO' : 'en-GB';
+const headingId = `github-activity-heading-${lang}`;
+const chartTitleId = `github-chart-title-${lang}`;
+const chartDescriptionId = `github-chart-description-${lang}`;
+const formattedDate = (date: string) => new Intl.DateTimeFormat(locale, {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+}).format(new Date(`${date}T12:00:00Z`));
+const formattedMonth = (date: string) => new Intl.DateTimeFormat(locale, {
+  month: 'short', timeZone: 'UTC'
+}).format(new Date(`${date}T12:00:00Z`));
+const firstX = 29;
+const firstY = 27;
+const step = 14;
+const chartWidth = firstX + (activity?.weeks.length ?? 53) * step + 10;
+const chartHeight = firstY + 7 * step + 4;
+const totalLabel = activity
+  ? norwegian
+    ? `${activity.totalContributions.toLocaleString(locale)} bidrag de siste 12 månedene`
+    : `${activity.totalContributions.toLocaleString(locale)} contributions in the past year`
+  : null;
+---
+<section class="github-activity section-shell" aria-labelledby={headingId} data-github-activity>
+  <div class="activity-header">
+    <div>
+      <p class="eyebrow">{norwegian ? 'UTVIKLING' : 'DEVELOPMENT'}</p>
+      <h2 id={headingId}>{norwegian ? 'GitHub-aktivitet' : 'GitHub activity'}</h2>
+      <p class="activity-intro">
+        {norwegian
+          ? 'Et innblikk i bidrag registrert på GitHub det siste året — ikke et mål på arbeidsmengde eller kvalitet.'
+          : 'A view of contributions recorded by GitHub over the past year — not a measure of workload or quality.'}
+      </p>
+    </div>
+    <a class="activity-profile-link" href={github} target="_blank" rel="noopener noreferrer">
+      {norwegian ? 'Se GitHub-profil' : 'View GitHub profile'} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="activity-panel">
+    {activity ? (
+      <>
+        <div class="activity-summary">
+          <strong>{totalLabel}</strong>
+          {activity.updatedAt && (
+            <span>{norwegian ? 'Oppdatert' : 'Updated'} <time datetime={activity.updatedAt}>{formattedDate(activity.updatedAt)}</time></span>
+          )}
+        </div>
+        <div
+          class="activity-scroll"
+          tabindex="0"
+          role="region"
+          aria-label={norwegian ? 'Aktivitetskalender. Rull sidelengs for tidligere uker.' : 'Activity calendar. Scroll horizontally for earlier weeks.'}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox={`0 0 ${chartWidth} ${chartHeight}`}
+            width={chartWidth}
+            height={chartHeight}
+            role="img"
+            aria-labelledby={`${chartTitleId} ${chartDescriptionId}`}
+          >
+            <title id={chartTitleId}>{norwegian ? 'GitHub-bidragskalender' : 'GitHub contribution calendar'}</title>
+            <desc id={chartDescriptionId}>{totalLabel}</desc>
+            {activity.months.map((month) => (
+              <text class="activity-axis" x={firstX + month.index * step} y="12">{formattedMonth(month.date)}</text>
+            ))}
+            {[
+              { day: 1, label: 'M' },
+              { day: 3, label: norwegian ? 'O' : 'W' },
+              { day: 5, label: 'F' }
+            ].map(({ day, label }) => (
+              <text class="activity-axis" x="0" y={firstY + day * step + 9}>{label}</text>
+            ))}
+            {activity.weeks.flatMap((week, index) => week.days.map((day) => (
+              <rect
+                x={firstX + index * step}
+                y={firstY + day.weekday * step}
+                width="10"
+                height="10"
+                rx="2"
+                class={`activity-square activity-square--${day.level}`}
+              >
+                <title>{`${formattedDate(day.date)}: ${day.count.toLocaleString(locale)} ${norwegian ? 'bidrag' : (day.count === 1 ? 'contribution' : 'contributions')}`}</title>
+              </rect>
+            )))}
+          </svg>
+        </div>
+        <div class="activity-bottom">
+          <span class="activity-note">{norwegian ? 'Viser det GitHub registrerer som bidrag.' : 'Shows contributions counted by GitHub.'}</span>
+          <div class="activity-legend" aria-hidden="true">
+            <span>{norwegian ? 'Færre' : 'Less'}</span>
+            {[0, 1, 2, 3, 4].map((level) => <i class={`activity-key activity-square--${level}`}></i>)}
+            <span>{norwegian ? 'Flere' : 'More'}</span>
+          </div>
+        </div>
+      </>
+    ) : (
+      <div class="activity-unavailable">
+        <p>{norwegian
+          ? 'Aktivitetskalenderen er ennå ikke synkronisert. Bidragsdata vises her etter første vellykkede oppdatering.'
+          : 'The activity calendar has not been synchronized yet. Contribution data will appear here after the first successful update.'}</p>
+        <a href={github} target="_blank" rel="noopener noreferrer">
+          {norwegian ? 'Se aktivitet på GitHub' : 'See activity on GitHub'} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .github-activity {
+    padding-block: clamp(3rem, 5.5vw, 5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .activity-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .activity-header h2 { margin: 0.75rem 0; }
+  .activity-intro { max-width: 65ch; margin: 0; font-size: 0.95rem; }
+  .activity-profile-link, .activity-unavailable a {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex: 0 0 auto;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 750;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+  }
+  .activity-profile-link:hover, .activity-unavailable a:hover { color: var(--accent-hover); }
+  .activity-panel {
+    min-width: 0;
+    max-width: 1080px;
+    padding: clamp(1rem, 2.8vw, 1.75rem);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .activity-summary, .activity-bottom {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.5rem;
+  }
+  .activity-summary { margin-bottom: 1rem; }
+  .activity-summary strong { color: var(--text); font-size: 0.95rem; }
+  .activity-summary > span, .activity-bottom { color: var(--muted); font-size: 0.76rem; }
+  .activity-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    direction: rtl; /* Start at the most recent weeks on narrow screens. */
+    padding: 0.25rem 0 0.65rem;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .activity-scroll svg {
+    display: block;
+    direction: ltr;
+    max-width: none;
+    margin-inline: auto;
+    color: var(--muted);
+  }
+  .activity-axis { fill: currentColor; font-family: var(--font-mono); font-size: 12px; }
+  .activity-square--0 { --activity-tone: var(--bg-soft); }
+  .activity-square--1 { --activity-tone: color-mix(in srgb, var(--accent) 32%, var(--bg-soft)); }
+  .activity-square--2 { --activity-tone: color-mix(in srgb, var(--accent) 55%, var(--bg-soft)); }
+  .activity-square--3 { --activity-tone: color-mix(in srgb, var(--accent) 78%, var(--bg-soft)); }
+  .activity-square--4 { --activity-tone: var(--accent-hover); }
+  .activity-square { fill: var(--activity-tone); stroke: color-mix(in srgb, var(--text) 8%, transparent); stroke-width: 0.6px; }
+  .activity-bottom { margin-top: 0.85rem; }
+  .activity-legend { display: inline-flex; gap: 0.3rem; align-items: center; white-space: nowrap; }
+  .activity-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--activity-tone); }
+  .activity-legend span:first-child { margin-right: 0.3rem; }
+  .activity-legend span:last-child { margin-left: 0.3rem; }
+  .activity-unavailable { display: flex; gap: 0.5rem 1.5rem; align-items: center; flex-wrap: wrap; }
+  .activity-unavailable p { max-width: 60ch; margin: 0; font-size: 0.9rem; }
+  @media (max-width: 680px) {
+    .activity-header { align-items: start; flex-direction: column; }
+    .activity-bottom { align-items: start; }
+    .activity-scroll { overscroll-behavior-x: contain; }
+  }
+</style>

@@ -1,0 +1,49 @@
+name: Refresh GitHub contribution calendar
+
+"on":
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/github-activity.yml
+      - scripts/update-github-activity.mjs
+      - src/lib/github-activity.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-github-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'ruishinor/holf-services-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: true
+      - name: Node 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22.23.5
+      - name: Fetch public GitHub contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN || github.token }}
+        run: node scripts/update-github-activity.mjs
+      - name: Commit changed snapshot
+        run: |
+          if git diff --quiet -- src/content/github-activity.json; then
+            echo 'No contribution calendar changes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/content/github-activity.json
+          git commit -m 'chore: refresh GitHub activity snapshot'
+          git push origin HEAD:main

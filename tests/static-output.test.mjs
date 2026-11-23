@@ -224,6 +224,11 @@ const enHome = await readFile(join(dist, 'en/index.html'), 'utf8');
 const noHome = await readFile(join(dist, 'no/index.html'), 'utf8');
 const enProjects = await readFile(join(dist, 'en/projects/index.html'), 'utf8');
 const noProjects = await readFile(join(dist, 'no/prosjekter/index.html'), 'utf8');
+
+for (const [label, html] of Object.entries({ enHome, noHome, enProjects, noProjects })) {
+  assert.match(html, /data-github-activity/, `${label}: missing GitHub activity section`);
+  assert.match(html, /https:\/\/github\.com\/ruishinor/, `${label}: missing GitHub profile link`);
+}
 const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');
 const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'), 'utf8');
 const enPolarisEvents = await readFile(join(dist, 'en/projects/polaris-events-and-scenarios/index.html'), 'utf8');
