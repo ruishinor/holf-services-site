@@ -1306,3 +1306,19 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 /* Diagramstudio utility entry is separate from curated portfolio taxonomy. */
 .holf-utility-entry { padding-bottom: 2rem; }
 .holf-utility-entry > .eyebrow { margin: 0 0 .8rem; }
+/* Projects page: two supporting elements directly below the introduction. */
+.projects-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.projects-support-grid > * { min-width: 0; }
+.projects-support-grid .holf-utility-entry { width: 100%; padding: 0; }
+.projects-support-grid .holf-utility-entry > .eyebrow { margin-bottom: 0.8rem; }
+.projects-support-grid .diagramstudio-card { width: 100%; max-width: none; }
+@media (max-width: 980px) {
+  .projects-support-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}

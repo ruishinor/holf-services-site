@@ -240,10 +240,13 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
     <p><InlineStrong text={copy.pages.projects.intro} /></p>
   </section>
 
-  <section class="section-shell holf-utility-entry" aria-label={lang === 'no' ? 'Verktøy' : 'Utilities'}>
-    <p class="eyebrow">{lang === 'no' ? 'VERKTØY' : 'UTILITY'}</p>
-    <DiagramstudioCard lang={lang} />
-  </section>
+  <div class="section-shell projects-support-grid" data-projects-support>
+    <section class="holf-utility-entry" aria-label={lang === 'no' ? 'Verktøy' : 'Utilities'}>
+      <p class="eyebrow">{lang === 'no' ? 'VERKTØY' : 'UTILITY'}</p>
+      <DiagramstudioCard lang={lang} />
+    </section>
+    <GitHubActivity lang={lang} compact />
+  </div>
 
   <section
     class="project-search section-shell"
@@ -405,7 +408,6 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
       </div>
     </section>
   </div>
-  <GitHubActivity lang={lang} />
 </main>
 
 <SiteFooter lang={lang} copy={copy} />
