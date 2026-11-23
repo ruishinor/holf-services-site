@@ -26,6 +26,94 @@ async function clickSvgLabel(page, locator) {
   await page.mouse.click(target.x, target.y);
 }
 
+
+async function clickDiagramArrow(page, index) {
+  const selector = '#rendered [data-graph-edge-index="' + index + '"]';
+  const arrow = page.locator(selector);
+  // The site's html { scroll-behavior: smooth } can move the SVG *after*
+  // a viewport coordinate is sampled. Disable that animation for this test.
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  await arrow.scrollIntoViewIfNeeded();
+  const point = await arrow.evaluate(async path => {
+    path.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    let previous = null, stableFrames = 0;
+    for (let frame = 0; frame < 30; frame++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const box = path.getBoundingClientRect();
+      const geometry = [box.x, box.y, scrollX, scrollY];
+      if (previous && geometry.every((v, i) => Math.abs(v - previous[i]) < 0.2)) stableFrames++;
+      else stableFrames = 0;
+      previous = geometry;
+      if (stableFrames >= 3) break;
+    }
+    if (stableFrames < 3) return null;
+    for (const fraction of [.18, .28, .38, .52, .62, .72, .82]) {
+      const local = path.getPointAtLength(path.getTotalLength() * fraction);
+      const screen = local.matrixTransform(path.getScreenCTM());
+      const hit = document.elementFromPoint(screen.x, screen.y);
+      if (hit === path || path.contains(hit)) return { x: screen.x, y: screen.y };
+    }
+    return null;
+  });
+  expect(point, 'stable, visible clickable arrow segment').not.toBeNull();
+  const actualTarget = await page.evaluate(({ x, y }) =>
+    document.elementFromPoint(x, y)?.closest('[data-graph-edge-index]')?.dataset.graphEdgeIndex ?? null, point);
+  expect(actualTarget, 'the intended arrow must still own the pointer hit target').toBe(String(index));
+  await page.mouse.click(point.x, point.y);
+}
+test('visible preview actions are direct, English and Norwegian labels are readable', async ({ page }) => {
+  for(const [path, add, connect, delArrow, delBox, hint] of [
+    [route, 'Legg til boks', 'Koble bokser', 'Slett pil', 'Slett boks', 'Valgt boks: Frontend'],
+    ['/utilities/diagramstudio/en/', 'Add box', 'Connect boxes', 'Delete arrow', 'Delete box', 'Selected box: Frontend']
+  ]){
+    await page.goto(path);
+    await expect(page.locator('#canvas-add')).toHaveText(add);
+    await expect(page.locator('#canvas-connect')).toHaveText(connect);
+    await expect(page.locator('#canvas-edge-delete')).toHaveText(delArrow);
+    await expect(page.locator('#canvas-delete-node')).toHaveText(delBox);
+    await expect(page.locator('#canvas-selection')).toHaveText(hint);
+    await expect(page.locator('#canvas-graph-more')).not.toHaveAttribute('open');
+    if(path===route)await expect(page.locator('.ds-page .lead')).toContainText('forhåndsvisningen. Åpne');
+    const text=await page.locator('.ds-page').innerText();
+    expect(text).not.toMatch(/\u00c3|\u00c2|\ufffd|\u00e2(?:\u2020|\u20ac|\u02c6)/u);
+  }
+});
+
+test('clicking a box selects it; connect and delete arrows without advanced controls', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#rendered [data-graph-node="n0"] rect').click({position:{x:8,y:8}});
+  await expect(page.locator('#canvas-selection')).toContainText('Frontend');
+  await expect(page.locator('#canvas-inline-editor')).toBeHidden();
+  await page.locator('#canvas-connect').click();
+  await expect(page.locator('#canvas-connect')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#canvas-cancel-action')).toBeVisible();
+  await page.locator('#rendered [data-graph-node="n2"] rect').click({position:{x:8,y:8}});
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Database/);
+  await expect(page.locator('#canvas-connect')).toHaveAttribute('aria-pressed','false');
+  await clickDiagramArrow(page,3);
+  await expect(page.locator('#canvas-selection')).toContainText('Frontend');
+  await expect(page.locator('#canvas-selection')).toContainText('Database');
+  await expect(page.locator('#rendered [data-graph-edge-index="3"]')).toHaveClass(/canvas-selected-arrow/);
+  await page.locator('#canvas-edge-delete').click();
+  await expect(page.locator('#prompt')).not.toHaveValue(/Frontend -> Database/);
+  await page.locator('#canvas-undo').click();
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Database/);
+  await expect(page.locator('#canvas-graph-more')).not.toHaveAttribute('open');
+});
+
+test('Delete arrow mode removes the clicked arrow, not the first arrow', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#canvas-edge-delete').click();
+  await expect(page.locator('#canvas-edge-delete')).toHaveAttribute('aria-pressed','true');
+  await clickDiagramArrow(page,2);
+  await expect(page.locator('#prompt')).not.toHaveValue(/Backend -> Redis cache/);
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
+  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Database/);
+  await expect(page.locator('#canvas-edge-delete')).toHaveAttribute('aria-pressed','false');
+  await page.locator('#canvas-undo').click();
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(3);
+});
+
 test('architecture graph editor preserves typed nodes, explicit edges and editable positions', async ({ page }) => {
   await page.goto(route);
   await page.locator('#editor > summary').click();
@@ -250,8 +338,8 @@ test('canvas architecture add stays open until committed; invalid rename keeps f
   await page.locator('#canvas-save').click();
   await expect(page.locator('#rendered [data-graph-node]')).toHaveCount(5);
   await expect(page.locator('#rendered svg')).toContainText('Worker');
-  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
-  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Worker/);
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(3);
+  await expect(page.locator('#prompt')).not.toHaveValue(/Backend -> Worker/);
   await clickSvgLabel(page, page.locator('#rendered text[data-canvas-slot="nodes:4"]'));
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Frontend');
@@ -261,8 +349,8 @@ test('canvas architecture add stays open until committed; invalid rename keeps f
   await page.locator('#canvas-value').fill('Processing worker');
   await page.locator('#canvas-save').click();
   await expect(page.locator('#canvas-inline-editor')).toBeHidden();
-  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Processing worker/);
-  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
+  await expect(page.locator('#prompt')).not.toHaveValue(/Backend -> Processing worker/);
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(3);
 });
 
 test('mind-map labels edit from their boxes, including under overlapping SVG text', async ({ page }) => {
@@ -301,7 +389,7 @@ test('preview can connect multiple boxes, edit arrows, delete a box and undo', a
   await page.goto(route);
   await expect(page.locator('#editor')).not.toHaveAttribute('open');
   await expect(page.locator('#canvas-graph-tools')).toBeVisible();
-  await page.locator('#canvas-node-select').selectOption('n0');
+  await page.locator('#rendered [data-graph-node="n0"] rect').click({position:{x:8,y:8}});
   await page.locator('#canvas-connect').click();
   await expect(page.locator('#canvas-connect')).toHaveAttribute('aria-pressed','true');
   await page.locator('#rendered [data-graph-node="n2"]').focus();
@@ -309,7 +397,7 @@ test('preview can connect multiple boxes, edit arrows, delete a box and undo', a
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(4);
   await expect(page.locator('#canvas-inline-editor')).toBeHidden();
 
-  await page.locator('#canvas-node-select').selectOption('n0');
+  await page.locator('#rendered [data-graph-node="n0"] rect').click({position:{x:8,y:8}});
   await page.locator('#canvas-connect').click();
   await page.locator('#rendered [data-graph-node="n3"] rect').click();
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(5);
@@ -336,7 +424,7 @@ test('preview can connect multiple boxes, edit arrows, delete a box and undo', a
 
 test('preview box properties and rename work without expanding the external editor', async ({ page }) => {
   await page.goto(route);
-  await page.locator('#canvas-node-select').selectOption('n1');
+  await page.locator('#rendered [data-graph-node="n1"] rect').click({position:{x:8,y:8}});
   await page.locator('#canvas-rename').click();
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Service gateway');
@@ -357,30 +445,30 @@ test('deleting arrows never targets a different box', async ({ page }) => {
   // Database has exactly one incident arrow. Deleting it must not remove unrelated edges.
   await page.locator('#canvas-node-select').selectOption('n2');
   await expect(page.locator('#canvas-edge-select option')).toHaveCount(2);
-  await expect(page.locator('#canvas-edge-select option').nth(1)).toContainText('Backend â†’ Database');
-  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#canvas-edge-select option').nth(1)).toContainText('Backend → Database');
+  await expect(page.locator('#canvas-edge-select')).toHaveValue('');
   await page.locator('#canvas-edge-select').selectOption('1');
   await page.locator('#canvas-edge-delete').click();
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(2);
   await expect(page.locator('#canvas-edge-select option')).toHaveCount(1);
-  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#canvas-edge-select')).toHaveValue('');
   await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
   await expect(page.locator('#prompt')).toHaveValue(/Backend -> Redis cache/);
   await expect(page.locator('#prompt')).not.toHaveValue(/Backend -> Database/);
   // Changing to Redis must expose only Redis's incoming edge, not the first global edge.
   await page.locator('#canvas-node-select').selectOption('n3');
   await expect(page.locator('#canvas-edge-select option')).toHaveCount(2);
-  await expect(page.locator('#canvas-edge-select option').nth(1)).toContainText('Backend â†’ Redis cache');
-  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#canvas-edge-select option').nth(1)).toContainText('Backend → Redis cache');
+  await expect(page.locator('#canvas-edge-select')).toHaveValue('');
   await page.locator('#canvas-edge-select').selectOption('1');
   await page.locator('#canvas-edge-delete').click();
-  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#canvas-edge-select')).toHaveValue('');
   await expect(page.locator('#canvas-edge-select option')).toHaveCount(1);
   await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(1);
   // A box with no incident edges must not be able to delete the remaining global connection.
   await page.locator('#canvas-node-select').selectOption('n2');
-  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#canvas-edge-select')).toHaveValue('');
   await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
 });
 
