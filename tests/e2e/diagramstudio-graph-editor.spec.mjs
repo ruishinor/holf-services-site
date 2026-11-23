@@ -316,6 +316,7 @@ test('preview can connect multiple boxes, edit arrows, delete a box and undo', a
   await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Redis cache/);
 
   await page.locator('#canvas-graph-more > summary').click();
+  await page.locator('#canvas-node-select').selectOption('n2');
   await page.locator('#canvas-edge-select').selectOption('3');
   await page.locator('#canvas-edge-label').fill('Reads');
   await page.locator('#canvas-edge-update').click();
@@ -348,4 +349,53 @@ test('preview box properties and rename work without expanding the external edit
   await expect(page.locator('#editor')).not.toHaveAttribute('open');
   const selectedColor=await page.locator('.ds-page .preview').evaluate(el=>getComputedStyle(el,'::selection').backgroundColor);
   expect(selectedColor).not.toBe('rgb(139, 28, 28)');
+});
+
+test('deleting arrows never targets a different box', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#canvas-graph-more > summary').click();
+  // Database has exactly one incident arrow. Deleting it must not remove unrelated edges.
+  await page.locator('#canvas-node-select').selectOption('n2');
+  await expect(page.locator('#canvas-edge-select option')).toHaveCount(2);
+  await expect(page.locator('#canvas-edge-select option').nth(1)).toContainText('Backend â†’ Database');
+  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await page.locator('#canvas-edge-select').selectOption('1');
+  await page.locator('#canvas-edge-delete').click();
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(2);
+  await expect(page.locator('#canvas-edge-select option')).toHaveCount(1);
+  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
+  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Redis cache/);
+  await expect(page.locator('#prompt')).not.toHaveValue(/Backend -> Database/);
+  // Changing to Redis must expose only Redis's incoming edge, not the first global edge.
+  await page.locator('#canvas-node-select').selectOption('n3');
+  await expect(page.locator('#canvas-edge-select option')).toHaveCount(2);
+  await expect(page.locator('#canvas-edge-select option').nth(1)).toContainText('Backend â†’ Redis cache');
+  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await page.locator('#canvas-edge-select').selectOption('1');
+  await page.locator('#canvas-edge-delete').click();
+  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#canvas-edge-select option')).toHaveCount(1);
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(1);
+  // A box with no incident edges must not be able to delete the remaining global connection.
+  await page.locator('#canvas-node-select').selectOption('n2');
+  await expect(page.locator('#canvas-edge-delete')).toBeDisabled();
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
+});
+
+test('selecting an SVG arrow targets that arrow even when another box was selected', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#canvas-graph-more > summary').click();
+  await page.locator('#canvas-node-select').selectOption('n0');
+  const redisArrow=page.locator('#rendered [data-graph-edge-index="2"]');
+  await redisArrow.focus();
+  await redisArrow.press('Enter');
+  await expect(page.locator('#canvas-node-select')).toHaveValue('n1');
+  await expect(page.locator('#canvas-edge-select')).toHaveValue('2');
+  await page.locator('#canvas-edge-delete').click();
+  await expect(page.locator('#prompt')).not.toHaveValue(/Backend -> Redis cache/);
+  await expect(page.locator('#prompt')).toHaveValue(/Backend -> Database/);
+  await expect(page.locator('#prompt')).toHaveValue(/Frontend -> Backend/);
+  await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(2);
 });
