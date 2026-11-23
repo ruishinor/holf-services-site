@@ -5,13 +5,13 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
-const dir=path.join(root,'public','utilities','diagrammaker');
+const dir=path.join(root,'public','utilities','diagramstudio');
 const app=fs.readFileSync(path.join(dir,'app.js'),'utf8');
 const ext=fs.readFileSync(path.join(dir,'extensions.js'),'utf8');
 // Evaluate only pure functions. Registration/UI code is verified separately.
 const code=app.slice(0,app.lastIndexOf('addCards();'))+'\n'+ext.slice(0,ext.indexOf('// Hook the existing diagram selection'));
 const context=vm.createContext({console,Blob,TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,DecompressionStream,Response,atob});
-vm.runInContext(code,context,{filename:'diagrammaker-bundle.js'});
+vm.runInContext(code,context,{filename:'diagramstudio-bundle.js'});
 const evaluate=expression=>vm.runInContext(expression,context);
 let passed=0;
 function check(label,fn){try{fn();passed++; console.log('PASS',label);}catch(err){console.error('FAIL',label,err); process.exitCode=1;}}
@@ -61,11 +61,11 @@ async function asyncChecks(){
  try{
   const data=evaluate('zipStore({"foo.txt":new TextEncoder().encode("abc")})');context.zip=data;
   const out=await evaluate('zipRead(zip)');assert.equal(new TextDecoder().decode(out['foo.txt']),'abc');console.log('PASS ZIP Store extraction');passed++;
-  const file=path.join(root,'tests','diagrammaker-tests','deflated-fixture.xlsx');
+  const file=path.join(root,'tests','diagramstudio-tests','deflated-fixture.xlsx');
   if(fs.existsSync(file)){context.zip=new Uint8Array(fs.readFileSync(file));
    const f=await evaluate('zipRead(zip)');assert.ok(Object.keys(f).length>0);console.log('PASS deflated XLSX extraction');passed++;
   }
-  const bomb=path.join(root,'tests','diagrammaker-tests','bomb-fixture.xlsx');
+  const bomb=path.join(root,'tests','diagramstudio-tests','bomb-fixture.xlsx');
   if(fs.existsSync(bomb)){context.zip=new Uint8Array(fs.readFileSync(bomb));
    await assert.rejects(()=>evaluate('zipRead(zip)'),/(størrelse|overskrider|for stort)/);console.log('PASS streamed decompression stops at declared limit');passed++;
   }

@@ -51,10 +51,10 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
-      - name: Validate Diagrammaker logic, UML, XLSX limits and scoped PWA cache
+      - name: Validate Diagramstudio logic, UML, XLSX limits and scoped PWA cache
         run: |
-          node tests/diagrammaker-tests/smoke.mjs
-          node tests/diagrammaker-tests/service-worker.mjs
+          node tests/diagramstudio-tests/smoke.mjs
+          node tests/diagramstudio-tests/service-worker.mjs
 
       - name: Run public content tests
         run: npm run test:content

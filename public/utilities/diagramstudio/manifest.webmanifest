@@ -1,0 +1,31 @@
+{
+  "name": "Diagramstudio | Holf.Services",
+  "short_name": "Diagramstudio",
+  "description": "Lag og last ned diagrammer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1820",
+  "theme_color": "#0f1820",
+  "lang": "nb",
+  "icons": [
+    {
+      "src": "/favicon-holf-services.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1303,6 +1303,6 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
   [data-reveal] { opacity: 1; transform: none; }
 }
 
-/* Diagrammaker utility entry is separate from curated portfolio taxonomy. */
+/* Diagramstudio utility entry is separate from curated portfolio taxonomy. */
 .holf-utility-entry { padding-bottom: 2rem; }
 .holf-utility-entry > .eyebrow { margin: 0 0 .8rem; }

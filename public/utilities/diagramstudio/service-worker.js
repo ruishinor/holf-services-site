@@ -1,9 +1,8 @@
-/* Diagrammaker only: never read/delete/intercept another Holf.Services cache or route. */
-const CACHE_PREFIX = 'holf-diagrammaker-';
-const CACHE_NAME = CACHE_PREFIX + 'v6-correctness';
+/* Diagramstudio only: never read/delete/intercept another Holf.Services cache or route. */
+const CACHE_PREFIX = 'holf-diagramstudio-';
+const CACHE_NAME = CACHE_PREFIX + 'v7-astro-shell';
 const ASSETS = [
-  './', './index.html', './app.css', './app.js', './extensions.js',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'
+  './', './en/', './app.js', './extensions.js', './manifest.webmanifest'
 ];
 const SCOPE_URL = new URL(self.registration.scope);
 const ALLOWED = new Set(ASSETS.map(path => new URL(path, SCOPE_URL).pathname));
@@ -25,7 +24,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE_NAME);
     if(request.mode === 'navigate') {
       try { return await fetch(request); }
-      catch { return (await cache.match('./index.html')) || Response.error(); }
+      catch { return (await cache.match(url.pathname.endsWith('/en/') ? './en/' : './')) || Response.error(); }
     }
     // Network-first for version-sensitive app assets. A release or rollback refreshes
     // cached JS/CSS on the next online access even if the SW script is unchanged.

@@ -1,0 +1,82 @@
+---
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import '../../styles/diagramstudio.css';
+import copyNo from '../../content/copy.no.json';
+import copyEn from '../../content/copy.en.json';
+
+type Lang = 'no' | 'en';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const english = lang === 'en';
+const copy = english ? copyEn : copyNo;
+const alternateHref = english ? '/utilities/diagramstudio/' : '/utilities/diagramstudio/en/';
+---
+<SiteHeader lang={lang} copy={copy} currentPage="none" alternateHref={alternateHref} />
+<main id="main-content" class="section-shell ds-page">
+
+  <div class="eyebrow">{english ? 'TOOLS' : 'VERKTØY'}</div>
+  <h1>Diagramstudio</h1>
+  <p class="lead">{english ? 'Choose a diagram type, enter the details and see the result.' : 'Velg en diagramtype, skriv inn innholdet og se resultatet.'}</p>
+  <section class="controls" id="editor" aria-labelledby="editor-heading">
+    <div class="editor-title"><h2 id="editor-heading">{english ? 'Create a diagram' : 'Lag et diagram'}</h2><span class="selected-tag" id="selected-label">Systemarkitektur</span></div>
+    <label for="prompt">{english ? 'Content' : 'Innhold'}</label>
+    <textarea id="prompt" maxlength="2200" spellcheck="false">Frontend, Backend, Database, Redis cache</textarea>
+    <p id="syntax" class="hint"></p>
+    <div class="actions">
+      <div class="selection"><label for="kind">{english ? 'Diagram type' : 'Diagramtype'}</label><select id="kind"></select></div>
+      <button class="action" id="generate" type="button">{english ? 'Create diagram' : 'Lag diagram'}</button>
+      <button class="action secondary" id="download" type="button" disabled>{english ? 'Download HTML' : 'Last ned HTML'}</button>
+    </div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section class="preview" aria-labelledby="preview-heading">
+    <div class="bar"><span class="dots" aria-hidden="true">●●●</span><span id="preview-heading">diagram.html</span><span class="bar-note">{english ? 'Preview' : 'Forhåndsvisning'}</span></div>
+    <div class="paper" id="rendered"></div>
+    <div class="caption">{english ? 'Scroll sideways to view wide diagrams.' : 'Bla sidelengs for å se brede diagrammer.'}</div>
+  </section>
+  <section class="controls transfer" id="transfer" aria-labelledby="transfer-heading">
+    <div class="editor-title"><h2 id="transfer-heading">{english ? 'Files' : 'Filer'}</h2><span class="selected-tag">{english ? 'On your device' : 'På enheten din'}</span></div>
+    <p class="transfer-intro">{english ? 'Download your diagram as an image, PDF or PowerPoint, or use an Excel or Markdown template.' : 'Last ned som bilde, PDF eller PowerPoint, eller bruk en Excel- eller Markdown-mal.'}</p>
+    <div class="transfer-actions">
+      <button class="action" id="export-png" type="button">{english ? 'Download PNG' : 'Last ned PNG'}</button>
+      <button class="action" id="export-pdf" type="button">{english ? 'Download PDF' : 'Last ned PDF'}</button>
+      <button class="action" id="export-pptx" type="button">{english ? 'Download PowerPoint' : 'Last ned PowerPoint'}</button>
+      <button class="action secondary" id="print-diagram" type="button">{english ? 'Print' : 'Skriv ut'}</button>
+      <label for="pdf-page" class="sr-only">{english ? 'PDF page size' : 'PDF-sidestørrelse'}</label>
+      <select id="pdf-page" title="Sidestørrelse for PDF">
+        <option value="remarkable">PDF · reMarkable 4:3</option>
+        <option value="a4-landscape">{english ? 'PDF · A4 landscape' : 'PDF · A4 liggende'}</option>
+        <option value="a4-portrait">{english ? 'PDF · A4 portrait' : 'PDF · A4 stående'}</option>
+      </select>
+    </div>
+    <div class="template-grid">
+      <div class="import-control">
+        <label>{english ? 'Get a template' : 'Hent en mal'}</label>
+        <div class="transfer-actions">
+          <button class="action secondary" id="template-xlsx" type="button">{english ? 'Excel template (.xlsx)' : 'Excel-mal (.xlsx)'}</button>
+          <button class="action secondary" id="template-md" type="button">{english ? 'Markdown template (.md)' : 'Markdown-mal (.md)'}</button>
+        </div>
+      </div>
+      <div class="import-control">
+        <label for="file-import">{english ? 'Open a completed template' : 'Åpne en utfylt mal'}</label>
+        <input id="file-import" type="file" accept=".xlsx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/markdown">
+        <p class="hint">{english ? 'Use a template from this tool (up to 2 MB).' : 'Bruk en mal fra dette verktøyet (maks 2 MB).'}</p>
+      </div>
+    </div>
+    <p class="field-help" id="template-fields"></p>
+    <div class="pwa-panel"><button class="action secondary" id="install-app" type="button" hidden>{english ? 'Install app' : 'Installer app'}</button><p class="hint" id="pwa-status"></p></div>
+    <p class="subtle-status" id="transfer-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="design-section" aria-labelledby="featured-heading">
+    <div class="section-head"><h2 id="featured-heading">{english ? 'Popular diagrams' : 'Populære diagrammer'}</h2><p>{english ? 'Pick an example to get started' : 'Velg et eksempel for å begynne'}</p></div>
+    <div id="featured-grid" class="design-grid"></div>
+  </section>
+  <section class="design-section" aria-labelledby="other-heading">
+    <div class="section-head other-head"><h2 id="other-heading">{english ? 'More diagram types' : 'Flere diagramtyper'}</h2><p>{english ? 'More examples to try' : 'Flere eksempler å prøve'}</p></div>
+    <div id="other-grid" class="design-grid"></div>
+  </section>
+</main>
+<SiteFooter lang={lang} copy={copy} showContactCta={false} />
+<script is:inline src="/utilities/diagramstudio/app.js"></script>
+<script is:inline src="/utilities/diagramstudio/extensions.js"></script>

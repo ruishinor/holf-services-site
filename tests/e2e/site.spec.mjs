@@ -529,7 +529,10 @@ test('contact pages expose one direct professional email path', async ({ page })
     // The contact contract is one keyboard-accessible email action and
     // usable navigation, not an undocumented fixed footer pixel height.
     await expect(page.locator('.site-footer')).toBeVisible();
-    await expect(page.locator('.site-footer nav a[href="/utilities/diagrammaker/"]')).toBeVisible();
+    const studioHref = route.startsWith('/en/')
+      ? '/utilities/diagramstudio/en/'
+      : '/utilities/diagramstudio/';
+    await expect(page.locator(`.site-footer nav a[href="${studioHref}"]`)).toBeVisible();
 
     const layout = await page.evaluate(() => {
       const footer = document.querySelector('.site-footer');
