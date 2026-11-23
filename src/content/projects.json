@@ -2216,8 +2216,15 @@
       "en": "Actual ProgressPal RPG home screen showing current quest, programme progress, and Pathways, Technology Reference, Mikroøkt and Utviklerblikk",
       "no": "Skjermbilde fra ProgressPal med aktivt oppdrag, programfremdrift og innganger til Pathways, Teknologioppslag, Mikroøkt og Utviklerblikk"
     },
-    "url": "https://progress-pal-seven.vercel.app/",
+    "url": "",
     "links": [
+      {
+        "label": {
+          "en": "Open app",
+          "no": "?pne appen"
+        },
+        "url": "https://progress-pal-seven.vercel.app/"
+      },
       {
         "label": {
           "en": "Source code on GitHub",
