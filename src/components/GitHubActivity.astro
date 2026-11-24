@@ -1,7 +1,7 @@
 ---
 import site from '../content/site.json';
 import rawActivity from '../content/github-activity.json';
-import { prepareGitHubActivity } from '../lib/github-activity.mjs';
+import { prepareGitHubActivity, contributionCountBucket, summarizeContributionCounts } from '../lib/github-activity.mjs';
 
 type Day = { date: string; count: number; level: number };
 type Snapshot = {
@@ -18,6 +18,8 @@ type PreparedActivity = {
 interface Props { lang: 'en' | 'no'; compact?: boolean; }
 const { lang, compact = false } = Astro.props;
 const activity = prepareGitHubActivity(rawActivity as Snapshot) as PreparedActivity | null;
+// COUNT_SCALE_2026_V1: derived from the current snapshot; never hardcode activity totals.
+const activityMetrics = compact && activity ? summarizeContributionCounts(activity) : null;
 const github = site.links.github;
 const norwegian = lang === 'no';
 const locale = norwegian ? 'nb-NO' : 'en-GB';
@@ -30,6 +32,17 @@ const formattedDate = (date: string) => new Intl.DateTimeFormat(locale, {
 const formattedMonth = (date: string) => new Intl.DateTimeFormat(locale, {
   month: 'short', timeZone: 'UTC'
 }).format(new Date(`${date}T12:00:00Z`));
+const lastMonthLabel = activityMetrics
+  ? new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(`${activityMetrics.recentMonth}-01T12:00:00Z`))
+  : null;
+// The latest displayed calendar day, rather than today's date, defines this partial-month cutoff.
+const lastCalendarDay = activity?.weeks.at(-1)?.days.at(-1)?.date ?? null;
+const lastCalendarDayLabel = lastCalendarDay
+  ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' })
+      .format(new Date(`${lastCalendarDay}T12:00:00Z`))
+  : null;
+const compactCountRanges = ['0', '1–4', '5–14', '15–39', '40–99', '100+'];
 const firstX = compact ? 24 : 29;
 const firstY = compact ? 18 : 27;
 const step = compact ? 12 : 14;
@@ -79,6 +92,9 @@ const totalLabel = activity
       <>
         <div class="activity-summary">
           <strong>{totalLabel}</strong>
+          {compact && activityMetrics && (
+            <span class="activity-active-days">{activityMetrics.activeDays.toLocaleString(locale)} {norwegian ? 'aktive dager' : 'active days'}</span>
+          )}
           {activity.updatedAt && !compact && (
             <span>{norwegian ? 'Oppdatert' : 'Updated'} <time datetime={activity.updatedAt}>{formattedDate(activity.updatedAt)}</time></span>
           )}
@@ -100,7 +116,9 @@ const totalLabel = activity
             aria-labelledby={`${chartTitleId} ${chartDescriptionId}`}
           >
             <title id={chartTitleId}>{norwegian ? 'GitHub-bidragskalender' : 'GitHub contribution calendar'}</title>
-            <desc id={chartDescriptionId}>{totalLabel}</desc>
+            <desc id={chartDescriptionId}>{compact
+              ? `${totalLabel}. ${norwegian ? 'Fargeskala, bidrag per dag' : 'Color scale, contributions per day'}: 0, 1–4, 5–14, 15–39, 40–99, 100+.`
+              : totalLabel}</desc>
             {activity.months.map((month) => (
               <text class="activity-axis" x={firstX + month.index * step} y="12">{formattedMonth(month.date)}</text>
             ))}
@@ -118,7 +136,7 @@ const totalLabel = activity
                 width={compact ? 9 : 10}
                 height={compact ? 9 : 10}
                 rx="2"
-                class={`activity-square activity-square--${day.level}`}
+                class={`activity-square activity-square--${compact ? contributionCountBucket(day.count) : day.level}`}
               >
                 <title>{`${formattedDate(day.date)}: ${day.count.toLocaleString(locale)} ${norwegian ? 'bidrag' : (day.count === 1 ? 'contribution' : 'contributions')}`}</title>
               </rect>
@@ -126,13 +144,36 @@ const totalLabel = activity
           </svg>
         </div>
         <div class="activity-bottom">
-          <span class="activity-note">{compact && activity.updatedAt ? (
-            <>{norwegian ? 'Oppdatert' : 'Updated'} <time datetime={activity.updatedAt}>{formattedDate(activity.updatedAt)}</time></>
+          <span class="activity-note">{compact && activityMetrics ? (
+            <>
+              <span class="activity-month-metric">
+                {lastMonthLabel} ({norwegian ? 'til og med' : 'through'} {lastCalendarDayLabel}): {activityMetrics.recentMonthContributions.toLocaleString(locale)} · {activityMetrics.recentMonthPercentage.toLocaleString(locale, { maximumFractionDigits: 1 })}% {norwegian ? 'av siste 12 måneder' : 'of past-year total'}
+              </span>
+              {activity.updatedAt && <span class="activity-update">{norwegian ? 'Oppdatert' : 'Updated'} <time datetime={activity.updatedAt}>{formattedDate(activity.updatedAt)}</time></span>}
+            </>
           ) : (norwegian ? 'Viser det GitHub registrerer som bidrag.' : 'Shows contributions counted by GitHub.')}</span>
-          <div class="activity-legend" aria-hidden="true">
-            <span>{norwegian ? 'Færre' : 'Less'}</span>
-            {[0, 1, 2, 3, 4].map((level) => <i class={`activity-key activity-square--${level}`}></i>)}
-            <span>{norwegian ? 'Flere' : 'More'}</span>
+          <div class="activity-legend" role="group" aria-label={compact
+            ? (norwegian ? 'Bidrag per dag, seks intervaller' : 'Contributions per day, six ranges')
+            : (norwegian ? 'Færre til flere bidrag' : 'Fewer to more contributions')}>
+            {compact ? (
+              <>
+                <span class="activity-legend-title">{norwegian ? 'Bidrag/dag' : 'Contributions/day'}</span>
+                <ul class="activity-legend-ranges">
+                  {compactCountRanges.map((range, level) => (
+                    <li>
+                      <i aria-hidden="true" class={`activity-key activity-square--${level}`}></i>
+                      <span>{range}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <>
+                <span>{norwegian ? 'Færre' : 'Less'}</span>
+                {[0, 1, 2, 3, 4].map((level) => <i aria-hidden="true" class={`activity-key activity-square--${level}`}></i>)}
+                <span>{norwegian ? 'Flere' : 'More'}</span>
+              </>
+            )}
           </div>
         </div>
       </>
@@ -277,6 +318,7 @@ const totalLabel = activity
     padding-left: 2.65rem;
   }
   .github-activity--compact .activity-summary strong { font-size: 0.92rem; font-weight: 650; }
+  .github-activity--compact .activity-active-days { color: var(--muted); font-size: 0.77rem; font-weight: 600; white-space: nowrap; }
   .github-activity--compact .activity-scroll {
     width: 100%;
     min-width: 0;
@@ -291,24 +333,81 @@ const totalLabel = activity
     min-width: 0;
     margin: 0;
   }
-  .github-activity--compact .activity-bottom { margin-top: auto; padding-top: 0.3rem; }
-  .github-activity--compact .activity-note { font-size: 0.73rem; }
-  .github-activity--compact .activity-legend { font-size: 0.73rem; }
+  .github-activity--compact .activity-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-top: auto;
+    padding-top: 0.65rem;
+  }
+  .github-activity--compact .activity-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .github-activity--compact .activity-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+  }
+  .github-activity--compact .activity-legend-title { white-space: nowrap; color: var(--muted); }
+  .github-activity--compact .activity-legend-ranges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.8rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .github-activity--compact .activity-legend-ranges li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .github-activity--compact .activity-legend-ranges .activity-key { flex: 0 0 10px; }
+  .github-activity--compact .activity-month-metric { color: var(--muted); }
+  /* COUNT_SCALE_2026_V1: true daily-count buckets; highest intensity remains #8B0000. */
   .github-activity--compact .activity-square--0 { --activity-tone: #29343e; }
-  .github-activity--compact .activity-square--1 { --activity-tone: #E57777; }
-  .github-activity--compact .activity-square--2 { --activity-tone: #C44C4C; }
-  .github-activity--compact .activity-square--3 { --activity-tone: #A52B2B; }
-  .github-activity--compact .activity-square--4 { --activity-tone: #8B0000; }
+  .github-activity--compact .activity-square--1 { --activity-tone: #e8b3b3; }
+  .github-activity--compact .activity-square--2 { --activity-tone: #d88a8a; }
+  .github-activity--compact .activity-square--3 { --activity-tone: #c55d5d; }
+  .github-activity--compact .activity-square--4 { --activity-tone: #ab3333; }
+  .github-activity--compact .activity-square--5 { --activity-tone: #8B0000; }
   :global(html[data-theme='light']) .github-activity--compact .activity-square--0 { --activity-tone: #dbe4e9; }
-  :global(html[data-theme='light']) .github-activity--compact .activity-square--1 { --activity-tone: #E8B3B3; }
-  :global(html[data-theme='light']) .github-activity--compact .activity-square--2 { --activity-tone: #CC7777; }
-  :global(html[data-theme='light']) .github-activity--compact .activity-square--3 { --activity-tone: #AA3333; }
-  :global(html[data-theme='light']) .github-activity--compact .activity-square--4 { --activity-tone: #8B0000; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--1 { --activity-tone: #f2d4d4; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--2 { --activity-tone: #deaaaa; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--3 { --activity-tone: #c76b6b; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--4 { --activity-tone: #a93c3c; }
+  :global(html[data-theme='light']) .github-activity--compact .activity-square--5 { --activity-tone: #8B0000; }
   :global(html[data-theme='classic']) .github-activity--compact .activity-square--0 { --activity-tone: #353535; }
-  :global(html[data-theme='classic']) .github-activity--compact .activity-square--1 { --activity-tone: #E57777; }
-  :global(html[data-theme='classic']) .github-activity--compact .activity-square--2 { --activity-tone: #C44C4C; }
-  :global(html[data-theme='classic']) .github-activity--compact .activity-square--3 { --activity-tone: #A52B2B; }
-  :global(html[data-theme='classic']) .github-activity--compact .activity-square--4 { --activity-tone: #8B0000; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--1 { --activity-tone: #e8b3b3; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--2 { --activity-tone: #d88a8a; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--3 { --activity-tone: #c55d5d; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--4 { --activity-tone: #ab3333; }
+  :global(html[data-theme='classic']) .github-activity--compact .activity-square--5 { --activity-tone: #8B0000; }
+  /* A light perimeter keeps the darkest red distinct on dark backgrounds.
+     Preserve #8B0000 as the highest fill, including in the light theme. */
+  .github-activity--compact rect.activity-square--5 {
+    stroke: #ffe1e1;
+    stroke-width: 1.25px;
+    vector-effect: non-scaling-stroke;
+  }
+  :global(html[data-theme='light']) .github-activity--compact rect.activity-square--5 { stroke: #2e1212; }
+  .github-activity--compact .activity-legend-ranges .activity-key.activity-square--5 {
+    outline: 1px solid #ffe1e1;
+    outline-offset: 1px;
+  }
+  :global(html[data-theme='light']) .github-activity--compact .activity-legend-ranges .activity-key.activity-square--5 { outline-color: #2e1212; }
   .github-activity--compact .activity-unavailable { flex: 1; }
   @media (max-width: 680px) {
     .github-activity--compact .activity-scroll { overflow-x: auto; direction: rtl; }
