@@ -15,11 +15,21 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    # Match package-lock.json (@playwright/test 1.61.1).
+    # Image bundles Chromium, Firefox, WebKit and their Linux dependencies.
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble
+      options: --ipc=host
     timeout-minutes: 35
 
     steps:
       - name: Check out repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+
+      # The checkout is owned by the host runner, but shell steps run inside
+      # the Playwright container with a different UID. Trust only this path.
+      - name: Trust checked-out workspace inside container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Use Node.js 22
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -68,8 +78,9 @@ jobs:
       - name: Validate static production output
         run: npm run test:dist
 
-      - name: Install required browser matrix
-        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Verify preinstalled browser matrix
+        run: |
+          node -e "const fs = require('node:fs'); const { chromium, firefox, webkit } = require('@playwright/test'); for (const browser of [chromium, firefox, webkit]) { const executable = browser.executablePath(); if (!fs.existsSync(executable)) { console.error('Missing browser binary: ' + executable); process.exitCode = 1; } else { console.log('Ready: ' + executable); } }"
 
       # PR: 2 full-engine profiles + Firefox/WebKit security/utility smoke.
       # Push/release: preserve the full four-engine test matrix and viewport sweep.
