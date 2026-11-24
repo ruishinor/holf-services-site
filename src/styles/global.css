@@ -1322,3 +1322,12 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 @media (max-width: 980px) {
   .projects-support-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 }
+
+/* projects-support-search-2026 */
+/* Projects: visually pair Diagramstudio and search in the left support column. */
+.projects-support-grid .holf-utility-entry {align-self:start}
+.projects-support-grid .holf-utility-entry .diagramstudio-card {flex:0 0 auto}
+.projects-support-grid .holf-utility-entry .project-search {margin-top:.9rem;width:100%;max-width:none;padding:0}
+.projects-support-grid .holf-utility-entry .project-search-controls {max-width:none}
+.projects-support-grid .holf-utility-entry .project-search-status {margin-bottom:0}
+@media(max-width:980px){.projects-support-grid .holf-utility-entry {align-self:stretch}}

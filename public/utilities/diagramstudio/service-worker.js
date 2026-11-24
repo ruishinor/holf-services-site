@@ -1,8 +1,8 @@
 /* Diagramstudio only: never read/delete/intercept another Holf.Services cache or route. */
 const CACHE_PREFIX = 'holf-diagramstudio-';
-const CACHE_NAME = CACHE_PREFIX + 'v9-diagram-first-editor';
+const CACHE_NAME = CACHE_PREFIX + 'v10-unified-editor';
 const ASSETS = [
-  './', './en/', './app.js', './extensions.js', './manifest.webmanifest'
+  './', './en/', './app.js', './extensions.js', './editor-enhancements.js', './manifest.webmanifest'
 ];
 const SCOPE_URL = new URL(self.registration.scope);
 const ALLOWED = new Set(ASSETS.map(path => new URL(path, SCOPE_URL).pathname));
