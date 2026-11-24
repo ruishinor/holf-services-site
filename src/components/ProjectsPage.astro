@@ -245,32 +245,31 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
       <p class="eyebrow">{lang === 'no' ? 'VERKTØY' : 'UTILITY'}</p>
       <DiagramstudioCard lang={lang} />
     </section>
+    <section
+      class="project-search"
+      data-project-search
+      data-result-singular={copy.projectSearch.resultSingular}
+      data-result-plural={copy.projectSearch.resultPlural}
+      data-no-results={copy.projectSearch.noResults}
+      hidden
+    >
+      <label for={`project-search-${lang}`}><InlineStrong text={copy.projectSearch.label} /></label>
+      <div class="project-search-controls">
+        <input
+          id={`project-search-${lang}`}
+          type="search"
+          autocomplete="off"
+          placeholder={copy.projectSearch.placeholder}
+          data-project-search-input
+        />
+        <button type="button" class="button button-secondary" data-project-search-clear hidden>
+          <InlineStrong text={copy.projectSearch.clear} />
+        </button>
+      </div>
+      <p class="project-search-status" role="status" aria-live="polite" data-project-search-status></p>
+    </section>
     <GitHubActivity lang={lang} compact />
   </div>
-
-  <section
-    class="project-search section-shell"
-    data-project-search
-    data-result-singular={copy.projectSearch.resultSingular}
-    data-result-plural={copy.projectSearch.resultPlural}
-    data-no-results={copy.projectSearch.noResults}
-    hidden
-  >
-    <label for={`project-search-${lang}`}><InlineStrong text={copy.projectSearch.label} /></label>
-    <div class="project-search-controls">
-      <input
-        id={`project-search-${lang}`}
-        type="search"
-        autocomplete="off"
-        placeholder={copy.projectSearch.placeholder}
-        data-project-search-input
-      />
-      <button type="button" class="button button-secondary" data-project-search-clear hidden>
-        <InlineStrong text={copy.projectSearch.clear} />
-      </button>
-    </div>
-    <p class="project-search-status" role="status" aria-live="polite" data-project-search-status></p>
-  </section>
 
   <section class="project-search-output section-shell" data-project-search-results hidden>
     <ul class="project-search-results-list">

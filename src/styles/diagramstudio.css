@@ -182,6 +182,7 @@
 /* Prevent large diagrams from dominating the page. Default: fit both axes. */
 .ds-page .preview #rendered {display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;max-height:min(66vh,600px);overflow:auto;}
 .ds-page .preview:not(.is-fit) #rendered {justify-content:flex-start;}
+.ds-page .preview:not(.is-fit) #rendered svg {flex-shrink:0;}
 .ds-page .preview:fullscreen {display:flex;flex-direction:column;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#f6f5f0;}
 .ds-page .preview:fullscreen #rendered {flex:1 1 auto;min-height:0;max-height:none;}
 .ds-page .preview:fullscreen.is-fit #rendered svg {max-width:calc(100vw - 3rem);max-height:calc(100dvh - 12rem);}
@@ -232,3 +233,41 @@
 .ds-page .canvas-graph-tools button:focus-visible,.ds-page #rendered [data-graph-edge-index]:focus-visible {outline:3px solid #316d9c;outline-offset:3px;}
 .ds-page .canvas-graph-more {margin-top:.35rem;}
 .ds-page .canvas-graph-more > summary {font-weight:500;font-size:.8rem;}
+
+/* unified-editor-controls-2026 */
+/* Small preview controls; existing diagram-first editor is unchanged. */
+.ds-page .ds-zoom-controls { display:flex;align-items:center;gap:.35rem;margin-left:auto; }
+.ds-page .ds-zoom-controls .ds-tool-button { min-width:38px;min-height:38px;padding:.35rem;font-size:1.05rem; }
+.ds-page .ds-enhance-tools { display:grid;gap:.4rem;padding:.55rem .9rem;background:#f8f8f5;border-bottom:1px solid #d1d6d4;color:#27323d; }
+.ds-page .ds-enhance-tools[hidden],.ds-page .ds-enhance-form[hidden] { display:none!important; }
+.ds-page .ds-enhance-row { display:flex;align-items:center;gap:.45rem;flex-wrap:wrap; }
+.ds-page .ds-tool-button { min-height:40px;padding:.48rem .7rem;border:1px solid #9baab8;border-radius:5px;background:#fff;color:#23384c;font:650 .86rem Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer; }
+.ds-page .ds-tool-button:hover:not(:disabled) { border-color:#8b1c1c; }
+.ds-page .ds-tool-button:focus-visible { outline:3px solid #316d9c;outline-offset:2px; }
+.ds-page .ds-tool-button:disabled { opacity:.45;cursor:not-allowed; }
+.ds-page .ds-enhance-selected,.ds-page #ds-enhance-status { margin:0;color:#375269;font-size:.8rem; }
+.ds-page #ds-enhance-status:empty { display:none; }
+.ds-page #ds-enhance-status.error { color:#8b1c1c; }
+.ds-page .ds-enhance-form { display:grid;gap:.55rem;border-top:1px solid #d1d6d4;padding-top:.6rem;max-width:620px; }
+.ds-page .ds-enhance-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .8rem; }
+.ds-page .ds-enhance-fields label,.ds-page .ds-enhance-form > label { font-size:.8rem; }
+.ds-page .ds-enhance-fields :is(input,select),.ds-page .ds-enhance-form > select { display:block;width:100%;min-width:0;min-height:38px;padding:.4rem .5rem;border:1px solid #9baab8;border-radius:5px;background:#fff;color:#23384c;font:inherit; }
+.ds-page .ds-enhance-actions { display:flex;gap:.5rem;flex-wrap:wrap; }
+.ds-page #rendered [data-ds-set] { cursor:grab;touch-action:none; }
+.ds-page #rendered [data-ds-set]:active { cursor:grabbing; }
+.ds-page #rendered [data-ds-region] { cursor:text; }
+.ds-page #rendered [data-ds-region]:focus-visible,.ds-page #rendered [data-ds-set]:focus-visible { outline:3px solid #316d9c;outline-offset:3px; }
+.ds-page #rendered [data-ds-edge] { cursor:pointer; }
+.ds-page #rendered [data-ds-node] { cursor:pointer; }
+.ds-page #rendered [data-ds-edge].ds-selected { stroke:#316d9c;stroke-opacity:.6; }
+.ds-page #rendered [data-ds-node].ds-selected { stroke:#316d9c;stroke-width:3; }
+.ds-page #rendered [data-ds-item].ds-selected { stroke:#316d9c;stroke-width:3; }
+.ds-page .ds-enhance-row #canvas-add { background:#8b1c1c;color:#fff;border-color:#8b1c1c; }
+.ds-page #rendered [data-ds-set].ds-selected { stroke:#316d9c;stroke-width:4; }
+.ds-page #rendered text.ds-selected { text-decoration:underline; }
+@media (max-width:700px) {
+ .ds-page .ds-zoom-controls { margin-left:0; }
+ .ds-page .ds-enhance-tools { padding:.55rem .7rem; }
+ .ds-page .ds-enhance-fields { grid-template-columns:minmax(0,1fr); }
+ .ds-page .ds-tool-button { min-height:43px; }
+}

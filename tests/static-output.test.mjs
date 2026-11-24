@@ -235,7 +235,7 @@ for (const [label, html] of Object.entries({ enProjects, noProjects })) {
   const activity = html.indexOf('data-github-activity', support);
   const search = html.indexOf('data-project-search', support);
   assert.ok(support > 0, `${label}: missing shared supporting section`);
-  assert.ok(studio > support && activity > studio && search > activity, `${label}: GitHub activity must sit after Diagramstudio and before project search`);
+  assert.ok(studio > support && search > studio && activity > search, `${label}: Search must sit beneath Diagramstudio and before GitHub activity`);
   assert.match(html.slice(support, activity + 60), /github-activity--compact/, `${label}: missing compact GitHub activity variant`);
   assert.equal(html.match(/data-github-activity/g)?.length, 1, `${label}: GitHub activity must be rendered exactly once`);
 }

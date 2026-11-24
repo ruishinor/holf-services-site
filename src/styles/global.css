@@ -1322,3 +1322,18 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
 @media (max-width: 980px) {
   .projects-support-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 }
+
+/* projects-support-search-2026 */
+.projects-support-grid > .holf-utility-entry {grid-column:1;grid-row:1}
+.projects-support-grid > .project-search {grid-column:1;grid-row:2;width:100%;max-width:none;padding:0}
+.projects-support-grid > .github-activity--compact {grid-column:2;grid-row:1}
+.projects-support-grid > .project-search .project-search-controls {max-width:none}
+.projects-support-grid > .project-search .project-search-status {margin-bottom:0}
+@media(max-width:980px){
+  .projects-support-grid > .holf-utility-entry,
+  .projects-support-grid > .project-search,
+  .projects-support-grid > .github-activity--compact {
+    grid-column:1;
+    grid-row:auto;
+  }
+}
