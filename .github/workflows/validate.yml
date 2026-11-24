@@ -87,11 +87,14 @@ jobs:
       - name: Validate PR browser behavior and security contracts
         if: github.event_name == 'pull_request'
         env:
+          HOME: /root
           HOLF_E2E_TIER: pr
         run: npm run test:e2e:matrix
 
       - name: Validate full release browser matrix
         if: github.event_name != 'pull_request'
+        env:
+          HOME: /root
         run: npm run test:e2e:matrix
 
       - name: Enforce built-asset budgets

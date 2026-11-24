@@ -364,7 +364,6 @@ const requiredCommands = [
   'npm run test:content',
   'npm run build:site',
   'npm run test:dist',
-  'npx playwright install --with-deps chromium firefox webkit',
   'npm run budget:check'
 ];
 let previousCommandPosition = -1;
@@ -376,6 +375,35 @@ for (const command of requiredCommands) {
   assert.ok(position > previousCommandPosition, `CI must execute ${command} in release order`);
   assert.doesNotMatch(step, /continue-on-error:\s*true/, `CI must not bypass ${command}`);
   previousCommandPosition = position;
+}
+// Browser setup supports either a blocking installation or a verified preinstalled
+// browser matrix. Both must preserve the blocking release-validation contract.
+const browserInstallCommand = 'npx playwright install --with-deps chromium firefox webkit';
+const browserInstallStep = stepFor(browserInstallCommand);
+const preinstalledStep = workflowSteps.findIndex(step =>
+  /^ {6}- name: Verify preinstalled browser matrix\s*$/m.test(step)
+);
+assert.ok((browserInstallStep >= 0) !== (preinstalledStep >= 0),
+  'CI must select exactly one browser setup strategy');
+const browserSetupIndex = browserInstallStep >= 0 ? browserInstallStep : preinstalledStep;
+assert.ok(browserSetupIndex > stepFor('npm run test:dist') &&
+  browserSetupIndex < stepFor('npm run budget:check'),
+  'Browser setup must follow static-output checks and precede asset budgets');
+const browserSetup = workflowSteps[browserSetupIndex];
+assert.doesNotMatch(browserSetup, /continue-on-error:\s*true/,
+  'Browser setup must not be non-blocking');
+if (preinstalledStep >= 0) {
+  const installedVersion = packageJson.devDependencies['@playwright/test'].replace(/^[^\d]*/, '');
+  assert.ok(workflow.includes(`image: mcr.microsoft.com/playwright:v${installedVersion}-noble`),
+    'CI container must match the installed Playwright version');
+  assert.match(browserSetup, /chromium,\s*firefox,\s*webkit/,
+    'The preinstalled browser check must cover all three engines');
+  assert.match(browserSetup, /browser\.executablePath\(\)/,
+    'The preinstalled browser check must resolve each executable');
+  assert.match(browserSetup, /fs\.existsSync\(executable\)/,
+    'The preinstalled browser check must verify executable existence');
+  assert.match(browserSetup, /process\.exitCode\s*=\s*1/,
+    'Missing browser binaries must fail validation');
 }
 const browserGates = workflowSteps
   .map((step, index) => ({step, index}))
