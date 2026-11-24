@@ -26,6 +26,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
 
+      # The checkout is owned by the host runner, but shell steps run inside
+      # the Playwright container with a different UID. Trust only this path.
+      - name: Trust checked-out workspace inside container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Use Node.js 22
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
