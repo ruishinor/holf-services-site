@@ -6,6 +6,33 @@ const LEVELS = new Map([
   ['FOURTH_QUARTILE', 4]
 ]);
 
+// COUNT_SCALE_2026_V1: fixed, interpretable daily-count bands for the compact chart.
+// These are independent of GitHub's account-relative contributionLevel quartiles.
+export function contributionCountBucket(count) {
+  if (!Number.isSafeInteger(count) || count < 0) throw new RangeError('Invalid contribution count.');
+  if (count >= 100) return 5;
+  if (count >= 40) return 4;
+  if (count >= 15) return 3;
+  if (count >= 5) return 2;
+  return count > 0 ? 1 : 0;
+}
+
+/** Metrics strictly derived from the same calendar that renders the heatmap. */
+export function summarizeContributionCounts(activity) {
+  if (!activity?.weeks?.length) return null;
+  const days = activity.weeks.flatMap((week) => week.days);
+  if (!days.length) return null;
+  const recentMonth = days.at(-1).date.slice(0, 7);
+  const activeDays = days.filter((day) => day.count > 0).length;
+  const recentMonthContributions = days
+    .filter((day) => day.date.startsWith(recentMonth))
+    .reduce((sum, day) => sum + day.count, 0);
+  const recentMonthPercentage = activity.totalContributions > 0
+    ? (recentMonthContributions / activity.totalContributions) * 100
+    : 0;
+  return { activeDays, recentMonth, recentMonthContributions, recentMonthPercentage };
+}
+
 function isDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(`${value}T12:00:00Z`);

@@ -45,3 +45,26 @@ for (const locale of ['en', 'no']) {
     });
   }
 }
+
+// COUNT_SCALE_2026_V1: verify the rendered compact chart uses count-based classes.
+test('compact contribution cells reflect actual daily count buckets', async ({ page }) => {
+  await page.goto('/en/projects/');
+  const calendar = page.locator('[data-projects-support] .github-activity--compact');
+  const cells = await calendar.locator('rect.activity-square').evaluateAll((nodes) => nodes.map((node) => ({
+    tooltip: node.querySelector('title')?.textContent ?? '',
+    level: [...node.classList].find((name) => name.startsWith('activity-square--')) ?? ''
+  })));
+  expect(cells.length).toBeGreaterThan(350);
+  const thresholds = (count) => count >= 100 ? 5 : count >= 40 ? 4 : count >= 15 ? 3 : count >= 5 ? 2 : count > 0 ? 1 : 0;
+  const counts = cells.map(({ tooltip }) => {
+    const match = tooltip.match(/: ([\d, ]+) contributions?$/);
+    expect(match, `Unexpected contribution tooltip: ${tooltip}`).not.toBeNull();
+    return Number(match[1].replace(/[^0-9]/g, ''));
+  });
+  cells.forEach(({ level }, i) => expect(level).toBe(`activity-square--${thresholds(counts[i])}`));
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  const activeDays = counts.filter((count) => count > 0).length;
+  await expect(calendar.locator('.activity-summary strong')).toContainText(total.toLocaleString('en-GB'));
+  await expect(calendar.locator('.activity-active-days')).toContainText(String(activeDays));
+  await expect(calendar.locator('.activity-legend .activity-key')).toHaveCount(6);
+});
