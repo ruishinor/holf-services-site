@@ -182,6 +182,7 @@
 /* Prevent large diagrams from dominating the page. Default: fit both axes. */
 .ds-page .preview #rendered {display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;max-height:min(66vh,600px);overflow:auto;}
 .ds-page .preview:not(.is-fit) #rendered {justify-content:flex-start;}
+.ds-page .preview:not(.is-fit) #rendered svg {flex-shrink:0;}
 .ds-page .preview:fullscreen {display:flex;flex-direction:column;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#f6f5f0;}
 .ds-page .preview:fullscreen #rendered {flex:1 1 auto;min-height:0;max-height:none;}
 .ds-page .preview:fullscreen.is-fit #rendered svg {max-width:calc(100vw - 3rem);max-height:calc(100dvh - 12rem);}

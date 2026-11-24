@@ -244,6 +244,7 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
     <section class="holf-utility-entry" aria-label={lang === 'no' ? 'Verktøy' : 'Utilities'}>
       <p class="eyebrow">{lang === 'no' ? 'VERKTØY' : 'UTILITY'}</p>
       <DiagramstudioCard lang={lang} />
+    </section>
     <section
       class="project-search"
       data-project-search
@@ -266,7 +267,6 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
         </button>
       </div>
       <p class="project-search-status" role="status" aria-live="polite" data-project-search-status></p>
-    </section>
     </section>
     <GitHubActivity lang={lang} compact />
   </div>
