@@ -1358,3 +1358,51 @@ test('projects support cards and utility gallery stay aligned and share the tool
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
   }
 });
+
+
+for (const route of ['/en/background/', '/no/bakgrunn/']) {
+  test(`Background editorial layout, section links and responsive reflow on ${route}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(route);
+    const nav = page.locator('.background-navigation');
+    await expect(nav.locator('a')).toHaveCount(4);
+    for (const link of await nav.locator('a').all()) {
+      const href = await link.getAttribute('href');
+      await expect(page.locator(href)).toHaveCount(1);
+    }
+    await expect(page.locator('.background-entry')).toHaveCount(12);
+    await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
+    await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
+    await expect(page.locator('.background-achievement')).toHaveCount(2);
+    for (const width of [320, 767, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tracks = (selector) => page.locator(selector).evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      expect(await tracks('.background-entries--work')).toBe(1);
+      expect(await tracks('.background-entries--education')).toBe(width >= 768 ? 2 : 1);
+      expect(await tracks('.background-entries--community-other')).toBe(width >= 768 ? 2 : 1);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+    const educationLink = nav.locator('a[href="#background-education"]');
+    await educationLink.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#background-education$/);
+    await expect.poll(async () => page.locator('#background-education').evaluate(node =>
+      node.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1
+    )).toBe(true);
+  });
+
+  test(`Background accessibility in all three themes on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    for (const theme of ['light', 'dark', 'classic']) {
+      await page.evaluate(value => localStorage.setItem('holf-theme', value), theme);
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      expect(results.violations, `${route} / ${theme}`).toEqual([]);
+    }
+  });
+}
