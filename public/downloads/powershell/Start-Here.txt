@@ -1,0 +1,12 @@
+SimpleUtility | PowerShell Toolkit
+Developed by Holf Services — https://holf.services
+
+1. Extract the ZIP to any ordinary local folder. No installation needed.
+2. Open the script in a text editor and review its contents. Check SHA256SUMS.txt against the official toolkit page.
+3. Open Windows PowerShell from Start. Type & followed by the full quoted path of your saved .ps1 file.
+   Example: & "C:\Tools\Storage-Analyzer.ps1"
+4. Follow the prompts. Review changes before applying. Ctrl+C interrupts a task; changes already made may remain.
+5. See README.txt for execution policy guidance, compatibility, non-interactive parameters and limitations.
+
+The scripts are unsigned. Follow the execution policy of your own computer or employer. Do not bypass workplace policy.
+License: non-commercial use only; see LICENSE.txt.

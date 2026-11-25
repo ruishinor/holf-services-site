@@ -44,7 +44,7 @@ export function makeZip(files) {
   return Buffer.concat([...records,...central,end]);
 }
 export function bundleArchive(bundle) {
-  const files = [...bundleTools(bundle).map(t => t.id + '.ps1'), 'README.txt', 'LICENSE.txt'].map(name => ({name,bytes:read(name)}));
+  const files = [...bundleTools(bundle).map(t => t.id + '.ps1'), 'README.txt', 'LICENSE.txt', 'Start-Here.txt', 'CHANGELOG.md', 'QUICK-COMMANDS.txt'].map(name => ({name,bytes:read(name)}));
   return makeZip([...files,{name:'SHA256SUMS.txt',bytes:checksums(files)}]);
 }
 export function toolkitArtifact(name) {
@@ -53,7 +53,7 @@ export function toolkitArtifact(name) {
   const tool = tools.find(t => t.id + '.source.txt' === name);
   if (tool) return {bytes:read(tool.id + '.ps1'),type:'text/plain; charset=utf-8'};
   if (name === 'SHA256SUMS.txt') {
-    const files = [...tools.map(t => t.id + '.ps1'),'README.txt','LICENSE.txt'].map(name => ({name,bytes:read(name)}));
+    const files = [...tools.map(t => t.id + '.ps1'),'README.txt','LICENSE.txt','Start-Here.txt','CHANGELOG.md','QUICK-COMMANDS.txt'].map(name => ({name,bytes:read(name)}));
     for (const item of bundles) files.push({name:item.id+'.zip',bytes:bundleArchive(item)});
     return {bytes:checksums(files),type:'text/plain; charset=utf-8'};
   }

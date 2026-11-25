@@ -1,0 +1,79 @@
+SimpleUtility | Quick Commands
+Developed by Holf Services — https://holf.services
+
+Inspect commands before running. DNS and TCP commands contact the host you choose. Git requires an existing installation. Commands using the current directory intentionally inspect that directory.
+
+PowerShell version
+$PSVersionTable.PSVersion
+
+Current folder
+Get-Location
+
+List files
+Get-ChildItem -Force
+
+Show available drives
+Get-PSDrive -PSProvider FileSystem
+
+Largest files in a folder
+$p = Read-Host 'Folder path'; Get-ChildItem -LiteralPath $p -File | Sort-Object Length -Descending | Select-Object -First 15 Name,Length
+
+Recently modified files
+$p = Read-Host 'Folder path'; Get-ChildItem -LiteralPath $p -File | Sort-Object LastWriteTime -Descending | Select-Object -First 15 Name,LastWriteTime
+
+File checksum
+$p = Read-Host 'File path'; Get-FileHash -LiteralPath $p -Algorithm SHA256
+
+Read a text file
+$p = Read-Host 'File path'; Get-Content -LiteralPath $p -TotalCount 50
+
+Count text lines
+$p = Read-Host 'File path'; (Get-Content -LiteralPath $p | Measure-Object -Line).Lines
+
+Search a text file
+$p = Read-Host 'File path'; $q = Read-Host 'Search text'; Select-String -LiteralPath $p -Pattern $q -SimpleMatch
+
+Running processes by memory
+Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name,Id,WorkingSet64
+
+Running services
+Get-Service | Where-Object Status -eq Running
+
+Windows version
+Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber
+
+Network adapters
+Get-NetAdapter | Select-Object Name,Status,LinkSpeed
+
+DNS lookup (network)
+$h = Read-Host 'Hostname to query'; Resolve-DnsName -Name $h
+
+TCP connection test (network)
+$h = Read-Host 'Hostname to contact'; Test-NetConnection -ComputerName $h -Port 443
+
+Listening TCP ports
+Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess
+
+Recent system errors
+Get-WinEvent -FilterHashtable @{LogName='System';Level=2} -MaxEvents 10 | Select-Object TimeCreated,Id,ProviderName
+
+Find a command
+$q = Read-Host 'Command name'; Get-Command -Name $q -ErrorAction SilentlyContinue
+
+Command help
+$q = Read-Host 'Command name'; Get-Help $q -Examples
+
+Execution policy inspection
+Get-ExecutionPolicy -List
+
+Git working-tree status
+$p = Read-Host 'Repository path'; git --no-optional-locks -c core.fsmonitor=false -C $p status --short --branch
+
+JSON syntax check
+$p = Read-Host 'JSON file path'; Get-Content -LiteralPath $p -Raw | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully'
+
+CSV column names
+$p = Read-Host 'CSV file path'; Import-Csv -LiteralPath $p | Select-Object -First 1 | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name
+
+Environment variable names only
+Get-ChildItem Env: | Select-Object -ExpandProperty Name

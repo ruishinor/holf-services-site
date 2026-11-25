@@ -1358,3 +1358,64 @@ test('projects support cards and utility gallery stay aligned and share the tool
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
   }
 });
+
+
+test('PowerShell toolkit exposes compact collections, individual downloads, filters and educational guides', async ({ page }) => {
+  const tools = readContentJson('powershell-tools.json');
+  const commands = readContentJson('powershell-commands.json');
+  for (const lang of ['en','no']) {
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto('/'+lang+'/simpleutility/');
+    await expect(page.locator('.ps-entry a')).toHaveAttribute('href','/'+lang+'/simpleutility/powershell/');
+    await page.locator('.ps-entry a').click();
+    const root=page.locator('[data-ps-kit]');
+    await expect(root.getByRole('heading',{level:1})).toHaveText('PowerShell Toolkit');
+    await expect(root.locator('[data-ps-pack]')).toHaveCount(4);
+    const heights=await root.locator('[data-ps-pack]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height));
+    expect(Math.max(...heights)).toBeLessThan(300);
+    const top=await root.locator('[data-ps-pack]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
+    expect(Math.max(...top)-Math.min(...top)).toBeLessThan(2);
+    await expect(root.locator('[data-ps-download]')).toHaveCount(tools.length);
+    await expect(root.locator('[data-ps-doc]')).toHaveCount(tools.length);
+    await expect(root.locator('.ps-command')).toHaveCount(commands.length);
+    await root.locator('[data-ps-search]').fill('SHA-256');
+    await expect(root.locator('[data-ps-tool]:visible')).not.toHaveCount(0);
+    await root.locator('[data-ps-search]').fill('not-a-tool-12345');
+    await expect(root.locator('[data-ps-empty]')).toBeVisible();
+    await root.locator('[data-ps-reset]').click();
+    await expect(root.locator('[data-ps-tool]:visible')).toHaveCount(tools.length);
+    await root.locator('[data-ps-category]').selectOption('developer');
+    await expect(root.locator('[data-ps-tool]:visible')).toHaveCount(tools.filter(t=>t.group==='developer').length);
+    await root.locator('[data-ps-reset]').click();
+    await root.locator('[data-ps-audience]').selectOption('both');
+    await expect(root.locator('[data-ps-tool]:visible')).toHaveCount(tools.filter(t=>t.audience==='both').length);
+    await root.locator('[data-ps-reset]').click();
+    const hash=root.locator('#tool-Verify-FileHash');
+    await hash.locator('summary').click();
+    await expect(hash.locator('.ps-doc-body')).toBeVisible();
+    await expect(hash.locator('.ps-doc-body code').first()).toContainText('Get-FileHash');
+    for(const tool of tools){
+      const link=root.locator('#tool-'+tool.id+' [data-ps-download]');
+      await expect(link).toHaveAttribute('download',tool.id+'.ps1');
+      const script=await page.request.get('/downloads/powershell/'+tool.id+'.ps1');
+      const source=await page.request.get('/downloads/powershell/'+tool.id+'.source.txt');
+      expect(script.ok()).toBeTruthy();expect(source.ok()).toBeTruthy();
+      expect(await script.body()).toEqual(await source.body());
+    }
+    const downloadPromise=page.waitForEvent('download');
+    await hash.locator('[data-ps-download]').click();
+    const download=await downloadPromise;
+    expect(download.suggestedFilename()).toBe('Verify-FileHash.ps1');
+    for(const link of await root.locator('.ps-pack a[download]').all()){
+      const href=await link.getAttribute('href');
+      const response=await page.request.get(href);
+      expect(response.ok()).toBeTruthy();
+      expect((await response.body()).subarray(0,4).toString('hex')).toBe('504b0304');
+    }
+    await page.setViewportSize({width:375,height:812});
+    await expect(root.locator('[data-ps-tool]:visible')).toHaveCount(tools.length);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+    await hash.locator('summary').click();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+  }
+});

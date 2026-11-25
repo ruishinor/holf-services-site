@@ -24,7 +24,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
       </div>
     </div>
     <p>{en?'Download a script. Inspect its source. Run it locally and keep it for next time.':'Last ned et skript. Les kildekoden. Kjør det lokalt og behold det til neste gang.'}</p>
-    <div class="ps-trust" aria-label={en?'Toolkit characteristics':'Egenskaper'}><span>✓ {en?'No installer':'Ingen installasjon'}</span><span>✓ {en?'Inspectable source':'Åpen kildekode for innsyn'}</span><span>✓ {en?'Local execution':'Lokal kjøring'}</span><span>✓ {en?'Reusable':'Gjenbrukbart'}</span></div>
+    <div class="ps-trust" aria-label={en?'Toolkit characteristics':'Egenskaper'}><span>✓ {en?'No installer':'Ingen installasjon'}</span><span>✓ {en?'Inspectable source':'Kildekode tilgjengelig'}</span><span>✓ {en?'Local execution':'Lokal kjøring'}</span><span>✓ {en?'Reusable':'Gjenbrukbart'}</span></div>
     <p class="ps-meta">Windows PowerShell 5.1 / PowerShell 7 · {en?'English script interfaces · Non-commercial license':'Engelske skriptgrensesnitt · Ikke-kommersiell lisens'}</p>
   </header>
   <nav class="ps-nav" aria-label={en?'Toolkit sections':'Seksjoner i verktøypakken'}>
@@ -43,7 +43,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
         <details class="ps-pack-details"><summary>{en?'View contents':'Se innhold'}</summary><ul>{bundleTools(bundle).map(tool=><li><a href={'#tool-'+tool.id}>{tool.title}</a></li>)}</ul></details>
       </article>)}
     </div>
-    <p class="ps-resources"><a href={base+'README.txt'}>{en?'Start here / README':'Kom i gang / README'}</a><a href={base+'LICENSE.txt'}>{en?'License':'Lisens'}</a><a href={base+'SHA256SUMS.txt'}>SHA-256 {en?'checksums':'kontrollsummer'}</a></p>
+    <p class="ps-resources"><a href={base+'Start-Here.txt'}>{en?'Start here':'Kom i gang'}</a><a href={base+'README.txt'}>README</a><a href={base+'CHANGELOG.md'}>{en?'Changelog':'Endringslogg'}</a><a href={base+'LICENSE.txt'}>{en?'License':'Lisens'}</a><a href={base+'SHA256SUMS.txt'}>SHA-256 {en?'checksums':'kontrollsummer'}</a></p>
   </section>
   <section class="ps-section" aria-labelledby="ps-tools">
     <div class="ps-heading"><h2 id="ps-tools">{en?'Individual scripts':'Individuelle skript'}</h2><p>{en?'Download just the tool you need. Expand a script for its purpose, usage, implementation and limitations.':'Last ned bare verktøyet du trenger. Utvid et skript for formål, bruk, implementering og begrensninger.'}</p></div>
@@ -82,7 +82,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
   </section>
   <section aria-labelledby="ps-commands" class="ps-section">
     <div class="ps-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><p>{en?'Small commands to copy into PowerShell, rather than full downloadable programs. Review before running. DNS and TCP commands contact the host you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
-    <div class="ps-command-list">{commands.map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>
+    <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{commands.map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>
     <p data-ps-copy-status role="status" class="ps-meta"></p>
   </section>
   <section aria-labelledby="ps-run" class="ps-section">
