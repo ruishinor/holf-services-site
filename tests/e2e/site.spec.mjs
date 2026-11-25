@@ -1358,3 +1358,71 @@ test('projects support cards and utility gallery stay aligned and share the tool
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
   }
 });
+
+
+for (const route of ['/en/background/', '/no/bakgrunn/']) {
+  test(`Background editorial layout, section links and responsive reflow on ${route}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(route);
+    const nav = page.locator('.background-navigation');
+    await expect(nav.locator('a')).toHaveCount(5);
+    for (const link of await nav.locator('a').all()) {
+      const href = await link.getAttribute('href');
+      await expect(page.locator(href)).toHaveCount(1);
+    }
+    await expect(page.locator('.background-entry')).toHaveCount(12);
+    await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
+    await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
+    await expect(page.locator('.background-achievement')).toHaveCount(2);
+    for (const width of [320, 390, 768, 979, 980, 1024, 1280, 1440, 1920, 2560]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tracks = (selector) => page.locator(selector).evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      expect(await tracks('.background-entries--work')).toBe(1);
+      expect(await tracks('.background-entries--education')).toBe(width >= 980 ? 2 : 1);
+      expect(await tracks('.background-entries--community-other')).toBe(width >= 980 ? 2 : 1);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+    const layout = await page.evaluate(() => {
+      const main = document.querySelector('.background-page .background-group');
+      const contact = document.querySelector('.site-contact-cta');
+      const work = document.querySelector('.background-entries--work .background-entry');
+      const heading = document.querySelector('.background-entries--education .background-entry h3');
+      const date = document.querySelector('.background-entries--education .background-period');
+      return { main: main.getBoundingClientRect().width, contact: contact.getBoundingClientRect().width,
+        dateTrack: parseFloat(getComputedStyle(work).gridTemplateColumns), titleSize: parseFloat(getComputedStyle(heading).fontSize),
+        metaSize: parseFloat(getComputedStyle(date).fontSize), sticky: getComputedStyle(document.querySelector('.background-navigation')).position };
+    });
+    expect(layout.main).toBeLessThanOrEqual(1201);
+    expect(Math.abs(layout.main - layout.contact)).toBeLessThanOrEqual(1);
+    expect(layout.dateTrack).toBeLessThanOrEqual(120);
+    expect(layout.titleSize).toBeGreaterThan(layout.metaSize);
+    expect(layout.sticky).toBe('sticky');
+    const educationLink = nav.locator('a[href="#background-education"]');
+    await educationLink.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#background-education$/);
+    await expect.poll(async () => page.locator('#background-education').evaluate(node =>
+      node.getBoundingClientRect().top >= Math.max(document.querySelector('.site-header').getBoundingClientRect().bottom, document.querySelector('.background-navigation').getBoundingClientRect().bottom) - 1
+    )).toBe(true);
+    await page.goto(route + '#background-education');
+    await expect.poll(() => page.locator('#background-education').evaluate(node => node.getBoundingClientRect().top >= document.querySelector('.background-navigation').getBoundingClientRect().bottom - 1)).toBe(true);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  });
+
+  test(`Background accessibility in all three themes on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    for (const theme of ['light', 'dark', 'classic']) {
+      await page.evaluate(value => localStorage.setItem('holf-theme', value), theme);
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      expect(results.violations, `${route} / ${theme}`).toEqual([]);
+    }
+  });
+}
