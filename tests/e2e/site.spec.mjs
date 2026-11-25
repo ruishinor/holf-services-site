@@ -1379,6 +1379,14 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     const originalParagraphs = readContentJson(`copy.${locale}.json`).bridge.intro.split(/\n{2,}/).map(p => p.replace(/\*/g, '').trim());
     expect((await parts.locator('p').allTextContents()).map(p => p.trim())).toEqual(originalParagraphs);
     await expect(page.locator('.background-entry')).toHaveCount(12);
+    const sections = readContentJson('background.json').sections;
+    for (const section of sections) {
+      const group = page.locator(`.background-entries--${section.id}`);
+      const entries = group.locator('.background-entry');
+      await expect(entries.locator('.background-entry-number')).toHaveText(section.items.map((_, index) => String(index + 1).padStart(2, '0')));
+      await expect(entries.locator('.background-period')).toHaveText(section.items.map(item => item.period));
+      await expect(entries.locator('h3')).toHaveText(section.items.map(item => item.title[locale]));
+    }
     await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
     await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
     const achievements = page.locator('details.background-achievement');
@@ -1416,6 +1424,22 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       }
       expect(await tracks('.background-entries--education')).toBe(width >= 980 ? 2 : 1);
       expect(await tracks('.background-entries--community-other')).toBe(width >= 980 ? 2 : 1);
+      for (const section of sections) {
+        const positions = await page.locator(`.background-entries--${section.id} .background-entry`).evaluateAll(nodes => nodes.map(node => {
+          const { x, y, bottom } = node.getBoundingClientRect();
+          return { x, y, bottom };
+        }));
+        const split = Math.ceil(positions.length / 2);
+        for (let i = 1; i < positions.length; i++) {
+          if (width >= 980 && i === split) {
+            expect(positions[i].x, `${section.id} second column at ${width}px`).toBeGreaterThan(positions[0].x);
+            expect(Math.abs(positions[i].y - positions[0].y)).toBeLessThanOrEqual(1);
+          } else {
+            expect(Math.abs(positions[i].x - positions[i - 1].x)).toBeLessThanOrEqual(1);
+            expect(positions[i].y, `${section.id} entry ${i + 1} at ${width}px`).toBeGreaterThanOrEqual(positions[i - 1].bottom - 1);
+          }
+        }
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
     }
