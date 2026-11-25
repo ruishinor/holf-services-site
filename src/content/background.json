@@ -14,45 +14,61 @@
         {
           "period": "2022",
           "title": {
-            "en": "Emergency Preparedness Adviser / Interagency Coordinator — Municipal Level",
-            "no": "Beredskapsrådgiver / Samvirkekoordinator — kommunalt nivå"
+            "en": "Emergency Preparedness Adviser / Interagency Coordinator",
+            "no": "Beredskapsrådgiver / Samvirkekoordinator"
           },
           "text": {
             "en": "Supported municipal crisis management during significant incidents through operational monitoring, situational reporting, advisory support and coordination between organisations.",
             "no": "Støttet kommunal kriseledelse ved større hendelser gjennom operativ overvåking, situasjonsrapportering, rådgivning og koordinering mellom virksomheter."
+          },
+          "context": {
+            "en": "Municipal Level",
+            "no": "kommunalt nivå"
           }
         },
         {
           "period": "2021",
           "title": {
-            "en": "Executive Officer, Emergency Preparedness — Regional Level",
-            "no": "Førstekonsulent, beredskap — regionalt nivå"
+            "en": "Executive Officer, Emergency Preparedness",
+            "no": "Førstekonsulent, beredskap"
           },
           "text": {
             "en": "Supported regional public-sector crisis response, coordinated communication between administrative levels, interpreted regulations and time-sensitive information, and produced risk and vulnerability analyses.",
             "no": "Bidro i regional offentlig krisehåndtering, koordinerte kommunikasjon mellom forvaltningsnivåer, tolket regelverk og tidssensitiv informasjon og utarbeidet risiko- og sårbarhetsanalyser."
+          },
+          "context": {
+            "en": "Regional Level",
+            "no": "regionalt nivå"
           }
         },
         {
           "period": "2020",
           "title": {
-            "en": "Research Assistant, Open-Source Analysis — National Research Environment",
-            "no": "Vitenskapelig assistent, analyse av åpne kilder — nasjonalt forskningsmiljø"
+            "en": "Research Assistant, Open-Source Analysis",
+            "no": "Vitenskapelig assistent, analyse av åpne kilder"
           },
           "text": {
             "en": "Collected, assessed and structured large volumes of open-source information and developed analysis and written reporting on complex security-related issues.",
             "no": "Innhentet, vurderte og strukturerte større mengder informasjon fra åpne kilder og utarbeidet analyser og skriftlig rapportering om komplekse sikkerhetsrelaterte problemstillinger."
+          },
+          "context": {
+            "en": "National Research Environment",
+            "no": "nasjonalt forskningsmiljø"
           }
         },
         {
           "period": "2011–2017",
           "title": {
-            "en": "Security Officer / Deputy Site Supervisor — Private Security Sector",
-            "no": "Vekter / NK objektleder — private sikkerhetstjenester"
+            "en": "Security Officer / Deputy Site Supervisor",
+            "no": "Vekter / NK objektleder"
           },
           "text": {
             "en": "Delivered security and loss-prevention services, coordinated personnel and resources, maintained client relationships and trained new staff in conflict management and decision-making under pressure.",
             "no": "Leverte sikkerhets- og svinnforebyggende tjenester, koordinerte personell og ressurser, fulgte opp kunder og trente nytt personell i konflikthåndtering og beslutningstaking under press."
+          },
+          "context": {
+            "en": "Private Security Sector",
+            "no": "private sikkerhetstjenester"
           }
         }
       ]
@@ -71,45 +87,93 @@
         {
           "period": "2021–2024",
           "title": {
-            "en": "Master’s Degree in Leadership Studies – Operational Maritime Management | NTNU Ålesund",
-            "no": "Mastergrad i ledelsesstudier – Operativ maritim ledelse | NTNU Ålesund"
+            "en": "Leadership Studies – Operational Maritime Management",
+            "no": "Ledelsesstudier – operativ maritim ledelse"
           },
           "text": {
-            "en": "Focused on leadership and coordination in demanding, safety-critical operations, including risk and uncertainty, human factors, organisational systems, project management, communication and professional judgement. The thesis examined adversity in the development of high-performing teams and was graded A.",
-            "no": "Studiet omfattet ledelse og koordinering av krevende, sikkerhetskritiske operasjoner, med vekt på risiko og usikkerhet, menneskelige faktorer, organisatoriske systemer, prosjektledelse, kommunikasjon og profesjonelt skjønn. Masteroppgaven undersøkte motgang i utviklingen av høytytende team og ble vurdert til A."
+            "en": "Focused on leadership and coordination in demanding, safety-critical operations, including risk and uncertainty, human factors, organisational systems, project management, communication and professional judgement.",
+            "no": "Studiet omfattet ledelse og koordinering av krevende, sikkerhetskritiske operasjoner, med vekt på risiko og usikkerhet, menneskelige faktorer, organisatoriske systemer, prosjektledelse, kommunikasjon og profesjonelt skjønn."
+          },
+          "context": {
+            "en": "NTNU Ålesund",
+            "no": "NTNU Ålesund"
+          },
+          "qualification": {
+            "en": "Master’s degree",
+            "no": "Mastergrad"
+          },
+          "achievement": {
+            "en": "Examined adversity in the development of high-performing teams.",
+            "no": "Undersøkte motgang i utviklingen av høytytende team."
+          },
+          "achievementLabel": {
+            "en": "Master’s thesis · Grade A",
+            "no": "Masteroppgave · Karakter A"
           }
         },
         {
           "period": "2020–2024",
           "title": {
-            "en": "Master’s Degree in Societal Safety | University of Stavanger",
-            "no": "Mastergrad i samfunnssikkerhet | Universitetet i Stavanger"
+            "en": "Societal Safety",
+            "no": "Samfunnssikkerhet"
           },
           "text": {
             "en": "Advanced study of risk, security and vulnerability across organisations, critical infrastructure and society. Covered natural and human-made threats, risk analysis, prevention, emergency preparedness, crisis management, resilience, and the critical assessment and communication of complex information.",
             "no": "Avansert studium av risiko, sikkerhet og sårbarhet i organisasjoner, kritisk infrastruktur og samfunnet. Omfattet natur- og menneskeskapte trusler, risikoanalyse, forebygging, beredskap, krisehåndtering, resiliens og kritisk vurdering og formidling av kompleks informasjon."
+          },
+          "context": {
+            "en": "University of Stavanger",
+            "no": "Universitetet i Stavanger"
+          },
+          "qualification": {
+            "en": "Master’s degree",
+            "no": "Mastergrad"
           }
         },
         {
           "period": "2020–2022",
           "title": {
-            "en": "Bachelor’s Degree with Specialisation in Crisis Management | Inland Norway University of Applied Sciences",
-            "no": "Bachelorgrad med fordypning i krisehåndtering | Høgskolen i Innlandet"
+            "en": "Crisis Management",
+            "no": "Krisehåndtering"
           },
           "text": {
             "en": "Focused on how organisations prepare for, coordinate and manage crises. Covered crisis leadership and communication, organisational coordination, risk and vulnerability, prevention, stress and coping, and crisis management in national and international settings.",
             "no": "Studiet omfattet hvordan organisasjoner forbereder, koordinerer og håndterer kriser. Sentrale områder var kriseledelse og -kommunikasjon, organisatorisk samvirke, risiko og sårbarhet, forebygging, stress og mestring og krisehåndtering i nasjonale og internasjonale sammenhenger."
+          },
+          "context": {
+            "en": "Inland Norway University of Applied Sciences",
+            "no": "Høgskolen i Innlandet"
+          },
+          "qualification": {
+            "en": "Bachelor’s degree with specialisation",
+            "no": "Bachelorgrad med fordypning"
           }
         },
         {
           "period": "2017–2020",
           "title": {
-            "en": "Bachelor’s Degree in International Emergency Management | UiT The Arctic University of Norway",
-            "no": "Bachelorgrad i internasjonal beredskap | UiT Norges arktiske universitet"
+            "en": "International Emergency Management",
+            "no": "Internasjonal beredskap"
           },
           "text": {
-            "en": "Covered emergency preparedness and crisis management at local, national and international levels, including risk and vulnerability analysis, contingency planning, exercises, operational organisation and communication, human behaviour in crises, humanitarian response and international cooperation. The bachelor’s thesis was graded A and later used as an example within the programme.",
-            "no": "Studiet omfattet beredskap og krisehåndtering på lokalt, nasjonalt og internasjonalt nivå, inkludert risiko- og sårbarhetsanalyse, beredskapsplanlegging, øvelser, operativ organisering og kommunikasjon, menneskelig atferd i kriser, humanitær respons og internasjonalt samarbeid. Bacheloroppgaven ble vurdert til A og senere brukt som eksempel i studieprogrammet."
+            "en": "Covered emergency preparedness and crisis management at local, national and international levels, including risk and vulnerability analysis, contingency planning, exercises, operational organisation and communication, human behaviour in crises, humanitarian response and international cooperation.",
+            "no": "Studiet omfattet beredskap og krisehåndtering på lokalt, nasjonalt og internasjonalt nivå, inkludert risiko- og sårbarhetsanalyse, beredskapsplanlegging, øvelser, operativ organisering og kommunikasjon, menneskelig atferd i kriser, humanitær respons og internasjonalt samarbeid."
+          },
+          "context": {
+            "en": "UiT The Arctic University of Norway",
+            "no": "UiT Norges arktiske universitet"
+          },
+          "qualification": {
+            "en": "Bachelor’s degree",
+            "no": "Bachelorgrad"
+          },
+          "achievement": {
+            "en": "Later used as an example within the programme.",
+            "no": "Senere brukt som eksempel i studieprogrammet."
+          },
+          "achievementLabel": {
+            "en": "Bachelor’s thesis · Grade A",
+            "no": "Bacheloroppgave · Karakter A"
           }
         }
       ]
@@ -128,34 +192,46 @@
         {
           "period": "2024–",
           "title": {
-            "en": "Founder & Activity Leader — Rucking Community",
-            "no": "Grunnlegger & aktivitetsleder — Aktivitetsgruppe"
+            "en": "Founder & Activity Leader",
+            "no": "Grunnlegger & aktivitetsleder"
           },
           "text": {
-            "en": "I founded and lead a local community and activity groupcentered on rucking as social fitness. I plan activities, coordinate logistics, develop resources for participants and organize larger events, and create opportunities for participants to experience a empowerment, community, and camaraderie through shared effort and shared responsibility.",
-            "no": "Jeg har grunnlagt og leder en lokalforening og aktivitetesgruppe med fokus på rucking som sosial fitness. Jeg planlegger aktiviteter, koordinerer logistikk, utvikler deltakerressurser og større arrangementer, og skaper muligheter for deltakerne til å oppleve mestring, fellesskap og samhold gjennom felles innsats og fordelt ansvar."
+            "en": "I founded and lead a local community and activity group centred on rucking as social fitness. I plan activities and larger events, coordinate logistics, develop participant resources and create opportunities for empowerment, community and camaraderie through shared effort and responsibility.",
+            "no": "Jeg har grunnlagt og leder en lokalforening og aktivitetsgruppe med fokus på rucking som sosial trening. Jeg planlegger aktiviteter og større arrangementer, koordinerer logistikk, utvikler deltakerressurser og skaper muligheter for mestring, fellesskap og samhold gjennom felles innsats og fordelt ansvar."
+          },
+          "context": {
+            "en": "Rucking Community",
+            "no": "Aktivitetsgruppe"
           }
         },
         {
           "period": "2016–2017",
           "title": {
-            "en": "Volunteer Team Lead — Humanitarian Support",
-            "no": "Frivillig teamleder — humanitær støtte"
+            "en": "Volunteer Team Lead",
+            "no": "Frivillig teamleder"
           },
           "text": {
             "en": "Coordinated volunteers and day-to-day support in an international humanitarian setting, including task allocation, practical problem-solving and participant welfare.",
             "no": "Koordinerte frivillige og daglig støttearbeid i en internasjonal humanitær sammenheng, inkludert oppgavefordeling, praktisk problemløsning og ivaretakelse av deltakere."
+          },
+          "context": {
+            "en": "Humanitarian Support",
+            "no": "humanitær støtte"
           }
         },
         {
           "period": "2010–2017",
           "title": {
-            "en": "Volunteer Security and Operations — Cultural Venue",
-            "no": "Frivillig sikkerhet og drift — kulturarena"
+            "en": "Volunteer Security and Operations",
+            "no": "Frivillig sikkerhet og drift"
           },
           "text": {
             "en": "Supported safe event operations through access control, incident handling, coordination and cooperation with volunteers and staff in a busy public venue.",
             "no": "Bidro til trygg arrangementsdrift gjennom adgangskontroll, hendelseshåndtering, koordinering og samarbeid med frivillige og ansatte på en travel publikumsarena."
+          },
+          "context": {
+            "en": "Cultural Venue",
+            "no": "kulturarena"
           }
         },
         {
