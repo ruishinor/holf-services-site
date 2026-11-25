@@ -1343,6 +1343,18 @@ test('projects support cards and utility gallery stay aligned and share the tool
     await expect(page.locator('[data-utility-tool]')).toHaveCount(count);
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1);
     await page.setViewportSize({ width: 1440, height: 900 });
-    expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(3);
+    expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
+    const featured = page.locator('[data-utility-tool]').first();
+    await expect(featured).toHaveAttribute('data-utility-slug', 'diagramstudio');
+    const featureBox = await featured.boundingBox();
+    const gridBox = await page.locator('[data-utility-gallery]').boundingBox();
+    expect(Math.abs(featureBox.width - gridBox.width)).toBeLessThanOrEqual(2);
+    await expect(featured.locator('img')).toHaveAttribute('src', '/media/utilities/diagramstudio.webp');
+    await expect(page.locator('[data-utility-slug="diagram-studio-v1-5"] img')).toHaveAttribute('src', '/media/utilities/diagram-studio-v1-5.webp');
+    await expect(page.locator('[data-utility-slug="interactive-checklist"] img')).toHaveAttribute('src', '/media/utilities/interactive-checklist.webp');
+    await expect(page.locator('[data-utility-slug="release-report-v1-5"] img')).toHaveAttribute('src', '/media/utilities/release-report-v1-5.webp');
+    await expect(page.locator('[data-utility-slug="visual-report-kit"] img')).toHaveAttribute('src', '/media/utilities/visual-report-kit.webp');
+    await page.setViewportSize({ width: 900, height: 900 });
+    expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
   }
 });

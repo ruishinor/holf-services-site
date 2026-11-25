@@ -252,9 +252,9 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
         featured
         hint={`${utilityTools.length} ${lang === 'no' ? 'verktøy · Rett i nettleseren' : 'tools · Browser-based'}`}
       >
-        {utilityTools.filter(tool => tool.standalone).slice(0, utilityTools.filter(tool => tool.standalone).length >= 4 ? 4 : 2).map(tool => (
+        {utilityTools.slice(0, utilityTools.length >= 4 ? 4 : 2).map(tool => (
           <span class="utility-feature-preview">
-            <UtilityPreview kind={tool.preview} />
+            <UtilityPreview kind={tool.preview} slug={tool.slug} />
             <small>{local(tool.shortTitle, lang)}</small>
           </span>
         ))}
