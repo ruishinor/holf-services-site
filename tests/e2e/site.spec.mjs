@@ -1428,12 +1428,30 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
 }
 
 
+test('public site heading typography follows the Background editorial hierarchy', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const route of ['/en/', '/en/projects/', '/en/community/', '/en/background/', '/en/articles/', '/en/contact/', '/no/', '/no/prosjekter/', '/no/fellesskap/', '/no/bakgrunn/', '/no/artikler/', '/no/kontakt/']) {
+    await page.goto(route);
+    const h1 = page.locator('main h1').first();
+    await expect(h1).toBeVisible();
+    const metrics = await h1.evaluate(node => {
+      const style = getComputedStyle(node);
+      return { family: style.fontFamily, weight: style.fontWeight, leading: parseFloat(style.lineHeight) / parseFloat(style.fontSize) };
+    });
+    expect(metrics.family, route).toContain('Inter');
+    expect(metrics.weight, route).toBe('750');
+    expect(metrics.leading, route).toBeCloseTo(1.13, 2);
+  }
+});
+
+
 test('PowerShell toolkit exposes compact collections, individual downloads, filters and educational guides', async ({ page }) => {
   const tools = readContentJson('powershell-tools.json');
   const commands = readContentJson('powershell-commands.json');
   for (const lang of ['en','no']) {
     await page.setViewportSize({width:1440,height:900});
     await page.goto('/'+lang+'/simpleutility/');
+    expect(await page.evaluate(()=>document.querySelector('.holf-utility-entry').compareDocumentPosition(document.querySelector('.ps-entry')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
     await expect(page.locator('.ps-entry a')).toHaveAttribute('href','/'+lang+'/simpleutility/powershell/');
     await page.locator('.ps-entry a').click();
     const root=page.locator('[data-ps-kit]');
