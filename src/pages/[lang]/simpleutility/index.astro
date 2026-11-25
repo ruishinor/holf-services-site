@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import PageTools from '../../../components/PageTools.astro';
+import InlineStrong from '../../../components/InlineStrong.astro';
+import DiagramstudioCard from '../../../components/utilities/DiagramstudioCard.astro';
+import en from '../../../content/copy.en.json';
+import no from '../../../content/copy.no.json';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' }, props: { lang: 'en' as const } }, { params: { lang: 'no' }, props: { lang: 'no' as const } }];
+}
+const { lang } = Astro.props;
+const english = lang === 'en';
+const copy = english ? en : no;
+const canonicalPath = english ? '/en/simpleutility/' : '/no/simpleutility/';
+const alternatePath = english ? '/no/simpleutility/' : '/en/simpleutility/';
+const projectsHref = english ? '/en/projects/' : '/no/prosjekter/';
+const description = english ? 'A collection of simple browser-based tools for practical tasks.' : 'En samling enkle nettleserbaserte verktøy for praktiske oppgaver.';
+---
+<BaseLayout lang={lang} title="SimpleUtility — Alexander Holf" description={description} canonicalPath={canonicalPath} alternatePath={alternatePath} alternateLang={english ? 'no' : 'en'} schemaKind="collection">
+  <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
+  <div id="top"></div>
+  <SiteHeader lang={lang} copy={copy} alternateHref={alternatePath} />
+  <main id="main-content" class="page-main" tabindex="-1">
+    <PageTools lang={lang} copy={copy} fallbackHref={projectsHref} fallbackLabel={english ? 'Projects' : 'Prosjekter'} />
+    <section class="page-hero section-shell">
+      <p class="eyebrow">{english ? 'UTILITIES' : 'VERKTØY'}</p>
+      <h1>SimpleUtility</h1>
+      <p>{description}</p>
+    </section>
+    <section class="section-shell holf-utility-entry" aria-label={english ? 'Available tools' : 'Tilgjengelige verktøy'}>
+      <DiagramstudioCard lang={lang} />
+    </section>
+  </main>
+  <SiteFooter lang={lang} copy={copy} showContactCta={false} />
+</BaseLayout>

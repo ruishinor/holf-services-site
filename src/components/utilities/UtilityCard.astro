@@ -1,0 +1,24 @@
+---
+interface Props { href: string; title: string; description: string; hint?: string }
+const { href, title, description, hint } = Astro.props;
+---
+<a class="utility-card" href={href}>
+  <span class="utility-card-symbol" aria-hidden="true">◇</span>
+  <span class="utility-card-copy">
+    <strong>{title}</strong>
+    <span>{description}</span>
+    {hint && <small>{hint}</small>}
+  </span>
+  <span class="utility-card-arrow" aria-hidden="true">→</span>
+</a>
+<style>
+  .utility-card {display:flex;align-items:flex-start;gap:1rem;width:min(100%,700px);padding:1.1rem 1.3rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s,background .15s}
+  .utility-card:hover,.utility-card:focus-visible {border-color:var(--accent);background:var(--surface-strong)}
+  .utility-card-symbol {font-size:1.65rem;line-height:1.1;color:var(--text)}
+  .utility-card-copy {display:grid;gap:.3rem;min-width:0;flex:1}
+  .utility-card-copy strong {font-size:1.13rem}
+  .utility-card-copy span {line-height:1.55;font-size:.94rem}
+  .utility-card-copy small {color:var(--muted);font-size:.79rem}
+  .utility-card-arrow {font-size:1.25rem}
+  @media (prefers-reduced-motion:reduce){.utility-card{transition:none}}
+</style>

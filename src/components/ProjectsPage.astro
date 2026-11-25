@@ -8,7 +8,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import GitHubActivity from './GitHubActivity.astro';
 import PageTools from './PageTools.astro';
-import DiagramstudioCard from './utilities/DiagramstudioCard.astro';
+import UtilityCard from './utilities/UtilityCard.astro';
 import ProjectCard from './ProjectCard.astro';
 import InlineStrong from './InlineStrong.astro';
 
@@ -243,7 +243,12 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
   <div class="section-shell projects-support-grid" data-projects-support>
     <section class="holf-utility-entry" aria-label={lang === 'no' ? 'Verktøy' : 'Utilities'}>
       <p class="eyebrow">{lang === 'no' ? 'VERKTØY' : 'UTILITY'}</p>
-      <DiagramstudioCard lang={lang} />
+      <UtilityCard
+        href={lang === 'no' ? '/no/simpleutility/' : '/en/simpleutility/'}
+        title="SimpleUtility"
+        description={lang === 'no' ? 'Enkle verktøy for praktiske oppgaver, rett i nettleseren.' : 'Simple tools for everyday tasks, right in your browser.'}
+        hint={lang === 'no' ? 'Se tilgjengelige verktøy' : 'Browse available tools'}
+      />
     </section>
     <section
       class="project-search"

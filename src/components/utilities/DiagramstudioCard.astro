@@ -1,26 +1,12 @@
 ---
-/** Shared Astro utility entry; does not alter portfolio project data. */
+import UtilityCard from './UtilityCard.astro';
 interface Props { lang: 'no' | 'en' }
 const { lang } = Astro.props;
 const english = lang === 'en';
 ---
-<a class="diagramstudio-card" href={english ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/'} aria-label={english ? 'Open Diagramstudio' : 'Åpne Diagramstudio'}>
-  <span class="diagramstudio-card-symbol" aria-hidden="true">◇</span>
-  <span class="diagramstudio-card-copy">
-    <strong>Diagramstudio</strong>
-    <span>{english ? 'Create diagrams and UML. Import structured Excel/Markdown templates; export HTML, PNG, PDF or PowerPoint.' : 'Lag diagrammer og UML. Importer strukturerte Excel-/Markdown-maler; eksporter HTML, PNG, PDF eller PowerPoint.'}</span>
-    <small>{english ? 'Create diagrams in your browser' : 'Verktøy i nettleseren · Ingen innlogging'}</small>
-  </span>
-  <span class="diagramstudio-card-arrow" aria-hidden="true">↗</span>
-</a>
-<style>
-  .diagramstudio-card {display:flex;align-items:flex-start;gap:1rem;width:min(100%,700px);padding:1.1rem 1.3rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s,background .15s}
-  .diagramstudio-card:hover,.diagramstudio-card:focus-visible {border-color:var(--accent);background:var(--surface-strong)}
-  .diagramstudio-card-symbol {font-size:1.65rem;line-height:1.1;color:var(--text)}
-  .diagramstudio-card-copy {display:grid;gap:.3rem;min-width:0;flex:1}
-  .diagramstudio-card-copy strong {font-size:1.13rem}
-  .diagramstudio-card-copy span {line-height:1.55;font-size:.94rem}
-  .diagramstudio-card-copy small {color:var(--muted);font-size:.79rem}
-  .diagramstudio-card-arrow {font-size:1.25rem}
-  @media (prefers-reduced-motion:reduce){.diagramstudio-card{transition:none}}
-</style>
+<UtilityCard
+  href={english ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/'}
+  title="Diagramstudio"
+  description={english ? 'Create diagrams and UML. Import structured Excel/Markdown templates; export HTML, PNG, PDF or PowerPoint.' : 'Lag diagrammer og UML. Importer strukturerte Excel-/Markdown-maler; eksporter HTML, PNG, PDF eller PowerPoint.'}
+  hint={english ? 'Create diagrams in your browser' : 'Verktøy i nettleseren · Ingen innlogging'}
+/>
