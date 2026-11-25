@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-XQzImCFgpowBi1xgrZo9c9BF5RKW1rLdrVV/cFK66f0=&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data: blob:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; font-src &#x27;none&#x27;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagram Studio 1.5 — offline</title>
+<style>
+:root{color-scheme:dark;--bg:#111316;--panel:#191c20;--border:#353a42;--text:#eef0f3;--muted:#aeb5bf;--accent:#a5c9fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:21px;margin:0}h2{font-size:15px;margin:0 0 8px}p{margin:0 0 10px}.muted,small{color:var(--muted)}main{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:16px;padding:16px;max-width:1600px;margin:auto}.panel{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:14px;min-width:0}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}button,select,input,textarea{font:inherit;color:inherit;background:#111316;border:1px solid #454b54;border-radius:6px;padding:7px 9px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}label{display:block;font-size:12px;color:var(--muted)}label select,label input{display:block;width:100%;margin-top:3px}.grow{flex:1;min-width:110px}textarea{width:100%;height:440px;resize:vertical;font:12px/1.5 ui-monospace,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}#status{min-height:24px;overflow-wrap:anywhere;color:#a8d7b5}#status.error{color:#ffb4ab}.preview{background:#0e0e0e;border:1px solid #363a40;border-radius:8px;overflow:auto;min-height:280px;padding:12px;display:flex;justify-content:center;align-items:flex-start}.preview svg{display:block;width:100%;height:auto;max-width:850px;flex-shrink:0}.preview svg [data-node]{cursor:pointer}.preview svg [data-node]:focus{outline:none}.preview svg [data-node]:focus rect{stroke:#fafafa;stroke-width:3}.inspector{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}.inspector input{width:100%}.inspector .controls{margin:5px 0}.toolbar{justify-content:space-between}.primary{background:#293d58;border-color:#52739a}details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}code{font-family:ui-monospace,monospace}footer{padding:0 24px 18px;color:var(--muted);font-size:12px}@media(max-width:800px){main{grid-template-columns:1fr}textarea{height:280px}header{padding:14px}main{padding:10px}.preview{padding:5px}}
+
+main{grid-template-columns:minmax(250px,320px) minmax(0,1fr)} .preview svg [data-node]{cursor:grab;touch-action:none}.preview svg [data-node]:active{cursor:grabbing}.preview svg [data-node].selected>rect{filter:drop-shadow(0 0 2px #a5c9fb);stroke-width:3}.preview svg [data-node].drop-target>rect{stroke:#a5c9fb;stroke-width:4;stroke-dasharray:7 4}.preview svg .drag-ghost{opacity:.75;pointer-events:none}.preview svg .drag-ghost *{pointer-events:none}.preview svg [data-node].drag-origin{opacity:.3}.direct-tools{border:1px solid var(--border);border-radius:8px;padding:10px;margin:10px 0}.direct-tools .controls{margin:5px 0}.direct-tools p{margin:0}.danger{color:#ffb4ab}.selection{font-weight:600;overflow-wrap:anywhere}dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:20px;width:min(460px,94vw)}dialog::backdrop{background:#0009}dialog input,dialog select{width:100%}dialog label{margin:8px 0}#editSub{height:95px;white-space:pre-wrap}#source{height:330px}.preview-panel{min-width:0}.preview svg{max-width:1000px}@media(max-width:800px){main{grid-template-columns:1fr}.preview-panel{grid-row:1}}
+ .hs-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:14px 20px;margin:16px auto 0;border-top:1px solid #7776;max-width:1600px;font:13px/1.6 system-ui,sans-serif;color:inherit}.hs-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.hs-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media print{.hs-credit{display:none!important}}
+</style></head><body>
+<header><div><h1>Diagram Studio</h1><div class="muted">Offline vector diagram generator · v1.5 · Holf Services</div></div><span class="muted">No account · No server · No external dependencies</span></header>
+<main><section class="panel" aria-label="Diagram editor"><h2>Diagram settings</h2><div class="controls"><label class="grow">Visual template<select id="preset"><option value="architecture">Architecture — blue / green</option><option value="orchestration">Orchestration — red / charcoal</option><option value="roadmap">Roadmap — amber / teal / sage</option></select></label><button id="load" type="button">Load template</button></div><p class="muted">Use the preview to edit boxes directly. The original templates and full JSON controls remain available.</p><details id="advanced"><summary>Advanced JSON editor</summary><label for="source">JSON source (live preview)</label><textarea id="source" spellcheck="false" aria-describedby="status"></textarea></details><div id="status" role="status" aria-live="polite"></div><div class="controls"><button id="format">Format JSON</button><button id="auto">Auto-arrange</button><button id="import">Import JSON</button><button id="save">Save JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+<div class="inspector"><h2>Quick node editor</h2><label>Node<select id="nodeSelect"></select></label><label>Title<input id="nodeTitle" maxlength="300"></label><label>Subtitle (use | for line breaks)<input id="nodeSub" maxlength="600"></label><div class="controls"><label class="grow">Colour<select id="nodeColor"><option value="default">Template default</option><option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="redSolid">Solid red</option><option value="amber">Amber</option><option value="teal">Teal</option><option value="sage">Sage</option><option value="neutral">Neutral</option></select></label><button id="apply" class="primary">Apply node edits</button></div></div>
+<details><summary>How to edit the diagram</summary><p>Each node has a unique <code>id</code>, <code>title</code>, optional <code>subtitle</code>, <code>color</code>, and explicit <code>x, y, w, h</code> geometry. Coordinates are in SVG units. Edges reference IDs using <code>from</code> and <code>to</code>. Use <code>fromPort</code> / <code>toPort</code> for top, bottom, left, right; <code>bus</code> sets the intermediate coordinate. Set <code>arrow: true</code> for an arrow.</p><p>Use Add below or Add beside in the preview, or duplicate a node object and change its ID. To automatically arrange nodes, set their integer <code>level</code> values or omit them and let the directed edges determine levels, then click Auto-arrange. Cyclic graphs require explicit levels. Auto-arrange removes manual connector routing, and may change template geometry.</p></details></section>
+<section class="panel preview-panel" aria-label="Diagram preview"><div class="controls toolbar"><h2>Live preview</h2><div class="controls"><label>Theme<select id="theme"><option value="dark">Dark (reference)</option><option value="light">Light</option></select></label><label>Zoom<select id="zoom"><option value="fit">Fit</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></label><label>PNG scale<select id="scale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label></div></div><div class="controls"><button id="svg" class="primary">Export SVG</button><button id="png" class="primary">Export PNG</button><button id="copy">Copy SVG source</button></div><div class="direct-tools"><p id="selection" class="selection">Select a box</p><div class="controls"><button id="editDirect">Edit text</button><button id="cycle">Next colour</button><button id="addBelow" class="primary">+ Add below</button><button id="addBeside">+ Add beside</button><button id="remove" class="danger">Remove box</button><button id="undo">Undo</button><button id="redo">Redo</button></div><p class="muted">Click a box to cycle its colour; Shift-click to select without changing colour. Drag onto another box to reorder. Edit text opens a quick editor. Roadmaps insert at the target position; graphs swap positions.</p></div><div class="preview" id="preview" aria-label="Rendered diagram"></div><p class="muted" style="margin-top:10px">SVG remains editable and resolution-independent. PNG is a raster image. Exports contain the diagram only, not the editor.</p></section></main><footer>Templates are editable recreations of the three reference diagrams. Work is stored locally when browser storage is available; save JSON for reliable portability.</footer>
+<dialog id="editDialog" aria-labelledby="editHeading"><form id="directForm"><h2 id="editHeading">Edit box</h2><label>Title<input id="editTitle" maxlength="300" required></label><label>Subtitle (one line per row)<textarea id="editSub" maxlength="600"></textarea></label><label>Colour<select id="editColor"></select></label><div class="controls"><button type="submit" class="primary">Save changes</button><button type="button" id="cancelEdit">Cancel</button></div></form></dialog><footer class="hs-credit" aria-label="Developer information"><strong>Developed by Holf Services</strong><span>SimpleUtility · <a href="https://holf.services/en/contact/" target="_blank" rel="noopener noreferrer">Get in touch</a> · <a href="https://github.com/RuishiNOR" target="_blank" rel="noopener noreferrer">RuishiNOR GitHub</a> · <a href="https://www.linkedin.com/in/alexanderholf/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://holf.services" target="_blank" rel="noopener noreferrer">holf.services</a></span><span>Non-commercial use only · Attribution required when publicly shared.</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const N=(id,title,subtitle,x,y,w,h,color='default',extra={})=>({id,title,subtitle,x,y,w,h,color,...extra});
+const E=(from,to,extra={})=>({from,to,...extra});
+const presets={
+  "architecture": {
+    "name": "Architecture",
+    "style": "architecture",
+    "theme": "dark",
+    "width": 643,
+    "height": 601,
+    "title": "Architectural decisions",
+    "intro": [
+      "Example architecture for a local-first application.",
+      "The interface validates records and stores them locally.",
+      "Users can export their records to portable files."
+    ],
+    "footer": [
+      "Illustrative data flow. Adapt the components and connections to your own project."
+    ],
+    "nodes": [
+      {
+        "id": "site",
+        "title": "Example application",
+        "subtitle": "Existing static website",
+        "x": 131,
+        "y": 118,
+        "w": 390,
+        "h": 72,
+        "color": "blue",
+        "level": 0
+      },
+      {
+        "id": "catalogue",
+        "title": "Public catalogues",
+        "subtitle": [
+          "Reference data",
+          "Stable identifiers"
+        ],
+        "x": 51,
+        "y": 245,
+        "w": 261,
+        "h": 88,
+        "color": "blue",
+        "level": 1
+      },
+      {
+        "id": "workspace",
+        "title": "User workspace",
+        "subtitle": "Workspace interface",
+        "x": 339,
+        "y": 245,
+        "w": 261,
+        "h": 88,
+        "color": "blue",
+        "level": 1
+      },
+      {
+        "id": "validation",
+        "title": "Validation and data model",
+        "subtitle": "Schema v1 · Transaction control",
+        "x": 131,
+        "y": 380,
+        "w": 390,
+        "h": 63,
+        "color": "blue",
+        "level": 2
+      },
+      {
+        "id": "db",
+        "title": "Local IndexedDB",
+        "subtitle": "Personal records",
+        "x": 51,
+        "y": 479,
+        "w": 261,
+        "h": 51,
+        "color": "green",
+        "level": 3,
+        "compact": true
+      },
+      {
+        "id": "export",
+        "title": "JSON / CSV",
+        "subtitle": "Portable files",
+        "x": 339,
+        "y": 479,
+        "w": 261,
+        "h": 51,
+        "color": "blue",
+        "level": 3,
+        "compact": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "site",
+        "to": "catalogue",
+        "bus": 221
+      },
+      {
+        "from": "site",
+        "to": "workspace",
+        "bus": 221
+      },
+      {
+        "from": "catalogue",
+        "to": "workspace",
+        "fromPort": "right",
+        "toPort": "left"
+      },
+      {
+        "from": "workspace",
+        "to": "validation",
+        "bus": 360
+      },
+      {
+        "from": "validation",
+        "to": "db",
+        "bus": 461
+      },
+      {
+        "from": "validation",
+        "to": "export",
+        "bus": 461
+      }
+    ]
+  },
+  "orchestration": {
+    "name": "Orchestration",
+    "style": "orchestration",
+    "theme": "dark",
+    "width": 805,
+    "height": 879,
+    "title": "Recommended orchestration",
+    "frame": true,
+    "footer": [
+      "Sequenced integration · Parallel independent work"
+    ],
+    "nodes": [
+      {
+        "id": "00",
+        "title": "00 — Delivery coordinator",
+        "subtitle": "Planning and integration",
+        "x": 150,
+        "y": 78,
+        "w": 512,
+        "h": 88,
+        "color": "redSolid",
+        "level": 0
+      },
+      {
+        "id": "01",
+        "title": "01 — Engineering",
+        "subtitle": "Implementation and tests",
+        "x": 40,
+        "y": 237,
+        "w": 225,
+        "h": 103,
+        "color": "neutral",
+        "level": 1
+      },
+      {
+        "id": "02",
+        "title": "02 — Content",
+        "subtitle": "Review and editing",
+        "x": 294,
+        "y": 237,
+        "w": 225,
+        "h": 103,
+        "color": "neutral",
+        "level": 1
+      },
+      {
+        "id": "08",
+        "title": "08 — Quality",
+        "subtitle": "Accessibility and usability",
+        "x": 547,
+        "y": 237,
+        "w": 225,
+        "h": 103,
+        "color": "neutral",
+        "level": 1
+      },
+      {
+        "id": "03",
+        "title": "03 — Core features",
+        "subtitle": "Primary workflow",
+        "x": 60,
+        "y": 408,
+        "w": 320,
+        "h": 96,
+        "color": "red",
+        "level": 2
+      },
+      {
+        "id": "04",
+        "title": "04 — Supporting features",
+        "subtitle": "Secondary workflow",
+        "x": 432,
+        "y": 408,
+        "w": 320,
+        "h": 96,
+        "color": "red",
+        "level": 2
+      },
+      {
+        "id": "05",
+        "title": "05 — Documentation",
+        "subtitle": "Guides and examples",
+        "x": 60,
+        "y": 567,
+        "w": 320,
+        "h": 96,
+        "color": "neutral",
+        "level": 3
+      },
+      {
+        "id": "06",
+        "title": "06 — Integration",
+        "subtitle": "System verification",
+        "x": 432,
+        "y": 567,
+        "w": 320,
+        "h": 96,
+        "color": "neutral",
+        "level": 3
+      },
+      {
+        "id": "07",
+        "title": "07 — Research",
+        "subtitle": "Independent research and review",
+        "x": 93,
+        "y": 709,
+        "w": 626,
+        "h": 108,
+        "color": "red",
+        "level": 4,
+        "dashed": true,
+        "background": "neutral"
+      }
+    ],
+    "edges": [
+      {
+        "from": "00",
+        "to": "01",
+        "bus": 205
+      },
+      {
+        "from": "00",
+        "to": "02",
+        "bus": 205
+      },
+      {
+        "from": "00",
+        "to": "08",
+        "bus": 205
+      },
+      {
+        "from": "01",
+        "to": "03",
+        "bus": 373,
+        "via": [
+          [
+            152.5,
+            373
+          ],
+          [
+            406,
+            373
+          ],
+          [
+            406,
+            391
+          ],
+          [
+            220,
+            391
+          ]
+        ]
+      },
+      {
+        "from": "02",
+        "to": "03",
+        "bus": 391
+      },
+      {
+        "from": "08",
+        "to": "04",
+        "bus": 373,
+        "via": [
+          [
+            659.5,
+            373
+          ],
+          [
+            406,
+            373
+          ],
+          [
+            406,
+            391
+          ],
+          [
+            592,
+            391
+          ]
+        ]
+      },
+      {
+        "from": "02",
+        "to": "04",
+        "bus": 391
+      },
+      {
+        "from": "03",
+        "to": "05",
+        "via": [
+          [
+            220,
+            535
+          ],
+          [
+            406,
+            535
+          ],
+          [
+            406,
+            551
+          ],
+          [
+            220,
+            551
+          ]
+        ]
+      },
+      {
+        "from": "04",
+        "to": "06",
+        "via": [
+          [
+            592,
+            535
+          ],
+          [
+            406,
+            535
+          ],
+          [
+            406,
+            551
+          ],
+          [
+            592,
+            551
+          ]
+        ]
+      }
+    ]
+  },
+  "roadmap": {
+    "name": "Roadmap",
+    "style": "roadmap",
+    "theme": "dark",
+    "width": 556,
+    "height": 859,
+    "title": "Example product development roadmap",
+    "legend": [
+      {
+        "color": "amber",
+        "label": "P0"
+      },
+      {
+        "color": "teal",
+        "label": "P1"
+      },
+      {
+        "color": "sage",
+        "label": "P1–P2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "01",
+        "title": "Discovery and scope",
+        "subtitle": "Requirements · constraints · users",
+        "x": 24,
+        "y": 46,
+        "w": 522,
+        "h": 100,
+        "color": "amber",
+        "level": 0,
+        "number": "01"
+      },
+      {
+        "id": "02",
+        "title": "Core implementation",
+        "subtitle": "Data model · interface · integration",
+        "x": 24,
+        "y": 175,
+        "w": 522,
+        "h": 100,
+        "color": "amber",
+        "level": 1,
+        "number": "02"
+      },
+      {
+        "id": "03",
+        "title": "Primary workflows",
+        "subtitle": "Create · edit · export",
+        "x": 24,
+        "y": 305,
+        "w": 522,
+        "h": 100,
+        "color": "amber",
+        "level": 2,
+        "number": "03"
+      },
+      {
+        "id": "04",
+        "title": "Validation",
+        "subtitle": "Functional checks · error handling",
+        "x": 24,
+        "y": 434,
+        "w": 522,
+        "h": 100,
+        "color": "amber",
+        "level": 3,
+        "number": "04"
+      },
+      {
+        "id": "05",
+        "title": "Usability",
+        "subtitle": "Accessibility · documentation",
+        "x": 24,
+        "y": 563,
+        "w": 522,
+        "h": 101,
+        "color": "teal",
+        "level": 4,
+        "number": "05"
+      },
+      {
+        "id": "06",
+        "title": "Release and refinement",
+        "subtitle": "Deployment · feedback · maintenance",
+        "x": 24,
+        "y": 693,
+        "w": 522,
+        "h": 100,
+        "color": "sage",
+        "level": 5,
+        "number": "06"
+      }
+    ],
+    "edges": [
+      {
+        "from": "01",
+        "to": "02",
+        "arrow": true
+      },
+      {
+        "from": "02",
+        "to": "03",
+        "arrow": true
+      },
+      {
+        "from": "03",
+        "to": "04",
+        "arrow": true
+      },
+      {
+        "from": "04",
+        "to": "05",
+        "arrow": true
+      },
+      {
+        "from": "05",
+        "to": "06",
+        "arrow": true
+      }
+    ]
+  }
+};
+const palettes={dark:{architecture:{bg:'#0e0e0e',text:'#eeeeee',muted:'#eeeeee',edge:'#818181',default:'blue'},orchestration:{bg:'#101010',text:'#e8e8e8',muted:'#a0a0a0',edge:'#777777',default:'neutral'},roadmap:{bg:'#1b1b1b',text:'#e8e8e8',muted:'#b3b3b3',edge:'#777777',default:'amber'},colors:{blue:['#181b1d','#657b96','#7891ad'],green:['#101c14','#00b34b','#00b34b'],neutral:['#1b1b1b','#585858','#999999'],red:['#210f0f','#b95353','#d36a6a'],redSolid:['#990500','#990500','#ffffff'],amber:['#28251f','#82663a','#d7a44f'],teal:['#20282a','#356b77','#4da3ba'],sage:['#212625','#4b6259','#78a394']}},light:{architecture:{bg:'#ffffff',text:'#20252b',muted:'#343c45',edge:'#89929d',default:'blue'},orchestration:{bg:'#ffffff',text:'#25272b',muted:'#626872',edge:'#929292',default:'neutral'},roadmap:{bg:'#ffffff',text:'#22262b',muted:'#505963',edge:'#929292',default:'amber'},colors:{blue:['#eff4fa','#6983a2','#48698d'],green:['#eaf8ee','#24964d','#218744'],neutral:['#f4f4f4','#999999','#666666'],red:['#fff0ef','#b95353','#a33e3e'],redSolid:['#a71919','#a71919','#ffffff'],amber:['#fff8e9','#b18a48','#986817'],teal:['#edf8fa','#4b8996','#267c90'],sage:['#edf5f1','#789b8b','#467762']}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const isNum=v=>typeof v==='number'&&Number.isFinite(v);
+const str=(v,label,max=600)=>{if(typeof v!=='string'||v.length>max)throw Error(label+' must be text (max '+max+' characters).');};
+function validate(d){if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Expected a diagram object.');if(!['architecture','orchestration','roadmap'].includes(d.style))throw Error('Unknown style.');if(!['dark','light'].includes(d.theme))throw Error('Theme must be dark or light.');for(const k of ['width','height'])if(!isNum(d[k])||d[k]<100||d[k]>8000)throw Error(k+' must be 100–8000.');if(!Array.isArray(d.nodes)||!d.nodes.length||d.nodes.length>200)throw Error('Provide 1–200 nodes.');const ids=new Set();for(const n of d.nodes){if(!n||typeof n!=='object')throw Error('Invalid node.');str(n.id,'Node ID',80);if(!n.id||ids.has(n.id))throw Error('Missing or duplicate node ID: '+n.id);ids.add(n.id);str(n.title,'Node title',300);if(n.subtitle!==undefined){const s=Array.isArray(n.subtitle)?n.subtitle:[n.subtitle];if(s.length>12)throw Error('Too many subtitle lines.');s.forEach(v=>str(v,'Subtitle'));}for(const k of ['x','y','w','h'])if(!isNum(n[k])||n[k]<0||n[k]>8000||((k==='w'||k==='h')&&n[k]<20))throw Error(n.id+': invalid '+k);if(n.x+n.w>d.width+.01||n.y+n.h>d.height+.01)throw Error(n.id+': node is outside the diagram.');if(n.color&&n.color!=='default'&&!Object.hasOwn(palettes.dark.colors,n.color))throw Error('Unknown node colour: '+n.color);if(n.background&&!Object.hasOwn(palettes.dark.colors,n.background))throw Error('Unknown node background.');if(n.level!==undefined&&(!Number.isInteger(n.level)||n.level<0||n.level>199))throw Error('Invalid level for '+n.id);if(n.number!==undefined)str(n.number,'Number',12);}
+if(!Array.isArray(d.edges)||d.edges.length>1000)throw Error('Edges must be an array (max 1000).');for(const e of d.edges){if(!e||!ids.has(e.from)||!ids.has(e.to))throw Error('Edge refers to an unknown node.');if(e.from===e.to)throw Error('Self-edges are not supported.');for(const k of ['fromPort','toPort'])if(e[k]&&!['top','bottom','left','right'].includes(e[k]))throw Error('Invalid edge port.');if(e.bus!==undefined&&(!isNum(e.bus)||e.bus<0||e.bus>8000))throw Error('Invalid edge bus.');if(e.via!==undefined&&(!Array.isArray(e.via)||e.via.length>100||e.via.some(p=>!Array.isArray(p)||p.length!==2||p.some(x=>!isNum(x)||x<0||x>8000))))throw Error('Invalid edge via points.');}for(const k of ['intro','footer'])if(d[k]!==undefined){if(!Array.isArray(d[k])||d[k].length>20)throw Error(k+' must be an array of lines.');d[k].forEach(v=>str(v,k,1000));}if(d.title!==undefined)str(d.title,'Title',400);if(d.name!==undefined)str(d.name,'Name',120);if(d.legend!==undefined){if(!Array.isArray(d.legend)||d.legend.length>20)throw Error('Invalid legend.');for(const l of d.legend){if(!l||!Object.hasOwn(palettes.dark.colors,l.color))throw Error('Invalid legend colour.');str(l.label,'Legend label',100);}}return d;}
+function S(tag,attrs={},text){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))if(v!==undefined&&v!==null)el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;return el;}
+const add=(p,tag,a,t)=>p.appendChild(S(tag,a,t));
+function text(p,x,y,t,size,color,weight=400,anchor='start'){return add(p,'text',{x,y,'font-size':size,fill:color,'font-weight':weight,'text-anchor':anchor},t);}
+const measure=document.createElement('canvas').getContext('2d');
+function wrap(s,max,size,weight){measure.font=`${weight} ${size}px Arial`;if(measure.measureText(s).width<=max)return [s];const out=[];let line='';for(const word of s.split(/\s+/)){let candidate=line?line+' '+word:word;if(measure.measureText(candidate).width<=max){line=candidate;continue;}if(line)out.push(line);line='';for(const c of Array.from(word)){if(line&&measure.measureText(line+c).width>max){out.push(line);line='';}line+=c;}}if(line)out.push(line);return out;}
+function port(n,p){return ({top:[n.x+n.w/2,n.y],bottom:[n.x+n.w/2,n.y+n.h],left:[n.x,n.y+n.h/2],right:[n.x+n.w,n.y+n.h/2]})[p];}
+function pathPoints(e,nodes){let a=nodes.get(e.from),b=nodes.get(e.to);let ap=e.fromPort||(b.y>=a.y+a.h?'bottom':a.y>=b.y+b.h?'top':b.x>a.x?'right':'left'),bp=e.toPort||({bottom:'top',top:'bottom',left:'right',right:'left'})[ap];let p=port(a,ap),q=port(b,bp);if(e.arrow){const dx=bp==='left'?-8:bp==='right'?8:0,dy=bp==='top'?-8:bp==='bottom'?8:0;q=[q[0]+dx,q[1]+dy];}if(e.via)return[p,...e.via,q];if(ap==='top'||ap==='bottom'){const m=e.bus??(p[1]+q[1])/2;return[p,[p[0],m],[q[0],m],q];}const m=e.bus??(p[0]+q[0])/2;return[p,[m,p[1]],[m,q[1]],q];}
+function render(d){const p=palettes[d.theme],sty=p[d.style],r=d.style==='roadmap',o=d.style==='orchestration';const svg=S('svg',{viewBox:`0 0 ${d.width} ${d.height}`,width:d.width,height:d.height,role:'img','aria-label':d.title||d.name||'Diagram','font-family':'Arial, Helvetica, sans-serif'});add(svg,'title',{},d.title||d.name||'Diagram');add(svg,'rect',{width:d.width,height:d.height,fill:sty.bg});if(d.frame)add(svg,'rect',{x:22,y:51,width:d.width-38,height:d.height-57,rx:13,fill:'none',stroke:d.theme==='dark'?'#353535':'#cccccc'});
+if(d.title)text(svg,r?10:o?21:38,r?20:o?28:25,d.title,r?11:o?18:14,o?sty.muted:sty.text,r?400:700);
+if(d.intro)d.intro.forEach((line,i)=>text(svg,38,50+i*19,line,12,sty.text));
+const map=new Map(d.nodes.map(n=>[n.id,n]));for(const e of d.edges){const points=pathPoints(e,map);add(svg,'polyline',{points:points.map(v=>v.join(',')).join(' '),fill:'none',stroke:sty.edge,'stroke-width':o?2:1.7,'stroke-linejoin':'round','stroke-linecap':'round'});if(e.arrow){const q=points.at(-1);let prev=points.at(-2);for(let i=points.length-2;i>=0&&prev[0]===q[0]&&prev[1]===q[1];i--)prev=points[i];const dx=q[0]-prev[0],dy=q[1]-prev[1],len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;add(svg,'polyline',{points:[[q[0]-ux*8-uy*6,q[1]-uy*8+ux*6],q,[q[0]-ux*8+uy*6,q[1]-uy*8-ux*6]].map(v=>v.join(',')).join(' '),fill:'none',stroke:sty.edge,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'});}}
+for(const n of d.nodes){const key=n.color&&n.color!=='default'?n.color:sty.default,c=p.colors[key],bg=n.background?p.colors[n.background][0]:c[0],tc=key==='redSolid'?'#ffffff':sty.text,sc=key==='redSolid'?'#f4e9e9':r?sty.muted:sty.text;const g=add(svg,'g',{'data-node':n.id,tabindex:0,role:'button','aria-label':n.title+' — activate to cycle colour, E to edit'});add(g,'title',{},n.title);add(g,'rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:r?10:o?12:12,fill:bg,stroke:c[1],'stroke-width':o?2:1.6,'stroke-dasharray':n.dashed?'10 7':undefined});const numbered=r&&n.number!==undefined;let ts=n.compact?16:r?20:o?(n.w<260?22:24):18,ss=n.compact?15:r?17:o?20:16;let tx=numbered?n.x+83:n.x+n.w/2,available=numbered?n.w-98:n.w-20;let tlines,slines;const subs=Array.isArray(n.subtitle)?n.subtitle:n.subtitle?[n.subtitle]:[];for(let tries=0;tries<16;tries++){tlines=wrap(n.title,available,ts,700);slines=subs.flatMap(s=>wrap(s,available,ss,400));let total=tlines.length*ts*1.15+slines.length*ss*1.15+(slines.length?(r?9:o?9:2):0);if(total<=n.h-10||ts<=9)break;ts=Math.max(8,ts-1);ss=Math.max(7,ss-1);}const gap=slines.length?(r?9:o?9:2):0;const total=tlines.length*ts*1.15+slines.length*ss*1.15+gap;let y=n.y+(n.h-total)/2+ts*.90;const clipId='clip-'+d.nodes.indexOf(n);const defs=add(g,'defs');add(add(defs,'clipPath',{id:clipId}),'rect',{x:n.x+4,y:n.y+3,width:n.w-8,height:n.h-6});const tg=add(g,'g',{'clip-path':`url(#${clipId})`});if(numbered)text(tg,n.x+21,n.y+44,n.number,32,c[2],500);tlines.forEach(line=>{text(tg,tx,y,line,ts,tc,700,numbered?'start':'middle');y+=ts*1.15;});if(slines.length)y+=gap-ts*.90+ss*.90;slines.forEach(line=>{text(tg,tx,y,line,ss,sc,400,numbered?'start':'middle');y+=ss*1.15;});}
+if(d.footer){const size=o?18:12;d.footer.forEach((line,i)=>text(svg,o?d.width/2:38,d.height-(o?27:13)-(d.footer.length-1-i)*(o?22:18),line,size,o?sty.muted:sty.text,400,o?'middle':'start'));}if(d.legend){let x=10;for(const l of d.legend){add(svg,'circle',{cx:x+3,cy:d.height-21,r:3.4,fill:p.colors[l.color][2]});text(svg,x+10,d.height-18,l.label,10,sty.text);measure.font='10px Arial';x+=measure.measureText(l.label).width+18;}}return svg;}
+function autoArrange(d){const a=clone(d),r=a.style==='roadmap',o=a.style==='orchestration';let levels=new Map();if(a.nodes.every(n=>Number.isInteger(n.level))){for(const n of a.nodes)levels.set(n.id,n.level);}else{const indeg=new Map(a.nodes.map(n=>[n.id,0])),adj=new Map(a.nodes.map(n=>[n.id,[]]));for(const e of a.edges){adj.get(e.from).push(e.to);indeg.set(e.to,indeg.get(e.to)+1);}const q=a.nodes.filter(n=>indeg.get(n.id)===0).map(n=>n.id);for(const id of q)levels.set(id,0);for(let i=0;i<q.length;i++){const id=q[i];for(const dest of adj.get(id)){levels.set(dest,Math.max(levels.get(dest)||0,levels.get(id)+1));indeg.set(dest,indeg.get(dest)-1);if(indeg.get(dest)===0)q.push(dest);}}if(q.length!==a.nodes.length)throw Error('Cyclic graphs require explicit level values for every node.');}const rows=new Map();for(const n of a.nodes){n.level=levels.get(n.id);if(!rows.has(n.level))rows.set(n.level,[]);rows.get(n.level).push(n);}const margin=o?40:24,gap=28,rowgap=r?29:o?64:48,baseW=r?522:o?260:260,baseH=r?100:o?100:86;const rowWidths=[...rows.values()].map(row=>row.length*baseW+(row.length-1)*gap);a.width=Math.max(r?556:o?805:643,...rowWidths.map(w=>w+2*margin));let y=a.intro?.length?Math.max(118,65+19*a.intro.length):a.frame?78:46;for(const level of [...rows.keys()].sort((x,y)=>x-y)){const row=rows.get(level);const total=row.length*baseW+(row.length-1)*gap;let x=(a.width-total)/2;for(const n of row){n.x=x;n.y=y;n.w=baseW;n.h=baseH;delete n.compact;x+=baseW+gap;}y+=baseH+rowgap;}a.height=y-rowgap+(a.footer?.length?Math.max(65,a.footer.length*20+35):a.legend?.length?65:30);for(const e of a.edges){delete e.bus;delete e.via;delete e.fromPort;delete e.toPort;}return validate(a);}
+let current=null,selected=null,lastSvg=null,dirty=false;const storageKey='simpleutility-diagram-studio-v1';const past=[],future=[];let booting=true;
+function status(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error);}
+function updateInspector(){const old=selected;const sel=$('nodeSelect');sel.replaceChildren();for(const n of current.nodes){const opt=document.createElement('option');opt.value=n.id;opt.textContent=n.id+' — '+n.title;sel.append(opt);}selected=current.nodes.some(n=>n.id===old)?old:current.nodes[0].id;sel.value=selected;fillInspector();markSelection();}
+function fillInspector(){const n=current?.nodes.find(n=>n.id===selected);if(!n)return;$('nodeTitle').value=n.title;$('nodeSub').value=Array.isArray(n.subtitle)?n.subtitle.join(' | '):n.subtitle||'';$('nodeColor').value=n.color||'default';}
+function zoom(){if(!lastSvg)return;const v=$('zoom').value;lastSvg.style.width=v==='fit'?'100%':(current.width*Number(v)/100)+'px';lastSvg.style.maxWidth=v==='fit'?'1000px':'none';$('preview').style.justifyContent=v==='fit'?'center':'flex-start';}
+function setEnabled(ok){for(const id of ['svg','png','copy','save','auto','apply','theme','editDirect','cycle','addBelow','addBeside','remove','undo','redo'])$(id).disabled=!ok;}
+function renderSource(){try{const d=validate(JSON.parse($('source').value));const svg=render(d);current=d;lastSvg=svg;$('preview').replaceChildren(svg);$('theme').value=d.theme;zoom();updateInspector();setEnabled(true);dirty=false;markSelection();status(`${d.nodes.length} nodes · ${d.edges.length} connections · ${d.width} × ${d.height}`);try{localStorage.setItem(storageKey,JSON.stringify({source:$('source').value,preset:$('preset').value}));}catch{}return true;}catch(e){dirty=true;setEnabled(false);status('Invalid source — showing last valid preview. '+e.message,true);return false;}}
+function setSource(d,record=true){try{validate(d);}catch(e){status(e.message,true);return false;}if(record&&!booting&&current&&JSON.stringify(d)!==JSON.stringify(current)){past.push(clone(current));if(past.length>60)past.shift();future.length=0;}$('source').value=JSON.stringify(d,null,2);return renderSource();}
+function loadTemplate(key){selected=null;setSource(clone(presets[key]));}
+$('source').addEventListener('input',()=>{const before=current;if(renderSource()&&before&&JSON.stringify(before)!==JSON.stringify(current)){past.push(clone(before));if(past.length>60)past.shift();future.length=0;markSelection();}});$('load').onclick=()=>loadTemplate($('preset').value);$('preset').onchange=()=>loadTemplate($('preset').value);$('format').onclick=()=>{if(renderSource())setSource(current);};$('auto').onclick=()=>{if(dirty)return;try{setSource(autoArrange(current));}catch(e){status('Auto-arrange: '+e.message,true);}};$('theme').onchange=()=>{if(!dirty){const d=clone(current);d.theme=$('theme').value;setSource(d);}};$('zoom').onchange=zoom;
+$('nodeSelect').onchange=()=>{selected=$('nodeSelect').value;fillInspector();markSelection();};
+function markSelection(){if(!current)return;for(const el of $('preview').querySelectorAll('[data-node]'))el.classList.toggle('selected',el.dataset.node===selected);const n=current.nodes.find(n=>n.id===selected);$('selection').textContent=n?'Selected: '+n.title:'Select a box';$('remove').disabled=dirty||!n||current.nodes.length<=1;$('addBeside').disabled=dirty||current.style==='roadmap'||!n;$('undo').disabled=dirty||!past.length;$('redo').disabled=dirty||!future.length;}
+function choose(id){selected=id;$('nodeSelect').value=id;fillInspector();markSelection();}
+const cycles={architecture:['blue','green','neutral','red','amber','teal','sage','redSolid'],orchestration:['neutral','red','redSolid','blue','green','amber','teal','sage'],roadmap:['amber','teal','sage','neutral','blue','green','red','redSolid']};
+function cycleColor(id){if(dirty)return;const d=clone(current),n=d.nodes.find(n=>n.id===id);if(!n)return;selected=id;const seq=cycles[d.style],c=n.color&&n.color!=='default'?n.color:palettes[d.theme][d.style].default;n.color=seq[(seq.indexOf(c)+1)%seq.length];delete n.background;setSource(d);}
+$('cycle').onclick=()=>cycleColor(selected);
+function editDirect(){if(dirty)return;const n=current.nodes.find(n=>n.id===selected);if(!n)return;$('editColor').innerHTML=$('nodeColor').innerHTML;$('editColor').value=n.color||'default';$('editTitle').value=n.title;$('editSub').value=Array.isArray(n.subtitle)?n.subtitle.join('\n'):n.subtitle||'';$('editDialog').showModal();$('editTitle').focus();}
+$('editDirect').onclick=editDirect;$('cancelEdit').onclick=()=>$('editDialog').close();$('directForm').onsubmit=e=>{e.preventDefault();const d=clone(current),n=d.nodes.find(n=>n.id===selected);if(!n)return;n.title=$('editTitle').value;const lines=$('editSub').value.split('\n');n.subtitle=lines.length>1?lines:lines[0];if(n.color!==$('editColor').value)delete n.background;n.color=$('editColor').value;if(setSource(d))$('editDialog').close();};
+function clearRoute(e){delete e.bus;delete e.via;delete e.fromPort;delete e.toPort;}
+function roadOrder(d){return [...d.nodes].sort((a,b)=>a.y-b.y||a.x-b.x);}
+function rebuildRoad(d,order){const first=roadOrder(d)[0],x=first?.x??24,w=first?.w??522,h=100;const y0=first?.y??46;d.nodes=order;order.forEach((n,i)=>{n.x=x;n.y=y0+i*129;n.w=w;n.h=h;n.level=i;n.number=String(i+1).padStart(2,'0');});d.edges=order.slice(1).map((n,i)=>E(order[i].id,n.id,{arrow:true}));d.height=Math.max(100,y0+(order.length-1)*129+h+66);return d;}
+function ensureLevels(d){if(d.nodes.every(n=>Number.isInteger(n.level)))return;const ys=[...new Set(d.nodes.map(n=>n.y))].sort((a,b)=>a-b);for(const n of d.nodes)n.level=ys.indexOf(n.y);}
+function reorder(from,to){if(from===to||dirty)return;const d=clone(current),a=d.nodes.find(n=>n.id===from),b=d.nodes.find(n=>n.id===to);if(!a||!b)return;selected=from;if(d.style==='roadmap'){const list=roadOrder(d),i=list.indexOf(a),j=list.indexOf(b);list.splice(i,1);list.splice(j,0,a);rebuildRoad(d,list);}else{for(const k of ['x','y','w','h','level','compact']){const tmp=a[k];a[k]=b[k];b[k]=tmp;}for(const e of d.edges)if([from,to].some(id=>e.from===id||e.to===id))clearRoute(e);const i=d.nodes.indexOf(a),j=d.nodes.indexOf(b);[d.nodes[i],d.nodes[j]]=[d.nodes[j],d.nodes[i]];}setSource(d);}
+function addBox(beside){if(dirty)return;const d=clone(current),a=d.nodes.find(n=>n.id===selected);if(!a||d.nodes.length>=200){status('Node limit reached.',true);return;}let i=1;while(d.nodes.some(n=>n.id==='node-'+i))i++;const n=N('node-'+i,'New box','Add a description',a.x,a.y,a.w,a.h,palettes[d.theme][d.style].default);selected=n.id;if(d.style==='roadmap'){const list=roadOrder(d);list.splice(list.indexOf(a)+1,0,n);rebuildRoad(d,list);}else{ensureLevels(d);if(beside){n.level=a.level;d.nodes.splice(d.nodes.indexOf(a)+1,0,n);for(const e of [...d.edges])if(e.to===a.id)d.edges.push(E(e.from,n.id,e.arrow?{arrow:true}:{}));}else{n.level=a.level+1;for(const v of d.nodes)if(v.level>=n.level)v.level++;d.nodes.push(n);d.edges.push(E(a.id,n.id));}try{Object.assign(d,autoArrange(d));}catch(e){selected=a.id;status(e.message,true);return;}}if(setSource(d))editDirect();else{selected=a.id;markSelection();}}
+$('addBelow').onclick=()=>addBox(false);$('addBeside').onclick=()=>addBox(true);
+function removeBox(){if(dirty||current.nodes.length<=1)return;const d=clone(current),id=selected;if(d.style==='roadmap'){rebuildRoad(d,roadOrder(d).filter(n=>n.id!==id));}else{d.nodes=d.nodes.filter(n=>n.id!==id);d.edges=d.edges.filter(e=>e.from!==id&&e.to!==id);}selected=d.nodes[0].id;setSource(d);}
+$('remove').onclick=removeBox;$('undo').onclick=()=>{if(dirty||!past.length)return;future.push(clone(current));setSource(past.pop(),false);};$('redo').onclick=()=>{if(dirty||!future.length)return;past.push(clone(current));setSource(future.pop(),false);};
+let drag=null;const preview=$('preview');function targetNode(e){return e.target.closest('[data-node]');}function point(e){const matrix=lastSvg.getScreenCTM();return new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());}
+preview.addEventListener('pointerdown',e=>{const el=targetNode(e);if(dirty||!el||!e.isPrimary||e.button!==0)return;drag={id:el.dataset.node,el,pointer:e.pointerId,start:point(e),clientX:e.clientX,clientY:e.clientY,moved:false,target:null};preview.setPointerCapture(e.pointerId);});
+preview.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointer)return;if(!drag.moved&&Math.hypot(e.clientX-drag.clientX,e.clientY-drag.clientY)<7)return;if(!drag.moved){drag.moved=true;drag.ghost=drag.el.cloneNode(true);drag.ghost.removeAttribute('data-node');drag.ghost.removeAttribute('tabindex');drag.ghost.classList.remove('selected');drag.ghost.classList.add('drag-ghost');drag.ghost.querySelectorAll('defs').forEach(el=>el.remove());drag.ghost.querySelectorAll('[clip-path]').forEach(el=>el.removeAttribute('clip-path'));lastSvg.append(drag.ghost);drag.el.classList.add('drag-origin');}const p=point(e);drag.ghost.setAttribute('transform',`translate(${p.x-drag.start.x} ${p.y-drag.start.y})`);const node=current.nodes.find(n=>n.id!==drag.id&&p.x>=n.x&&p.x<=n.x+n.w&&p.y>=n.y&&p.y<=n.y+n.h);drag.target=node?.id||null;for(const el of preview.querySelectorAll('[data-node]'))el.classList.toggle('drop-target',el.dataset.node===drag.target);});
+function finishDrag(e,cancel=false){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;drag=null;d.ghost?.remove();d.el.classList.remove('drag-origin');for(const el of preview.querySelectorAll('.drop-target'))el.classList.remove('drop-target');if(preview.hasPointerCapture(e.pointerId))preview.releasePointerCapture(e.pointerId);if(cancel)return;if(d.moved){if(d.target)reorder(d.id,d.target);else choose(d.id);}else if(e.shiftKey)choose(d.id);else cycleColor(d.id);}
+preview.addEventListener('pointerup',e=>finishDrag(e));preview.addEventListener('pointercancel',e=>finishDrag(e,true));preview.addEventListener('lostpointercapture',e=>finishDrag(e,true));
+preview.addEventListener('keydown',e=>{const n=targetNode(e);if(!n||dirty)return;if(['Enter',' ','e','E','Delete'].includes(e.key)){e.preventDefault();choose(n.dataset.node);if(e.key==='Delete')removeBox();else if(e.key.toLowerCase()==='e')editDirect();else cycleColor(selected);const focus=[...preview.querySelectorAll('[data-node]')].find(el=>el.dataset.node===selected);if(!$('editDialog').open)focus?.focus();}});
+$('apply').onclick=()=>{if(dirty)return;const d=clone(current),n=d.nodes.find(n=>n.id===selected);if(!n)return;n.title=$('nodeTitle').value;const subs=$('nodeSub').value.split('|').map(v=>v.trim());n.subtitle=subs.length>1?subs:subs[0];if(n.color!==$('nodeColor').value)delete n.background;n.color=$('nodeColor').value;setSource(d);};
+function filename(ext){return ((current.name||current.title||'diagram').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'diagram')+'.'+ext;}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportText(){const svg=lastSvg.cloneNode(true);svg.removeAttribute('style');svg.removeAttribute('role');svg.querySelectorAll('.drag-ghost').forEach(el=>el.remove());for(const el of svg.querySelectorAll('[data-node]')){el.removeAttribute('class');el.removeAttribute('data-node');el.removeAttribute('tabindex');el.removeAttribute('role');el.removeAttribute('aria-label');}return new XMLSerializer().serializeToString(svg);}
+$('save').onclick=()=>{if(!dirty)download(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}),filename('json'));};$('svg').onclick=()=>{if(!dirty)download(new Blob([exportText()],{type:'image/svg+xml;charset=utf-8'}),filename('svg'));};
+$('png').onclick=async()=>{if(dirty)return;const scale=Number($('scale').value),w=Math.round(current.width*scale),h=Math.round(current.height*scale);if(w>16000||h>16000||w*h>40000000){status('PNG too large. Reduce scale or use SVG.',true);return;}const name=filename('png'),url=URL.createObjectURL(new Blob([exportText()],{type:'image/svg+xml;charset=utf-8'}));try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG encoding failed');download(blob,name);status('PNG exported: '+w+' × '+h);}catch(e){status('PNG export failed: '+e.message,true);}finally{URL.revokeObjectURL(url);}};
+$('copy').onclick=async()=>{if(dirty)return;const s=exportText();try{await navigator.clipboard.writeText(s);status('SVG source copied.');}catch{const el=document.createElement('textarea');el.value=s;el.style.position='fixed';el.style.left='-9999px';document.body.append(el);el.select();let ok=false;try{ok=document.execCommand('copy');}catch{}el.remove();status(ok?'SVG source copied.':'Clipboard unavailable. Use Export SVG instead.',!ok);}};
+$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const file=$('file').files[0];$('file').value='';if(!file)return;try{if(file.size>2000000)throw Error('File exceeds 2 MB.');const data=validate(JSON.parse(await file.text()));$('preset').value=data.style;selected=null;setSource(data);}catch(e){status('Import failed: '+e.message,true);}};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&typeof saved.source==='string'){validate(JSON.parse(saved.source));$('preset').value=presets[saved.preset]?saved.preset:'architecture';$('source').value=saved.source;if(!renderSource())loadTemplate('architecture');}else loadTemplate('architecture');}catch{loadTemplate('architecture');}
+booting=false;markSelection();
+</script>
+<!--
+HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
+Version 1.0
+
+Copyright (c) 2026 Alexander Holf (Holf Services).
+All rights reserved except as expressly granted below.
+
+1. Scope
+This license applies to the software, its source code, interface, and
+accompanying documentation and examples supplied by Holf Services (the
+"Software"), to the extent Holf Services holds the necessary rights.
+Separately licensed third-party materials remain subject to their own terms.
+
+2. Permission
+You may use, copy, study, modify, and redistribute the Software, including
+making it available online, free of charge, solely for non-commercial purposes,
+subject to the conditions below. You may share modified versions under these
+same terms, but may not grant recipients broader rights in the original Software.
+
+3. Non-commercial use
+Non-commercial use means use not primarily intended for or directed toward
+commercial advantage, business operations, or monetary compensation.
+Personal projects, independent learning, non-commercial educational activities,
+and non-commercial community projects are permitted. Use in paid client work,
+commercial products or services, internal business operations, or other
+commercial activity requires separate prior written permission from Holf Services.
+A free-to-access service may still be commercial if it serves a commercial purpose.
+
+4. Attribution and redistribution
+Retain the copyright and license notices in all copies and substantial portions
+of the Software, including modified versions. Preserve existing third-party
+notices where applicable. If you publish, distribute, publicly host, demonstrate,
+or otherwise make the Software or a modified version publicly accessible,
+provide clear, reasonably visible attribution in the interface or accompanying
+material:
+
+    Developed by Holf Services — https://holf.services
+
+For publicly shared reports, diagrams, checklists, or other outputs created with
+the Software, include the same credit in the output or accompanying publication.
+Private use and private outputs do not require a visible attribution statement,
+provided the Software's copyright and license notices are retained.
+If you distribute a modified version, identify it as modified and do not imply
+that Holf Services endorses your changes or your use of the Software.
+
+5. Your content
+You retain whatever rights you have in the data, text, and other content you
+supply. Holf Services does not claim ownership of that content or the original
+content you create with the Software. The attribution obligation above applies
+to publicly shared outputs; it does not transfer ownership of those outputs.
+
+6. Commercial permission
+For commercial use or other permissions outside this license, contact Holf
+Services at https://holf.services/en/contact/ before proceeding.
+
+7. Termination
+Your rights under this license terminate automatically if you violate its terms.
+Recipients who received copies from you retain their rights if they comply with
+this license. No other rights are granted by implication.
+
+8. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED
+BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. NOTHING IN
+THIS LICENSE EXCLUDES OR LIMITS RIGHTS OR LIABILITY THAT CANNOT LAWFULLY BE
+EXCLUDED OR LIMITED.
+-->
+</body></html>
