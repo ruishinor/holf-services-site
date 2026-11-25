@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../../components/SiteHeader.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import PageTools from '../../../../components/PageTools.astro';
+import InlineStrong from '../../../../components/InlineStrong.astro';
+import PowerShellToolkit from '../../../../components/utilities/PowerShellToolkit.astro';
+import en from '../../../../content/copy.en.json';
+import no from '../../../../content/copy.no.json';
+export function getStaticPaths(){return [{params:{lang:'en'},props:{lang:'en' as const}},{params:{lang:'no'},props:{lang:'no' as const}}]}
+const {lang}=Astro.props;
+const english=lang==='en';
+const copy=english?en:no;
+const parent='/'+lang+'/simpleutility/';
+const canonicalPath=parent+'powershell/';
+const alternatePath='/'+(english?'no':'en')+'/simpleutility/powershell/';
+const description=english?'Portable Windows PowerShell scripts and quick commands for everyday tasks and development.':'Portable PowerShell-skript og hurtigkommandoer for Windows, hverdagsoppgaver og utvikling.';
+---
+<BaseLayout lang={lang} title="PowerShell Toolkit — SimpleUtility" description={description} canonicalPath={canonicalPath} alternatePath={alternatePath} alternateLang={english?'no':'en'} schemaKind="collection">
+  <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip}/></a>
+  <div id="top"></div>
+  <SiteHeader lang={lang} copy={copy} alternateHref={alternatePath}/>
+  <main id="main-content" class="page-main" tabindex="-1">
+    <PageTools lang={lang} copy={copy} fallbackHref={parent} fallbackLabel="SimpleUtility"/>
+    <section class="page-hero section-shell"><p class="eyebrow">SIMPLEUTILITY · WINDOWS</p><h1>PowerShell Toolkit</h1><p>{description}</p><a href={parent}>← SimpleUtility</a></section>
+    <div class="section-shell"><PowerShellToolkit lang={lang}/></div>
+  </main>
+  <SiteFooter lang={lang} copy={copy} showContactCta={false}/>
+</BaseLayout>

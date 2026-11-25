@@ -66,6 +66,8 @@ const fixedHtmlRoutes = [
   'no/prosjekter/index.html',
   'en/simpleutility/index.html',
   'no/simpleutility/index.html',
+  'en/simpleutility/powershell/index.html',
+  'no/simpleutility/powershell/index.html',
   'utilities/diagramstudio/index.html',
   'utilities/diagramstudio/en/index.html',
   'utilities/simpleutility/interactive-checklist/index.html',

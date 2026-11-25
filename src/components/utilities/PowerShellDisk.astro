@@ -1,0 +1,16 @@
+---
+interface Props { number: string; color: string }
+const {number,color}=Astro.props;
+---
+<svg viewBox="0 0 150 132" width="150" height="132" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <rect x="25" y="6" width="100" height="120" rx="5" fill={color}/>
+  <path d="M112 6h13v13z" fill="#fff" opacity=".2"/>
+  <rect x="39" y="6" width="62" height="43" rx="2" fill="#b8bdc2"/>
+  <rect x="74" y="10" width="16" height="33" rx="1" fill="#35393d"/>
+  <rect x="33" y="62" width="84" height="50" rx="2" fill="#e9e6dc"/>
+  <text x="39" y="75" fill="#40454b" font-size="8" font-weight="bold">SIMPLEUTILITY</text>
+  <text x="39" y="95" fill="#343b42" font-size="20" font-family="monospace" font-weight="bold">{number}</text>
+  <path d="M39 101h70M39 105h52" stroke="#989993" stroke-width=".8"/>
+  <rect x="32" y="117" width="7" height="6" fill="#22282d"/>
+</svg>
+<style>svg{display:block;max-width:100%;height:auto;margin-inline:auto}</style>
