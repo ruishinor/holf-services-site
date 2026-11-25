@@ -184,7 +184,7 @@ try {
 
     $root = Get-LocationPath $Path 'Folder or drive path'
     $files = @(Get-TreeFiles $root)
-    $rows = @($files | Group-Object { (Get-RelativeName $root $_.FullName).Split('\','/')[0] } | ForEach-Object {
+    $rows = @($files | Group-Object { ((Get-RelativeName $root $_.FullName) -split '[\\/]')[0] } | ForEach-Object {
         [pscustomobject]@{ Name=$_.Name; Files=$_.Count; Bytes=[long]($_.Group | Measure-Object Length -Sum).Sum }
     } | Sort-Object Bytes -Descending | Select-Object -First 20)
     Write-Host "Files found: $($files.Count) | Total bytes: $(($files | Measure-Object Length -Sum).Sum)"
