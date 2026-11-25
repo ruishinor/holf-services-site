@@ -1,0 +1,171 @@
+[
+  {
+    "id": "Storage-Analyzer",
+    "title": "Storage Analyzer",
+    "description": "Find the largest files and folders. Bars show relative bytes.",
+    "no": "Finn de største filene og mappene.",
+    "category": "everyday",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Find-Duplicates",
+    "title": "Duplicate File Finder",
+    "description": "Identify identical files by size and SHA-256; never deletes.",
+    "no": "Finn identiske filer uten å slette dem.",
+    "category": "everyday",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Find-Files",
+    "title": "File Finder",
+    "description": "Find files by name wildcard, minimum size and recent modification age.",
+    "no": "Finn filer etter navn, størrelse og alder.",
+    "category": "everyday",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Batch-Rename",
+    "title": "Batch File Renamer",
+    "description": "Preview sequential filenames, then explicitly apply; never overwrites.",
+    "no": "Forhåndsvis og bekreft nummerert filnavn.",
+    "category": "everyday",
+    "risk": "modify",
+    "version": "1.0.0",
+    "limits": "Non-recursive; numbering and prefix only. A failure can leave earlier renames applied."
+  },
+  {
+    "id": "Export-FolderTree",
+    "title": "Folder Structure Exporter",
+    "description": "Export a readable relative file tree as UTF-8 text.",
+    "no": "Eksporter en lesbar relativ mappestruktur.",
+    "category": "everyday",
+    "risk": "create",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Export-FileInventory",
+    "title": "File Inventory",
+    "description": "Export relative file paths, sizes and dates as CSV.",
+    "no": "Eksporter relative filbaner, størrelse og dato til CSV.",
+    "category": "everyday",
+    "risk": "create",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Compare-Folders",
+    "title": "Folder Comparison",
+    "description": "Compare relative filenames and content hashes; no synchronization.",
+    "no": "Sammenlign to mapper etter filnavn og innhold.",
+    "category": "everyday",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Backup-Folder",
+    "title": "Folder Backup",
+    "description": "Create a new ZIP of ordinary files; excludes links and empty folders.",
+    "no": "Lag en ny ZIP-sikkerhetskopi av vanlige filer.",
+    "category": "everyday",
+    "risk": "create",
+    "version": "1.0.0",
+    "limits": "Not a system image; excludes links, empty directories, ACLs and locked files. Protect archives containing private data."
+  },
+  {
+    "id": "System-Info",
+    "title": "Computer Information",
+    "description": "Show OS, CPU, memory and storage information without machine identifiers.",
+    "no": "Vis Windows-versjon, prosessor, minne og lagring.",
+    "category": "windows",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Network-Diagnostics",
+    "title": "Internet Troubleshooter",
+    "description": "Inspect local adapter status and optionally test a user-selected host and TCP port.",
+    "no": "Se nettverksstatus og test valgt vert og port.",
+    "category": "windows",
+    "risk": "network",
+    "version": "1.0.0",
+    "limits": "Optional network traffic to the selected host; no third-party endpoint by default."
+  },
+  {
+    "id": "Battery-Report",
+    "title": "Battery Report",
+    "description": "Generate an HTML battery report with Windows powercfg.",
+    "no": "Lag en HTML-rapport om batteriet.",
+    "category": "windows",
+    "risk": "create",
+    "version": "1.0.0",
+    "limits": "Requires a supported battery; the Windows report may include device identifiers."
+  },
+  {
+    "id": "Verify-FileHash",
+    "title": "File Hash Verifier",
+    "description": "Calculate SHA-256 and optionally compare an expected checksum.",
+    "no": "Beregn og sammenlign SHA-256-kontrollsummer.",
+    "category": "everyday",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Dev-Environment-Check",
+    "title": "Developer Environment Check",
+    "description": "Check local availability and versions of common developer tools.",
+    "no": "Sjekk hvilke utviklerverktøy som er tilgjengelige.",
+    "category": "developer",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Inspect-Ports",
+    "title": "Port Inspector",
+    "description": "List local listening TCP ports with owning process names.",
+    "no": "Se lokale TCP-porter og prosessene som lytter.",
+    "category": "developer",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Check-EnvironmentFile",
+    "title": "Environment File Checker",
+    "description": "Compare variable names in two files; never shows values.",
+    "no": "Sammenlign variabelnavn uten å vise verdier.",
+    "category": "developer",
+    "risk": "read",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Find-PotentialSecrets",
+    "title": "Local Secret Scanner",
+    "description": "Flag common potential credentials by relative path and line; never prints values.",
+    "no": "Finn mulige hemmeligheter uten å vise verdier.",
+    "category": "developer",
+    "risk": "read",
+    "version": "1.0.0",
+    "limits": "Heuristic only; skips large files, generated folders and unsupported extensions. False positives and negatives possible."
+  },
+  {
+    "id": "Project-Snapshot",
+    "title": "Project Snapshot",
+    "description": "Package explicitly selected source files for review, with sensitive path exclusions.",
+    "no": "Pakk eksplisitt valgte kildefiler for gjennomgang.",
+    "category": "developer",
+    "risk": "create",
+    "version": "1.0.0",
+    "limits": "Explicit files only; path filtering is not secret detection. Review contents before sharing."
+  },
+  {
+    "id": "Git-Status-Overview",
+    "title": "Git Status Overview",
+    "description": "Inspect a selected repository's branch and working-tree status; omit remote URLs.",
+    "no": "Se Git-gren og endringer uten å vise eksterne URL-er.",
+    "category": "developer",
+    "risk": "read",
+    "version": "1.0.0",
+    "limits": "Requires Git on PATH; status displays filenames, which may be sensitive."
+  }
+]

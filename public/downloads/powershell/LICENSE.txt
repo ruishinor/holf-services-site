@@ -1,0 +1,67 @@
+HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
+Version 1.0
+
+Copyright (c) 2026 Alexander Holf (Holf Services).
+All rights reserved except as expressly granted below.
+
+1. Scope
+This license applies to the software, its source code, interface, and
+accompanying documentation and examples supplied by Holf Services (the
+"Software"), to the extent Holf Services holds the necessary rights.
+Separately licensed third-party materials remain subject to their own terms.
+
+2. Permission
+You may use, copy, study, modify, and redistribute the Software, including
+making it available online, free of charge, solely for non-commercial purposes,
+subject to the conditions below. You may share modified versions under these
+same terms, but may not grant recipients broader rights in the original Software.
+
+3. Non-commercial use
+Non-commercial use means use not primarily intended for or directed toward
+commercial advantage, business operations, or monetary compensation.
+Personal projects, independent learning, non-commercial educational activities,
+and non-commercial community projects are permitted. Use in paid client work,
+commercial products or services, internal business operations, or other
+commercial activity requires separate prior written permission from Holf Services.
+A free-to-access service may still be commercial if it serves a commercial purpose.
+
+4. Attribution and redistribution
+Retain the copyright and license notices in all copies and substantial portions
+of the Software, including modified versions. Preserve existing third-party
+notices where applicable. If you publish, distribute, publicly host, demonstrate,
+or otherwise make the Software or a modified version publicly accessible,
+provide clear, reasonably visible attribution in the interface or accompanying
+material:
+
+    Developed by Holf Services — https://holf.services
+
+For publicly shared reports, diagrams, checklists, or other outputs created with
+the Software, include the same credit in the output or accompanying publication.
+Private use and private outputs do not require a visible attribution statement,
+provided the Software's copyright and license notices are retained.
+If you distribute a modified version, identify it as modified and do not imply
+that Holf Services endorses your changes or your use of the Software.
+
+5. Your content
+You retain whatever rights you have in the data, text, and other content you
+supply. Holf Services does not claim ownership of that content or the original
+content you create with the Software. The attribution obligation above applies
+to publicly shared outputs; it does not transfer ownership of those outputs.
+
+6. Commercial permission
+For commercial use or other permissions outside this license, contact Holf
+Services at https://holf.services/en/contact/ before proceeding.
+
+7. Termination
+Your rights under this license terminate automatically if you violate its terms.
+Recipients who received copies from you retain their rights if they comply with
+this license. No other rights are granted by implication.
+
+8. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED
+BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. NOTHING IN
+THIS LICENSE EXCLUDES OR LIMITS RIGHTS OR LIABILITY THAT CANNOT LAWFULLY BE
+EXCLUDED OR LIMITED.
