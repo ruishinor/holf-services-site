@@ -52,3 +52,10 @@ test('every script has complete educational metadata',()=>{
     assert.ok(t.topics.length>0); assert.equal(typeof t.args,'string');
   }
 });
+
+test('everyday inspection additions are present and read-only',()=>{
+  for(const id of ['Storage-ByFileType','Inspect-FolderPermissions','Find-FolderExecutables','Find-EmptyFolders','Find-LinkedEntries','Search-TextFiles','Preview-UserTemp']){
+    const tool=tools.find(t=>t.id===id);assert.ok(tool,id);assert.equal(tool.risk,'read');
+    assert.doesNotMatch(readFileSync(root+id+'.ps1','utf8'),/\b(?:Remove-Item|Set-Acl|Stop-Process|Clear-Content|Move-Item|Rename-Item)\b/i);
+  }
+});

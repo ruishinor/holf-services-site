@@ -160,6 +160,83 @@ try{
     }finally{
         foreach($name in $configNames){[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')}
     }
+    # Everyday inspection fixtures: no external data or destructive cleanup.
+    $inspect=Join-Path $work 'inspection [2]'
+    [void][IO.Directory]::CreateDirectory($inspect)
+    $emptyFolder=Join-Path $inspect 'empty'
+    $hiddenFolder=Join-Path $inspect 'not empty'
+    [void][IO.Directory]::CreateDirectory($emptyFolder)
+    [void][IO.Directory]::CreateDirectory($hiddenFolder)
+    $utf8=[Text.UTF8Encoding]::new($false)
+    $file1=Join-Path $inspect 'notes.txt'
+    $file2=Join-Path $inspect 'other.TXT'
+    $archive=Join-Path $inspect 'backup.zip'
+    $hidden=Join-Path $hiddenFolder 'hidden.txt'
+    [IO.File]::WriteAllText($file1,"Needle"+[Environment]::NewLine+"needle",$utf8)
+    [IO.File]::WriteAllText($file2,'other',$utf8)
+    [IO.File]::WriteAllBytes($archive,[byte[]](1,2,3))
+    [IO.File]::WriteAllText($hidden,'hidden',$utf8)
+    [IO.File]::SetAttributes($hidden,[IO.FileAttributes]::Hidden)
+    $withoutExt=Join-Path $inspect 'README'
+    [IO.File]::WriteAllText($withoutExt,'Needle',$utf8)
+    $utf16File=Join-Path $inspect 'wide.md'
+    [IO.File]::WriteAllText($utf16File,'Needle',[Text.UnicodeEncoding]::new($false,$true))
+    [IO.File]::WriteAllText((Join-Path $inspect '.env'),'Needle',$utf8)
+    [IO.File]::WriteAllBytes((Join-Path $inspect 'binary.txt'),[byte[]](0,255,1))
+    [IO.File]::SetLastWriteTimeUtc($archive,[DateTime]::UtcNow.AddDays(-200))
+    $junction=Join-Path $inspect 'linked'
+    New-Item -ItemType Junction -Path $junction -Target $other | Out-Null
+    $r=@(Invoke-Tool 'Find-LinkedEntries' @{Path=$inspect})
+    Assert-True ($r.Count -eq 1 -and $r[0].FullName -eq $junction) 'Linked entries not correctly reported'
+    $r=@(Invoke-Tool 'Find-EmptyFolders' @{Path=$inspect})
+    Assert-True ($r.Count -eq 1 -and $r[0].FullName -eq $emptyFolder) 'Empty folder finder counted hidden or linked directory incorrectly'
+    $r=@(Invoke-Tool 'Storage-ByFileType' @{Path=$inspect})
+    $txt=@($r|Where-Object Extension -eq '.txt')
+    Assert-True ($txt.Count -eq 1 -and $txt[0].Files -eq 4) 'Extension grouping did not include hidden/case-insensitive files'
+    Assert-True (@($r|Where-Object Extension -eq '[no extension]').Count -eq 1) 'Missing no-extension group'
+    $expectedTotal=(Get-ChildItem -LiteralPath $inspect -File -Force | Measure-Object Length -Sum).Sum+(Get-Item -LiteralPath $hidden -Force).Length
+    Assert-True (($r|Measure-Object Bytes -Sum).Sum -eq $expectedTotal) 'Storage grouping followed a link or miscounted files'
+    $r=@(Invoke-Tool 'Search-TextFiles' @{Path=$inspect;Text='Needle'})
+    Assert-True ($r.Count -eq 4) 'Literal search did not find expected UTF-8 and UTF-16 lines'
+    Assert-True (@($r|Where-Object {$_.PSObject.Properties['Line']}).Count -eq 0) 'Default search exposed matching content'
+    $r=@(Invoke-Tool 'Search-TextFiles' @{Path=$inspect;Text='Needle';CaseSensitive=$true;ShowText=$true})
+    Assert-True ($r.Count -eq 3 -and $r[0].Line -ceq 'Needle') 'Case-sensitive text search incorrect'
+    $r=@(Invoke-Tool 'Search-TextFiles' @{Path=$inspect;Text='Needle';MaxMatches=1})
+    Assert-True ($r.Count -eq 1) 'Text search match limit failed'
+    $r=@(Invoke-Tool 'Find-Files' @{Path=$inspect;ArchivesAndInstallers=$true;OlderThanDays=180;SortBy='Largest';Top=1})
+    Assert-True ($r.Count -eq 1 -and $r[0].FullName -eq $archive) 'Archive/age filter incorrect'
+    $r=@(Invoke-Tool 'Find-Files' @{Path=$inspect;SortBy='Largest';Top=1})
+    Assert-True ($r.Count -eq 1 -and $r[0].Length -eq (Get-ChildItem -LiteralPath $inspect -File -Force|Measure-Object Length -Maximum).Maximum) 'Largest file ranking incorrect'
+    $r=@(Invoke-Tool 'Find-Files' @{Path=$inspect;ModifiedWithinDays=7})
+    Assert-True (@($r|Where-Object FullName -eq $archive).Count -eq 0) 'Recent filter included old file'
+    # Make two known, equal-size candidates rather than relying on prior rename fixtures.
+    [IO.File]::WriteAllText((Join-Path $inspect 'dup-a.txt'),'duplicate',$utf8)
+    [IO.File]::WriteAllText((Join-Path $inspect 'dup-b.txt'),'duplicate',$utf8)
+    $failed=$false;try{Invoke-Tool 'Find-Duplicates' @{Path=$inspect;MaxFilesToHash=1}}catch{if($_.Exception.Message -notmatch 'Too many candidates'){throw};$failed=$true}
+    Assert-True $failed 'Hashing limit was not enforced'
+    Assert-True (@(Invoke-Tool 'Find-Duplicates' @{Path=$inspect;MinimumMB=1}).Count -eq 0) 'Duplicate minimum size ignored'
+    $inside=Join-Path $inspect 'inventory.csv'
+    $failed=$false;try{Invoke-Tool 'Export-FileInventory' @{Path=$inspect;OutputPath=$inside}}catch{if($_.Exception.Message -notmatch 'outside'){throw};$failed=$true}
+    Assert-True ($failed -and !(Test-Path -LiteralPath $inside)) 'Inventory allowed output inside source'
+    $limitedCsv=Join-Path $out 'limited.csv'
+    $failed=$false;try{Invoke-Tool 'Export-FileInventory' @{Path=$inspect;OutputPath=$limitedCsv;MaxFiles=1}}catch{if($_.Exception.Message -notmatch 'File limit exceeded'){throw};$failed=$true}
+    Assert-True ($failed -and !(Test-Path -LiteralPath $limitedCsv)) 'Inventory cap failed'
+    $newCsv=Join-Path $out 'expanded-inventory.csv'
+    Invoke-Tool 'Export-FileInventory' @{Path=$inspect;OutputPath=$newCsv}
+    $r=@(Import-Csv -LiteralPath $newCsv)
+    Assert-True ($r.Count -ge 10 -and $null -ne $r[0].PSObject.Properties['CreatedUtc'] -and $null -ne $r[0].PSObject.Properties['Extension']) 'Expanded inventory columns missing'
+    $r=@(Invoke-Tool 'Inspect-FolderPermissions' @{Path=$inspect})
+    Assert-True ($r.Count -gt 0 -and ![string]::IsNullOrWhiteSpace($r[0].Owner)) 'Folder ACL report missing owner/rules'
+    $r=@(Invoke-Tool 'Find-FolderExecutables' @{Path=$inspect})
+    Assert-True ($r.Count -eq 0) 'Process path boundary produced false match'
+    $exePath=(Get-Process -Id $PID).Path
+    if(!$exePath){throw 'Cannot resolve current PowerShell executable for test'}
+    $r=@(Invoke-Tool 'Find-FolderExecutables' @{Path=[IO.Path]::GetDirectoryName($exePath)})
+    Assert-True (@($r|Where-Object ProcessId -eq $PID).Count -eq 1) 'Process finder missed current PowerShell'
+    # Temp preview is read-only. Use the oldest allowed cutoff, avoiding actual cleanup.
+    $r=@(Invoke-Tool 'Preview-UserTemp' @{OlderThanDays=36500;Top=1})
+    Assert-True ($r.Count -le 1) 'Temp preview ignored display limit'
+    [IO.Directory]::Delete($junction);$junction=$null
     $cmds=Get-Content -LiteralPath (Join-Path $repo 'src/content/powershell-commands.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     foreach($cmd in $cmds){
         $tokens=$null;$errors=$null
