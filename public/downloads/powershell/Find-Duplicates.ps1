@@ -2,7 +2,7 @@
 .SYNOPSIS
 Duplicate File Finder - Identify identical files by size and SHA-256; never deletes.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.0. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -75,6 +75,8 @@ EXCLUDED OR LIMITED.
 [CmdletBinding()]
 param(
     [string]$Path,
+    [ValidateRange(0,2147483647)][int]$MinimumMB=0,
+    [ValidateRange(1,1000000)][int]$MaxFilesToHash=300,
     [switch]$NonInteractive
 )
 
@@ -194,17 +196,34 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Duplicate File Finder | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Duplicate File Finder | v1.1.0' }
 
     $root = Get-LocationPath $Path 'Folder path'
-    $candidates = @((Get-TreeFiles $root) | Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group })
+    if(!$NonInteractive -and !$PSBoundParameters.ContainsKey('MinimumMB')){
+        $answer=Read-Host 'Minimum size in MiB (blank = any)'
+        if($answer){$parsed=0;if(![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 0){throw 'Enter a non-negative whole number.'};$MinimumMB=$parsed}
+    }
+    if(!$NonInteractive -and !$PSBoundParameters.ContainsKey('MaxFilesToHash')){
+        $answer=Read-Host 'Maximum files to hash (blank = 300)'
+        if($answer){$parsed=0;if(![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 1 -or $parsed -gt 1000000){throw 'Enter a whole number from 1 to 1000000.'};$MaxFilesToHash=$parsed}
+    }
+    $candidates=@(Get-TreeFiles $root | Where-Object Length -ge ([long]$MinimumMB*1MB) | Group-Object Length | Where-Object Count -gt 1 | ForEach-Object {$_.Group})
+    Write-Host "Same-size candidate files: $($candidates.Count)"
+    if($candidates.Count -gt $MaxFilesToHash){throw 'Too many candidates to hash. Choose a narrower folder, increase minimum size or explicitly increase the limit.'}
     $i = 0
     $hashed = @(foreach ($file in $candidates) {
-        [pscustomobject]@{ Path=$file.FullName; Bytes=$file.Length; Hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash }
+        Assert-OrdinaryPath $file.FullName
+        $before=Get-Item -LiteralPath $file.FullName -Force
+        if($before.Length -ne $file.Length -or $before.LastWriteTimeUtc -ne $file.LastWriteTimeUtc){throw "File changed during discovery: $($file.FullName)"}
+        $hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        $after=Get-Item -LiteralPath $file.FullName -Force
+        if($after.Length -ne $before.Length -or $after.LastWriteTimeUtc -ne $before.LastWriteTimeUtc){throw "File changed while hashing: $($file.FullName)"}
+        [pscustomobject]@{ Path=$file.FullName; Bytes=$file.Length; Hash=$hash }
         $i++; Show-Step $i $candidates.Count 'Hashing'
     })
     $groups = @($hashed | Group-Object Hash | Where-Object Count -gt 1)
     Write-Host "Duplicate groups: $($groups.Count)"
+    Write-Host "Hard links can refer to the same underlying file. Matching hashes do not establish reclaimable space."
     foreach ($group in $groups) { $group.Group }
 
 } catch [System.OperationCanceledException] {

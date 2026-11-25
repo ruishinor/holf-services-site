@@ -45,7 +45,8 @@ const screenshot = slug ? screenshots[slug] : undefined;
 </svg>)}
 <style>
   .utility-preview, :global(.utility-preview--screenshot) {display:block;width:100%;height:auto;border-radius:var(--radius-sm)}
-  :global(.utility-feature-previews) .utility-preview, :global(.utility-feature-previews .utility-preview--screenshot) {height:clamp(48px,5.2vw,82px);object-fit:contain;background:var(--bg-soft)}
+  :global(.utility-feature-previews) .utility-preview {height:clamp(48px,5.2vw,82px);object-fit:contain;background:#e8edf0}
+  :global(.utility-feature-previews .utility-preview--screenshot) {height:clamp(48px,5.2vw,82px);object-fit:contain;background:var(--bg-soft)}
   :global(.utility-gallery-preview) .utility-preview, :global(.utility-gallery-preview .utility-preview--screenshot) {width:100%;aspect-ratio:8/5;height:auto;object-fit:contain;background:var(--bg-soft)}
-  :global(.utility-card--primary .utility-preview--screenshot) {max-height:400px}
+  :global(.utility-card--primary .utility-preview--screenshot) {max-height:260px}
 </style>

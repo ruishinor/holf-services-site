@@ -2,7 +2,7 @@
 .SYNOPSIS
 Batch File Renamer - Preview sequential filenames, then explicitly apply; never overwrites.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -197,7 +197,7 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Batch File Renamer | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Batch File Renamer | v1.1.1' }
 
     $root = Get-LocationPath $Path 'Folder path'
     $Prefix = Read-Value $Prefix 'Filename prefix'
@@ -214,6 +214,7 @@ try {
     })
     $plan | Format-Table -AutoSize | Out-Host
     if (!$plan.Count) { Write-Host 'Nothing to rename.'; return }
+    if($WhatIfPreference){Write-Host 'Preview only; nothing changed.'; return}
     if (!$WhatIfPreference -and !$Apply -and ($NonInteractive -or !(Confirm-Action "Rename $($plan.Count) files?"))) { Write-Host 'Preview only; nothing changed.'; return }
     $done=0
     foreach ($row in $plan) {

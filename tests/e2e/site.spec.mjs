@@ -122,9 +122,14 @@ test.describe('mobile controls', () => {
     await openDrawer(page);
     await expect(page.locator('[data-mobile-drawer] .brand')).toBeFocused();
     await page.keyboard.press('Shift+Tab');
-    await expect(page.locator('[data-mobile-drawer] .mobile-nav-links a').last()).toBeFocused();
+    await expect(page.locator('[data-mobile-drawer] [data-theme-select="classic"]')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('[data-mobile-drawer] .brand')).toBeFocused();
+    expect(await page.locator('[data-mobile-drawer]').evaluate(node => Boolean(node.querySelector('.mobile-nav-links').compareDocumentPosition(node.querySelector('.mobile-drawer-controls')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-menu-close]')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-mobile-drawer] .mobile-nav-links a').first()).toBeFocused();
     await page.locator('[data-menu-close]').click();
     await expect(toggle).toBeFocused();
     await page.setViewportSize({ width: 768, height: 800 });
@@ -1334,13 +1339,20 @@ test('projects support cards and utility gallery stay aligned and share the tool
     expect(Math.abs(c.y - s.y)).toBeLessThanOrEqual(2);
     expect(c.x).toBeLessThan(s.x);
     await expect(utility.locator('.utility-feature-preview:visible')).toHaveCount(4);
-    const count = Number((await utility.locator('[data-utility-count]').textContent()).match(/\d+/)[0]);
+    await expect(utility.locator('.utility-feature-preview svg')).toHaveCount(4);
+    await expect(utility.locator('.utility-feature-preview img')).toHaveCount(0);
+    await expect(utility.locator('.utility-feature-preview small')).toHaveText(route.startsWith('/en/') ? ['Checklists', 'Release reports', 'Diagrams', 'Visual reports'] : ['Sjekklister', 'Versjonsrapporter', 'Diagrammer', 'Visuelle rapporter']);
+    const countText = await utility.locator('[data-utility-count]').textContent();
+    const [count, scriptCount, commandCount] = (countText.match(/\d+/g) ?? []).map(Number);
+    expect(scriptCount).toBeGreaterThan(0);
+    expect(commandCount).toBeGreaterThan(0);
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(utility.locator('.utility-feature-preview:visible')).toHaveCount(2);
     expect((await category.boundingBox()).y).toBeLessThan((await search.boundingBox()).y);
     await utility.click();
     await expect(page).toHaveURL(new RegExp(hub + '$'));
     await expect(page.locator('[data-utility-tool]')).toHaveCount(count);
+    await expect(page.locator('.ps-entry')).toContainText(route.startsWith('/en/') ? `${scriptCount} scripts · ${commandCount} quick commands` : `${scriptCount} skript · ${commandCount} hurtigkommandoer`);
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1);
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
@@ -1379,6 +1391,14 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     const originalParagraphs = readContentJson(`copy.${locale}.json`).bridge.intro.split(/\n{2,}/).map(p => p.replace(/\*/g, '').trim());
     expect((await parts.locator('p').allTextContents()).map(p => p.trim())).toEqual(originalParagraphs);
     await expect(page.locator('.background-entry')).toHaveCount(12);
+    const sections = readContentJson('background.json').sections;
+    for (const section of sections) {
+      const group = page.locator(`.background-entries--${section.id}`);
+      await expect(group.locator('.background-column-label')).toHaveText(['01', '02']);
+      await expect(group.locator('.background-entry-number')).toHaveCount(0);
+      await expect(group.locator('.background-period')).toHaveText(section.items.map(item => item.period));
+      await expect(group.locator('.background-entry h3')).toHaveText(section.items.map(item => item.title[locale]));
+    }
     await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
     await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
     const achievements = page.locator('details.background-achievement');
@@ -1416,6 +1436,16 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       }
       expect(await tracks('.background-entries--education')).toBe(width >= 980 ? 2 : 1);
       expect(await tracks('.background-entries--community-other')).toBe(width >= 980 ? 2 : 1);
+      for (const section of sections) {
+        const columns = page.locator(`.background-entries--${section.id} .background-entry-column`);
+        const [a, b] = await Promise.all([columns.first().boundingBox(), columns.last().boundingBox()]);
+        if (width >= 980) {
+          expect(a.x).toBeLessThan(b.x);
+          expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1);
+        } else {
+          expect(a.y + a.height).toBeLessThanOrEqual(b.y + 1);
+        }
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
     }
@@ -1517,7 +1547,18 @@ test('PowerShell toolkit exposes compact collections, individual downloads, filt
     const root=page.locator('[data-ps-kit]');
     await expect(root.getByRole('heading',{level:1})).toHaveText('PowerShell Toolkit');
     await expect(root.locator('[data-ps-pack]')).toHaveCount(4);
-    expect(await root.evaluate(node=>node.querySelector('#ps-tools').compareDocumentPosition(node.querySelector('#ps-packs')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+    const expectedSections = ['#ps-tools', '#ps-commands', '#ps-packs', '#ps-run', '#ps-safety'];
+    expect(await root.locator('.ps-nav a').evaluateAll(links=>links.map(link=>link.getAttribute('href')))).toEqual(expectedSections);
+    expect(await root.locator('.ps-section > .ps-heading > h2').evaluateAll(headings=>headings.map(h=>'#'+h.id))).toEqual(expectedSections);
+    await expect(root.locator('.ps-before-run a')).toHaveAttribute('href','#ps-safety');
+    await expect(root.locator('.ps-feedback a')).toHaveAttribute('href',lang==='en'?'/en/contact/':'/no/kontakt/');
+    await expect(root.locator('footer')).toHaveCount(0);
+    await expect(page.locator('footer.site-footer')).toHaveCount(1);
+    await expect(root.locator('a[href="https://github.com/ruishinor"], a[href="https://www.linkedin.com/in/alexander-holf/"], a[href="https://holf.services"]')).toHaveCount(0);
+    await page.keyboard.press('Tab');
+    await page.locator('main.ps-page').focus();
+    expect(await page.locator('main.ps-page').evaluate(node=>getComputedStyle(node).outlineStyle)).toBe('none');
+    expect(await root.locator('h1').evaluate(node=>getComputedStyle(node).outlineStyle)).toBe('solid');
     expect(await root.locator('.ps-disk').first().evaluate(node=>node.getBoundingClientRect().width)).toBeLessThanOrEqual(36);
     await expect(root.locator('h1')).toHaveCount(1);
     const heights=await root.locator('[data-ps-pack]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height));
@@ -1575,5 +1616,93 @@ test('PowerShell toolkit exposes compact collections, individual downloads, filt
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
     await hash.locator('summary').click();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+  }
+});
+
+
+test('Projects and SimpleUtility introductions keep related content close', async ({ page }) => {
+  for (const route of ['/en/projects/', '/no/prosjekter/', '/en/simpleutility/', '/no/simpleutility/']) {
+    await page.goto(route);
+    for (const width of [390, 768, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const spaces = await page.evaluate(() => {
+        const hero = document.querySelector('.page-hero--compact');
+        const intro = hero.querySelector('p:last-child');
+        const next = document.querySelector('.utility-note') || document.querySelector('.projects-support-grid');
+        const note = document.querySelector('.utility-note');
+        const gallery = document.querySelector('.utility-gallery');
+        const pack = document.querySelector('.ps-entry');
+        return {
+          introToContent: next.getBoundingClientRect().top - intro.getBoundingClientRect().bottom,
+          noteToGallery: note ? gallery.getBoundingClientRect().top - note.getBoundingClientRect().bottom : null,
+          galleryToToolkit: pack ? pack.getBoundingClientRect().top - gallery.getBoundingClientRect().bottom : null,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+        };
+      });
+      expect(spaces.introToContent, route + ' at ' + width).toBeGreaterThanOrEqual(0);
+      expect(spaces.introToContent, route + ' at ' + width).toBeLessThanOrEqual(32);
+      if (spaces.noteToGallery !== null) {
+        expect(spaces.noteToGallery).toBeGreaterThanOrEqual(0);
+        expect(spaces.noteToGallery).toBeLessThanOrEqual(24);
+        expect(spaces.galleryToToolkit).toBeGreaterThanOrEqual(0);
+        expect(spaces.galleryToToolkit).toBeLessThanOrEqual(36);
+      }
+      expect(spaces.overflow).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+
+test('SimpleUtility mobile and tablet cards preserve usable reading width and direct toolkit access', async ({ page }) => {
+  for (const lang of ['en', 'no']) {
+    await page.goto('/'+lang+'/simpleutility/');
+    await expect(page.locator('.utility-toolkit-shortcut')).toHaveAttribute('href','/'+lang+'/simpleutility/powershell/');
+    for (const width of [320, 390, 680, 681, 768, 900, 901, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      const metrics = await page.evaluate(() => {
+        const primary = document.querySelector('.utility-card--primary');
+        const heading = primary.querySelector('.utility-card-heading');
+        const copy = heading.querySelector('.utility-card-copy');
+        const shortcut = document.querySelector('.utility-toolkit-shortcut');
+        return {
+          tracks: getComputedStyle(primary).gridTemplateColumns.split(' ').length,
+          ratio: copy.getBoundingClientRect().width / heading.getBoundingClientRect().width,
+          shortcutHeight: shortcut.getBoundingClientRect().height,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+        };
+      });
+      expect(metrics.tracks, lang + ' at ' + width).toBe(width <= 900 ? 1 : 2);
+      if (width <= 900) expect(metrics.ratio).toBeGreaterThan(.8);
+      expect(metrics.shortcutHeight).toBeGreaterThanOrEqual(44);
+      expect(metrics.overflow).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+
+test('SimpleUtility gallery screenshots use compact preview dimensions', async ({ page }) => {
+  for (const lang of ['en', 'no']) {
+    await page.goto('/'+lang+'/simpleutility/');
+    for (const width of [320, 390, 680, 900, 901, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sizes = await page.locator('.utility-card--gallery').evaluateAll(cards => cards.map(card => {
+        const style = getComputedStyle(card);
+        const innerWidth = card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const preview = card.querySelector('.utility-gallery-preview');
+        const img = preview.querySelector('img');
+        const primary = card.classList.contains('utility-card--primary');
+        const previousWidth = primary && window.innerWidth > 900
+          ? (innerWidth - parseFloat(style.columnGap)) * 1.35 / 2.35 : innerWidth;
+        return { ratio: preview.getBoundingClientRect().width / previousWidth,
+          imageWidth: img.getBoundingClientRect().width,
+          previewWidth: preview.getBoundingClientRect().width,
+          height: img.getBoundingClientRect().height, primary };
+      }));
+      for (const size of sizes) {
+        expect(size.ratio, lang + ' at ' + width).toBeLessThanOrEqual(.70);
+        expect(size.imageWidth).toBeLessThanOrEqual(size.previewWidth + 1);
+        if (size.primary) expect(size.height).toBeLessThanOrEqual(261);
+      }
+    }
   }
 });

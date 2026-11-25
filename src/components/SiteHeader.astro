@@ -149,6 +149,18 @@ const languageLinks = [
     </button>
   </div>
 
+  <nav class="mobile-nav-links" aria-label={stripInlineStrong(copy.ui.menu)}>
+    {copy.nav.map((item) => {
+      const href = routes[item.id as keyof typeof routes];
+      const active = currentPage === item.id;
+      return (
+        <a href={href} class:list={{ 'is-active': active }} aria-current={active ? 'page' : undefined}>
+          <InlineStrong text={item.label} />
+        </a>
+      );
+    })}
+  </nav>
+
   <div class="mobile-drawer-controls">
     <section aria-labelledby="mobile-language-label">
       <h2 id="mobile-language-label"><InlineStrong text={copy.ui.languageLabel} /></h2>
@@ -178,15 +190,4 @@ const languageLinks = [
     </section>
   </div>
 
-  <nav class="mobile-nav-links" aria-label={stripInlineStrong(copy.ui.menu)}>
-    {copy.nav.map((item) => {
-      const href = routes[item.id as keyof typeof routes];
-      const active = currentPage === item.id;
-      return (
-        <a href={href} class:list={{ 'is-active': active }} aria-current={active ? 'page' : undefined}>
-          <InlineStrong text={item.label} />
-        </a>
-      );
-    })}
-  </nav>
 </aside>

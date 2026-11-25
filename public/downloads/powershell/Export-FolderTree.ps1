@@ -2,7 +2,7 @@
 .SYNOPSIS
 Folder Structure Exporter - Export a readable relative file tree as UTF-8 text.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -195,18 +195,28 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Folder Structure Exporter | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Folder Structure Exporter | v1.1.1' }
 
     $root = Get-LocationPath $Path 'Folder path'
-    $out = Get-NewPath $OutputPath 'New output text-file path'
+    $out = Get-NewPath $OutputPath 'New .txt file outside the scanned folder'
+    if([IO.Path]::GetExtension($out) -ne '.txt'){throw 'Choose a .txt filename.'}
+    if($out.StartsWith($root.TrimEnd('\','/')+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Choose an output file outside the scanned folder.'}
     $files = @(Get-TreeFiles $root | Sort-Object FullName)
     $lines = @(foreach ($file in $files) {
         $relative = Get-RelativeName $root $file.FullName
         $parts = $relative -split '[\\/]'
         ('  ' * ($parts.Count-1)) + $relative
     })
+    Assert-OrdinaryPath ([IO.Path]::GetDirectoryName($out))
     $stream=[IO.File]::Open($out,[IO.FileMode]::CreateNew)
-    try { $writer=[IO.StreamWriter]::new($stream,[Text.Encoding]::UTF8); try { $writer.WriteLine('Relative file tree'); foreach($line in $lines){$writer.WriteLine($line)} } finally {$writer.Dispose()} } finally {$stream.Dispose()}
+    $complete=$false
+    try {
+        $writer=[IO.StreamWriter]::new($stream,[Text.Encoding]::UTF8)
+        try{$writer.WriteLine('Relative file tree');foreach($line in $lines){$writer.WriteLine($line)}}finally{$writer.Dispose()}
+        $complete=$true
+    }finally{
+        try{$stream.Dispose()}finally{if(!$complete){[IO.File]::Delete($out)}}
+    }
     Write-Host "Exported $($files.Count) files to $out (empty folders omitted)."
 
 } catch [System.OperationCanceledException] {

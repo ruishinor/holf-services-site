@@ -1356,3 +1356,8 @@ body:has(main .home-contact) .site-contact-cta { border-top: 1px solid var(--lin
     grid-row:auto;
   }
 }
+
+/* Compact index-page introduction: prioritise the directory, not empty space. */
+.page-hero.page-hero--compact { padding-block: clamp(1.5rem, 3vw, 2.25rem) 1.25rem; }
+.page-hero--compact h1 { margin-block: .65rem .7rem; }
+.page-hero--compact > p:last-child { margin-bottom: 0; }

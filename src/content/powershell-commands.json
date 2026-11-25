@@ -2,126 +2,176 @@
   {
     "title": "PowerShell version",
     "no": "PowerShell-versjon",
-    "command": "$PSVersionTable.PSVersion"
+    "command": "$PSVersionTable.PSVersion",
+    "description": "Shows which version of PowerShell you have open.",
+    "descriptionNo": "Viser hvilken PowerShell-versjon som er åpen."
   },
   {
     "title": "Current folder",
     "no": "Gjeldende mappe",
-    "command": "Get-Location"
+    "command": "Get-Location",
+    "description": "Shows the folder PowerShell is currently working in.",
+    "descriptionNo": "Viser hvilken mappe PowerShell står i."
   },
   {
     "title": "List files",
     "no": "Vis filer",
-    "command": "Get-ChildItem -Force"
+    "command": "Get-ChildItem -Force",
+    "description": "Shows files and folders, including hidden ones, in your current folder.",
+    "descriptionNo": "Viser filer og mapper, også skjulte, i gjeldende mappe."
   },
   {
     "title": "Show available drives",
     "no": "Vis tilgjengelige stasjoner",
-    "command": "Get-PSDrive -PSProvider FileSystem"
+    "command": "Get-PSDrive -PSProvider FileSystem | Where-Object { $null -ne $_.Free -and $null -ne $_.Used } | Select-Object Name,Root,@{Name='UsedGiB';Expression={[Math]::Round($_.Used/1GB,2)}},@{Name='FreeGiB';Expression={[Math]::Round($_.Free/1GB,2)}}",
+    "description": "Shows how much space is used and free on each available drive. GiB is a unit of storage.",
+    "descriptionNo": "Viser brukt og ledig plass på tilgjengelige stasjoner, i GiB."
   },
   {
     "title": "Largest files in a folder",
     "no": "Største filer i en mappe",
-    "command": "$p = Read-Host 'Folder path'; Get-ChildItem -LiteralPath $p -File | Sort-Object Length -Descending | Select-Object -First 15 Name,Length"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'Folder path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Container)) { throw 'Choose an existing folder.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; Get-ChildItem -LiteralPath $p -File -Force | Sort-Object Length -Descending | Select-Object -First 15 Name,Length }",
+    "description": "Choose a folder. See its 15 largest files, measured in bytes. Does not search subfolders.",
+    "descriptionNo": "Velg en mappe. Se de 15 største filene i den, målt i byte. Ikke undermapper."
   },
   {
     "title": "Recently modified files",
     "no": "Nylig endrede filer",
-    "command": "$p = Read-Host 'Folder path'; Get-ChildItem -LiteralPath $p -File | Sort-Object LastWriteTime -Descending | Select-Object -First 15 Name,LastWriteTime"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'Folder path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Container)) { throw 'Choose an existing folder.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; Get-ChildItem -LiteralPath $p -File -Force | Sort-Object LastWriteTime -Descending | Select-Object -First 15 Name,LastWriteTime }",
+    "description": "Choose a folder. See the 15 files changed most recently. Does not search subfolders.",
+    "descriptionNo": "Velg en mappe. Se de 15 sist endrede filene i den. Ikke undermapper."
   },
   {
     "title": "File checksum",
     "no": "Kontrollsum for fil",
-    "command": "$p = Read-Host 'File path'; Get-FileHash -LiteralPath $p -Algorithm SHA256"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'File path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Choose an existing file.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; Get-FileHash -LiteralPath $p -Algorithm SHA256 }",
+    "description": "Makes a digital fingerprint of a file. Compare it with a trusted copy to check whether the contents match.",
+    "descriptionNo": "Lager en digital kontrollsum av en fil. Sammenlign med en kjent kontrollsum."
   },
   {
     "title": "Read a text file",
     "no": "Les tekstfil",
-    "command": "$p = Read-Host 'File path'; Get-Content -LiteralPath $p -TotalCount 50"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'File path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Choose an existing file.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; Get-Content -LiteralPath $p -TotalCount 50 }",
+    "description": "Shows up to 50 lines from a text file. It does not change the file.",
+    "descriptionNo": "Viser opptil 50 linjer fra en tekstfil uten å endre den."
   },
   {
     "title": "Count text lines",
     "no": "Tell tekstlinjer",
-    "command": "$p = Read-Host 'File path'; (Get-Content -LiteralPath $p | Measure-Object -Line).Lines"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'File path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Choose an existing file.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; @(Get-Content -LiteralPath $p).Count }",
+    "description": "Counts lines in a text file, including blank lines.",
+    "descriptionNo": "Teller linjer i en tekstfil, også tomme linjer."
   },
   {
     "title": "Search a text file",
     "no": "Søk i tekstfil",
-    "command": "$p = Read-Host 'File path'; $q = Read-Host 'Search text'; Select-String -LiteralPath $p -Pattern $q -SimpleMatch"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'File path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Choose an existing file.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; $q = Read-Host 'Search text (blank cancels)'; if ([string]::IsNullOrWhiteSpace($q)) { return }; Select-String -LiteralPath $p -Pattern $q -SimpleMatch }",
+    "description": "Finds lines containing the words you enter. Matching lines may contain private information.",
+    "descriptionNo": "Finner linjer som inneholder teksten du oppgir. Treff kan inneholde privat informasjon."
   },
   {
     "title": "Running processes by memory",
     "no": "Prosesser etter minnebruk",
-    "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name,Id,WorkingSet64"
+    "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name,Id,WorkingSet64",
+    "description": "Shows the ten running programs using the most physical memory at the time of the check.",
+    "descriptionNo": "Viser de ti prosessene som bruker mest fysisk minne akkurat nå."
   },
   {
     "title": "Running services",
     "no": "Kjørende tjenester",
-    "command": "Get-Service | Where-Object Status -eq Running"
+    "command": "Get-Service | Where-Object Status -eq Running",
+    "description": "Lists background Windows services that are currently running.",
+    "descriptionNo": "Lister Windows-tjenester som kjører."
   },
   {
     "title": "Windows version",
     "no": "Windows-versjon",
-    "command": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber"
+    "command": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber",
+    "description": "Shows the Windows edition, version and build number.",
+    "descriptionNo": "Viser Windows-utgave, versjon og byggnummer."
   },
   {
     "title": "Network adapters",
     "no": "Nettverkskort",
-    "command": "Get-NetAdapter | Select-Object Name,Status,LinkSpeed"
+    "command": "Get-NetAdapter | Select-Object Name,Status,LinkSpeed",
+    "description": "Shows your network connections, their status and link speed (not internet speed).",
+    "descriptionNo": "Viser nettverkskort, status og forbindelseshastighet, ikke internetthastighet."
   },
   {
     "title": "DNS lookup (network)",
     "no": "DNS-oppslag (nettverk)",
-    "command": "$h = Read-Host 'Hostname to query'; Resolve-DnsName -Name $h"
+    "command": "& { $ErrorActionPreference = 'Stop'; $q = Read-Host 'Hostname to query (blank cancels)'; if ([string]::IsNullOrWhiteSpace($q)) { return }; Resolve-DnsName -Name $q }",
+    "description": "Looks up the IP address of a name, such as example.com. Sends a network query.",
+    "descriptionNo": "Slår opp IP-adressen til et navn, for eksempel example.com. Bruker nettverket."
   },
   {
     "title": "TCP connection test (network)",
     "no": "TCP-tilkoblingstest (nettverk)",
-    "command": "$h = Read-Host 'Hostname to contact'; Test-NetConnection -ComputerName $h -Port 443"
+    "command": "& { $ErrorActionPreference = 'Stop'; $q = Read-Host 'Hostname to contact (blank cancels)'; if ([string]::IsNullOrWhiteSpace($q)) { return }; Test-NetConnection -ComputerName $q -Port 443 }",
+    "description": "Checks whether your PC can connect to a host on TCP port 443, commonly used for HTTPS. Sends network traffic.",
+    "descriptionNo": "Sjekker om PC-en når en vert på TCP-port 443, vanlig for HTTPS. Bruker nettverket."
   },
   {
     "title": "Listening TCP ports",
     "no": "TCP-porter som lytter",
-    "command": "Get-NetTCPConnection | Where-Object State -eq Listen | Select-Object LocalAddress,LocalPort,OwningProcess"
+    "command": "Get-NetTCPConnection | Where-Object State -eq Listen | Select-Object LocalAddress,LocalPort,OwningProcess",
+    "description": "Shows local TCP ports waiting for connections and the ID of the program that owns each one.",
+    "descriptionNo": "Viser lokale TCP-porter som venter på tilkobling, og prosess-ID."
   },
   {
     "title": "Recent system errors",
     "no": "Nylige systemfeil",
-    "command": "Get-WinEvent -FilterHashtable @{LogName='System';Level=2} -MaxEvents 10 | Select-Object TimeCreated,Id,ProviderName"
+    "command": "& { try { Get-WinEvent -FilterHashtable @{LogName='System';Level=2} -MaxEvents 10 -ErrorAction Stop | Select-Object TimeCreated,Id,ProviderName } catch { if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') { 'No matching errors found.' } else { throw } } }",
+    "description": "Shows up to ten recent error entries in the Windows system log.",
+    "descriptionNo": "Viser opptil ti nylige feilmeldinger i Windows-systemloggen."
   },
   {
     "title": "Find a command",
     "no": "Finn en kommando",
-    "command": "$q = Read-Host 'Command name'; Get-Command -Name $q -ErrorAction SilentlyContinue"
+    "command": "& { $ErrorActionPreference = 'Stop'; $q = Read-Host 'Command name (blank cancels)'; if ([string]::IsNullOrWhiteSpace($q)) { return }; $found = @(Get-Command -Name $q -ErrorAction SilentlyContinue); if ($found.Count) { $found } else { 'No matching command found.' } }",
+    "description": "Finds available PowerShell commands or programs by name.",
+    "descriptionNo": "Finner tilgjengelige PowerShell-kommandoer eller programmer etter navn."
   },
   {
     "title": "Command help",
     "no": "Kommandohjelp",
-    "command": "$q = Read-Host 'Command name'; Get-Help $q -Examples"
+    "command": "& { $ErrorActionPreference = 'Stop'; $q = Read-Host 'Command name (blank cancels)'; if ([string]::IsNullOrWhiteSpace($q)) { return }; Get-Help -Name $q -Examples }",
+    "description": "Shows usage examples from the help available on your PC.",
+    "descriptionNo": "Viser eksempler fra hjelpen som finnes på PC-en."
   },
   {
     "title": "Execution policy inspection",
     "no": "Se kjøringspolicy",
-    "command": "Get-ExecutionPolicy -List"
+    "command": "Get-ExecutionPolicy -List",
+    "description": "Shows the rules Windows PowerShell uses to decide whether scripts may run. It changes nothing.",
+    "descriptionNo": "Viser reglene for kjøring av skript uten å endre dem."
   },
   {
     "title": "Git working-tree status",
     "no": "Git-status",
-    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'Repository path'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $root = (Get-Item -LiteralPath $p.Trim('\"')).FullName; & git.exe --no-optional-locks -c core.fsmonitor=false -C $root status --short --branch; if ($LASTEXITCODE -ne 0) { throw 'Git status failed.' } }"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'Folder path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Container)) { throw 'Choose an existing folder.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; foreach ($name in @('GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES')) { if ([Environment]::GetEnvironmentVariable($name,'Process')) { throw \"Git environment override $name is set.\" } }; $git = Get-Command git.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1; $root = & $git.Source -C $p rev-parse --show-toplevel; if ($LASTEXITCODE -ne 0) { throw 'Not a Git working tree.' }; if ([IO.Path]::GetFullPath(([string]$root).Replace('/','\\')).TrimEnd('\\') -ne $p.TrimEnd('\\')) { throw \"Choose the repository root: $root\" }; & $git.Source --no-optional-locks -c core.fsmonitor=false -c core.untrackedCache=false -C $p status --short --branch; if ($LASTEXITCODE -ne 0) { throw 'Git status failed.' } }",
+    "description": "Choose the top folder of a Git project. Shows its branch and changed files, without committing or pushing.",
+    "descriptionNo": "Velg rotmappen til et Git-prosjekt. Viser gren og endrede filer uten commit eller push."
   },
   {
-    "title": "JSON syntax check",
+    "title": "Check a JSON file",
     "no": "Sjekk JSON-syntaks",
-    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'JSON file path'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $json = Get-Content -LiteralPath $p.Trim('\"') -Raw -Encoding UTF8; if ([string]::IsNullOrWhiteSpace($json)) { throw 'The file is empty.' }; $json | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully' }"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'File path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Choose an existing file.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; $json = Get-Content -LiteralPath $p -Raw -Encoding UTF8; if ([string]::IsNullOrWhiteSpace($json)) { throw 'The file is empty.' }; ConvertFrom-Json -InputObject $json -ErrorAction Stop | Out-Null; 'PowerShell parsed the JSON.' }",
+    "description": "Checks whether your version of PowerShell can read a file as JSON, a common format for structured data. Not a full standards validator.",
+    "descriptionNo": "Sjekker om din PowerShell-versjon kan lese en fil som JSON. Ikke en full standardvalidering."
   },
   {
     "title": "CSV column names",
     "no": "CSV-kolonnenavn",
-    "command": "$p = Read-Host 'CSV file path'; Import-Csv -LiteralPath $p | Select-Object -First 1 | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'File path (blank cancels)'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $p = $p.Trim().Trim('\"'); if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Choose an existing file.' }; $item = Get-Item -LiteralPath $p -Force; if ($item.PSProvider.Name -ne 'FileSystem') { throw 'Choose a filesystem path.' }; $p = $item.FullName; $row = Import-Csv -LiteralPath $p | Select-Object -First 1; if ($null -eq $row) { 'No data rows found.' } else { $row.PSObject.Properties.Name } }",
+    "description": "Shows the column names from the first data row of a comma-separated file (CSV). A file with no data rows is reported separately.",
+    "descriptionNo": "Viser kolonnenavn fra første datarad i en CSV-fil. Filer uten datarader meldes separat."
   },
   {
     "title": "Environment variable names only",
     "no": "Kun navn på miljøvariabler",
-    "command": "Get-ChildItem Env: | Select-Object -ExpandProperty Name"
+    "command": "Get-ChildItem Env: | Select-Object -ExpandProperty Name",
+    "description": "Lists the names of system and app settings stored as environment variables, without showing their values.",
+    "descriptionNo": "Lister navn på miljøvariabler uten å vise verdiene."
   }
 ]
