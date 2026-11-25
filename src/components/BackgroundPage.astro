@@ -13,9 +13,15 @@ interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const alternateHref = lang === 'no' ? '/en/background/' : '/no/bakgrunn/';
 type LocalizedText = { en: string; no: string };
-type BackgroundItem = { period: string; title: LocalizedText; text: LocalizedText; context?: LocalizedText; qualification?: LocalizedText; achievement?: LocalizedText; achievementLabel?: LocalizedText };
+type BackgroundItem = { period: string; title: LocalizedText; text: LocalizedText; context?: LocalizedText; qualification?: LocalizedText; achievement?: LocalizedText; achievementLabel?: LocalizedText; achievementUrl?: string };
 type BackgroundSection = { id: string; title: LocalizedText; intro: LocalizedText; items: BackgroundItem[] };
 const backgroundSections: BackgroundSection[] = backgroundData.sections;
+const storyParagraphs = copy.bridge.intro.split(/\n{2,}/);
+// Keep narrative order explicit in the DOM, independent of the responsive layout.
+const storyParts = [
+  { label: lang === 'no' ? 'Bakgrunn og utgangspunkt' : 'Background and starting point', paragraphs: storyParagraphs.slice(0, 2) },
+  { label: lang === 'no' ? 'Fra erfaring til praksis' : 'From experience to practice', paragraphs: storyParagraphs.slice(2) }
+];
 const labels = lang === 'no'
   ? { navigation: 'På denne siden', intro: 'Oversikt', story: 'Hvordan jeg havnet her', work: 'Erfaring', education: 'Utdanning', communityShort: 'Fellesskap', community: 'Mer om fellesskap og initiativer' }
   : { navigation: 'On this page', intro: 'Overview', story: 'How I got here', work: 'Experience', education: 'Education', communityShort: 'Community', community: 'More about community and initiatives' };
@@ -66,11 +72,14 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
       </h2>
     </div>
 
-    <div class="background-bridge-text">
-      {copy.bridge.intro
-        .split(/\n{2,}/)
-        .map((paragraph) => <p><InlineStrong text={paragraph} /></p>)}
-    </div>
+    <ol class="background-bridge-text" role="list">
+      {storyParts.map((part, index) => (
+        <li class="background-story-column">
+          <h3 class="background-story-label"><span class="background-story-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{part.label}</h3>
+          {part.paragraphs.map((paragraph) => <p><InlineStrong text={paragraph} /></p>)}
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
@@ -97,10 +106,12 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
                   {item.context && <p class="background-context"><InlineStrong text={local(item.context, lang)} /></p>}
                   <p class="background-description"><InlineStrong text={local(item.text, lang)} /></p>
                   {item.achievement && item.achievementLabel && (
-                    <div class="background-achievement">
-                      <span><InlineStrong text={local(item.achievementLabel, lang)} /></span>
-                      <p><InlineStrong text={local(item.achievement, lang)} /></p>
-                    </div>
+                    <details class="background-achievement">
+                      <summary><InlineStrong text={local(item.achievementLabel, lang)} /></summary>
+                      <p>{item.achievementUrl ? (
+                        <a href={item.achievementUrl} class="background-thesis-link"><InlineStrong text={local(item.achievement, lang)} /> <span aria-hidden="true">↗</span></a>
+                      ) : <InlineStrong text={local(item.achievement, lang)} />}</p>
+                    </details>
                   )}
                 </div>
               </article>
@@ -117,10 +128,10 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
 <SiteFooter lang={lang} copy={copy} />
 
 <style>
-  .background-page .section-shell { max-width: 75rem; }
+  .background-page .section-shell { max-width: 1440px; }
   .background-page [id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
   :global(main.background-page + .site-contact-cta) {
-    max-width: 75rem;
+    max-width: 1440px;
     border-top: 1px solid var(--line);
     padding-block: clamp(2.5rem, 5vw, 4rem);
     gap: clamp(2rem, 4vw, 3rem);
@@ -134,7 +145,7 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(1.5rem, 3.5vw, 3rem);
     align-items: center;
-    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    padding-block: clamp(1.5rem, 2.5vw, 2rem);
   }
 
   .background-page .page-hero h1 {
@@ -184,16 +195,11 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
   }
 
   .background-bridge {
-    padding-block: clamp(1.75rem, 3vw, 2.75rem);
-    border-bottom: 1px solid var(--line);
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    border-block: 1px solid var(--line);
   }
 
-  .background-bridge-copy {
-    display: grid;
-    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: start;
-  }
+  .background-bridge-copy { display: grid; gap: 1.15rem; }
 
   .background-bridge-heading h2, .background-group-header h2 {
     margin: 0;
@@ -201,35 +207,61 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
     line-height: 1.2;
   }
 
-  .background-bridge-heading h2 { margin-top: .75rem; }
-  .background-bridge-text { display: grid; gap: .85rem; max-width: 70ch; }
-  .background-bridge-text p { margin: 0; font-size: 1.0625rem; line-height: 1.65; }
+  .background-bridge-heading h2 { margin-top: .55rem; }
+  .background-bridge-text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .background-story-column { display: grid; align-content: start; gap: .75rem; min-width: 0; }
+  .background-story-column + .background-story-column { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1rem, 2vw, 1.5rem); }
+  .background-story-label {
+    display: flex;
+    align-items: baseline;
+    gap: .65rem;
+    margin: 0;
+    padding-block-end: .25rem;
+    color: var(--muted);
+    font-size: .975rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-wrap: wrap;
+  }
+  .background-story-number { font-family: var(--font-mono); font-size: .875em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .background-bridge-text p { margin: 0; font-size: 1.0625rem; line-height: 1.6; max-width: 72ch; }
 
   .background-groups {
     display: grid;
-    gap: clamp(2.5rem, 4vw, 3.5rem);
-    padding-block: clamp(2.5rem, 4vw, 3.5rem);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
   }
 
-  .background-group { display: grid; gap: 1.15rem; }
-  .background-group-header { max-width: 70ch; }
-  .background-group-header p { margin: .55rem 0 0; font-size: 1rem; line-height: 1.6; }
+  .background-group { display: grid; gap: .65rem; }
+  .background-group-header {
+    padding: .8rem 1rem;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--bg)), color-mix(in srgb, var(--accent) 5%, var(--bg)));
+    border-inline-start: 3px solid var(--accent);
+  }
+  .background-group-header p { margin: .3rem 0 0; color: var(--text); font-size: 1rem; line-height: 1.5; max-width: 80ch; }
 
   .background-entries {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(2rem, 4vw, 3rem);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
     border-bottom: 1px solid var(--line);
   }
 
-  .background-entries--work { grid-template-columns: minmax(0, 1fr); max-width: 67.5rem; width: 100%; }
 
   .background-entry {
     min-width: 0;
     display: grid;
     align-content: start;
-    gap: .55rem;
-    padding-block: 1.5rem;
+    gap: .35rem;
+    padding-block: .95rem;
     border-top: 1px solid var(--line);
   }
 
@@ -249,26 +281,40 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
   .background-qualification { font-weight: 600; }
   .background-entry-content { min-width: 0; }
   .background-entry h3 { margin: 0; font-size: clamp(1.375rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.018em; line-height: 1.3; text-wrap: pretty; }
-  .background-context { margin: .35rem 0 0; color: var(--muted); font-size: 1.0625rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
-  .background-description { margin: .65rem 0 0; max-width: 72ch; font-size: 1.0625rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .background-context { margin: .2rem 0 0; color: var(--muted); font-size: 1.0625rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+  .background-description { margin: .4rem 0 0; max-width: 75ch; font-size: 1.0625rem; line-height: 1.55; overflow-wrap: anywhere; }
 
-  .background-entries--work .background-entry {
-    grid-template-columns: 7rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-    padding-block: 1.5rem;
+  .background-achievement { margin-top: .45rem; max-width: 75ch; }
+  .background-achievement summary {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .25rem .5rem .25rem .75rem;
+    border-inline-start: 3px solid var(--accent);
+    cursor: pointer;
+    list-style: none;
+    color: var(--text);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.4;
   }
-
-  .background-entries--work .background-entry-meta { align-self: start; padding-top: .2rem; }
-
-  .background-achievement {
-    margin-top: 1rem;
-    max-width: 72ch;
-    padding: .15rem 0 .15rem .8rem;
-    border-left: 3px solid var(--accent);
+  .background-achievement summary::-webkit-details-marker { display: none; }
+  .background-achievement summary::after {
+    content: '';
+    flex: 0 0 .4rem;
+    width: .4rem;
+    height: .4rem;
+    margin-inline-start: .25rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
   }
-
-  .background-achievement > span { color: var(--text); font-size: .9375rem; font-weight: 650; }
-  .background-achievement p { margin: .2rem 0 0; font-size: .975rem; line-height: 1.55; }
+  .background-achievement[open] summary::after { transform: rotate(225deg); }
+  .background-achievement summary:hover, .background-achievement summary:focus-visible { background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+  .background-achievement p { margin: 0; padding: 0 .5rem .35rem .75rem; border-inline-start: 3px solid var(--accent); font-size: .975rem; line-height: 1.55; }
+  .background-thesis-link { text-decoration: underline; text-underline-offset: .2em; }
+  .background-thesis-link:hover, .background-thesis-link:focus-visible { color: var(--text); }
 
   .background-entries--community-other .background-entry h3 { font-size: clamp(1.2rem, 1.6vw, 1.375rem); }
   .background-community-link { justify-self: start; }
@@ -283,21 +329,21 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
   }
 
   @media (max-width: 979px) {
-    .background-entries { grid-template-columns: minmax(0, 1fr); }
+    .background-entries, .background-bridge-text { grid-template-columns: minmax(0, 1fr); }
+    .background-bridge-text { gap: 1rem; }
+    .background-story-column + .background-story-column { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
   }
 
   @media (max-width: 900px) {
-    .background-page .page-hero-split, .background-bridge-copy { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .background-page .page-hero-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .background-page .page-hero-media { justify-self: start; }
   }
 
   @media (max-width: 767px) {
-    .background-entries--work .background-entry { grid-template-columns: minmax(0, 1fr); }
-    .background-entries--work .background-entry-meta { padding-top: 0; }
     .background-navigation { align-items: flex-start; }
     .background-navigation > span { width: 100%; }
     .background-navigation ul { gap: 0 .9rem; }
-    .background-entry { padding-block: 1.25rem; }
+    .background-entry { padding-block: .9rem; }
     .background-qualification + .background-period { border: 0; padding: 0; }
     .background-navigation a { font-size: .9375rem; }
   }
