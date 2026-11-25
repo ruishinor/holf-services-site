@@ -288,6 +288,18 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
   </section>
 
   <div class="project-groups section-shell" data-project-panels>
+    <div class="project-category-picker" data-project-category-picker hidden>
+      <label for={`project-category-${lang}`}>{lang === 'no' ? 'Prosjektkategori' : 'Project category'}</label>
+      <select id={`project-category-${lang}`} data-project-category>
+        <option value="">{lang === 'no' ? 'Velg en kategori' : 'Choose a category'}</option>
+        <option value="active">{copy.projectGroups.active.title} ({visibleActiveProjects.length})</option>
+        <optgroup label={copy.projectGroups.concepts.title}>
+          {conceptDomains.map((domain) => (
+            <option value={domain.id}>{local(domain.title, lang)} ({domain.projects.length})</option>
+          ))}
+        </optgroup>
+      </select>
+    </div>
     <details class="project-group concept-domain project-group--active" data-project-panel="active" open>
       <summary>
         <h2 class="project-panel-summary-heading" id="project-group-active">
@@ -417,114 +429,72 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
   const projectSearchOutput = document.querySelector<HTMLElement>('[data-project-search-results]');
 
   if (projectPanelsRoot && projectPanelsRoot.dataset.projectPanelsReady !== 'true') {
-    projectPanelsRoot.dataset.projectPanelsReady = 'true';
+    const picker = projectPanelsRoot.querySelector<HTMLElement>('[data-project-category-picker]');
+    const category = picker?.querySelector<HTMLSelectElement>('[data-project-category]');
+    const conceptSection = projectPanelsRoot.querySelector<HTMLElement>('.project-group--concepts');
     const projectPanels = Array.from(
       projectPanelsRoot.querySelectorAll<HTMLDetailsElement>('[data-project-panel]')
     );
-    const activePanel = projectPanels.find((panel) => panel.dataset.projectPanel === 'active');
-    const closeProjectPanels = (exception?: HTMLDetailsElement) => projectPanels.forEach((panel) => {
-      if (panel !== exception) panel.open = false;
-    });
-    const resetProjectScroll = () => {
-      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo({ top: 0, left: 0 });
-      document.documentElement.style.scrollBehavior = previousScrollBehavior;
-    };
-    const rememberOpenPanel = () => {
-      const openPanel = projectPanels.find((panel) => panel.open);
-      history.replaceState({
-        ...(history.state ?? {}),
-        holfProjectPanel: openPanel?.dataset.projectPanel ?? null
-      }, '');
-    };
-    const compensateSummaryPosition = (summary: HTMLElement, summaryTop: number, previousDocumentTop: number) => {
-      const currentDocumentTop = summary.getBoundingClientRect().top + window.scrollY;
-      if (Math.abs(currentDocumentTop - previousDocumentTop) >= 0.5) {
-        window.scrollTo({
-          top: Math.max(0, currentDocumentTop - summaryTop),
-          left: 0,
-          behavior: 'auto'
+
+    if (picker && category && conceptSection) {
+      const showCategory = (id: string, remember = true) => {
+        const selected = projectPanels.find((panel) => panel.dataset.projectPanel === id);
+        category.value = selected?.dataset.projectPanel ?? '';
+        projectPanels.forEach((panel) => {
+          panel.hidden = panel !== selected;
+          panel.open = panel === selected;
         });
-      }
-      return currentDocumentTop;
-    };
-
-    const initialNavigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    if (initialNavigation?.type === 'back_forward' && Object.prototype.hasOwnProperty.call(history.state ?? {}, 'holfProjectPanel')) {
-      const restoredPanelId = history.state?.holfProjectPanel;
-      closeProjectPanels();
-      if (typeof restoredPanelId === 'string') {
-        projectPanels.find((panel) => panel.dataset.projectPanel === restoredPanelId)?.setAttribute('open', '');
-      }
-    }
-
-    projectPanels.forEach((panel) => {
-      const summary = panel.querySelector<HTMLElement>(':scope > summary');
-      if (!summary) return;
-      const activatePanel = () => {
-        const summaryTop = summary.getBoundingClientRect().top;
-        let summaryDocumentTop = summaryTop + window.scrollY;
-        const shouldOpen = !panel.open;
+        conceptSection.hidden = !selected || selected.dataset.projectPanel === 'active';
+        if (remember) {
+          history.replaceState({ ...history.state, holfProjectPanel: category.value || null }, '');
+        }
+      };
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      const restoreCategory = () => {
+        const id = history.state?.holfProjectPanel;
+        showCategory(typeof id === 'string' ? id : '', false);
+      };
+      const resetProjectScroll = () => {
         const previousScrollBehavior = document.documentElement.style.scrollBehavior;
-        const previousOverflowAnchor = document.documentElement.style.overflowAnchor;
         document.documentElement.style.scrollBehavior = 'auto';
-        document.documentElement.style.overflowAnchor = 'none';
-        closeProjectPanels(panel);
-        panel.open = shouldOpen;
-        rememberOpenPanel();
-        summaryDocumentTop = compensateSummaryPosition(summary, summaryTop, summaryDocumentTop);
-
-        requestAnimationFrame(() => {
-          summaryDocumentTop = compensateSummaryPosition(summary, summaryTop, summaryDocumentTop);
-          requestAnimationFrame(() => {
-            compensateSummaryPosition(summary, summaryTop, summaryDocumentTop);
-            document.documentElement.style.scrollBehavior = previousScrollBehavior;
-            document.documentElement.style.overflowAnchor = previousOverflowAnchor;
-          });
-        });
+        window.scrollTo({ top: 0, left: 0 });
+        document.documentElement.style.scrollBehavior = previousScrollBehavior;
       };
 
-      let keyboardActivationPending = false;
-      let suppressKeyboardClick = false;
+      // Retain the original accordion as a no-JavaScript fallback.
+      projectPanelsRoot.dataset.projectPanelsReady = 'true';
+      if (navigation?.type === 'back_forward') restoreCategory();
+      else {
+        const anchor = window.location.hash.length > 1
+          ? document.getElementById(window.location.hash.slice(1))
+          : null;
+        const anchoredPanel = anchor?.closest<HTMLElement>('[data-project-panel]');
+        showCategory(anchoredPanel?.dataset.projectPanel ?? '');
+      }
+      picker.hidden = false;
+      category.addEventListener('change', () => showCategory(category.value));
+      projectPanels.forEach((panel) => {
+        panel.querySelector(':scope > summary')?.addEventListener('click', (event) => {
+          if (panel !== projectPanels.find((candidate) => candidate.dataset.projectPanel === category.value)) return;
+          event.preventDefault();
+          category.focus({ preventScroll: true });
+          showCategory('');
+          category.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        });
+      });
 
-      summary.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (suppressKeyboardClick && event.detail === 0) return;
-        activatePanel();
-      });
-      summary.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        if (event.repeat) return;
-        keyboardActivationPending = true;
-        suppressKeyboardClick = true;
-      });
-      summary.addEventListener('keyup', (event) => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        if (!keyboardActivationPending) return;
-        keyboardActivationPending = false;
-        activatePanel();
-        window.setTimeout(() => {
-          suppressKeyboardClick = false;
-        }, 0);
-      });
-    });
-
-    window.addEventListener('pageshow', (event) => {
-      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-      const navigationType = navigation?.type ?? 'navigate';
-      if (window.location.hash.length > 1 || event.persisted || navigationType === 'back_forward') return;
-
-      closeProjectPanels();
-      if (activePanel) activePanel.open = true;
-      rememberOpenPanel();
-      requestAnimationFrame(() => {
-        resetProjectScroll();
-        requestAnimationFrame(resetProjectScroll);
-      });
-    }, { once: true });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted || navigation?.type === 'back_forward') {
+          restoreCategory();
+          return;
+        }
+        if (window.location.hash.length > 1 || category.value) return;
+        requestAnimationFrame(() => {
+          resetProjectScroll();
+          requestAnimationFrame(resetProjectScroll);
+        });
+      }, { once: true });
+    }
   }
 
   if (projectPanelsRoot && projectSearchRoot && projectSearchOutput) {

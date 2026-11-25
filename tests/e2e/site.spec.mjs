@@ -218,7 +218,8 @@ test('native back and deterministic previous fallback both work', async ({ page 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/');
   await page.locator('a[href="/en/projects/"]').first().click();
-  await page.locator('.project-card a').first().click();
+  await page.locator('[data-project-category]').selectOption('active');
+  await page.locator('.project-card a:visible').first().click();
   await expect(page).toHaveURL(/\/en\/projects\/beredskap101\/$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/en\/projects\/$/);
@@ -570,6 +571,11 @@ test('project groups and concept domains have intentional row composition', asyn
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/projects/');
 
+  const category = page.locator('[data-project-category]');
+  await expect(category).toHaveValue('');
+  await expect(category.locator('option')).toHaveCount(projectDomainsData.length + 2);
+  await expect(page.locator('[data-project-panel]:visible')).toHaveCount(0);
+  await category.selectOption('active');
   const activePanel = page.locator('[data-project-panel="active"]');
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
   await expect(activePanel.locator(':scope > summary h2')).not.toHaveText('');
@@ -607,7 +613,8 @@ test('project groups and concept domains have intentional row composition', asyn
   for (let domainIndex = 0; domainIndex < projectDomainsData.length; domainIndex += 1) {
     const configured = projectDomainsData[domainIndex];
     const domain = domains.nth(domainIndex);
-    await domain.locator('summary').click();
+    await category.selectOption(configured.id);
+    await expect(page.locator('[data-project-panel]:visible')).toHaveCount(1);
     expect(await domain.evaluate((node) => node.open)).toBe(true);
     expect(await activePanel.evaluate((node) => node.open)).toBe(false);
     if (previousDomain) expect(await previousDomain.evaluate((node) => node.open)).toBe(false);
@@ -666,12 +673,13 @@ test('project groups and concept domains have intentional row composition', asyn
 
   const lastDomain = domains.last();
   await lastDomain.locator('summary').click();
+  await expect(category).toHaveValue('');
+  await expect(category).toBeFocused();
   expect(await lastDomain.evaluate((node) => node.open)).toBe(false);
   await expect(page.locator('[data-project-panel][open]')).toHaveCount(0);
 
-  const firstDomain = domains.first();
-  await firstDomain.locator('summary').click();
-  await activePanel.locator('summary').click();
+  await category.selectOption(projectDomainsData[0].id);
+  await category.selectOption('active');
   expect(await activePanel.evaluate((node) => node.open)).toBe(true);
   await expect(conceptSection.locator('[data-concept-domain][open]')).toHaveCount(0);
 });
@@ -684,14 +692,14 @@ test('project grids respect intermediate and mobile column limits', async ({ pag
 
   for (const [width, expectedColumns] of [[900, 2], [680, 1]]) {
     await page.setViewportSize({ width, height: 900 });
-    if (!(await active.evaluate((node) => node.open))) await active.locator('summary').click();
+    await page.locator('[data-project-category]').selectOption('active');
     const portfolioGrids = active.locator('.project-index-grid--portfolio');
     await expect(portfolioGrids).toHaveCount(portfolioGroupsData.length);
     for (let index = 0; index < await portfolioGrids.count(); index += 1) {
       expect(await portfolioGrids.nth(index).evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(expectedColumns);
     }
 
-    if (!(await firstConceptDomain.evaluate((node) => node.open))) await firstConceptDomain.locator('summary').click();
+    await page.locator('[data-project-category]').selectOption(projectDomainsData[0].id);
     const conceptGrids = firstConceptDomain.locator('.project-index-grid--concept-domain');
     const firstDomainConfig = projectDomainsData[0];
     await expect(conceptGrids).toHaveCount(firstDomainConfig.subgroups?.length ?? 1);
@@ -713,6 +721,7 @@ test('portfolio and community sections use scoped wide-desktop density without n
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/en/projects/');
+    await page.locator('[data-project-category]').selectOption('active');
     const portfolioGroups = page.locator('.portfolio-project-group');
     await expect(portfolioGroups).toHaveCount(portfolioGroupsData.length);
 
@@ -792,6 +801,9 @@ test('project search matches localized fields and restores panel browsing', asyn
     await expect(search).toBeVisible();
     await expect(search).toHaveAttribute('placeholder', /.+/);
     await expect(panels).toBeVisible();
+    const category = page.locator('[data-project-category]');
+    await expect(category).toHaveValue('');
+    await category.selectOption('active');
 
     const records = await allResults.evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('h2')?.textContent?.trim() ?? '',
@@ -835,6 +847,8 @@ test('project search matches localized fields and restores panel browsing', asyn
     await expect(search).toHaveValue('');
     await expect(search).toBeFocused();
     await expect(panels).not.toHaveAttribute('hidden', '');
+    await expect(category).toHaveValue('active');
+    await expect(page.locator('[data-project-panel="active"]')).toBeVisible();
     await expect(output).toHaveAttribute('hidden', '');
 
     const portfolioGroup = page.locator('[data-portfolio-group]').first();
@@ -885,59 +899,31 @@ test('project search matches localized fields and restores panel browsing', asyn
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('project panel switching preserves the activated summary position', async ({ page }) => {
-  const settleLayout = () => page.evaluate(() => new Promise((resolve) => {
-    requestAnimationFrame(() => requestAnimationFrame(resolve));
-  }));
-
-  for (const viewport of [
-    { width: 1440, height: 900 },
-    { width: 390, height: 844 }
-  ]) {
+test('project category dropdown stays accessible and shows only the selected category', async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(viewport);
-    await page.goto('/en/projects/');
-    const analysis = page.locator('[data-concept-domain="analysis-and-decision-support"]');
-    const personal = page.locator('[data-concept-domain="personal-productivity-and-utilities"]');
-    const personalSummary = personal.locator(':scope > summary');
-
-    await analysis.locator(':scope > summary').click();
-    await personalSummary.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-
-    for (let iteration = 0; iteration < 2; iteration += 1) {
-      const before = await personalSummary.evaluate((node) => node.getBoundingClientRect().top);
-      await personalSummary.click();
-      await settleLayout();
-      const after = await personalSummary.evaluate((node) => node.getBoundingClientRect().top);
-      expect(Math.abs(after - before), `${viewport.width}px switch ${iteration + 1}`).toBeLessThanOrEqual(3);
-      expect(await personal.evaluate((node) => node.open)).toBe(true);
-      expect(await analysis.evaluate((node) => node.open)).toBe(false);
+    for (const route of ['/en/projects/', '/no/prosjekter/']) {
+      await page.goto(route);
+      const category = page.locator('[data-project-category]');
+      await expect(category).toBeVisible();
+      await expect(category).toHaveValue('');
+      await expect(page.locator('[data-project-panel]:visible')).toHaveCount(0);
+      await category.selectOption('analysis-and-decision-support');
+      await expect(page.locator('[data-concept-domain="analysis-and-decision-support"]')).toBeVisible();
+      await expect(page.locator('[data-project-panel]:visible')).toHaveCount(1);
+      await category.selectOption('personal-productivity-and-utilities');
+      await expect(page.locator('[data-concept-domain="analysis-and-decision-support"]')).toBeHidden();
+      await expect(page.locator('[data-concept-domain="personal-productivity-and-utilities"]')).toBeVisible();
       await expect(page.locator('[data-project-panel][open]')).toHaveCount(1);
-      const bottomGap = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight - window.scrollY);
-      expect(bottomGap, `${viewport.width}px switch ${iteration + 1}`).toBeGreaterThan(80);
-
-      if (iteration === 0) {
-        await analysis.locator(':scope > summary').click();
-        await personalSummary.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      }
+      await expect(page.locator('[data-project-panel]:visible')).toHaveCount(1);
+      await category.selectOption('active');
+      await expect(page.locator('.project-group--concepts')).toBeHidden();
+      await expect(page.locator('[data-project-panel="active"]')).toBeVisible();
+      await category.selectOption('');
+      await expect(page.locator('[data-project-panel]:visible')).toHaveCount(0);
+      await expect(category).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     }
-
-    const closeBefore = await personalSummary.evaluate((node) => node.getBoundingClientRect().top);
-    await personalSummary.click();
-    await settleLayout();
-    const closeAfter = await personalSummary.evaluate((node) => node.getBoundingClientRect().top);
-    expect(Math.abs(closeAfter - closeBefore), `${viewport.width}px close`).toBeLessThanOrEqual(3);
-    expect(await personal.evaluate((node) => node.open)).toBe(false);
-
-    await analysis.locator(':scope > summary').click();
-    await personalSummary.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await personalSummary.evaluate((node) => node.focus({ preventScroll: true }));
-    await expect(personalSummary).toBeFocused();
-    const keyboardBefore = await personalSummary.evaluate((node) => node.getBoundingClientRect().top);
-    await page.keyboard.press('Enter');
-    await settleLayout();
-    const keyboardAfter = await personalSummary.evaluate((node) => node.getBoundingClientRect().top);
-    expect(Math.abs(keyboardAfter - keyboardBefore), `${viewport.width}px keyboard`).toBeLessThanOrEqual(3);
-    expect(await personal.evaluate((node) => node.open)).toBe(true);
   }
 });
 
@@ -945,31 +931,33 @@ test('back and forward navigation preserve project panel and scroll restoration'
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/en/projects/');
   const reflection = page.locator('[data-concept-domain="reflection-and-journaling"]');
-  await reflection.locator(':scope > summary').click();
+  await page.locator('[data-project-category]').selectOption('reflection-and-journaling');
   await reflection.locator(':scope > summary').evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const before = await page.evaluate(() => window.scrollY);
   await reflection.locator('.project-card a').first().click();
   await expect(page).toHaveURL(/\/en\/projects\/memento-mori-journal\/$/);
   await page.goBack();
+  await expect(page.locator('[data-project-category]')).toHaveValue('reflection-and-journaling');
+  await expect(reflection).toBeVisible();
   expect(await reflection.evaluate((node) => node.open)).toBe(true);
   expect(await page.locator('[data-project-panel="active"]').evaluate((node) => node.open)).toBe(false);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(before - 5);
 });
 
-test('project index reload returns to the top with the primary panel open', async ({ page }) => {
+test('project index reload returns to the top with no category selected', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/projects/');
   const lowerDomain = page.locator('[data-concept-domain="reflection-and-journaling"]');
-  await lowerDomain.locator('summary').click();
+  await page.locator('[data-project-category]').selectOption('reflection-and-journaling');
   expect(await lowerDomain.evaluate((node) => node.open)).toBe(true);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
   await page.reload();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
-  await expect(page.locator('[data-project-panel][open]')).toHaveCount(1);
-  expect(await page.locator('[data-project-panel="active"]').evaluate((node) => node.open)).toBe(true);
-  await expect(page.locator('[data-concept-domain][open]')).toHaveCount(0);
+  await expect(page.locator('[data-project-category]')).toHaveValue('');
+  await expect(page.locator('[data-project-panel][open]')).toHaveCount(0);
+  await expect(page.locator('[data-project-panel]:visible')).toHaveCount(0);
 });
 
 // PR: representative minima and actual breakpoint boundaries; release/default:

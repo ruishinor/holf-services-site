@@ -554,6 +554,14 @@ html[data-theme='light'] .brand-asset--light { display: block; }
 .project-search-results-list h2 { margin: 0.45rem 0; font-size: clamp(1.25rem, 2vw, 1.7rem); }
 .project-search-results-list p { max-width: 82ch; margin: 0; font-size: 0.92rem; line-height: 1.55; white-space: pre-line; }
 .project-groups { padding-bottom: 5rem; overflow-anchor: none; }
+.project-category-picker { display: grid; gap: 0.5rem; width: min(100%, 760px); }
+.project-category-picker label { font-weight: 760; }
+.project-category-picker select {
+  width: 100%; min-width: 0; min-height: 48px; padding: 0.75rem 0.9rem;
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+}
+.project-groups[data-project-panels-ready='true'] > .project-group { margin-top: 1.5rem; }
 .project-group + .project-group { margin-top: 4.5rem; }
 .project-group > header { display: grid; grid-template-columns: 1fr; gap: 0.65rem; align-items: start; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .project-group > header h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.8rem); }
