@@ -1,0 +1,36 @@
+name: PowerShell Toolkit
+"on":
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  toolkit:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22.23.5
+      - name: Validate package integrity and catalog
+        run: node --test tests/powershell-toolkit.test.mjs
+      - name: Windows PowerShell 5.1 syntax and runtime tests
+        shell: powershell
+        run: ./tests/powershell-toolkit.runtime.ps1
+      - name: PowerShell 7 syntax and runtime tests
+        shell: pwsh
+        run: ./tests/powershell-toolkit.runtime.ps1
+      - name: Verify generated ZIPs with Windows archive tools
+        shell: pwsh
+        run: |
+          node --input-type=module -e "import {bundles,bundleArchive} from './src/lib/powershell-kit.mjs'; import {writeFileSync} from 'node:fs'; for(const b of bundles)writeFileSync(b.id+'.zip',bundleArchive(b));"
+          foreach ($zip in Get-ChildItem -Filter '0*.zip') {
+            $destination = Join-Path $env:RUNNER_TEMP $zip.BaseName
+            Expand-Archive -LiteralPath $zip.FullName -DestinationPath $destination
+            foreach ($line in Get-Content -LiteralPath (Join-Path $destination 'SHA256SUMS.txt')) {
+              $hash,$name = $line -split '  ',2
+              if ((Get-FileHash -LiteralPath (Join-Path $destination $name)).Hash -ne $hash) { throw "Hash mismatch: $name" }
+            }
+          }
