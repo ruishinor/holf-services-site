@@ -86,6 +86,8 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
   <div class="background-groups">
     {backgroundSections.map((section) => {
       const headingId = `background-${section.id}`;
+      const columnSize = Math.ceil(section.items.length / 2);
+      const entryColumns = [section.items.slice(0, columnSize), section.items.slice(columnSize)].filter(column => column.length);
 
       return (
         <section class="background-group section-shell" aria-labelledby={headingId}>
@@ -95,26 +97,31 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
           </header>
 
           <div class:list={['background-entries', `background-entries--${section.id}`]}>
-            {section.items.map((item) => (
-              <article class="background-entry">
-                <div class="background-entry-meta">
-                  {item.qualification && <span class="background-qualification"><InlineStrong text={local(item.qualification, lang)} /></span>}
-                  <span class="background-period">{item.period}</span>
-                </div>
-                <div class="background-entry-content">
-                  <h3><InlineStrong text={local(item.title, lang)} /></h3>
-                  {item.context && <p class="background-context"><InlineStrong text={local(item.context, lang)} /></p>}
-                  <p class="background-description"><InlineStrong text={local(item.text, lang)} /></p>
-                  {item.achievement && item.achievementLabel && (
-                    <details class="background-achievement">
-                      <summary><InlineStrong text={local(item.achievementLabel, lang)} /></summary>
-                      <p>{item.achievementUrl ? (
-                        <a href={item.achievementUrl} class="background-thesis-link"><InlineStrong text={local(item.achievement, lang)} /> <span aria-hidden="true">↗</span></a>
-                      ) : <InlineStrong text={local(item.achievement, lang)} />}</p>
-                    </details>
-                  )}
-                </div>
-              </article>
+            {entryColumns.map((items, columnIndex) => (
+              <div class="background-entry-column">
+                {items.map((item, itemIndex) => (
+                  <article class="background-entry">
+                    <div class="background-entry-meta">
+                      <span class="background-entry-number" aria-hidden="true">{String(columnIndex * columnSize + itemIndex + 1).padStart(2, '0')}</span>
+                      {item.qualification && <span class="background-qualification"><InlineStrong text={local(item.qualification, lang)} /></span>}
+                      <span class="background-period">{item.period}</span>
+                    </div>
+                    <div class="background-entry-content">
+                      <h3><InlineStrong text={local(item.title, lang)} /></h3>
+                      {item.context && <p class="background-context"><InlineStrong text={local(item.context, lang)} /></p>}
+                      <p class="background-description"><InlineStrong text={local(item.text, lang)} /></p>
+                      {item.achievement && item.achievementLabel && (
+                        <details class="background-achievement">
+                          <summary><InlineStrong text={local(item.achievementLabel, lang)} /></summary>
+                          <p>{item.achievementUrl ? (
+                            <a href={item.achievementUrl} class="background-thesis-link"><InlineStrong text={local(item.achievement, lang)} /> <span aria-hidden="true">↗</span></a>
+                          ) : <InlineStrong text={local(item.achievement, lang)} />}</p>
+                        </details>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
             ))}
           </div>
           {section.id === 'community-other' && (
@@ -256,6 +263,12 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
   }
 
 
+  .background-entry-column {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+
   .background-entry {
     min-width: 0;
     display: grid;
@@ -276,6 +289,15 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
     line-height: 1.45;
   }
 
+  .background-entry-number {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: .875em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-inline-end: 1px solid var(--line-strong);
+    padding-inline-end: .6rem;
+  }
   .background-period { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
   .background-qualification + .background-period { border-inline-start: 1px solid var(--line-strong); padding-inline-start: .75rem; }
   .background-qualification { font-weight: 600; }
