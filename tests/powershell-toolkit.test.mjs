@@ -36,12 +36,19 @@ test('all four archives contain exact allowlisted scripts and checksums',()=>{
     assert.equal(zip.readUInt32LE(i),0x02014b50);
     assert.equal(zip.readUInt32LE(zip.length-22),0x06054b50);
     assert.equal(zip.readUInt16LE(zip.length-12),entries.size);
-    const names=[...bundleTools(bundle).map(t=>t.id+'.ps1'),'README.txt','LICENSE.txt'];
+    const names=[...bundleTools(bundle).map(t=>t.id+'.ps1'),'README.txt','LICENSE.txt','Start-Here.txt','CHANGELOG.md','QUICK-COMMANDS.txt'];
     assert.deepEqual([...entries.keys()],[...names,'SHA256SUMS.txt']);
     for(const name of names){
       const bytes=readFileSync(root+name);assert.deepEqual(entries.get(name),bytes);
       assert.ok(entries.get('SHA256SUMS.txt').toString().includes(hash(bytes)+'  '+name));
     }
     assert.ok(sums.includes(hash(zip)+'  '+bundle.id+'.zip'));
+  }
+});
+
+test('every script has complete educational metadata',()=>{
+  for(const t of tools){
+    for(const field of ['group','audience','why','whyNo','how','howNo','example']) assert.ok(t[field],t.id+': missing '+field);
+    assert.ok(t.topics.length>0); assert.equal(typeof t.args,'string');
   }
 });

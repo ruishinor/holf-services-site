@@ -48,6 +48,8 @@ try{
     New-Item -ItemType Junction -Path $junction -Target $other | Out-Null
     $r=@(Invoke-Tool 'Find-Files' @{Path=$src;Pattern='*'})
     Assert-True ($r.Count -eq 2) 'Traversal followed junction'
+    $failed=$false;try{Invoke-Tool 'Verify-FileHash' @{Path=(Join-Path $junction 'a.txt')}}catch{$failed=$true}
+    Assert-True $failed 'Explicit file path traversed junction'
     [IO.Directory]::Delete($junction);$junction=$null
     Invoke-Tool 'Batch-Rename' @{Path=$src;Prefix='file';Pattern='*.txt'}
     Assert-True (Test-Path -LiteralPath $a) 'Preview unexpectedly changed files'
@@ -71,9 +73,104 @@ try{
     Assert-True ($r.Count -ge 5) 'Developer inventory incomplete'
     $failed=$false;try{Invoke-Tool 'Find-Files' @{Path=(Join-Path $work 'missing')}}catch{$failed=$true}
     Assert-True $failed 'Invalid path accepted'
+    $empty=Join-Path $work 'empty';[void][IO.Directory]::CreateDirectory($empty)
+    Assert-True (@(Invoke-Tool 'Storage-Analyzer' @{Path=$empty}).Count -eq 0) 'Empty storage result incorrect'
+    Assert-True (@(Invoke-Tool 'Find-Duplicates' @{Path=$empty}).Count -eq 0) 'Empty duplicate result incorrect'
+    Assert-True (@(Invoke-Tool 'Compare-Folders' @{Path=$empty;OtherPath=$empty}).Count -eq 0) 'Empty comparison incorrect'
+    & (Join-Path $kit 'Compare-Folders.ps1') -Path $empty -OtherPath $empty
+    $r=@(Invoke-Tool 'System-Info')
+    Assert-True (@($r|Where-Object { $_.PSObject.Properties['Windows'] }).Count -eq 1) 'System information missing OS'
+    $r=@(Invoke-Tool 'Network-Diagnostics')
+    Assert-True (@($r|Where-Object Name).Count -gt 0) 'Network adapter inventory empty'
+    $r=@(Invoke-Tool 'Inspect-Ports')
+    foreach($row in $r){Assert-True ($row.Port -ge 1 -and $row.Port -le 65535) 'Invalid listening port'}
+    $gitRoot=Join-Path $work 'git repo';[void][IO.Directory]::CreateDirectory($gitRoot)
+    & git.exe -C $gitRoot init --quiet
+    if($LASTEXITCODE -ne 0){throw 'Git fixture init failed'}
+    $r=@(Invoke-Tool 'Git-Status-Overview' @{Path=$gitRoot})
+    Assert-True ($r.Count -gt 0) 'Git status missing'
+    $sub=Join-Path $gitRoot 'nested';[void][IO.Directory]::CreateDirectory($sub)
+    $failed=$false;try{Invoke-Tool 'Git-Status-Overview' @{Path=$sub}}catch{$failed=$true}
+    Assert-True $failed 'Git accepted wrong repository root'
+    $report=Join-Path $out 'battery.html'
+    try {
+        Invoke-Tool 'Battery-Report' @{OutputPath=$report}
+        Assert-True ((Get-Item -LiteralPath $report).Length -gt 0) 'Battery report empty'
+    } catch {
+        if($_.Exception.Message -notmatch 'Windows could not generate a battery report|Windows did not produce a battery report'){throw}
+        Assert-True (!(Test-Path -LiteralPath $report)) 'Failed battery report left output'
+        Write-Host 'Battery hardware report not available on this runner; failure path verified.'
+    }
+    $textRoot=Join-Path $work 'text fixtures';[void][IO.Directory]::CreateDirectory($textRoot)
+    $doc=Join-Path $textRoot 'README.md'
+    $bom=[Text.UTF8Encoding]::new($true,$true)
+    $original="Written with ChatGPT"+[Environment]::NewLine+"Keep this line"+[Environment]::NewLine
+    [IO.File]::WriteAllText($doc,$original,$bom)
+    $originalHash=(Get-FileHash -LiteralPath $doc).Hash
+    [IO.File]::WriteAllText((Join-Path $textRoot 'LICENSE.txt'),'ChatGPT required notice')
+    [IO.File]::WriteAllText((Join-Path $textRoot '.env'),'ChatGPT private fixture')
+    $r=@(Invoke-Tool 'Scan-LocalAIMentions' @{Path=$textRoot})
+    Assert-True (@($r|Where-Object RelativePath -eq 'README.md').Count -gt 0) 'AI scan missed fixture'
+    Assert-True (@($r|Where-Object RelativePath -eq '.env').Count -eq 0) 'AI scan included environment file'
+    Assert-True ((Get-FileHash -LiteralPath $doc).Hash -eq $originalHash) 'Scan changed original'
+    $saved=Join-Path $out 'wording-backup'
+    $argsForSanitize=@{Path=$textRoot;RelativeFile=@('README.md');Find='Written with ChatGPT';Replacement='Draft';BackupPath=$saved}
+    $r=@(Invoke-Tool 'Sanitize-LocalAIMentions' $argsForSanitize)
+    Assert-True ($r.Count -eq 1 -and $r[0].Matches -eq 1) 'Sanitizer preview incorrect'
+    Assert-True ((Get-FileHash -LiteralPath $doc).Hash -eq $originalHash) 'Preview modified original'
+    Assert-True (!(Test-Path -LiteralPath $saved)) 'Preview created backup unexpectedly'
+    $argsForSanitize.Apply=$true
+    Invoke-Tool 'Sanitize-LocalAIMentions' $argsForSanitize | Out-Null
+    Assert-True ((Get-FileHash -LiteralPath (Join-Path $saved 'README.md')).Hash -eq $originalHash) 'Backup did not preserve original bytes'
+    Assert-True ([IO.File]::ReadAllText($doc) -ceq $original.Replace('Written with ChatGPT','Draft')) 'Sanitizer changed unexpected content'
+    $bytes=[IO.File]::ReadAllBytes($doc)
+    Assert-True ($bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191) 'Sanitizer lost UTF-8 BOM'
+    $failed=$false
+    try {Invoke-Tool 'Sanitize-LocalAIMentions' @{Path=$textRoot;RelativeFile=@('LICENSE.txt');Find='ChatGPT';Replacement='';Apply=$true;BackupPath=(Join-Path $out 'protected-backup')}}catch{$failed=$true}
+    Assert-True $failed 'Protected notice was not rejected'
+    $invalidClone=Join-Path $out 'invalid-clone'
+    foreach($tool in @('Scan-GitHubAIMentions','Sanitize-GitHubAIMentions')){
+        $failed=$false
+        try{Invoke-Tool $tool @{Repository='https://example.invalid/not-github';ClonePath=$invalidClone}}catch{$failed=$true}
+        Assert-True ($failed -and !(Test-Path -LiteralPath $invalidClone)) 'Invalid GitHub identifier was accepted'
+    }
+    # Exercise the real GitHub clone command with an isolated local Git fixture.
+    [IO.File]::WriteAllText((Join-Path $gitRoot 'README.md'),'Written with ChatGPT')
+    & git.exe -C $gitRoot add -- README.md
+    if($LASTEXITCODE -ne 0){throw 'Git fixture add failed'}
+    & git.exe -C $gitRoot -c user.name=Fixture -c user.email=fixture@example.invalid -c commit.gpgsign=false commit -m fixture --quiet
+    if($LASTEXITCODE -ne 0){throw 'Git fixture commit failed'}
+    $configNames=@('GIT_CONFIG_COUNT','GIT_CONFIG_KEY_0','GIT_CONFIG_VALUE_0','GIT_TERMINAL_PROMPT')
+    $prior=@{}
+    foreach($name in $configNames){$prior[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}
+    try{
+        $fixtureUri=([Uri]::new($gitRoot)).AbsoluteUri
+        $env:GIT_CONFIG_COUNT='1'
+        $env:GIT_CONFIG_KEY_0='url.'+$fixtureUri+'.insteadOf'
+        $env:GIT_CONFIG_VALUE_0='https://github.com/fixture/sample.git'
+        $env:GIT_TERMINAL_PROMPT='0'
+        $remoteScan=Join-Path $out 'remote scan'
+        $r=@(Invoke-Tool 'Scan-GitHubAIMentions' @{Repository='fixture/sample';ClonePath=$remoteScan})
+        Assert-True (@($r|Where-Object RelativePath -eq 'README.md').Count -gt 0) 'GitHub clone scan missed fixture'
+        $remoteEdit=Join-Path $out 'remote edit'
+        $remoteBackup=Join-Path $out 'remote backup'
+        Invoke-Tool 'Sanitize-GitHubAIMentions' @{Repository='fixture/sample';ClonePath=$remoteEdit;RelativeFile=@('README.md');Find='Written with ChatGPT';Replacement='Draft';BackupPath=$remoteBackup;Apply=$true} | Out-Null
+        Assert-True ([IO.File]::ReadAllText((Join-Path $remoteEdit 'README.md')) -ceq 'Draft') 'GitHub sanitizer failed'
+        Assert-True ([IO.File]::ReadAllText((Join-Path $gitRoot 'README.md')) -ceq 'Written with ChatGPT') 'GitHub sanitizer changed origin'
+    }finally{
+        foreach($name in $configNames){[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')}
+    }
+    $cmds=Get-Content -LiteralPath (Join-Path $repo 'src/content/powershell-commands.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach($cmd in $cmds){
+        $tokens=$null;$errors=$null
+        [void][System.Management.Automation.Language.Parser]::ParseInput($cmd.command,[ref]$tokens,[ref]$errors)
+        if($errors.Count){throw "Invalid quick command: $($cmd.title): $($errors -join '; ')"}
+    }
     Write-Host "PowerShell $($PSVersionTable.PSVersion): portable runtime checks passed."
 }finally{
     Pop-Location
     if($junction -and (Test-Path -LiteralPath $junction)){[IO.Directory]::Delete($junction)}
     Remove-Item -LiteralPath $work -Recurse -Force
 }
+# Reaching here means all assertions and cleanup succeeded. An intentionally tested native failure may leave LASTEXITCODE nonzero.
+exit 0

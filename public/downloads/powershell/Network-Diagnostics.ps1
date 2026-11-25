@@ -2,7 +2,7 @@
 .SYNOPSIS
 Internet Troubleshooter - Inspect local adapter status and optionally test a user-selected host and TCP port.
 .NOTES
-Developed by Holf Services. Version 1.0.0. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -85,14 +85,25 @@ function Read-Value([string]$Value,[string]$Prompt) {
         if ($NonInteractive) { throw "Required: $Prompt" }
         $Value = Read-Host "$Prompt (blank cancels)"
     }
-    if ([string]::IsNullOrWhiteSpace($Value)) { throw 'Cancelled: no value supplied.' }
+    if ([string]::IsNullOrWhiteSpace($Value)) { throw [System.OperationCanceledException]::new('No value supplied.') }
     return $Value.Trim().Trim('"')
+}
+function Assert-OrdinaryPath([string]$Path) {
+    $current = $Path
+    while ($current) {
+        $item = Get-Item -LiteralPath $current -Force -ErrorAction Stop
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Path contains a link or junction: $current" }
+        $parent = [IO.Path]::GetDirectoryName($current)
+        if (!$parent -or $parent -eq $current) { break }
+        $current = $parent
+    }
 }
 function Get-LocationPath([string]$Value,[string]$Prompt,[switch]$File) {
     $value = Read-Value $Value $Prompt
     $item = Get-Item -LiteralPath $value -Force -ErrorAction Stop
     if ($item.PSProvider.Name -ne 'FileSystem' -or ($File -and $item.PSIsContainer) -or (!$File -and !$item.PSIsContainer)) { throw "Wrong path type: $value" }
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Links and junctions are not accepted as roots.' }
+    Assert-OrdinaryPath $item.FullName
     return $item.FullName
 }
 function Get-NewPath([string]$Value,[string]$Prompt) {
@@ -103,6 +114,7 @@ function Get-NewPath([string]$Value,[string]$Prompt) {
     if (Test-Path -LiteralPath $full) { throw "Output already exists: $full" }
     $parent = Get-Item -LiteralPath ([IO.Path]::GetDirectoryName($full)) -Force
     if (!$parent.PSIsContainer -or ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Choose an existing ordinary output folder.' }
+    Assert-OrdinaryPath $parent.FullName
     return $full
 }
 function Get-TreeFiles([string]$Root,[string[]]$Exclude = @()) {
@@ -111,6 +123,7 @@ function Get-TreeFiles([string]$Root,[string[]]$Exclude = @()) {
     $count = 0
     while ($pending.Count -gt 0) {
         $folder = $pending.Pop()
+        Assert-OrdinaryPath $folder
         foreach ($item in (Get-ChildItem -LiteralPath $folder -Force -ErrorAction Stop)) {
             if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
             if ($item.Name -in $Exclude) { continue }
@@ -133,7 +146,7 @@ function Show-Step([int]$Done,[int]$Total,[string]$Label) {
     }
 }
 function Show-Bars($Rows,[string]$ValueProperty,[string]$NameProperty) {
-    if ($NonInteractive) { return }
+    if ($NonInteractive -or @($Rows).Count -eq 0) { return }
     $max = ($Rows | Measure-Object -Property $ValueProperty -Maximum).Maximum
     if (!$max) { return }
     foreach ($row in $Rows) {
@@ -157,9 +170,10 @@ function New-Zip([string]$Destination,[string]$Root,$Files) {
     try {
         $stream = [IO.File]::Open($Destination,[IO.FileMode]::CreateNew,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
         $created = $true
-        $archive = New-Object IO.Compression.ZipArchive($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
+        $archive = [IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
         $i = 0
         foreach ($file in $Files) {
+            Assert-OrdinaryPath $file.FullName
             $name = (Get-RelativeName $Root $file.FullName).Replace('\','/')
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$file.FullName,$name,[IO.Compression.CompressionLevel]::Optimal)
             $i++; Show-Step $i $Files.Count 'Archiving'
@@ -181,14 +195,18 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Internet Troubleshooter | v1.0.0' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Internet Troubleshooter | v1.0.1' }
 
     Get-NetAdapter | Select-Object Name,Status,LinkSpeed
     if (!$ComputerName -and !$NonInteractive) { $ComputerName=Read-Host 'Optional host to contact (blank = local checks only)' }
     if ($ComputerName) {
         if ($ComputerName -notmatch '^[a-zA-Z0-9.:-]+$') { throw 'Enter a hostname or IP, not a URL.' }
+        if (!$NonInteractive -and !$PSBoundParameters.ContainsKey('Port')) { $answer=Read-Host 'TCP port (blank = 443)'; if($answer){$parsed=0;if(![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 1 -or $parsed -gt 65535){throw 'Enter a port from 1 to 65535.'};$Port=$parsed} }
         Write-Host "Checking DNS and TCP $Port for $ComputerName (network traffic)."
         Test-NetConnection -ComputerName $ComputerName -Port $Port -InformationLevel Detailed | Select-Object ComputerName,RemoteAddress,RemotePort,TcpTestSucceeded
     }
 
+} catch [System.OperationCanceledException] {
+    if ($NonInteractive) { throw }
+    Write-Host 'Cancelled. No further actions taken.'
 } finally { Write-Footer }

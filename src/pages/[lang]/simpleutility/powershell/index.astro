@@ -22,8 +22,9 @@ const description=english?'Portable Windows PowerShell scripts and quick command
   <SiteHeader lang={lang} copy={copy} alternateHref={alternatePath}/>
   <main id="main-content" class="page-main" tabindex="-1">
     <PageTools lang={lang} copy={copy} fallbackHref={parent} fallbackLabel="SimpleUtility"/>
-    <section class="page-hero section-shell"><p class="eyebrow">SIMPLEUTILITY · WINDOWS</p><h1>PowerShell Toolkit</h1><p>{description}</p><a href={parent}>← SimpleUtility</a></section>
-    <div class="section-shell"><PowerShellToolkit lang={lang}/></div>
+    <div class="section-shell ps-page-shell"><PowerShellToolkit lang={lang}/></div>
   </main>
   <SiteFooter lang={lang} copy={copy} showContactCta={false}/>
 </BaseLayout>
+
+<style>.ps-page-shell{width:min(calc(100% - 2rem),1180px);padding-block:1.25rem 3rem}</style>
