@@ -1613,3 +1613,36 @@ test('PowerShell toolkit exposes compact collections, individual downloads, filt
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
   }
 });
+
+
+test('Projects and SimpleUtility introductions keep related content close', async ({ page }) => {
+  for (const route of ['/en/projects/', '/no/prosjekter/', '/en/simpleutility/', '/no/simpleutility/']) {
+    await page.goto(route);
+    for (const width of [390, 768, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const spaces = await page.evaluate(() => {
+        const hero = document.querySelector('.page-hero--compact');
+        const intro = hero.querySelector('p:last-child');
+        const next = document.querySelector('.utility-note') || document.querySelector('.projects-support-grid');
+        const note = document.querySelector('.utility-note');
+        const gallery = document.querySelector('.utility-gallery');
+        const pack = document.querySelector('.ps-entry');
+        return {
+          introToContent: next.getBoundingClientRect().top - intro.getBoundingClientRect().bottom,
+          noteToGallery: note ? gallery.getBoundingClientRect().top - note.getBoundingClientRect().bottom : null,
+          galleryToToolkit: pack ? pack.getBoundingClientRect().top - gallery.getBoundingClientRect().bottom : null,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+        };
+      });
+      expect(spaces.introToContent, route + ' at ' + width).toBeGreaterThanOrEqual(0);
+      expect(spaces.introToContent, route + ' at ' + width).toBeLessThanOrEqual(32);
+      if (spaces.noteToGallery !== null) {
+        expect(spaces.noteToGallery).toBeGreaterThanOrEqual(0);
+        expect(spaces.noteToGallery).toBeLessThanOrEqual(24);
+        expect(spaces.galleryToToolkit).toBeGreaterThanOrEqual(0);
+        expect(spaces.galleryToToolkit).toBeLessThanOrEqual(36);
+      }
+      expect(spaces.overflow).toBeLessThanOrEqual(1);
+    }
+  }
+});

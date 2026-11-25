@@ -26,9 +26,9 @@ const description = english ? 'A collection of simple browser-based tools and po
   <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
   <div id="top"></div>
   <SiteHeader lang={lang} copy={copy} alternateHref={alternatePath} />
-  <main id="main-content" class="page-main" tabindex="-1">
+  <main id="main-content" class="page-main utility-directory-page" tabindex="-1">
     <PageTools lang={lang} copy={copy} fallbackHref={projectsHref} fallbackLabel={english ? 'Projects' : 'Prosjekter'} />
-    <section class="page-hero section-shell">
+    <section class="page-hero page-hero--compact section-shell">
       <p class="eyebrow">{english ? 'UTILITIES' : 'VERKTØY'}</p>
       <h1>SimpleUtility</h1>
       <p>{description}</p>
@@ -47,4 +47,4 @@ const description = english ? 'A collection of simple browser-based tools and po
   <SiteFooter lang={lang} copy={copy} showContactCta={false} />
 </BaseLayout>
 
-<style is:global>.ps-entry{display:grid;grid-template-columns:36px minmax(0,1fr);gap:1.5rem;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);padding:1rem;margin-block:1.5rem 2rem;background:var(--surface)}.ps-entry h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.25;margin:0 0 .3rem}.ps-entry p{margin:0 0 .3rem;line-height:1.5}.ps-entry a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;min-height:44px;align-items:center}@media(max-width:550px){.ps-entry{grid-template-columns:32px minmax(0,1fr);gap:.75rem}}</style>
+<style is:global>.utility-directory-page .holf-utility-entry{padding-bottom:1.5rem}.ps-entry{display:grid;grid-template-columns:36px minmax(0,1fr);gap:1.5rem;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);padding:1rem;margin-block:0 1.5rem;background:var(--surface)}.ps-entry h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.25;margin:0 0 .3rem}.ps-entry p{margin:0 0 .3rem;line-height:1.5}.ps-entry a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;min-height:44px;align-items:center}@media(max-width:550px){.ps-entry{grid-template-columns:32px minmax(0,1fr);gap:.75rem}}</style>
