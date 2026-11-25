@@ -2,16 +2,16 @@
   {
     "id": "Storage-Analyzer",
     "title": "Storage Analyzer",
-    "description": "Find out what is taking up space on your computer.",
+    "description": "See what is taking up space in a folder or drive.",
     "no": "Finn de største filene og mappene.",
     "category": "everyday",
     "risk": "read",
     "version": "1.0.1",
     "group": "files",
     "audience": "both",
-    "why": "See which files or folders are worth moving or clearing out. The tool does not delete anything.",
+    "why": "Your disk is getting full. Find the biggest folders or files before deciding what to move.",
     "whyNo": "Finn ut hvilke mapper som tar mest plass før du flytter eller arkiverer filer.",
-    "how": "Adds up file sizes in the folder you choose and shows the biggest groups first.",
+    "how": "Adds up file sizes in each top-level folder and shows the biggest groups first.",
     "howNo": "Grupperer filer etter første del av filbanen og summerer størrelsen. Viser de 20 største gruppene.",
     "example": "Group-Object; Measure-Object; Sort-Object",
     "topics": [
@@ -20,21 +20,21 @@
       "sorting"
     ],
     "args": "-Path \"D:\\Documents\"",
-    "limits": "Shows up to 20 groups. Sizes are file lengths, not physical disk allocation. Links are skipped; access errors can stop the scan."
+    "limits": "Shows up to 20 groups. File sizes are not always the same as space used on disk. Linked files and folders are skipped. If a folder cannot be read, the scan stops."
   },
   {
     "id": "Find-Duplicates",
     "title": "Duplicate File Finder",
-    "description": "Find files with the same contents, even if their names are different.",
+    "description": "Find files that appear to have the same contents, even when their names differ.",
     "no": "Finn identiske filer uten å slette dem.",
     "category": "everyday",
     "risk": "read",
     "version": "1.1.0",
     "group": "files",
     "audience": "both",
-    "why": "Find extra copies of photos, documents or downloads. You decide what to keep.",
+    "why": "Find extra copies of photos or documents. You decide what to keep.",
     "whyNo": "Finn overflødige kopier før du velger hvilke du vil beholde.",
-    "how": "Groups files by size, then calculates SHA-256 fingerprints. A minimum size and a hashing limit keep the work bounded.",
+    "how": "Compares file sizes and then calculates a digital fingerprint (SHA-256) for each possible match.",
     "howNo": "Grupperer filer etter størrelse og beregner SHA-256, med minste størrelse og grense for antall filer.",
     "example": "Get-FileHash -Algorithm SHA256",
     "topics": [
@@ -43,21 +43,21 @@
       "progress"
     ],
     "args": "-Path \"D:\\Documents\" -MinimumMB 20 -MaxFilesToHash 300",
-    "limits": "Stops if the candidate count exceeds the default limit of 300. You can adjust it. Matching hashes are not proof of recoverable space; hard links may share storage. No deletion."
+    "limits": "Checks up to 300 possible matches by default; narrow the folder or change the limit if needed. Two names may point to the same file on disk. Nothing is deleted."
   },
   {
     "id": "Find-Files",
     "title": "File Finder",
-    "description": "Find files by name, size or age, and show the largest or most recently changed first.",
+    "description": "Find files by name, size or age. Sort the results by size, name or date.",
     "no": "Finn filer etter navn, størrelse eller alder, og sorter etter størrelse eller dato.",
     "category": "everyday",
     "risk": "read",
     "version": "1.1.0",
     "group": "files",
     "audience": "both",
-    "why": "Find a document you misplaced, or files changed in the last month.",
+    "why": "Find a misplaced PDF, the largest downloads or files changed in the last month.",
     "whyNo": "Finn en bortkommen PDF eller nylig endrede filer.",
-    "how": "Searches the selected folder for matching names, sizes and dates. Optional archive filtering and result limits help narrow the list.",
+    "how": "Looks through the chosen folder and its subfolders, then applies your filters.",
     "howNo": "Søker i valgt mappe etter navn, størrelse og dato, med valgfrie arkivfiltre og resultatgrenser.",
     "example": "Where-Object; Get-ChildItem",
     "topics": [
@@ -66,22 +66,22 @@
       "dates"
     ],
     "args": "-Path \"D:\\Documents\" -Pattern \"*\" -OlderThanDays 180 -SortBy Largest -Top 30",
-    "limits": "Read-only. Archive or installer extensions do not establish that files are safe to delete. The full scan occurs before the display limit."
+    "limits": "The result limit only limits the list you see, not the scan. A file ending in .zip or .exe is not necessarily safe to delete."
   },
   {
     "id": "Batch-Rename",
     "title": "Batch File Renamer",
-    "description": "Rename a group of files in one go, using a name and a number.",
+    "description": "Give a group of files a new name and number in one go.",
     "no": "Forhåndsvis og bekreft nummerert filnavn.",
     "category": "everyday",
     "risk": "modify",
     "version": "1.1.1",
-    "limits": "Non-recursive; numbering and prefix only. A failure can leave earlier renames applied.",
+    "limits": "Works in the selected folder, not its subfolders. If interrupted, some files may already have their new names.",
     "group": "files",
     "audience": "both",
-    "why": "Give photos or documents names such as Trip-0001, Trip-0002 and Trip-0003.",
+    "why": "Rename holiday photos to Trip-0001.jpg, Trip-0002.jpg and so on.",
     "whyNo": "Gi en serie filer ensartede, nummererte navn.",
-    "how": "Makes a list of the proposed names, checks for clashes and waits for your approval before renaming.",
+    "how": "Shows the proposed names and checks whether they already exist before asking you to approve.",
     "howNo": "Lager en navneplan, sjekker kollisjoner og ber om bekreftelse før endring.",
     "example": "[IO.File]::Move($source, $target)",
     "topics": [
@@ -94,16 +94,16 @@
   {
     "id": "Export-FolderTree",
     "title": "Folder Structure Exporter",
-    "description": "Save a text list of your files and folders.",
+    "description": "Save a text list showing where files are inside a folder.",
     "no": "Eksporter en lesbar relativ mappestruktur.",
     "category": "everyday",
     "risk": "create",
     "version": "1.1.1",
     "group": "backup",
     "audience": "both",
-    "why": "Show someone how a project or archive is organised without sending the actual files.",
+    "why": "Show someone how your project is organised without sending the files themselves.",
     "whyNo": "Del en lesbar oversikt over filene uten å dele innholdet.",
-    "how": "Writes file paths relative to the folder you choose. Indentation shows how deeply each file is nested.",
+    "how": "Writes the paths inside the selected folder to a text file, using indentation to show depth.",
     "howNo": "Lager relative filbaner, bruker innrykk og skriver en ny UTF-8-tekstfil. Tomme mapper utelates.",
     "example": "Get-ChildItem; [IO.StreamWriter]",
     "topics": [
@@ -111,44 +111,45 @@
       "recursion",
       "text output"
     ],
-    "args": "-Path \"D:\\Projects\" -OutputPath \"D:\\tree.txt\""
+    "args": "-Path \"D:\\Projects\" -OutputPath \"D:\\tree.txt\"",
+    "limits": "Save to a new .txt file outside the folder being checked. Empty folders are omitted. Filenames can reveal private information."
   },
   {
     "id": "Export-FileInventory",
     "title": "File Inventory",
-    "description": "Make a spreadsheet-friendly list of your files, sizes and dates.",
+    "description": "Save a list of filenames, sizes and dates that you can open in a spreadsheet.",
     "no": "Eksporter relative filbaner, størrelse og dato til CSV.",
     "category": "everyday",
     "risk": "create",
     "version": "1.1.1",
     "group": "backup",
     "audience": "both",
-    "why": "Keep track of what is in a folder, sort by size or compare inventories later.",
+    "why": "Sort an archive by size or keep a record of which files you have.",
     "whyNo": "Lag en filoversikt til regneark, organisering eller arkiv.",
-    "how": "Writes one row per file to a new CSV outside the folder being scanned, with relative paths, extension, size and dates.",
+    "how": "Makes a CSV, a plain text table that Excel and other spreadsheet apps can open.",
     "howNo": "Skriver én rad per fil til en ny CSV utenfor kildemappen, med filbane, filendelse, størrelse og datoer.",
-    "example": "Export-Csv -NoTypeInformation -NoClobber",
+    "example": "ConvertTo-Csv -NoTypeInformation",
     "topics": [
       "Objects",
       "CSV",
       "output validation"
     ],
     "args": "-Path \"D:\\Documents\" -OutputPath \"D:\\inventory.csv\"",
-    "limits": "By default, refuses to export more than 50,000 files; adjust the limit explicitly. Blank interactive output selects a unique temporary filename. Output must be outside the scanned folder."
+    "limits": "Stops above 50,000 files by default. Choose a new .csv file outside the folder being scanned, or accept the suggested temporary file. No report is made for an empty folder."
   },
   {
     "id": "Compare-Folders",
     "title": "Folder Comparison",
-    "description": "See what is the same, missing or different in two folders.",
+    "description": "See which files match, differ or are missing in two folders.",
     "no": "Sammenlign to mapper etter filnavn og innhold.",
     "category": "everyday",
     "risk": "read",
     "version": "1.1.1",
     "group": "files",
     "audience": "both",
-    "why": "Check whether a copy or backup has the files you expect.",
+    "why": "Check whether a copy contains the same files as the original.",
     "whyNo": "Sjekk om to kopier av en mappe har samme filer og innhold.",
-    "how": "Matches file paths within each folder, then compares sizes and digital fingerprints. It does not copy or change files.",
+    "how": "Matches paths, then compares sizes and digital fingerprints. It does not copy anything.",
     "howNo": "Indekserer relative filbaner og sammenligner størrelse og kontrollsum.",
     "example": "Get-FileHash; Group-Object",
     "topics": [
@@ -157,22 +158,22 @@
       "progress"
     ],
     "args": "-Path \"D:\\Original\" -OtherPath \"D:\\Copy\"",
-    "limits": "Does not synchronize or change either folder."
+    "limits": "Does not compare empty folders or file permissions. Linked entries are skipped. Conflicting names that differ only in case stop the check."
   },
   {
     "id": "Backup-Folder",
     "title": "Folder Backup",
-    "description": "Make a ZIP copy of the files in a folder.",
+    "description": "Pack the files in a folder into a new ZIP file.",
     "no": "Lag en ny ZIP-sikkerhetskopi av vanlige filer.",
     "category": "everyday",
     "risk": "create",
     "version": "1.0.1",
-    "limits": "Not a system image; excludes links, empty directories, ACLs and locked files. Protect archives containing private data.",
+    "limits": "Not a full Windows backup. It omits links, empty folders and access rules. Unreadable files can stop the backup. Open and check the ZIP before relying on it.",
     "group": "backup",
     "audience": "both",
-    "why": "Keep a separate copy of important documents before making changes.",
+    "why": "Keep a separate copy of important documents before changing them.",
     "whyNo": "Lag et portabelt arkiv av valgte dokumenter før endringer.",
-    "how": "Packs regular files into a new ZIP outside the source folder. It shows progress as it adds files.",
+    "how": "Reads files and adds them to a compressed archive outside the original folder.",
     "howNo": "Går gjennom vanlige filer og lager en ny ZIP utenfor kildemappen med fremdriftsvisning.",
     "example": "[IO.Compression.ZipArchive]",
     "topics": [
@@ -185,16 +186,16 @@
   {
     "id": "System-Info",
     "title": "Computer Information",
-    "description": "See your Windows version, processor, memory and disk space.",
+    "description": "See your Windows version, processor, memory and local disk space.",
     "no": "Vis Windows-versjon, prosessor, minne og lagring.",
     "category": "windows",
     "risk": "read",
     "version": "1.0.1",
     "group": "windows",
     "audience": "both",
-    "why": "Find the details you need when asking for computer help or checking software requirements.",
+    "why": "Find the details someone needs to help you troubleshoot your PC.",
     "whyNo": "Finn maskinspesifikasjoner for feilsøking eller kompatibilitet.",
-    "how": "Reads information Windows already knows about your computer and presents it in one place.",
+    "how": "Reads information Windows already knows about your computer.",
     "howNo": "Spør Windows CIM-klasser om operativsystem, prosessor, minne og lokal lagring.",
     "example": "Get-CimInstance Win32_OperatingSystem",
     "topics": [
@@ -202,22 +203,23 @@
       "objects",
       "calculations"
     ],
-    "args": ""
+    "args": "",
+    "limits": "Shows local fixed disks and reported hardware information, not a complete hardware inventory."
   },
   {
     "id": "Network-Diagnostics",
     "title": "Internet Troubleshooter",
-    "description": "Check your network connection and whether a chosen address can be reached.",
+    "description": "See whether your network connections are active and test a chosen address.",
     "no": "Se nettverksstatus og test valgt vert og port.",
     "category": "windows",
     "risk": "network",
     "version": "1.0.1",
-    "limits": "Optional network traffic to the selected host; no third-party endpoint by default.",
+    "limits": "Leave the address blank for local checks only. A successful TCP connection does not prove that a website or app works.",
     "group": "windows",
     "audience": "both",
     "why": "Find clues when a website or network service is not working.",
     "whyNo": "Sjekk om nettverkskortet er tilkoblet og en valgt tjeneste kan nås.",
-    "how": "Lists network adapters and, if you choose an address, checks whether it can be reached on a selected port.",
+    "how": "Lists your network adapters. If you enter an address, it tries to make a TCP connection to the port you choose.",
     "howNo": "Leser lokal nettverksstatus og tester valgfritt DNS/TCP mot verten du oppgir.",
     "example": "Get-NetAdapter; Test-NetConnection",
     "topics": [
@@ -234,12 +236,12 @@
     "category": "windows",
     "risk": "create",
     "version": "1.0.1",
-    "limits": "Requires a supported battery; the Windows report may include device identifiers.",
+    "limits": "Requires battery-report support on your PC. The report may include device details. It is not a physical battery health test.",
     "group": "windows",
     "audience": "both",
     "why": "See whether your battery holds less charge than when it was new.",
     "whyNo": "Undersøk redusert batterikapasitet med Windows' egen rapport.",
-    "how": "Asks the built-in Windows power tool to make an HTML report you can open in a browser.",
+    "how": "Uses Windows' own battery reporting command to save a file you can open in a browser.",
     "howNo": "Bruker powercfg til å lage en ny HTML-rapport på valgt filbane.",
     "example": "powercfg.exe /batteryreport",
     "topics": [
@@ -252,16 +254,16 @@
   {
     "id": "Verify-FileHash",
     "title": "File Hash Verifier",
-    "description": "Check whether a file matches a known digital fingerprint.",
+    "description": "Make a digital fingerprint of a file, or compare it with one you already have.",
     "no": "Beregn og sammenlign SHA-256-kontrollsummer.",
     "category": "everyday",
     "risk": "read",
     "version": "1.1.1",
     "group": "files",
     "audience": "both",
-    "why": "Check if a download matches the file the publisher intended to share.",
+    "why": "Check whether a downloaded file matches the publisher's listed fingerprint.",
     "whyNo": "Kontroller en nedlastet fil mot utgiverens kontrollsum, eller sammenlign to filer.",
-    "how": "Calculates a SHA-256 fingerprint from the file contents. Even a small change normally produces a different fingerprint.",
+    "how": "Calculates a SHA-256 value from the file's contents. Even a small change normally produces a different value.",
     "howNo": "Leser filen og beregner SHA-256. Sammenligner med forventet kontrollsum dersom den er oppgitt.",
     "example": "Get-FileHash -LiteralPath $Path -Algorithm SHA256",
     "topics": [
@@ -270,21 +272,21 @@
       "hashing"
     ],
     "args": "-Path \"D:\\Downloads\\file.zip\"",
-    "limits": "A matching checksum verifies equality with the expected value, not publisher trust."
+    "limits": "Enter the expected fingerprint if you want a match result. A match does not prove a file is safe."
   },
   {
     "id": "Dev-Environment-Check",
     "title": "Developer Environment Check",
-    "description": "See which common coding tools are available on your computer.",
+    "description": "See which common programming tools Windows can find.",
     "no": "Sjekk hvilke utviklerverktøy som er tilgjengelige.",
     "category": "developer",
     "risk": "read",
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Check whether your computer is ready for a programming project.",
+    "why": "Check whether Git, Python, Node and other tools are available before starting a coding project.",
     "whyNo": "Finn manglende utviklerverktøy før et nytt prosjekt.",
-    "how": "Looks for executable files and reads their version information without starting them.",
+    "how": "Looks for executable files on your PC's command search path, without running them.",
     "howNo": "Slår opp kjørbare kommandoer og filversjoner uten å starte dem.",
     "example": "Get-Command -CommandType Application",
     "topics": [
@@ -293,21 +295,21 @@
       "objects"
     ],
     "args": "",
-    "limits": "File versions can differ from CLI-reported versions."
+    "limits": "Finding a program does not prove it works or is configured correctly. File version numbers may differ from the program's own version."
   },
   {
     "id": "Inspect-Ports",
     "title": "Port Inspector",
-    "description": "See which programs are waiting for local network connections.",
+    "description": "Find which programs are waiting for local network connections.",
     "no": "Se lokale TCP-porter og prosessene som lytter.",
     "category": "developer",
     "risk": "read",
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Find out which program is using a port you need for your own app.",
+    "why": "Your app cannot start because a port is in use. Find the program using it.",
     "whyNo": "Finn hvilken lokal prosess som lytter på en port du trenger.",
-    "how": "Lists TCP listening ports and matches them to the processes that opened them.",
+    "how": "Lists TCP listening ports (numbered connection points) and their owning process IDs.",
     "howNo": "Lister lokale TCP-lyttere og kobler prosess-ID til prosessnavn.",
     "example": "Get-NetTCPConnection -State Listen",
     "topics": [
@@ -316,21 +318,21 @@
       "joins"
     ],
     "args": "",
-    "limits": "Local inspection only."
+    "limits": "Local TCP only. Processes may close during the check. It does not stop any programs."
   },
   {
     "id": "Check-EnvironmentFile",
     "title": "Environment File Checker",
-    "description": "Compare setting names in two environment files without showing their values.",
+    "description": "Compare setting names in two configuration files without showing their values.",
     "no": "Sammenlign variabelnavn uten å vise verdier.",
     "category": "developer",
     "risk": "read",
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Find settings missing from your local project configuration.",
+    "why": "Find which settings your project expects but you have not added to your local .env file.",
     "whyNo": "Finn manglende konfigurasjonsnøkler uten å vise verdier.",
-    "how": "Reads the names on the left of each assignment and compares the two lists. It does not print the values.",
+    "how": "Reads the name before each equals sign and compares the two lists.",
     "howNo": "Henter variabelnavn fra to filer og viser forskjeller uten verdiene.",
     "example": "Get-Content; Sort-Object -Unique",
     "topics": [
@@ -339,22 +341,22 @@
       "comparison"
     ],
     "args": "-Path \"D:\\Project\\.env\" -ExamplePath \"D:\\Project\\.env.example\"",
-    "limits": "Supports ordinary single-line assignments; not a full dotenv parser."
+    "limits": "Supports simple single-line NAME=value settings, not every environment-file format. Does not check whether values are correct."
   },
   {
     "id": "Find-PotentialSecrets",
     "title": "Local Secret Scanner",
-    "description": "Look for possible passwords, tokens or keys accidentally left in project files.",
+    "description": "Look for possible passwords and access keys accidentally left in project files.",
     "no": "Finn mulige hemmeligheter uten å vise verdier.",
     "category": "developer",
     "risk": "read",
     "version": "1.1.1",
-    "limits": "Heuristic only; skips large files, generated folders and unsupported extensions. False positives and negatives possible.",
+    "limits": "Only checks supported files up to 1 MiB and skips common generated folders. It can miss secrets or flag harmless text. Review before sharing.",
     "group": "developer",
     "audience": "developer",
-    "why": "Check a project before sharing its code. Treat matches as clues, not proof.",
+    "why": "Check the files you plan to share before sending them to someone else.",
     "whyNo": "Finn mistenkelige mønstre før gjennomgang eller deling av et prosjekt.",
-    "how": "Looks for common credential patterns in supported text files and reports the file and line, not the matched value.",
+    "how": "Looks for common secret-looking text and shows the filename, line and type of match, not the value.",
     "howNo": "Søker i støttede tekstfiler med mønstre og viser bare relativ filbane, linje og regelnavn.",
     "example": "[IO.File]::ReadLines($file.FullName)",
     "topics": [
@@ -372,14 +374,14 @@
     "category": "developer",
     "risk": "create",
     "version": "1.1.1",
-    "limits": "Explicit files only; path and heuristic content checks cannot guarantee absence of secrets. Review contents before sharing.",
+    "limits": "Selected files only, up to 1 MiB each and 100 MiB total. Pattern checks cannot find every secret. Review the archive before sharing.",
     "group": "backup",
     "audience": "developer",
-    "why": "Share the files relevant to a coding problem rather than the whole project.",
+    "why": "Share the files needed to explain a coding problem instead of sending your entire project.",
     "whyNo": "Pakk utvalgte kildefiler til kodegjennomgang uten å arkivere hele prosjektet.",
-    "how": "Checks selected paths and common sensitive patterns, shows the proposed contents, then creates the ZIP after approval.",
+    "how": "Checks chosen text files for common sensitive patterns, then packs the same inspected bytes after approval.",
     "howNo": "Sjekker valgte filbaner og innholdsmønstre, forhåndsviser og lager ZIP etter godkjenning.",
-    "example": "[IO.Compression.ZipArchive]; ShouldProcess",
+    "example": "$zip.CreateEntry($relativePath)",
     "topics": [
       "Allowlisting",
       "validation",
@@ -390,17 +392,17 @@
   {
     "id": "Git-Status-Overview",
     "title": "Git Status Overview",
-    "description": "See your current Git branch and which files have changed.",
+    "description": "See your current Git branch and which project files have changed.",
     "no": "Se Git-gren og endringer uten å vise eksterne URL-er.",
     "category": "developer",
     "risk": "read",
     "version": "1.1.1",
-    "limits": "Requires Git on PATH and the repository root. Status displays filenames, which may be sensitive.",
+    "limits": "Requires Git and the top folder of the repository. Does not fetch, commit or push. Filenames may be private. Git environment overrides are rejected.",
     "group": "developer",
     "audience": "developer",
-    "why": "Check your work before switching branches or handing a project to someone else.",
+    "why": "Check your work before switching branches or sharing changes.",
     "whyNo": "Sjekk gren og ulagrede endringer i et repositorium før du bytter oppgave.",
-    "how": "Runs Git status in the selected project folder and displays the result without listing remote URLs.",
+    "how": "Uses Git's own status command in the repository folder you choose.",
     "howNo": "Kjører Git status uten valgfri låsing og fsmonitor. Utelater eksterne URL-er.",
     "example": "git --no-optional-locks -c core.fsmonitor=false status --short --branch",
     "topics": [
@@ -412,7 +414,7 @@
   {
     "id": "Scan-LocalAIMentions",
     "title": "Scan AI Mentions — Local Folder",
-    "description": "Find possible AI-related wording inside files in a local folder.",
+    "description": "Find possible references to AI in text and code on your PC.",
     "no": "Finn mulige AI-referanser i filinnhold.",
     "category": "developer",
     "risk": "read",
@@ -420,23 +422,23 @@
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Check for unwanted references before sharing a project.",
+    "why": "Review AI-related wording in your project before publishing it.",
     "whyNo": "Kontroller uønskede referanser før deling.",
-    "how": "Looks for common AI terms and product names, returning only file paths, line numbers and match categories.",
+    "how": "Looks for common AI terms and product names, and shows filenames, line numbers and match types.",
     "howNo": "Søker etter vanlige AI-uttrykk og viser filbane, linjenummer og treffkategori.",
-    "example": "Select-String -Pattern <pattern>",
+    "example": "$text -match $rules[$rule]",
     "topics": [
       "Regular expressions",
       "Text files",
       "Filtering"
     ],
     "args": "-Path \"D:\\Project\"",
-    "limits": "Heuristic matches only; excludes dependencies, generated folders, likely secret files, links, unsupported encodings and files over 1 MiB. Scans current contents, not history."
+    "limits": "Only supported UTF-8 files up to 1 MiB; common generated folders, likely secret files and links are skipped. Matches need human review. Git history is not searched."
   },
   {
     "id": "Sanitize-LocalAIMentions",
     "title": "Sanitize AI Mentions — Local Folder",
-    "description": "Replace exact unwanted wording in selected local files, with original copies saved.",
+    "description": "Replace exact wording in files you choose, with copies of the originals saved.",
     "no": "Bytt ut nøyaktig valgt tekst i valgte filer, med sikkerhetskopi.",
     "category": "developer",
     "risk": "modify",
@@ -444,9 +446,9 @@
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Remove unwanted wording from a project without blindly deleting whole lines.",
+    "why": "Correct unwanted wording without blindly removing whole lines.",
     "whyNo": "Fjern uønsket ordlyd uten å slette hele linjer automatisk.",
-    "how": "Shows exact, case-sensitive matches in chosen files; applies approved replacements and saves the original bytes.",
+    "how": "Counts exact matches, shows the selected files and waits for approval before replacing text.",
     "howNo": "Viser nøyaktige treff, erstatter godkjent tekst og lagrer originalfilene.",
     "example": "$text.Replace($Find, $Replacement)",
     "topics": [
@@ -456,12 +458,12 @@
       "Preview"
     ],
     "args": "-Path \"D:\\Project\" -RelativeFile \"README.md\" -Find \"AI-generated draft\" -Replacement \"Draft\"",
-    "limits": "Only explicitly chosen eligible UTF-8 files; protected attribution/policy/lock files are excluded from edits. Preview by default in automation; explicit approval required. Preserve required disclosures and test changes. Partial updates can remain if interrupted."
+    "limits": "Only selected UTF-8 files up to 1 MiB. Protected notices and common policy or lock files cannot be edited. Keep required credits and truthful disclosures. If interrupted, earlier edits may remain."
   },
   {
     "id": "Scan-GitHubAIMentions",
     "title": "Scan AI Mentions — GitHub",
-    "description": "Download a GitHub repository and find possible AI-related wording.",
+    "description": "Download a copy of a GitHub project and find possible AI references in its files.",
     "no": "Finn mulige AI-referanser i filinnhold.",
     "category": "developer",
     "risk": "create",
@@ -469,23 +471,23 @@
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Check for unwanted references before sharing a project.",
+    "why": "Review wording in a project hosted on GitHub without changing the original.",
     "whyNo": "Kontroller uønskede referanser før deling.",
-    "how": "Looks for common AI terms and product names, returning only file paths, line numbers and match categories.",
+    "how": "Downloads the default branch into a new folder, then looks for common AI terms and product names.",
     "howNo": "Søker etter vanlige AI-uttrykk og viser filbane, linjenummer og treffkategori.",
-    "example": "Select-String -Pattern <pattern>",
+    "example": "$text -match $rules[$rule]",
     "topics": [
       "Regular expressions",
       "Text files",
       "Filtering"
     ],
     "args": "-Repository \"owner/repo\" -ClonePath \"D:\\RepoCopy\"",
-    "limits": "Requires Git and network access; creates a new local clone of the default branch. Uses existing Git authentication; never pushes or changes GitHub. Heuristic matches only; excludes dependencies, generated folders, likely secret files, links, unsupported encodings and files over 1 MiB. Scans current contents, not history."
+    "limits": "Requires Git, network access and any necessary existing sign-in. Checks supported UTF-8 files up to 1 MiB, skipping common generated folders and likely secret files. Does not scan history or change GitHub."
   },
   {
     "id": "Sanitize-GitHubAIMentions",
     "title": "Sanitize AI Mentions — GitHub",
-    "description": "Download a GitHub repository and replace exact wording in files you choose.",
+    "description": "Download a GitHub project and replace exact wording in the files you select.",
     "no": "Bytt ut nøyaktig valgt tekst i valgte filer, med sikkerhetskopi.",
     "category": "developer",
     "risk": "modify",
@@ -493,9 +495,9 @@
     "version": "1.0.1",
     "group": "developer",
     "audience": "developer",
-    "why": "Remove unwanted wording from a project without blindly deleting whole lines.",
+    "why": "Prepare wording corrections locally before deciding whether to publish them.",
     "whyNo": "Fjern uønsket ordlyd uten å slette hele linjer automatisk.",
-    "how": "Shows exact, case-sensitive matches in chosen files; applies approved replacements and saves the original bytes.",
+    "how": "Downloads a new copy, shows exact match counts and saves the original bytes before approved replacements.",
     "howNo": "Viser nøyaktige treff, erstatter godkjent tekst og lagrer originalfilene.",
     "example": "$text.Replace($Find, $Replacement)",
     "topics": [
@@ -505,7 +507,7 @@
       "Preview"
     ],
     "args": "-Repository \"owner/repo\" -ClonePath \"D:\\RepoCopy\" -RelativeFile \"README.md\" -Find \"AI-generated draft\" -Replacement \"Draft\"",
-    "limits": "Requires Git and network access; creates a new local clone of the default branch. Uses existing Git authentication; never pushes or changes GitHub. Only explicitly chosen eligible UTF-8 files; protected attribution/policy/lock files are excluded from edits. Preview by default in automation; explicit approval required. Preserve required disclosures and test changes. Partial updates can remain if interrupted."
+    "limits": "Requires Git, network access and any necessary existing sign-in. Selected UTF-8 files up to 1 MiB only; protected notices are excluded. Keep required credits and truthful disclosures. No commit or push. Partial edits can remain."
   },
   {
     "id": "Storage-ByFileType",
@@ -517,9 +519,9 @@
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Find out whether videos, archives or other files account for most of the space before deciding what to move.",
+    "why": "Find out whether videos, archives or other files account for most of the space.",
     "whyNo": "Finn ut om videoer, arkiver eller andre filer tar mest plass før du flytter noe.",
-    "how": "Groups files by their filename extension and adds up their sizes. The bars compare each group with the largest.",
+    "how": "Groups files by the ending of their names, such as .mp4 or .zip, and adds their sizes.",
     "howNo": "Grupperer filer etter filendelse og summerer størrelsen.",
     "example": "Group-Object Extension; Measure-Object Length -Sum",
     "topics": [
@@ -528,21 +530,21 @@
       "File sizes"
     ],
     "args": "-Path \"D:\\Documents\"",
-    "limits": "Measures file lengths, not physical disk allocation. Extensions are labels, not verified file formats. Links are skipped; access errors stop the scan."
+    "limits": "Shows up to 20 types by default. File endings do not prove the actual format. File size is not always disk space used. Linked entries are skipped."
   },
   {
     "id": "Inspect-FolderPermissions",
     "title": "Folder Permissions",
-    "description": "See who owns a folder and which access rules Windows has assigned.",
+    "description": "See who owns a folder and which access rules Windows lists.",
     "no": "Se eier og tilgangsregler for en mappe.",
     "category": "windows",
     "group": "windows",
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Investigate an access denied message without changing permissions.",
+    "why": "Investigate an access denied message without changing any permissions.",
     "whyNo": "Undersøk en tilgangsfeil uten å endre tilganger.",
-    "how": "Reads the folder's Windows access-control list and shows its owner, allowed or denied rights and inherited rules.",
+    "how": "Reads the folder's access rules, including which users or groups are allowed or denied particular actions.",
     "howNo": "Leser mappens tilgangsliste i Windows og viser eier og regler.",
     "example": "Get-Acl -LiteralPath $Path",
     "topics": [
@@ -551,21 +553,21 @@
       "Objects"
     ],
     "args": "-Path \"D:\\Documents\"",
-    "limits": "Shows configured rules, not the effective access of a particular user or proof that a write will succeed. May require permission to read the ACL."
+    "limits": "These are rules, not a test of what a particular person can actually do. You need permission to read them."
   },
   {
     "id": "Find-FolderExecutables",
     "title": "Programs Running from a Folder",
-    "description": "Find programs whose executable files are inside a folder you choose.",
+    "description": "Find running programs whose executable files are inside a chosen folder.",
     "no": "Finn programmer som kjører fra en valgt mappe.",
     "category": "windows",
     "group": "windows",
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Check whether an old application folder still contains a running program before moving or investigating it.",
+    "why": "Check whether a program is still running from an old application folder.",
     "whyNo": "Sjekk om en eldre programmappe fortsatt inneholder et program som kjører.",
-    "how": "Reads executable paths reported by Windows and compares them with the chosen folder and its descendants.",
+    "how": "Compares the paths Windows reports for running programs with your chosen folder.",
     "howNo": "Sammenligner kjørbare filbaner rapportert av Windows med valgt mappe.",
     "example": "Get-CimInstance Win32_Process",
     "topics": [
@@ -574,21 +576,21 @@
       "CIM"
     ],
     "args": "-Path \"D:\\Applications\"",
-    "limits": "Does not detect every open file handle. Some process paths are unavailable; an empty result does not establish that cleanup is safe."
+    "limits": "Some paths are unavailable. This does not detect all open files. No matches does not mean the folder is safe to remove."
   },
   {
     "id": "Find-EmptyFolders",
     "title": "Empty Folder Finder",
-    "description": "Find folders that contain no files or other folders.",
+    "description": "Find subfolders that contain nothing, not even hidden files.",
     "no": "Finn mapper som ikke inneholder filer eller undermapper.",
     "category": "everyday",
     "group": "files",
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Inspect unused folder structure without deleting anything.",
+    "why": "Review unused folders without deleting anything.",
     "whyNo": "Undersøk ubrukt mappestruktur uten å slette noe.",
-    "how": "Checks each ordinary folder, including hidden items. A folder is empty only when it has no entries.",
+    "how": "Checks the folders inside your chosen folder for any files or subfolders.",
     "howNo": "Sjekker vanlige mapper, inkludert skjulte oppføringer.",
     "example": "Get-ChildItem -LiteralPath $Path -Force | Select-Object -First 1",
     "topics": [
@@ -597,21 +599,21 @@
       "Validation"
     ],
     "args": "-Path \"D:\\Documents\"",
-    "limits": "Does not follow links or junctions. Empty folders may be intentional. Access errors stop the scan."
+    "limits": "Shows up to 100 by default. Does not check the chosen root itself or follow links. Empty folders may still be needed."
   },
   {
     "id": "Find-LinkedEntries",
     "title": "Linked Files and Folders",
-    "description": "Find symbolic links, junctions and other special linked entries without following them.",
+    "description": "Find files and folders that may point somewhere else on your PC.",
     "no": "Finn symbolske lenker, junctions og andre spesielle filoppføringer.",
     "category": "everyday",
     "group": "files",
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Find out why a folder may lead somewhere else before backing it up or inspecting its contents.",
+    "why": "Understand why a folder can lead outside the place you are checking.",
     "whyNo": "Finn ut om en mappe leder til et annet sted før sikkerhetskopiering.",
-    "how": "Checks Windows reparse-point flags and reports the entries, without descending into linked directories.",
+    "how": "Looks for Windows flags that mark links, junctions and other special file entries, without following them.",
     "howNo": "Sjekker Windows-flagg for reparse points uten å følge lenkede mapper.",
     "example": "$item.Attributes -band [IO.FileAttributes]::ReparsePoint",
     "topics": [
@@ -620,44 +622,44 @@
       "Traversal"
     ],
     "args": "-Path \"D:\\Documents\"",
-    "limits": "Some reparse points are not links. Reported targets may be missing. Does not resolve hard links or follow targets."
+    "limits": "Shows up to 100 by default. Some flagged entries are not links. It does not find hard links or report every target."
   },
   {
     "id": "Search-TextFiles",
     "title": "Search Inside Text Files",
-    "description": "Find a word or phrase inside documents, logs and source files.",
+    "description": "Find a word or phrase inside text files, logs and source code.",
     "no": "Finn ord eller uttrykk inne i tekstfiler, logger og kildefiler.",
     "category": "everyday",
     "group": "files",
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Find where an instruction, reference or error message appears without opening every file.",
+    "why": "Find an instruction or error message without opening files one at a time.",
     "whyNo": "Finn hvor en instruks, referanse eller feilmelding står uten å åpne alle filer.",
-    "how": "Searches supported text files for literal text and reports filenames and line numbers. Text itself stays hidden unless you request it.",
+    "how": "Checks the text inside supported files and reports matching filenames and line numbers. Matching text is hidden unless requested.",
     "howNo": "Søker etter nøyaktig tekst og viser filbane og linjenummer. Linjeinnhold vises bare på forespørsel.",
-    "example": "Select-String -LiteralPath $file -Pattern $Text -SimpleMatch",
+    "example": "$line.IndexOf($Text, $comparison)",
     "topics": [
       "Literal search",
       "Text encoding",
       "Privacy"
     ],
     "args": "-Path \"D:\\Project\" -Text \"TODO\"",
-    "limits": "UTF-8 and BOM-marked UTF-16 text only; supported extensions and files up to 5 MiB; skips common dependency/generated folders, environment and likely credential files, and links. Stops at the match limit. Line output can reveal private data."
+    "limits": "Supports UTF-8 and UTF-16 with a byte-order marker, up to 5 MiB per file. Skips common generated folders, links and likely secret files. Stops at the match limit. Does not read Word or PDF files."
   },
   {
     "id": "Preview-UserTemp",
     "title": "Preview Old Temporary Files",
-    "description": "See how much space older files in your Windows user temporary folder take up.",
+    "description": "See how much space older files in your Windows temporary folder take up.",
     "no": "Se hvor mye plass eldre filer i din midlertidige Windows-mappe tar.",
     "category": "windows",
     "group": "windows",
     "audience": "both",
     "risk": "read",
     "version": "1.1.0",
-    "why": "Investigate temporary storage before using Windows storage settings to clean it up.",
+    "why": "Investigate temporary storage before using Windows storage settings to clean up.",
     "whyNo": "Undersøk midlertidig lagring før du bruker Windows-innstillinger til opprydding.",
-    "how": "Finds regular files in the current user's LocalAppData Temp folder that have not been modified recently. Shows total size and the largest candidates.",
+    "how": "Checks your user's local Temp folder and lists the largest files not changed within the selected time.",
     "howNo": "Finner vanlige filer i brukerens Temp-mappe som ikke er endret nylig, og viser størrelse.",
     "example": "Get-ChildItem; Where-Object LastWriteTime -lt $cutoff",
     "topics": [
@@ -666,6 +668,6 @@
       "Read-only previews"
     ],
     "args": "-OlderThanDays 30 -Top 20",
-    "limits": "No deletion. File age does not prove it is disposable. Hard links and compression can make actual reclaimable disk space different. Links are skipped; permission errors stop the scan."
+    "limits": "No deletion. Older does not mean safe to remove. File sizes are not guaranteed recoverable space. Unreadable folders stop the scan."
   }
 ]

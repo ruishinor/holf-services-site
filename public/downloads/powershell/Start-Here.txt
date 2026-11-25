@@ -1,12 +1,19 @@
 SimpleUtility | PowerShell Toolkit
-Developed by Holf Services — https://holf.services
+Developed by Holf Services - https://holf.services
 
-1. Extract the ZIP to any ordinary local folder. No installation needed.
-2. Open the script in a text editor and review its contents. Check SHA256SUMS.txt against the official toolkit page.
-3. Open Windows PowerShell from Start. Type & followed by the full quoted path of your saved .ps1 file.
+A script is a file of instructions for Windows. You do not need to code.
+
+1. If you downloaded a ZIP, right-click it and choose Extract All.
+2. Read the script in a text editor. Compare its SHA-256 fingerprint
+   with the published list on holf.services.
+3. Find the saved .ps1 file in File Explorer. Right-click it and
+   choose Copy as path.
+4. Open Windows PowerShell from Start. Type & and a space, paste the
+   copied path in quotes, and press Enter.
    Example: & "C:\Tools\Storage-Analyzer.ps1"
-4. Follow the prompts. Review changes before applying. Ctrl+C interrupts a task; changes already made may remain.
-5. See README.txt for execution policy guidance, compatibility, non-interactive parameters and limitations.
+   Use the actual path where you saved the script.
+5. Answer the questions. Review any proposed changes before approving.
 
-The scripts are unsigned. Follow the execution policy of your own computer or employer. Do not bypass workplace policy.
-License: non-commercial use only; see LICENSE.txt.
+See README.txt for help with blocked scripts and other usage.
+The scripts are unsigned. Do not bypass workplace rules.
+Non-commercial use only; see LICENSE.txt.

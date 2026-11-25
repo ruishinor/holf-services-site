@@ -1,5 +1,10 @@
 # PowerShell Toolkit
 
+## 1.1.1
+
+- Clearer task-first descriptions, limits, beginner instructions and explanations for all quick commands.
+- Safer snapshot packaging of inspected bytes, exclusive report creation and cleanup, Git context checks, and improved input handling.
+
 ## 1.1.0
 
 - Seven additional read-only inspection tools: storage by extension, folder permissions, executable locations, empty folders, linked entries, text search and temporary-file preview.
