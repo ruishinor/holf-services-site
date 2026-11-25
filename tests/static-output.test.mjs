@@ -67,7 +67,11 @@ const fixedHtmlRoutes = [
   'en/simpleutility/index.html',
   'no/simpleutility/index.html',
   'utilities/diagramstudio/index.html',
-  'utilities/diagramstudio/en/index.html'
+  'utilities/diagramstudio/en/index.html',
+  'utilities/simpleutility/interactive-checklist/index.html',
+  'utilities/simpleutility/release-report-v1-5/index.html',
+  'utilities/simpleutility/diagram-studio-v1-5/index.html',
+  'utilities/simpleutility/visual-report-kit/index.html'
 ];
 const expectedHtmlRoutes = [
   ...fixedHtmlRoutes,
@@ -137,6 +141,31 @@ async function assertLocalReference(value, pageName) {
 for (const path of htmlFiles) {
   const html = await readFile(path, 'utf8');
   const name = relative(dist, path).replaceAll('\\', '/');
+
+  if (name.startsWith('utilities/simpleutility/')) {
+    const slug = name.split('/')[2];
+    assert.ok(['interactive-checklist','release-report-v1-5','diagram-studio-v1-5','visual-report-kit'].includes(slug), name);
+    const policy = attribute(html, /<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i, name + ': missing utility CSP').replaceAll('&#x27;', "'");
+    assert.match(policy, /default-src 'none'/);
+    assert.match(policy, /connect-src 'none'/);
+    assert.match(policy, /object-src 'none'/);
+    assert.match(policy, /base-uri 'none'/);
+    assert.match(policy, /form-action 'none'/);
+    const scripts = policy.match(/(?:^|;\s*)script-src ([^;]+)/)?.[1];
+    assert.ok(scripts && /^(?:'sha256-[A-Za-z0-9+/=]+'\s*)+$/.test(scripts), name + ': script policy must be hash-only');
+    assert.doesNotMatch(policy, /unsafe-eval/);
+    assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//i);
+    const declared = new Set([...scripts.matchAll(/'sha256-([^']+)'/g)].map(m=>m[1]));
+    for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+      assert.ok(declared.has(createHash('sha256').update(match[1],'utf8').digest('base64')), name + ': inline script hash mismatch');
+    }
+    assert.match(html, /Developed by Holf Services/);
+    const license = await readFile(join(dist,'utilities','simpleutility',slug,'LICENSE.txt'),'utf8');
+    assert.match(license, /Non-Commercial Software License/i);
+    const zip = await readFile(join(dist,'utilities','simpleutility',slug,'download.zip'));
+    assert.equal(zip.subarray(0,4).toString('hex'),'504b0304');
+    continue;
+  }
 
   if (name.startsWith('utilities/diagramstudio/')) {
     assert.match(html, /<title>Diagramstudio/);
@@ -270,6 +299,12 @@ for (const [locale, projectsHtml, toolHref] of [
   assert.ok(!projectsHtml.includes(`href="${toolHref}"`));
   assert.match(hub, /<h1>SimpleUtility<\/h1>/);
   assert.ok(hub.includes(`href="${toolHref}"`));
+  for (const slug of ['interactive-checklist','release-report-v1-5','diagram-studio-v1-5','visual-report-kit']) {
+    const base = '/utilities/simpleutility/' + slug + '/';
+    assert.ok(hub.includes('href="' + base + '"'), locale + ': missing tool ' + slug);
+    assert.ok(hub.includes('href="' + base + 'download.zip"'), locale + ': missing download ' + slug);
+    assert.ok(hub.includes('href="' + base + 'LICENSE.txt"'), locale + ': missing license ' + slug);
+  }
   assert.ok(hub.includes(`href="/${locale === 'en' ? 'no' : 'en'}/simpleutility/"`));
 }
 const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');

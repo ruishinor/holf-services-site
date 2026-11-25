@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-4QSsiMqySvWTbAkv/8xJ/1N6Y3yl7x3Ls6xfXmLC/q8=&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data: blob:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; font-src &#x27;none&#x27;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual Report Kit</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 Arial,sans-serif;background:#151515;color:#ededed;--line:#383838;--panel:#202020}*{box-sizing:border-box}body{margin:0}header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:#bcbcbc}main{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);min-height:calc(100vh - 70px)}aside{padding:20px;border-right:1px solid var(--line);background:#191919}section{min-width:0;padding:20px}label{display:block;font-size:13px;color:#ccc;margin:10px 0 4px}input,select,textarea,button{font:inherit;color:inherit}input,select,textarea{width:100%;background:#101010;border:1px solid #454545;border-radius:5px;padding:8px;min-width:0}input[type=color]{padding:3px;height:35px}input[type=checkbox]{width:auto}textarea{resize:vertical;min-height:65px}button{cursor:pointer;background:#292929;border:1px solid #484848;border-radius:5px;padding:8px 11px}button:hover{background:#383838}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #93b4d0;outline-offset:2px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.group{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rowedit{display:grid;grid-template-columns:minmax(0,1fr) 80px 40px 35px;gap:5px;margin:5px 0;align-items:center}.rowedit button{padding:5px}.rowedit input{padding:6px}.rowedit input[type=color]{padding:2px}.metricedit{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:5px;margin:5px 0}.preview{background:#0e0e0e;margin-top:16px;overflow:hidden;min-height:80px}.preview svg{display:block;width:100%;height:auto}.preview.native{overflow:auto}.preview.native svg{width:auto;max-width:none}.status{min-height:21px;color:#bcbcbc;font-size:13px;margin-top:10px}.error{color:#fca5a5}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}details summary{cursor:pointer}#raw{font:12px/1.5 monospace;min-height:170px}#file{display:none}.fieldline{display:flex;gap:5px;align-items:center}.fieldline label{margin:0}.spacer{flex:1}@media(max-width:850px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}section{padding:12px}}@media print{@page{margin:8mm}body{background:#fff}header,aside,.preview-controls,.status{display:none!important}main,section{display:block;padding:0;margin:0;min-height:0}.preview{margin:0;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.preview svg,.preview.native svg{width:100%;height:auto;max-width:100%}}
+ .hs-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:14px 20px;margin:16px auto 0;border-top:1px solid #7776;max-width:1600px;font:13px/1.6 system-ui,sans-serif;color:inherit}.hs-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.hs-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media print{.hs-credit{display:none!important}}
+</style></head><body>
+<header><div><h1>Visual Report Kit</h1><small>Six layouts · offline · Holf Services</small></div><small>Everything runs in this browser.</small></header>
+<main><aside aria-label="Report editor"><h2>Report settings</h2><label for="template">Visual layout</label><select id="template"></select><div class="toolbar" style="margin-top:8px"><button id="sample">Load reference example</button><button id="clear">Clear data</button></div><label for="heading">Heading</label><input id="heading"><div class="pair"><div><label for="unit">Unit</label><input id="unit" placeholder="e.g. GiB, %, kr"></div><div><label for="decimals">Decimal places</label><select id="decimals"><option value="auto">As entered</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div><label for="maximum">Bar scale maximum (blank = largest value)</label><input id="maximum" type="number" min="0" step="any" placeholder="Automatic"><div id="introWrap"><label for="intro">Introduction</label><textarea id="intro"></textarea></div><div class="group" id="kpiWrap"><h2>Key metrics</h2><div id="kpis"></div></div><div class="group"><div class="toolbar"><h2 style="margin:0">Bar rows</h2><span class="spacer"></span><button id="add">+ Row</button></div><small>Label · value · colour · remove. Drag-free ordering: use the up/down buttons below.</small><div id="rows"></div><div class="toolbar"><button id="up">Move selected up</button><button id="down">Move selected down</button></div></div><div class="group" id="totalWrap"><h2>Summary total</h2><label for="totalLabel">Total label</label><input id="totalLabel"><label for="totalValue">Total value (blank = sum)</label><input id="totalValue" type="number" min="0" step="any"></div><div class="group"><label for="note">Annotation / caveat</label><textarea id="note"></textarea><label for="closing">Closing paragraph</label><textarea id="closing"></textarea></div><div class="group"><details><summary>Import / edit structured data</summary><p class="muted">JSON: full report. CSV: label,value,color (optional colour). Import replaces rows; JSON replaces all settings.</p><textarea id="raw" aria-label="JSON or CSV data" spellcheck="false"></textarea><div class="toolbar"><button id="showJson">Get current JSON</button><button id="applyJson">Apply JSON / CSV</button><button id="openFile">Open file</button><input id="file" type="file" accept=".json,.csv,text/csv,application/json"></div></details></div></aside>
+<section><div class="preview-controls"><div class="toolbar"><h2 style="margin:0">Report preview</h2><span class="spacer"></span><button id="svg">Save SVG</button><button id="png">Save PNG</button><button id="html">Save HTML</button><button id="json">Save JSON</button><button id="print">Print / PDF</button></div><div class="toolbar" style="margin-top:10px"><label class="fieldline"><input id="native" type="checkbox"> Reference-size preview</label><span class="spacer"></span><small id="dimensions"></small></div></div><div class="preview" id="preview"></div><p id="status" class="status" role="status" aria-live="polite"></p></section></main>
+<footer class="hs-credit" aria-label="Developer information"><strong>Developed by Holf Services</strong><span>SimpleUtility · <a href="https://holf.services/en/contact/" target="_blank" rel="noopener noreferrer">Get in touch</a> · <a href="https://github.com/RuishiNOR" target="_blank" rel="noopener noreferrer">RuishiNOR GitHub</a> · <a href="https://www.linkedin.com/in/alexanderholf/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://holf.services" target="_blank" rel="noopener noreferrer">holf.services</a></span><span>Non-commercial use only · Attribution required when publicly shared.</span></footer>
+<script>
+'use strict';
+const C={bg:'#0e0e0e',text:'#ededed',muted:'#c2c2c2',red:'#dc2626',amber:'#d97706',green:'#16a34a',slate:'#64748b',track:'#1c1c1c',line:'#323232',positive:'#00bf63'};
+const row=(label,value,color=C.slate)=>({label,value,color});
+const samples={
+  "progression": {
+    "template": "progression",
+    "heading": "Free-space progression",
+    "intro": "",
+    "unit": "GiB",
+    "decimals": "2",
+    "maximum": 25,
+    "rows": [
+      {
+        "label": "Before cleanup",
+        "value": "4",
+        "color": "#64748b"
+      },
+      {
+        "label": "After initial dependencies",
+        "value": "6",
+        "color": "#64748b"
+      },
+      {
+        "label": "After Playwright cleanup",
+        "value": "8",
+        "color": "#64748b"
+      },
+      {
+        "label": "After npm cache cleanup",
+        "value": "12",
+        "color": "#64748b"
+      },
+      {
+        "label": "After pip cache cleanup",
+        "value": "14",
+        "color": "#64748b"
+      },
+      {
+        "label": "After secondary caches",
+        "value": "16",
+        "color": "#64748b"
+      },
+      {
+        "label": "Current",
+        "value": "20",
+        "color": "#16a34a"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "Total net space recovered",
+        "value": "16",
+        "color": "#00bf63"
+      },
+      {
+        "label": "Current free space",
+        "value": "20",
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "",
+    "closing": ""
+  },
+  "opportunity": {
+    "template": "opportunity",
+    "heading": "Remaining storage opportunity",
+    "intro": "",
+    "unit": "GiB",
+    "decimals": "2",
+    "maximum": null,
+    "rows": [
+      {
+        "label": "Historical isolated validation",
+        "value": "8",
+        "color": "#64748b"
+      },
+      {
+        "label": "Historical release validation",
+        "value": "6",
+        "color": "#64748b"
+      },
+      {
+        "label": "Exact-commit validation",
+        "value": "3",
+        "color": "#64748b"
+      },
+      {
+        "label": "Archived downloads",
+        "value": "2",
+        "color": "#64748b"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "",
+        "value": 0,
+        "color": "#00bf63"
+      },
+      {
+        "label": "",
+        "value": 0,
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Combined logical size",
+    "totalValue": null,
+    "note": "",
+    "closing": ""
+  },
+  "recovered": {
+    "template": "recovered",
+    "heading": "",
+    "intro": "",
+    "unit": "GiB",
+    "decimals": "2",
+    "maximum": null,
+    "rows": [
+      {
+        "label": "npm cache",
+        "value": "4",
+        "color": "#16a34a"
+      },
+      {
+        "label": "pip cache",
+        "value": "3",
+        "color": "#16a34a"
+      },
+      {
+        "label": "Playwright browsers",
+        "value": "2",
+        "color": "#16a34a"
+      },
+      {
+        "label": "Worktree dependencies",
+        "value": "1",
+        "color": "#16a34a"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "Total net space recovered",
+        "value": "10",
+        "color": "#00bf63"
+      },
+      {
+        "label": "Available disk space",
+        "value": "20",
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Example values for demonstration only.",
+    "closing": ""
+  },
+  "target": {
+    "template": "target",
+    "heading": "Recommended storage target",
+    "intro": "",
+    "unit": "GiB",
+    "decimals": "auto",
+    "maximum": 50,
+    "rows": [
+      {
+        "label": "Current free space",
+        "value": "5",
+        "color": "#dc2626"
+      },
+      {
+        "label": "Short-term target",
+        "value": "15",
+        "color": "#d97706"
+      },
+      {
+        "label": "Preferred development headroom",
+        "value": "30",
+        "color": "#16a34a"
+      },
+      {
+        "label": "Comfortable development headroom",
+        "value": "50",
+        "color": "#16a34a"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "",
+        "value": 0,
+        "color": "#00bf63"
+      },
+      {
+        "label": "",
+        "value": 0,
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Practical working-space targets, not formal Windows requirements.",
+    "closing": "Review temporary files and archived projects before removing them."
+  },
+  "potential": {
+    "template": "potential",
+    "heading": "Remaining cleanup potential",
+    "intro": "",
+    "unit": "GiB",
+    "decimals": "2",
+    "maximum": 40,
+    "rows": [
+      {
+        "label": "Original free space",
+        "value": "4",
+        "color": "#dc2626"
+      },
+      {
+        "label": "Current free space",
+        "value": "20",
+        "color": "#16a34a"
+      },
+      {
+        "label": "Potential after validation cleanup",
+        "value": "35",
+        "color": "#64748b"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "",
+        "value": 0,
+        "color": "#00bf63"
+      },
+      {
+        "label": "",
+        "value": 0,
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Potential recovery assumes the remaining historical validation environments prove entirely redundant. This has not yet been established.",
+    "closing": ""
+  },
+  "inventory": {
+    "template": "inventory",
+    "heading": "Largest remaining storage consumers",
+    "intro": "Illustrative storage inventory for a sample workstation.",
+    "unit": "GiB",
+    "decimals": "2",
+    "maximum": null,
+    "rows": [
+      {
+        "label": "Application data",
+        "value": "18",
+        "color": "#d97706"
+      },
+      {
+        "label": "Archived projects",
+        "value": "12",
+        "color": "#64748b"
+      },
+      {
+        "label": "Media files",
+        "value": "9",
+        "color": "#64748b"
+      },
+      {
+        "label": "Build artifacts",
+        "value": "7",
+        "color": "#64748b"
+      },
+      {
+        "label": "Project assets",
+        "value": "6",
+        "color": "#64748b"
+      },
+      {
+        "label": "Dependency cache",
+        "value": "5",
+        "color": "#64748b"
+      },
+      {
+        "label": "Test fixtures",
+        "value": "4",
+        "color": "#64748b"
+      },
+      {
+        "label": "Working projects",
+        "value": "3",
+        "color": "#64748b"
+      },
+      {
+        "label": "Downloads",
+        "value": "2.5",
+        "color": "#64748b"
+      },
+      {
+        "label": "Documentation",
+        "value": "2",
+        "color": "#64748b"
+      },
+      {
+        "label": "Sample repositories",
+        "value": "1.5",
+        "color": "#64748b"
+      },
+      {
+        "label": "Temporary files",
+        "value": "1",
+        "color": "#64748b"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "",
+        "value": 0,
+        "color": "#00bf63"
+      },
+      {
+        "label": "",
+        "value": 0,
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Illustrative logical folder sizes; allocated disk space may differ.",
+    "closing": ""
+  }
+};
+const layouts={
+ target:{name:'01 · Recommended targets',w:955,minH:397,l:13,r:21,top:17,title:22,first:67,step:56.5,font:17,value:18,bar:11,barGap:13,round:true,track:'#191919',note:17,closing:19},
+ potential:{name:'02 · Cleanup potential',w:1219,minH:397,l:34,r:33,top:23,title:28,first:85,step:81,font:22,value:23,bar:18,barGap:16,round:true,note:21},
+ opportunity:{name:'03 · Remaining opportunity + total',w:1210,minH:489,l:25,r:33,top:17,title:26,first:79,step:78,font:21,value:24,bar:15,barGap:17,round:false,total:true,note:21},
+ progression:{name:'04 · KPI + sequential progression',w:1111,minH:667,l:36,r:38,top:126,title:22,first:175,step:70,font:19,value:22,bar:14,barGap:15,round:false,kpi:true,kpiTop:27,kpiLabel:19,kpiValue:32,kpiGap:18,note:19},
+ recovered:{name:'05 · KPI + inline values',w:1024,minH:367,l:57,r:46,top:78,title:20,first:109,step:62,font:17,value:17,bar:11,barGap:9,round:true,kpi:true,kpiTop:19,kpiLabel:16,kpiValue:29,kpiGap:17,inline:true,note:18},
+ inventory:{name:'06 · Ranked storage inventory',w:1018,minH:886,l:52,r:45,top:12,title:22,first:102,step:61.5,font:17,value:18,bar:11,barGap:14,round:false,intro:true,note:17}
+};
+const $=id=>document.getElementById(id), clone=o=>JSON.parse(JSON.stringify(o));
+let state, selected=-1, lastSVG='', size={w:0,h:0};
+const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const color=(x,f=C.slate)=>{const aliases={red:C.red,green:C.green,amber:C.amber,orange:C.amber,gray:C.slate,grey:C.slate,slate:C.slate,white:C.text};return /^#[0-9a-f]{6}$/i.test(String(x))?String(x).toLowerCase():(Object.hasOwn(aliases,String(x).toLowerCase())?aliases[String(x).toLowerCase()]:f)};
+const str=(x,f='')=>x===undefined||x===null?f:String(x);
+function numeric(x,where){if((typeof x!=='number'&&typeof x!=='string')||String(x).trim()===''||!Number.isFinite(Number(x))||Number(x)<0)throw Error(where+' must be a finite non-negative number.');return typeof x==='string'?x.trim():x;}
+function normalize(o){if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Expected a JSON report object.');const template=o.template||state?.template||'target';if(!Object.hasOwn(layouts,template))throw Error('Unknown template: '+template);const ds=str(o.decimals,'auto');if(!['auto','0','1','2','3','4'].includes(ds))throw Error('Invalid decimal places.');function rr(a,name){if(!Array.isArray(a)||a.length>500)throw Error(name+' must be an array of up to 500 rows.');return a.map((r,i)=>{if(!r||typeof r!=='object')throw Error('Invalid '+name+' row '+(i+1));return {label:str(r.label),value:numeric(r.value,name+' row '+(i+1)),color:color(r.color)}})}const maximum=o.maximum==null||o.maximum===''?null:Number(numeric(o.maximum,'Maximum'));if(maximum===0)throw Error('Maximum must be greater than zero or blank.');let kpis=rr(o.kpis??[],'KPIs');if(kpis.length>2)throw Error('These reference layouts support two KPIs.');while(kpis.length<2)kpis.push(row('',0,kpis.length?C.text:C.positive));return {template,heading:str(o.heading??o.title),intro:str(o.intro),unit:str(o.unit),decimals:ds,maximum,rows:rr(o.rows??o.metrics??[],'Rows'),kpis,totalLabel:str(o.totalLabel,'Total'),totalValue:o.totalValue==null||o.totalValue===''?null:numeric(o.totalValue,'Total'),note:str(o.note),closing:str(o.closing)};}
+function measure(s,fs,bold=false){ctx.font=`${bold?700:400} ${fs}px Arial`;return ctx.measureText(s).width;}
+function wrap(s,max,fs,bold=false){let out=[];for(const para of String(s).split(/\r?\n/)){let line='';for(const word of para.split(/\s+/)){if(!word)continue;if(line&&measure(line+' '+word,fs,bold)>max){out.push(line);line=''}if(measure(word,fs,bold)>max){if(line){out.push(line);line=''}let chunk='';for(const ch of word){if(chunk&&measure(chunk+ch,fs,bold)>max){out.push(chunk);chunk=''}chunk+=ch}line=chunk}else line+=(line?' ':'')+word;}out.push(line)}return out;}
+function fmt(v,s){let val=s.decimals==='auto'?String(v):Number(v).toFixed(Number(s.decimals));return val+(s.unit?' '+s.unit:'');}
+function render(s){const d=layouts[s.template],{w,l,r}=d, right=w-r, bw=right-l, parts=[];let y=0;const text=(t,x,top,fs,bold=false,fill=C.text,anchor='start')=>parts.push(`<text x="${x}" y="${top+fs*.91}" font-size="${fs}" font-weight="${bold?700:400}" fill="${fill}" text-anchor="${anchor}">${esc(t)}</text>`);const para=(t,x,top,fs,max=bw,fill=C.text,bold=false,leading=1.35)=>{if(!t)return top;let lines=wrap(t,max,fs,bold);lines.forEach((line,i)=>text(line,x,top+i*fs*leading,fs,bold,fill));return top+lines.length*fs*leading;};const rect=(x,y,w,h,fill,rx=0)=>parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`);
+if(d.kpi){const colW=bw/2; s.kpis.forEach((k,i)=>{let x=l+i*(colW+(s.template==='recovered'?8:8));let bottom=para(k.label,x,d.kpiTop,d.kpiLabel,colW-16,C.muted);const fs=d.kpiValue;let v=fmt(k.value,s);para(v,x,bottom+d.kpiGap-5,fs,colW-16,k.color,true,1.12);y=Math.max(y,bottom+d.kpiGap-5+wrap(v,colW-16,fs,true).length*fs*1.12);});}
+let top=Math.max(d.top,y+8);if(!d.kpi)top=d.top;if(s.heading){y=para(s.heading,l,top,d.title,bw,C.text,true,1.18);}else y=top;
+if(s.intro){y=para(s.intro,l,y+15,d.font+1,bw,C.text,false,1.45);}
+let next=Math.max(d.first,y+(s.heading||s.intro?12:0));const max=s.maximum??Math.max(0,...s.rows.map(a=>Number(a.value)));let lastBar=next;
+for(const a of s.rows){const val=fmt(a.value,s),vwidth=measure(val,d.value,true),fs=d.font;let labelLines;let labelBottom;
+ if(d.inline){let inlineWidth=measure(a.label,fs)+measure(' '+val,fs,true);if(inlineWidth<=bw){parts.push(`<text x="${l}" y="${next+fs*.91}" font-size="${fs}" fill="${C.text}">${esc(a.label)}<tspan font-weight="700">${esc(' '+val)}</tspan></text>`);labelBottom=next+fs;}else{labelBottom=para(a.label,l,next,fs,bw);labelBottom=para(val,l,labelBottom,fs,bw,C.text,true);}}
+ else if(vwidth>bw*.65){labelBottom=para(a.label,l,next,fs,bw);labelBottom=para(val,l,labelBottom,d.value,bw,C.text,true);}else{labelLines=wrap(a.label,Math.max(20,bw-vwidth-16),fs);labelLines.forEach((line,i)=>text(line,l,next+i*fs*1.25,fs));text(val,right,next+(d.value-fs)*.15,d.value,true,C.text,'end');labelBottom=next+Math.max(d.value,labelLines.length*fs*1.25-(fs*.25));}
+ const by=Math.max(next+fs+d.barGap,labelBottom+d.barGap-(d.inline?0:Math.max(0,d.value-fs))), rad=d.bar/2;rect(l,by,bw,d.bar,d.track||C.track,rad);let fill=Math.max(0,Math.min(bw,max>0?Number(a.value)/max*bw:0));if(fill>0){if(d.round||fill>=bw-.01)rect(l,by,fill,d.bar,a.color,Math.min(rad,fill/2));else{let rr=Math.min(rad,fill);parts.push(`<path d="M ${l+rr} ${by} H ${l+fill} V ${by+d.bar} H ${l+rr} Q ${l} ${by+d.bar} ${l} ${by+rad} Q ${l} ${by} ${l+rr} ${by} Z" fill="${a.color}"/>`);}}
+ lastBar=by+d.bar;next=Math.max(next+d.step,lastBar+Math.max(11,d.step-(fs+d.barGap+d.bar)));}
+y=lastBar;if(!s.rows.length)y=Math.max(top+d.title+10,y);if(d.total){y+=30;rect(l,y,bw,1,C.line);y+=36;const total=s.totalValue??Math.round(s.rows.reduce((a,b)=>a+Number(b.value),0)*1e10)/1e10;const v=fmt(total,s),vWidth=measure(v,28,true);if(vWidth>bw*.6){y=para(s.totalLabel,l,y,25,bw,C.text,true);y=para(v,l,y,28,bw,C.text,true);}else{const end=para(s.totalLabel,l,y,25,bw-vWidth-18,C.text,true);text(v,right,y,28,true,C.text,'end');y=Math.max(end,y+30);}}
+if(s.note)y=para(s.note,l,y+(s.template==='potential'?20:s.template==='inventory'?16:s.template==='recovered'?14:10),d.note,bw,C.muted,false,s.template==='recovered'?1.16:1.3);if(s.closing)y=para(s.closing,l,y+20,d.closing||d.font+2,bw,C.text,false,1.6);
+const h=Math.ceil(Math.max(d.minH,y+({target:6,recovered:0,inventory:5}[s.template]??12)));size={w,h};const title=s.heading||d.name;return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" font-family="Arial, Helvetica, sans-serif"><title>${esc(title)}</title><rect width="${w}" height="${h}" fill="${C.bg}"/>${parts.join('')}</svg>`;}
+function status(message='',bad=false){$('status').textContent=message;$('status').classList.toggle('error',bad);}
+function update(){try{const next=normalize(state);lastSVG=render(next);$('preview').innerHTML=lastSVG;$('dimensions').textContent=`${size.w} × ${size.h} px · ${next.rows.length} rows`;const over=next.maximum!==null&&next.rows.some(r=>Number(r.value)>next.maximum);status(over?'Some values exceed the scale. Their bars are capped; labels retain the actual values.':'');return true;}catch(e){lastSVG='';$('preview').replaceChildren();$('dimensions').textContent='Invalid data';status(e.message,true);return false;}}
+function field(tag,props){const n=document.createElement(tag);for(const [key,val] of Object.entries(props))if(key==='ariaLabel')n.setAttribute('aria-label',val);else n[key]=val;return n;}
+function editorRow(a,i,metric=false){const div=field('div',{className:metric?'metricedit':'rowedit'});const label=field('input',{value:a.label,placeholder:'Label',ariaLabel:`${metric?'KPI':'Row'} ${i+1} label`});const value=field('input',{type:'number',min:'0',step:'any',value:a.value,ariaLabel:`${metric?'KPI':'Row'} ${i+1} value`});const col=field('input',{type:'color',value:a.color,ariaLabel:`${metric?'KPI':'Row'} ${i+1} colour`});for(const [el,key] of [[label,'label'],[value,'value'],[col,'color']]){el.addEventListener('input',()=>{a[key]=el.value;update()});if(!metric)el.addEventListener('focus',()=>{selected=i;selection()});div.append(el);}if(!metric){const remove=field('button',{type:'button',textContent:'×',ariaLabel:`Remove row ${i+1}`});remove.onclick=()=>{state.rows.splice(i,1);selected=Math.min(selected,state.rows.length-1);drawRows();update()};div.append(remove);div.dataset.index=i;}return div;}
+function selection(){for(const e of $('rows').children)e.style.outline=Number(e.dataset.index)===selected?'1px solid #7592ae':'';$('up').disabled=selected<=0;$('down').disabled=selected<0||selected>=state.rows.length-1;}
+function drawRows(){$('rows').replaceChildren(...state.rows.map((a,i)=>editorRow(a,i)));selection();}
+function refresh(){const d=layouts[state.template];for(const k of ['template','heading','intro','unit','decimals','maximum','totalLabel','totalValue','note','closing'])$(k).value=state[k]??'';$('kpiWrap').hidden=!d.kpi;$('totalWrap').hidden=!d.total;$('introWrap').hidden=false;$('kpis').replaceChildren(...state.kpis.map((a,i)=>editorRow(a,i,true)));drawRows();update();}
+function load(t){state=normalize({...clone(samples[t]),template:t});selected=-1;refresh();}
+for(const [k,v] of Object.entries(layouts))$('template').append(field('option',{value:k,textContent:v.name}));
+$('template').onchange=()=>{state.template=$('template').value;refresh()};$('sample').onclick=()=>{if(confirm('Replace current data with the selected reference example?'))load(state.template)};$('clear').onclick=()=>{if(!confirm('Clear current report data?'))return;state=normalize({template:state.template,rows:[],unit:state.unit,decimals:state.decimals,totalLabel:'Total'});selected=-1;refresh()};
+for(const k of ['heading','intro','unit','decimals','maximum','totalLabel','totalValue','note','closing'])$(k).addEventListener('input',()=>{state[k]=$(k).value;update()});
+$('add').onclick=()=>{if(state.rows.length>=500){status('Maximum 500 rows.',true);return;}state.rows.push(row('',0));selected=state.rows.length-1;drawRows();$('rows').lastElementChild.firstElementChild.focus();update()};
+function move(delta){const i=selected,j=i+delta;if(i<0||j<0||j>=state.rows.length)return;[state.rows[i],state.rows[j]]=[state.rows[j],state.rows[i]];selected=j;drawRows();update();}$('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
+function parseCSV(text){let out=[],r=[],v='',q=false,after=false;const first=text.split(/\r?\n/,1)[0], delimiter=first.includes('\t')&&!first.includes(',')?'\t':',';const endField=()=>{r.push(v);v='';after=false};const endRow=()=>{endField();if(r.some(x=>x.trim()!==''))out.push(r);r=[]};for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){v+='"';i++}else{q=false;after=true}}else v+=c;}else if(c===delimiter){endField()}else if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;endRow()}else if(c==='"'&&!v&&!after){q=true}else{if(after&&c.trim())throw Error('Unexpected character after quoted CSV field.');if(!after)v+=c}}if(q)throw Error('Unclosed CSV quote.');if(v||r.length||after)endRow();return out;}
+function apply(raw){try{const t=raw.trim().replace(/^\uFEFF/,'');if(!t)throw Error('Paste JSON or CSV first.');let candidate;if(t[0]==='{')candidate=JSON.parse(t);else{let a=parseCSV(t);if(a[0]?.[0]?.trim().toLowerCase()==='label'&&a[0]?.[1]?.trim().toLowerCase()==='value')a.shift();candidate={...state,rows:a.map((r,i)=>{if(r.length<2||r.length>3)throw Error('CSV row '+(i+1)+' must contain label,value[,color].');return row(r[0],r[1],r[2]||C.slate)}),maximum:null};}const normalized=normalize(candidate);state=normalized;selected=-1;refresh();if(!$('status').textContent)status('Data imported.');}catch(e){status('Import failed: '+e.message,true)}}
+$('showJson').onclick=()=>{try{$('raw').value=JSON.stringify(normalize(state),null,2)}catch(e){status(e.message,true)}};$('applyJson').onclick=()=>apply($('raw').value);$('openFile').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;if(f.size>2e6)throw Error('Input exceeds 2 MB.');$('raw').value=await f.text();apply($('raw').value)}catch(e){status(e.message,true)}finally{$('file').value=''}};
+$('native').onchange=()=>$('preview').classList.toggle('native',$('native').checked);
+function download(data,name,type){const b=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(b);const a=field('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+function filename(){return (state.heading||layouts[state.template].name).normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'visual-report';}
+function exportSVG(){if(!update())return;download(lastSVG,filename()+'.svg','image/svg+xml;charset=utf-8');}
+$('svg').onclick=exportSVG;$('json').onclick=()=>{if(update())download(JSON.stringify(normalize(state),null,2),filename()+'.json','application/json;charset=utf-8')};
+$('html').onclick=()=>{if(!update())return;download(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.heading||'Visual report')}</title><style>html,body{margin:0;background:#0e0e0e}svg{display:block;max-width:100%;height:auto;margin:auto}@media print{@page{margin:8mm}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>${lastSVG}</body></html>`,filename()+'.html','text/html;charset=utf-8');};
+$('png').onclick=()=>{if(!update())return;const {w,h}=size;const svg=lastSVG;const name=filename();if(w*h>40000000||h>16000){status('Report is too large for PNG; use SVG or HTML.',true);return;}const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>{if(b)download(b,name+'.png','image/png');else status('PNG encoding failed.',true)},'image/png')}catch(e){status('PNG export failed: '+e.message,true)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);status('PNG export failed. Try SVG.',true)};img.src=url;};
+$('print').onclick=()=>{if(update())window.print()};
+load('target');
+</script>
+<!--
+HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
+Version 1.0
+
+Copyright (c) 2026 Alexander Holf (Holf Services).
+All rights reserved except as expressly granted below.
+
+1. Scope
+This license applies to the software, its source code, interface, and
+accompanying documentation and examples supplied by Holf Services (the
+"Software"), to the extent Holf Services holds the necessary rights.
+Separately licensed third-party materials remain subject to their own terms.
+
+2. Permission
+You may use, copy, study, modify, and redistribute the Software, including
+making it available online, free of charge, solely for non-commercial purposes,
+subject to the conditions below. You may share modified versions under these
+same terms, but may not grant recipients broader rights in the original Software.
+
+3. Non-commercial use
+Non-commercial use means use not primarily intended for or directed toward
+commercial advantage, business operations, or monetary compensation.
+Personal projects, independent learning, non-commercial educational activities,
+and non-commercial community projects are permitted. Use in paid client work,
+commercial products or services, internal business operations, or other
+commercial activity requires separate prior written permission from Holf Services.
+A free-to-access service may still be commercial if it serves a commercial purpose.
+
+4. Attribution and redistribution
+Retain the copyright and license notices in all copies and substantial portions
+of the Software, including modified versions. Preserve existing third-party
+notices where applicable. If you publish, distribute, publicly host, demonstrate,
+or otherwise make the Software or a modified version publicly accessible,
+provide clear, reasonably visible attribution in the interface or accompanying
+material:
+
+    Developed by Holf Services — https://holf.services
+
+For publicly shared reports, diagrams, checklists, or other outputs created with
+the Software, include the same credit in the output or accompanying publication.
+Private use and private outputs do not require a visible attribution statement,
+provided the Software's copyright and license notices are retained.
+If you distribute a modified version, identify it as modified and do not imply
+that Holf Services endorses your changes or your use of the Software.
+
+5. Your content
+You retain whatever rights you have in the data, text, and other content you
+supply. Holf Services does not claim ownership of that content or the original
+content you create with the Software. The attribution obligation above applies
+to publicly shared outputs; it does not transfer ownership of those outputs.
+
+6. Commercial permission
+For commercial use or other permissions outside this license, contact Holf
+Services at https://holf.services/en/contact/ before proceeding.
+
+7. Termination
+Your rights under this license terminate automatically if you violate its terms.
+Recipients who received copies from you retain their rights if they comply with
+this license. No other rights are granted by implication.
+
+8. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED
+BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. NOTHING IN
+THIS LICENSE EXCLUDES OR LIMITS RIGHTS OR LIABILITY THAT CANNOT LAWFULLY BE
+EXCLUDED OR LIMITED.
+-->
+</body></html>
