@@ -430,11 +430,11 @@
     "slug": "rucking-revolution",
     "featured": true,
     "group": "active",
-    "status": "active",
+    "status": "paused",
     "year": "2025–",
     "stage": {
-      "en": "Active Project",
-      "no": "Aktivt prosjekt"
+      "en": "Temporarily paused",
+      "no": "Midlertidig satt på pause"
     },
     "category": {
       "en": "Rucking guides and community resources",
@@ -450,7 +450,7 @@
       "en": "A person with a ruck looking toward a communications tower on a mountain",
       "no": "En person med sekk ser mot et kommunikasjonstårn på et fjell"
     },
-    "url": "https://www.ruckingrevolution.org/",
+    "url": "",
     "tags": [
       "Education",
       "Rucking",
@@ -471,8 +471,8 @@
         "no": "Definere formålet og særlig den sivile retningen, skrive og strukturere innholdet, utvikle den visuelle identiteten og brukeropplevelsen, og bygge selve nettstedet og eventuelle støtteverktøyer."
       },
       "evidence": {
-        "en": "The website is publicly available, and the supporting tools work in their current private form. The material is informed by practical experience from organising and taking part in different rucking activities in various locations throughout Europe, Asia, and the United States. Its use is still too limited to assess any potential value or relevance to the target audience. This is mainly due to the website and supporting tools not being publicly promoted yet.",
-        "no": "Nettstedet er aktivt, og de private verktøyene fungerer. Innholdet er basert på praktisk erfaring fra organisering av og deltakelse i ulike rucking-aktiviteter på forskjellige steder i Europa, Asia og USA. Bruken er ennå for begrenset til å vurdere eventuell nytteverdi eller relevans for målgruppen. Dette skyldes hovedsakelig at nettstedet og støtteverktøyene ikke har blitt promotert."
+        "en": "The website is temporarily paused. The supporting tools work in their current private form. The material is informed by practical experience from organising and taking part in different rucking activities in various locations throughout Europe, Asia, and the United States. Its use is still too limited to assess any potential value or relevance to the target audience. This is mainly due to the website and supporting tools not being publicly promoted yet.",
+        "no": "Nettstedet er midlertidig satt på pause, og de private verktøyene fungerer. Innholdet er basert på praktisk erfaring fra organisering av og deltakelse i ulike rucking-aktiviteter på forskjellige steder i Europa, Asia og USA. Bruken er ennå for begrenset til å vurdere eventuell nytteverdi eller relevans for målgruppen. Dette skyldes hovedsakelig at nettstedet og støtteverktøyene ikke har blitt promotert."
       },
       "limits": {
         "en": "The website in its current state is not yet complete. The project as a whole currently covers several related topics. It may benefit from a clearer core structure around learning the foundations of rucking and starting, leading and sustaining local civilian groups before more material is added. Otherwise, there is a risk that it will end up as a scattered collection of material.",
