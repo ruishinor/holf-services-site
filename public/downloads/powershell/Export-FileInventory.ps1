@@ -2,7 +2,7 @@
 .SYNOPSIS
 File Inventory - Export relative file paths, sizes and dates as CSV.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.0. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -76,6 +76,7 @@ EXCLUDED OR LIMITED.
 param(
     [string]$Path,
     [string]$OutputPath,
+    [ValidateRange(1,1000000)][int]$MaxFiles=50000,
     [switch]$NonInteractive
 )
 
@@ -195,14 +196,23 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Inventory | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Inventory | v1.1.0' }
 
     $root=Get-LocationPath $Path 'Folder path'
-    $out=Get-NewPath $OutputPath 'New CSV file path'
-    $rows=@(Get-TreeFiles $root | ForEach-Object {
+    if(!$OutputPath -and !$NonInteractive){
+        $suggested=Join-Path ([IO.Path]::GetTempPath()) ('FileInventory-'+[guid]::NewGuid().ToString('N')+'.csv')
+        $answer=Read-Host "New CSV file outside the scanned folder (blank = $suggested)"
+        $OutputPath=if($answer){$answer}else{$suggested}
+    }
+    $out=Get-NewPath $OutputPath 'New CSV file path outside scanned folder'
+    if([IO.Path]::GetExtension($out) -ne '.csv'){throw 'Choose a .csv filename.'}
+    if($out.StartsWith($root.TrimEnd('\','/')+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Choose an output file outside the scanned folder.'}
+    $files=@(Get-TreeFiles $root | Select-Object -First ($MaxFiles+1))
+    if($files.Count -gt $MaxFiles){throw "File limit exceeded ($MaxFiles). Choose a smaller folder or explicitly raise the limit. No report created."}
+    $rows=@($files | ForEach-Object {
         $name=Get-RelativeName $root $_.FullName
         if ($name -match '^[=+\-@\t\r\n]') { $name="'"+$name }
-        [pscustomobject]@{ RelativePath=$name; Bytes=$_.Length; ModifiedUtc=$_.LastWriteTimeUtc.ToString('o') }
+        [pscustomobject]@{ RelativePath=$name; Extension=$_.Extension; Bytes=$_.Length; CreatedUtc=$_.CreationTimeUtc.ToString('o'); ModifiedUtc=$_.LastWriteTimeUtc.ToString('o') }
     })
     if (!$rows.Count) { Write-Host 'No files found; no report created.'; return }
     $rows | Export-Csv -LiteralPath $out -NoTypeInformation -Encoding UTF8 -NoClobber

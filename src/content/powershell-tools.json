@@ -29,43 +29,44 @@
     "no": "Finn identiske filer uten å slette dem.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "group": "files",
     "audience": "both",
     "why": "Find extra copies of photos, documents or downloads. You decide what to keep.",
     "whyNo": "Finn overflødige kopier før du velger hvilke du vil beholde.",
-    "how": "Compares file sizes, then uses a digital fingerprint (hash) to find files with matching contents.",
-    "howNo": "Grupperer filer etter størrelse og beregner SHA-256 for kandidater med lik størrelse.",
+    "how": "Groups files by size, then calculates SHA-256 fingerprints. A minimum size and a hashing limit keep the work bounded.",
+    "howNo": "Grupperer filer etter størrelse og beregner SHA-256, med minste størrelse og grense for antall filer.",
     "example": "Get-FileHash -Algorithm SHA256",
     "topics": [
       "Hashing",
       "grouping",
       "progress"
     ],
-    "args": "-Path \"D:\\Documents\"",
-    "limits": "No files are deleted. Verify matches before removing anything."
+    "args": "-Path \"D:\\Documents\" -MinimumMB 20 -MaxFilesToHash 300",
+    "limits": "Stops if the candidate count exceeds the default limit of 300. You can adjust it. Matching hashes are not proof of recoverable space; hard links may share storage. No deletion."
   },
   {
     "id": "Find-Files",
     "title": "File Finder",
-    "description": "Find files by name, size or when they were last changed.",
-    "no": "Finn filer etter navn, størrelse og alder.",
+    "description": "Find files by name, size or age, and show the largest or most recently changed first.",
+    "no": "Finn filer etter navn, størrelse eller alder, og sorter etter størrelse eller dato.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "group": "files",
     "audience": "both",
     "why": "Find a document you misplaced, or files changed in the last month.",
     "whyNo": "Finn en bortkommen PDF eller nylig endrede filer.",
-    "how": "Looks through the selected folder and keeps only files that match your search.",
-    "howNo": "Går gjennom vanlige filer og filtrerer på navnemønster, størrelse og endringsdato.",
+    "how": "Searches the selected folder for matching names, sizes and dates. Optional archive filtering and result limits help narrow the list.",
+    "howNo": "Søker i valgt mappe etter navn, størrelse og dato, med valgfrie arkivfiltre og resultatgrenser.",
     "example": "Where-Object; Get-ChildItem",
     "topics": [
       "Filtering",
       "wildcards",
       "dates"
     ],
-    "args": "-Path \"D:\\Documents\" -Pattern \"*.pdf\" -ModifiedWithinDays 30"
+    "args": "-Path \"D:\\Documents\" -Pattern \"*\" -OlderThanDays 180 -SortBy Largest -Top 30",
+    "limits": "Read-only. Archive or installer extensions do not establish that files are safe to delete. The full scan occurs before the display limit."
   },
   {
     "id": "Batch-Rename",
@@ -119,13 +120,13 @@
     "no": "Eksporter relative filbaner, størrelse og dato til CSV.",
     "category": "everyday",
     "risk": "create",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "group": "backup",
     "audience": "both",
     "why": "Keep track of what is in a folder, sort by size or compare inventories later.",
     "whyNo": "Lag en filoversikt til regneark, organisering eller arkiv.",
-    "how": "Writes one row per file to a CSV, a text format that spreadsheet apps can open.",
-    "howNo": "Samler relative filbaner, størrelse og UTC-dato og eksporterer CSV uten overskriving.",
+    "how": "Writes one row per file to a new CSV outside the folder being scanned, with relative paths, extension, size and dates.",
+    "howNo": "Skriver én rad per fil til en ny CSV utenfor kildemappen, med filbane, filendelse, størrelse og datoer.",
     "example": "Export-Csv -NoTypeInformation -NoClobber",
     "topics": [
       "Objects",
@@ -133,7 +134,7 @@
       "output validation"
     ],
     "args": "-Path \"D:\\Documents\" -OutputPath \"D:\\inventory.csv\"",
-    "limits": "No report is created when there are no files."
+    "limits": "By default, refuses to export more than 50,000 files; adjust the limit explicitly. Blank interactive output selects a unique temporary filename. Output must be outside the scanned folder."
   },
   {
     "id": "Compare-Folders",

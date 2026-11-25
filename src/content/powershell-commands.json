@@ -17,7 +17,7 @@
   {
     "title": "Show available drives",
     "no": "Vis tilgjengelige stasjoner",
-    "command": "Get-PSDrive -PSProvider FileSystem"
+    "command": "Get-PSDrive -PSProvider FileSystem | Where-Object { $null -ne $_.Free -and $null -ne $_.Used } | Select-Object Name,Root,@{Name='UsedGiB';Expression={[Math]::Round($_.Used/1GB,2)}},@{Name='FreeGiB';Expression={[Math]::Round($_.Free/1GB,2)}}"
   },
   {
     "title": "Largest files in a folder",

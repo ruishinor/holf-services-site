@@ -2,7 +2,7 @@
 .SYNOPSIS
 File Finder - Find files by name wildcard, minimum size and recent modification age.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.0. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -78,6 +78,10 @@ param(
     [string]$Pattern,
     [ValidateRange(0,2147483647)][int]$MinimumMB = 0,
     [ValidateRange(0,36500)][int]$ModifiedWithinDays = 0,
+    [ValidateRange(0,36500)][int]$OlderThanDays = 0,
+    [switch]$ArchivesAndInstallers,
+    [ValidateSet('Name','Largest','Newest','Oldest')][string]$SortBy = 'Name',
+    [ValidateRange(0,1000000)][int]$Top = 0,
     [switch]$NonInteractive
 )
 
@@ -197,24 +201,59 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Finder | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Finder | v1.1.0' }
 
     $root = Get-LocationPath $Path 'Folder path'
     if (!$Pattern) { if ($NonInteractive) { $Pattern='*' } else { $Pattern=Read-Host 'Filename pattern, e.g. *.pdf (blank = all)'; if (!$Pattern) {$Pattern='*'} } }
     if (!$NonInteractive) {
-        if (!$PSBoundParameters.ContainsKey('MinimumMB')) {
-            $answer=Read-Host 'Minimum size in MB (blank = any)'
-            if ($answer) { $parsed=0; if (![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 0) {throw 'Enter a non-negative whole number of MB.'}; $MinimumMB=$parsed }
+        if (!$PSBoundParameters.ContainsKey('ArchivesAndInstallers')) {
+            $answer=Read-Host 'Only archive or installer extensions? [y/N]'
+            $ArchivesAndInstallers=$answer -match '^(y|yes)$'
         }
-        if (!$PSBoundParameters.ContainsKey('ModifiedWithinDays')) {
-            $answer=Read-Host 'Changed within how many days? (blank = any)'
-            if ($answer) { $parsed=0; if (![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 0 -or $parsed -gt 36500) {throw 'Enter a whole number from 0 to 36500.'}; $ModifiedWithinDays=$parsed }
+        if (!$PSBoundParameters.ContainsKey('MinimumMB')) {
+            $answer=Read-Host 'Minimum size in MiB (blank = any)'
+            if ($answer) { $parsed=0; if (![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 0) {throw 'Enter a non-negative whole number.'}; $MinimumMB=$parsed }
+        }
+        if (!$PSBoundParameters.ContainsKey('ModifiedWithinDays') -and !$PSBoundParameters.ContainsKey('OlderThanDays')) {
+            $age=Read-Host 'Age filter: recent, old, or blank for any'
+            if ($age) {
+                if ($age -notin @('recent','old')) {throw 'Choose recent or old.'}
+                $answer=Read-Host 'Number of days'
+                $parsed=0
+                if (![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 1 -or $parsed -gt 36500) {throw 'Enter a whole number from 1 to 36500.'}
+                if ($age -eq 'recent'){$ModifiedWithinDays=$parsed}else{$OlderThanDays=$parsed}
+            }
+        }
+        if (!$PSBoundParameters.ContainsKey('SortBy')) {
+            $answer=Read-Host 'Sort by Name, Largest, Newest or Oldest (blank = Name)'
+            if($answer){if($answer -notin @('Name','Largest','Newest','Oldest')){throw 'Choose a listed sort order.'};$SortBy=$answer}
+        }
+        if (!$PSBoundParameters.ContainsKey('Top')) {
+            $answer=Read-Host 'Maximum results (blank = 100, 0 = all)'
+            if($answer){$parsed=0;if(![int]::TryParse($answer,[ref]$parsed) -or $parsed -lt 0 -or $parsed -gt 1000000){throw 'Enter a whole number from 0 to 1000000.'};$Top=$parsed}else{$Top=100}
         }
     }
-    $cutoff = (Get-Date).AddDays(-$ModifiedWithinDays)
-    $matches = @(Get-TreeFiles $root | Where-Object { $_.Name -like $Pattern -and $_.Length -ge ([long]$MinimumMB * 1MB) -and (!$ModifiedWithinDays -or $_.LastWriteTime -ge $cutoff) })
-    Write-Host "Matching files: $($matches.Count)"
-    $matches | Select-Object FullName,Length,LastWriteTime
+    if($ModifiedWithinDays -and $OlderThanDays){throw 'Choose one age filter: recent or old.'}
+    $now=[DateTime]::UtcNow
+    $recentCutoff=$now.AddDays(-$ModifiedWithinDays)
+    $oldCutoff=$now.AddDays(-$OlderThanDays)
+    $archiveExtensions=@('.zip','.7z','.rar','.iso','.msi','.exe','.msix','.tar','.gz')
+    $matches=@(Get-TreeFiles $root | Where-Object {
+        $_.Name -like $Pattern -and $_.Length -ge ([long]$MinimumMB * 1MB) -and
+        (!$ModifiedWithinDays -or $_.LastWriteTimeUtc -ge $recentCutoff) -and
+        (!$OlderThanDays -or $_.LastWriteTimeUtc -lt $oldCutoff) -and
+        (!$ArchivesAndInstallers -or $_.Extension -in $archiveExtensions)
+    })
+    $sorted=@(switch($SortBy){
+        'Largest' {$matches | Sort-Object Length -Descending}
+        'Newest' {$matches | Sort-Object LastWriteTimeUtc -Descending}
+        'Oldest' {$matches | Sort-Object LastWriteTimeUtc}
+        default {$matches | Sort-Object FullName}
+    })
+    if($Top){$sorted=@($sorted|Select-Object -First $Top)}
+    Write-Host "Matching files: $($matches.Count) | Displayed: $($sorted.Count)"
+    if($ArchivesAndInstallers){Write-Host 'An extension is not proof that a file is a spare installer. Do not delete based on its name alone.'}
+    $sorted | Select-Object FullName,Length,LastWriteTime
 
 } catch [System.OperationCanceledException] {
     if ($NonInteractive) { throw }
