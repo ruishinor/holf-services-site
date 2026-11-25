@@ -351,5 +351,35 @@
     "width": 1200,
     "height": 720,
     "presentation": "natural"
+  },
+  "/media/utilities/diagramstudio-v1-en.jpg": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural"
+  },
+  "/media/utilities/diagramstudio-v1-no.jpg": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural"
+  },
+  "/media/utilities/interactive-checklist.jpg": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural"
+  },
+  "/media/utilities/release-report-v1-5.jpg": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural"
+  },
+  "/media/utilities/diagram-studio-v1-5.jpg": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural"
+  },
+  "/media/utilities/visual-report-kit-v1-1.jpg": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural"
   }
 }
