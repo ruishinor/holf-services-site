@@ -1439,6 +1439,9 @@ test('PowerShell toolkit exposes compact collections, individual downloads, filt
     const root=page.locator('[data-ps-kit]');
     await expect(root.getByRole('heading',{level:1})).toHaveText('PowerShell Toolkit');
     await expect(root.locator('[data-ps-pack]')).toHaveCount(4);
+    expect(await root.evaluate(node=>node.querySelector('#ps-tools').compareDocumentPosition(node.querySelector('#ps-packs')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+    expect(await root.locator('.ps-disk').first().evaluate(node=>node.getBoundingClientRect().width)).toBeLessThanOrEqual(36);
+    await expect(root.locator('h1')).toHaveCount(1);
     const heights=await root.locator('[data-ps-pack]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height));
     expect(Math.max(...heights)).toBeLessThan(300);
     const top=await root.locator('[data-ps-pack]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
