@@ -7,20 +7,43 @@ async function choose(page, kind) {
   await page.locator('#editor > summary').click();
 }
 
-async function svgPoint(page, selector, fraction = 0.5) {
-  return page.locator(selector).evaluate((path, fraction) => {
-    const svg = path.ownerSVGElement;
-    const point = svg.createSVGPoint();
-    if (path.getTotalLength) {
-      const mid = path.getPointAtLength(path.getTotalLength() * fraction);
-      point.x = mid.x; point.y = mid.y;
-    } else {
-      point.x = Number(path.getAttribute('cx'));
-      point.y = Number(path.getAttribute('cy')) - 120;
+async function circleDragPoint(page, selector) {
+  const circle = page.locator(selector);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  await circle.scrollIntoViewIfNeeded();
+  const probe = await circle.evaluate(async el => {
+    const svg = el.ownerSVGElement;
+    const cx = Number(el.getAttribute('cx'));
+    const cy = Number(el.getAttribute('cy'));
+    const radius = Number(el.getAttribute('r'));
+    const screenPoint = (x, y) => {
+      const p = svg.createSVGPoint();
+      p.x = x; p.y = y;
+      return p.matrixTransform(el.getScreenCTM());
+    };
+    const headerBottom = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0);
+    const safeTop = headerBottom + 24;
+    const safeBottom = innerHeight - 40;
+    const center = screenPoint(cx, cy);
+    if (center.y < safeTop || center.y > safeBottom) {
+      window.scrollBy(0, center.y - (safeTop + safeBottom) / 2);
     }
-    const screen = point.matrixTransform(svg.getScreenCTM());
-    return { x: screen.x, y: screen.y };
-  }, fraction);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    // Sample painted interior points, not the exact circumference or an
+    // overlapping circle/region label. Require a real browser pointer hit.
+    const samples = [];
+    for (const [dx, dy] of [[-.65,0],[-.5,-.4],[-.5,.4],[-.35,-.65],[0,-.7],[-.7,-.2],[-.35,0]]) {
+      const p = screenPoint(cx + radius * dx, cy + radius * dy);
+      const x = Math.round(p.x), y = Math.round(p.y);
+      const hit = document.elementFromPoint(x, y);
+      samples.push({x, y, hit: hit?.tagName ?? null, set: hit?.closest?.('[data-ds-set]')?.getAttribute('data-ds-set') ?? null});
+      if (x >= 0 && x + 32 < innerWidth && y >= safeTop && y + 13 < safeBottom &&
+          hit?.closest?.('[data-ds-set]') === el) return {point: {x, y}, samples};
+    }
+    return {point: null, samples};
+  });
+  expect(probe.point, `Circle has no accessible drag target: ${JSON.stringify(probe.samples)}`).not.toBeNull();
+  return probe.point;
 }
 
 test('Architecture remains unchanged; Process supports direct selection, add, delete and undo', async ({ page }) => {
@@ -59,12 +82,12 @@ test('Venn has editable three-set intersections and directly draggable circles',
   await page.locator('#canvas-save').click();
   await expect(page.locator('#rendered svg')).toContainText('A and B');
   const original = await page.locator('[data-ds-set="0"]').getAttribute('cx');
-  const start = await svgPoint(page, '[data-ds-set="0"]');
+  const start = await circleDragPoint(page, '[data-ds-set="0"]');
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
   await page.mouse.move(start.x + 32, start.y + 13, { steps: 5 });
   await page.mouse.up();
-  expect(await page.locator('[data-ds-set="0"]').getAttribute('cx')).not.toBe(original);
+  await expect(page.locator('[data-ds-set="0"]')).not.toHaveAttribute('cx', original);
   await page.locator('#ds-undo').click();
   await expect(page.locator('[data-ds-set="0"]')).toHaveAttribute('cx', original);
   await page.locator('#ds-undo').click();
