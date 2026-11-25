@@ -2,11 +2,25 @@
   {
     "id": "Storage-Analyzer",
     "title": "Storage Analyzer",
-    "description": "Find the largest files and folders. Bars show relative bytes.",
+    "description": "Find which folders and files take up the most space.",
     "no": "Finn de største filene og mappene.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "files",
+    "audience": "both",
+    "why": "Find out which folders consume most of your disk space before deciding what to move or archive.",
+    "whyNo": "Finn ut hvilke mapper som tar mest plass før du flytter eller arkiverer filer.",
+    "how": "Groups files by their first relative path component and sums their sizes. Shows the 20 largest groups; relative bars compare each group with the largest.",
+    "howNo": "Grupperer filer etter første del av filbanen og summerer størrelsen. Viser de 20 største gruppene.",
+    "example": "Group-Object; Measure-Object; Sort-Object",
+    "topics": [
+      "Grouping",
+      "aggregation",
+      "sorting"
+    ],
+    "args": "-Path \"D:\\Documents\"",
+    "limits": "Reports grouped sizes, not a complete disk usage audit. Links are skipped; access errors can stop the scan."
   },
   {
     "id": "Find-Duplicates",
@@ -15,7 +29,21 @@
     "no": "Finn identiske filer uten å slette dem.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "files",
+    "audience": "both",
+    "why": "Find redundant copies before manually deciding which ones to keep.",
+    "whyNo": "Finn overflødige kopier før du velger hvilke du vil beholde.",
+    "how": "Groups files by size, hashes matching candidates using SHA-256 and returns groups with equal hashes.",
+    "howNo": "Grupperer filer etter størrelse og beregner SHA-256 for kandidater med lik størrelse.",
+    "example": "Get-FileHash -Algorithm SHA256",
+    "topics": [
+      "Hashing",
+      "grouping",
+      "progress"
+    ],
+    "args": "-Path \"D:\\Documents\"",
+    "limits": "No files are deleted. Verify matches before removing anything."
   },
   {
     "id": "Find-Files",
@@ -24,7 +52,20 @@
     "no": "Finn filer etter navn, størrelse og alder.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "files",
+    "audience": "both",
+    "why": "Locate a misplaced PDF or files changed recently.",
+    "whyNo": "Finn en bortkommen PDF eller nylig endrede filer.",
+    "how": "Enumerates ordinary files recursively and filters by filename wildcard, size and modification date.",
+    "howNo": "Går gjennom vanlige filer og filtrerer på navnemønster, størrelse og endringsdato.",
+    "example": "Where-Object; Get-ChildItem",
+    "topics": [
+      "Filtering",
+      "wildcards",
+      "dates"
+    ],
+    "args": "-Path \"D:\\Documents\" -Pattern \"*.pdf\" -ModifiedWithinDays 30"
   },
   {
     "id": "Batch-Rename",
@@ -34,7 +75,20 @@
     "category": "everyday",
     "risk": "modify",
     "version": "1.0.0",
-    "limits": "Non-recursive; numbering and prefix only. A failure can leave earlier renames applied."
+    "limits": "Non-recursive; numbering and prefix only. A failure can leave earlier renames applied.",
+    "group": "files",
+    "audience": "both",
+    "why": "Give a series of files consistent numbered names without doing it manually.",
+    "whyNo": "Gi en serie filer ensartede, nummererte navn.",
+    "how": "Builds a rename plan for the selected folder, checks collisions and asks before applying changes. Supports -WhatIf and -Confirm.",
+    "howNo": "Lager en navneplan, sjekker kollisjoner og ber om bekreftelse før endring.",
+    "example": "[IO.File]::Move($source, $target)",
+    "topics": [
+      "Validation",
+      "collision handling",
+      "ShouldProcess"
+    ],
+    "args": "-Path \"D:\\Photos\" -Prefix \"Trip\" -Pattern \"*.jpg\" -WhatIf"
   },
   {
     "id": "Export-FolderTree",
@@ -43,7 +97,20 @@
     "no": "Eksporter en lesbar relativ mappestruktur.",
     "category": "everyday",
     "risk": "create",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "backup",
+    "audience": "both",
+    "why": "Share a readable outline of the files in a folder without sharing their contents.",
+    "whyNo": "Del en lesbar oversikt over filene uten å dele innholdet.",
+    "how": "Builds relative paths, indents by depth and writes a new UTF-8 text file. Empty folders are omitted.",
+    "howNo": "Lager relative filbaner, bruker innrykk og skriver en ny UTF-8-tekstfil. Tomme mapper utelates.",
+    "example": "Get-ChildItem; [IO.StreamWriter]",
+    "topics": [
+      "Paths",
+      "recursion",
+      "text output"
+    ],
+    "args": "-Path \"D:\\Projects\" -OutputPath \"D:\\tree.txt\""
   },
   {
     "id": "Export-FileInventory",
@@ -52,7 +119,21 @@
     "no": "Eksporter relative filbaner, størrelse og dato til CSV.",
     "category": "everyday",
     "risk": "create",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "backup",
+    "audience": "both",
+    "why": "Make a spreadsheet inventory for organizing files or comparing an archive.",
+    "whyNo": "Lag en filoversikt til regneark, organisering eller arkiv.",
+    "how": "Collects relative paths, byte counts and UTC dates, then exports a CSV without overwriting existing files.",
+    "howNo": "Samler relative filbaner, størrelse og UTC-dato og eksporterer CSV uten overskriving.",
+    "example": "Export-Csv -NoTypeInformation -NoClobber",
+    "topics": [
+      "Objects",
+      "CSV",
+      "output validation"
+    ],
+    "args": "-Path \"D:\\Documents\" -OutputPath \"D:\\inventory.csv\"",
+    "limits": "No report is created when there are no files."
   },
   {
     "id": "Compare-Folders",
@@ -61,7 +142,21 @@
     "no": "Sammenlign to mapper etter filnavn og innhold.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "files",
+    "audience": "both",
+    "why": "Check whether two copies of a folder contain the same files and content.",
+    "whyNo": "Sjekk om to kopier av en mappe har samme filer og innhold.",
+    "how": "Indexes relative paths and compares file sizes and hashes; summarizes matching, different and missing files.",
+    "howNo": "Indekserer relative filbaner og sammenligner størrelse og kontrollsum.",
+    "example": "Get-FileHash; Group-Object",
+    "topics": [
+      "Hash tables",
+      "comparison",
+      "progress"
+    ],
+    "args": "-Path \"D:\\Original\" -OtherPath \"D:\\Copy\"",
+    "limits": "Does not synchronize or change either folder."
   },
   {
     "id": "Backup-Folder",
@@ -71,7 +166,20 @@
     "category": "everyday",
     "risk": "create",
     "version": "1.0.0",
-    "limits": "Not a system image; excludes links, empty directories, ACLs and locked files. Protect archives containing private data."
+    "limits": "Not a system image; excludes links, empty directories, ACLs and locked files. Protect archives containing private data.",
+    "group": "backup",
+    "audience": "both",
+    "why": "Create a portable archive of selected documents before making changes.",
+    "whyNo": "Lag et portabelt arkiv av valgte dokumenter før endringer.",
+    "how": "Enumerates ordinary files and writes a new ZIP archive outside the source folder; shows progress.",
+    "howNo": "Går gjennom vanlige filer og lager en ny ZIP utenfor kildemappen med fremdriftsvisning.",
+    "example": "[IO.Compression.ZipArchive]",
+    "topics": [
+      "Archive streams",
+      "resource cleanup",
+      "progress"
+    ],
+    "args": "-Path \"D:\\Documents\" -OutputPath \"D:\\documents-backup.zip\""
   },
   {
     "id": "System-Info",
@@ -80,7 +188,20 @@
     "no": "Vis Windows-versjon, prosessor, minne og lagring.",
     "category": "windows",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "windows",
+    "audience": "both",
+    "why": "Get basic computer specifications for troubleshooting or checking compatibility.",
+    "whyNo": "Finn maskinspesifikasjoner for feilsøking eller kompatibilitet.",
+    "how": "Queries Windows CIM classes and summarizes OS, CPU, RAM and local disk utilization.",
+    "howNo": "Spør Windows CIM-klasser om operativsystem, prosessor, minne og lokal lagring.",
+    "example": "Get-CimInstance Win32_OperatingSystem",
+    "topics": [
+      "CIM",
+      "objects",
+      "calculations"
+    ],
+    "args": ""
   },
   {
     "id": "Network-Diagnostics",
@@ -90,7 +211,19 @@
     "category": "windows",
     "risk": "network",
     "version": "1.0.0",
-    "limits": "Optional network traffic to the selected host; no third-party endpoint by default."
+    "limits": "Optional network traffic to the selected host; no third-party endpoint by default.",
+    "group": "windows",
+    "audience": "both",
+    "why": "Check whether an adapter is connected and a particular service is reachable.",
+    "whyNo": "Sjekk om nettverkskortet er tilkoblet og en valgt tjeneste kan nås.",
+    "how": "Reads local adapter state and optionally runs a DNS/TCP connectivity check against your chosen hostname or IP.",
+    "howNo": "Leser lokal nettverksstatus og tester valgfritt DNS/TCP mot verten du oppgir.",
+    "example": "Get-NetAdapter; Test-NetConnection",
+    "topics": [
+      "Network diagnostics",
+      "input validation"
+    ],
+    "args": "-ComputerName \"example.com\" -Port 443"
   },
   {
     "id": "Battery-Report",
@@ -100,7 +233,20 @@
     "category": "windows",
     "risk": "create",
     "version": "1.0.0",
-    "limits": "Requires a supported battery; the Windows report may include device identifiers."
+    "limits": "Requires a supported battery; the Windows report may include device identifiers.",
+    "group": "windows",
+    "audience": "both",
+    "why": "Investigate declining laptop battery capacity using Windows' own report.",
+    "whyNo": "Undersøk redusert batterikapasitet med Windows' egen rapport.",
+    "how": "Calls powercfg to generate a new HTML report at the selected path.",
+    "howNo": "Bruker powercfg til å lage en ny HTML-rapport på valgt filbane.",
+    "example": "powercfg.exe /batteryreport",
+    "topics": [
+      "Native commands",
+      "exit codes",
+      "file output"
+    ],
+    "args": "-OutputPath \"D:\\battery-report.html\""
   },
   {
     "id": "Verify-FileHash",
@@ -109,7 +255,21 @@
     "no": "Beregn og sammenlign SHA-256-kontrollsummer.",
     "category": "everyday",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "files",
+    "audience": "both",
+    "why": "Check a downloaded file against a publisher's checksum, or compare hashes of two files.",
+    "whyNo": "Kontroller en nedlastet fil mot utgiverens kontrollsum, eller sammenlign to filer.",
+    "how": "Reads the file and calculates SHA-256. If an expected hash is supplied, reports whether it matches.",
+    "howNo": "Leser filen og beregner SHA-256. Sammenligner med forventet kontrollsum dersom den er oppgitt.",
+    "example": "Get-FileHash -LiteralPath $Path -Algorithm SHA256",
+    "topics": [
+      "Parameters",
+      "input validation",
+      "hashing"
+    ],
+    "args": "-Path \"D:\\Downloads\\file.zip\"",
+    "limits": "A matching checksum verifies equality with the expected value, not publisher trust."
   },
   {
     "id": "Dev-Environment-Check",
@@ -118,7 +278,21 @@
     "no": "Sjekk hvilke utviklerverktøy som er tilgjengelige.",
     "category": "developer",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Identify missing development executables before starting a new project.",
+    "whyNo": "Finn manglende utviklerverktøy før et nytt prosjekt.",
+    "how": "Looks up executable commands and their file-version metadata without launching them.",
+    "howNo": "Slår opp kjørbare kommandoer og filversjoner uten å starte dem.",
+    "example": "Get-Command -CommandType Application",
+    "topics": [
+      "PATH",
+      "command discovery",
+      "objects"
+    ],
+    "args": "",
+    "limits": "File versions can differ from CLI-reported versions."
   },
   {
     "id": "Inspect-Ports",
@@ -127,7 +301,21 @@
     "no": "Se lokale TCP-porter og prosessene som lytter.",
     "category": "developer",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Find which local process is listening on a port you need.",
+    "whyNo": "Finn hvilken lokal prosess som lytter på en port du trenger.",
+    "how": "Enumerates local TCP listeners and associates owning process IDs with process names.",
+    "howNo": "Lister lokale TCP-lyttere og kobler prosess-ID til prosessnavn.",
+    "example": "Get-NetTCPConnection -State Listen",
+    "topics": [
+      "TCP",
+      "process IDs",
+      "joins"
+    ],
+    "args": "",
+    "limits": "Local inspection only."
   },
   {
     "id": "Check-EnvironmentFile",
@@ -136,7 +324,21 @@
     "no": "Sammenlign variabelnavn uten å vise verdier.",
     "category": "developer",
     "risk": "read",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Find configuration keys missing from a local environment file without printing values.",
+    "whyNo": "Finn manglende konfigurasjonsnøkler uten å vise verdier.",
+    "how": "Extracts assignment names from two files and reports differences, without returning their values.",
+    "howNo": "Henter variabelnavn fra to filer og viser forskjeller uten verdiene.",
+    "example": "Get-Content; Sort-Object -Unique",
+    "topics": [
+      "Text parsing",
+      "regular expressions",
+      "comparison"
+    ],
+    "args": "-Path \"D:\\Project\\.env\" -ExamplePath \"D:\\Project\\.env.example\"",
+    "limits": "Supports ordinary single-line assignments; not a full dotenv parser."
   },
   {
     "id": "Find-PotentialSecrets",
@@ -146,7 +348,20 @@
     "category": "developer",
     "risk": "read",
     "version": "1.0.0",
-    "limits": "Heuristic only; skips large files, generated folders and unsupported extensions. False positives and negatives possible."
+    "limits": "Heuristic only; skips large files, generated folders and unsupported extensions. False positives and negatives possible.",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Flag suspicious credential patterns before reviewing or sharing a project.",
+    "whyNo": "Finn mistenkelige mønstre før gjennomgang eller deling av et prosjekt.",
+    "how": "Scans supported text files with heuristic patterns and reports only relative paths, line numbers and rule names.",
+    "howNo": "Søker i støttede tekstfiler med mønstre og viser bare relativ filbane, linje og regelnavn.",
+    "example": "[IO.File]::ReadLines($file.FullName)",
+    "topics": [
+      "Regular expressions",
+      "line iteration",
+      "privacy"
+    ],
+    "args": "-Path \"D:\\Project\""
   },
   {
     "id": "Project-Snapshot",
@@ -156,7 +371,20 @@
     "category": "developer",
     "risk": "create",
     "version": "1.0.0",
-    "limits": "Explicit files only; path filtering is not secret detection. Review contents before sharing."
+    "limits": "Explicit files only; path and heuristic content checks cannot guarantee absence of secrets. Review contents before sharing.",
+    "group": "backup",
+    "audience": "developer",
+    "why": "Package explicitly selected source files for a code review without archiving the entire project.",
+    "whyNo": "Pakk utvalgte kildefiler til kodegjennomgang uten å arkivere hele prosjektet.",
+    "how": "Checks selected paths and heuristic content restrictions, previews files and writes a new ZIP only after approval.",
+    "howNo": "Sjekker valgte filbaner og innholdsmønstre, forhåndsviser og lager ZIP etter godkjenning.",
+    "example": "[IO.Compression.ZipArchive]; ShouldProcess",
+    "topics": [
+      "Allowlisting",
+      "validation",
+      "archive streams"
+    ],
+    "args": "-Path \"D:\\Project\" -Files \"main.py\" -OutputPath \"D:\\review.zip\" -WhatIf"
   },
   {
     "id": "Git-Status-Overview",
@@ -166,6 +394,18 @@
     "category": "developer",
     "risk": "read",
     "version": "1.0.0",
-    "limits": "Requires Git on PATH; status displays filenames, which may be sensitive."
+    "limits": "Requires Git on PATH; status displays filenames, which may be sensitive.",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Check branch and uncommitted changes in a repository before switching tasks.",
+    "whyNo": "Sjekk gren og ulagrede endringer i et repositorium før du bytter oppgave.",
+    "how": "Runs Git status with optional locking and fsmonitor disabled. Omits remote URLs.",
+    "howNo": "Kjører Git status uten valgfri låsing og fsmonitor. Utelater eksterne URL-er.",
+    "example": "git --no-optional-locks -c core.fsmonitor=false status --short --branch",
+    "topics": [
+      "Native command invocation",
+      "exit codes"
+    ],
+    "args": "-Path \"D:\\Project\""
   }
 ]
