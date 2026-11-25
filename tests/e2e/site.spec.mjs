@@ -122,9 +122,14 @@ test.describe('mobile controls', () => {
     await openDrawer(page);
     await expect(page.locator('[data-mobile-drawer] .brand')).toBeFocused();
     await page.keyboard.press('Shift+Tab');
-    await expect(page.locator('[data-mobile-drawer] .mobile-nav-links a').last()).toBeFocused();
+    await expect(page.locator('[data-mobile-drawer] [data-theme-select="classic"]')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('[data-mobile-drawer] .brand')).toBeFocused();
+    expect(await page.locator('[data-mobile-drawer]').evaluate(node => Boolean(node.querySelector('.mobile-nav-links').compareDocumentPosition(node.querySelector('.mobile-drawer-controls')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-menu-close]')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-mobile-drawer] .mobile-nav-links a').first()).toBeFocused();
     await page.locator('[data-menu-close]').click();
     await expect(toggle).toBeFocused();
     await page.setViewportSize({ width: 768, height: 800 });
@@ -1643,6 +1648,33 @@ test('Projects and SimpleUtility introductions keep related content close', asyn
         expect(spaces.galleryToToolkit).toBeLessThanOrEqual(36);
       }
       expect(spaces.overflow).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+
+test('SimpleUtility mobile and tablet cards preserve usable reading width and direct toolkit access', async ({ page }) => {
+  for (const lang of ['en', 'no']) {
+    await page.goto('/'+lang+'/simpleutility/');
+    await expect(page.locator('.utility-toolkit-shortcut')).toHaveAttribute('href','/'+lang+'/simpleutility/powershell/');
+    for (const width of [320, 390, 680, 681, 768, 900, 901, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      const metrics = await page.evaluate(() => {
+        const primary = document.querySelector('.utility-card--primary');
+        const heading = primary.querySelector('.utility-card-heading');
+        const copy = heading.querySelector('.utility-card-copy');
+        const shortcut = document.querySelector('.utility-toolkit-shortcut');
+        return {
+          tracks: getComputedStyle(primary).gridTemplateColumns.split(' ').length,
+          ratio: copy.getBoundingClientRect().width / heading.getBoundingClientRect().width,
+          shortcutHeight: shortcut.getBoundingClientRect().height,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+        };
+      });
+      expect(metrics.tracks, lang + ' at ' + width).toBe(width <= 900 ? 1 : 2);
+      if (width <= 900) expect(metrics.ratio).toBeGreaterThan(.8);
+      expect(metrics.shortcutHeight).toBeGreaterThanOrEqual(44);
+      expect(metrics.overflow).toBeLessThanOrEqual(1);
     }
   }
 });
