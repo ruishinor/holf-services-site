@@ -2,7 +2,7 @@
 .SYNOPSIS
 File Hash Verifier - Calculate SHA-256 and optionally compare an expected checksum.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -195,10 +195,11 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Hash Verifier | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Hash Verifier | v1.1.1' }
 
     $file=Get-LocationPath $Path 'File path' -File
     if (!$Expected -and !$NonInteractive) { $Expected=Read-Host 'Expected SHA-256 (optional)' }
+    if($Expected){$Expected=$Expected.Trim()}
     if ($Expected -and $Expected -notmatch '^[0-9a-fA-F]{64}$') { throw 'Expected SHA-256 must be 64 hexadecimal characters.' }
     $hash=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
     [pscustomobject]@{ SHA256=$hash; Match=if($Expected){$hash -eq $Expected}else{'Not compared'} }

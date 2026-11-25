@@ -2,7 +2,7 @@
 .SYNOPSIS
 Project Snapshot - Package explicitly selected source files for review, with sensitive path exclusions.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -197,28 +197,63 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Project Snapshot | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Project Snapshot | v1.1.1' }
 
     $root=Get-LocationPath $Path 'Project folder'
     if (!$Files) { $Files=@((Read-Value '' 'Relative source filenames separated by semicolons') -split ';' | ForEach-Object {$_.Trim()}) }
     $out=Get-NewPath $OutputPath 'New ZIP path outside project'
     if ([IO.Path]::GetExtension($out) -ne '.zip' -or $out.StartsWith($root.TrimEnd('\','/')+'\',[StringComparison]::OrdinalIgnoreCase)) {throw 'Choose a .zip outside the project.'}
     $available=@{}
+    $totalBytes=[long]0
     foreach($f in (Get-TreeFiles $root @('.git','node_modules','.venv','dist','build','.vercel'))){$available[(Get-RelativeName $root $f.FullName)]=$f}
     $selected=@(foreach($name in ($Files|Sort-Object -Unique)){
         $name=$name.Replace('/','\')
         if (!$available.ContainsKey($name) -or $name -match '(?i)(^|[\\/])(?:\.env[^\\/]*|[^\\/]*credential[^\\/]*|[^\\/]*secret[^\\/]*|id_rsa|id_ed25519)(?:[\\/]|$)' -or [IO.Path]::GetExtension($name) -notin @('.py','.js','.ts','.json','.md','.txt','.html','.css','.cs','.ps1','.toml','.yaml','.yml')) {throw "Not an allowed source file: $name"}
         if ($available[$name].Length -gt 1MB) {throw "File exceeds 1 MB: $name"}
-        $source = [IO.File]::ReadAllText($available[$name].FullName)
+        $file=$available[$name]
+        Assert-OrdinaryPath $file.FullName
+        $bytes=[IO.File]::ReadAllBytes($file.FullName)
+        if($bytes.Length -gt 1MB){throw "File exceeds 1 MiB: $name"}
+        $totalBytes+=$bytes.Length
+        if($totalBytes -gt 100MB){throw 'Selected files exceed 100 MiB. Choose fewer files.'}
+        $memory=[IO.MemoryStream]::new($bytes)
+        try{
+            $reader=[IO.StreamReader]::new($memory,[Text.UTF8Encoding]::new($false,$true),$true)
+            try{$source=$reader.ReadToEnd()}finally{$reader.Dispose()}
+        }finally{$memory.Dispose()}
+        if($source.IndexOf([char]0) -ge 0){throw "Not supported text: $name"}
         if ($source -match ('-----BEGIN (?:RSA |EC |OPENSSH )?'+'PRIVATE KEY-----') -or $source -match '(?:gh[opsu]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16})' -or $source -match '(?i)(?:api[_-]?key|password|client[_-]?secret|access[_-]?token)\s*[:=]\s*["'']?[A-Za-z0-9_./+=-]{12,}') { throw "Potential credential in $name. Review and sanitize manually." }
-        $available[$name]
+        [pscustomobject]@{FullName=$file.FullName;RelativePath=(Get-RelativeName $root $file.FullName);Bytes=$bytes}
     })
     if (!$selected.Count) {throw 'No files selected.'}
     $selected | ForEach-Object { Write-Host ('  '+(Get-RelativeName $root $_.FullName)) }
     Write-Host 'Review contents manually before sharing. Secrets can occur in any source file.'
     if (!$WhatIfPreference -and !$Apply -and ($NonInteractive -or !(Confirm-Action 'Package these files?'))) {Write-Host 'Preview only.';return}
     if ($PSCmdlet.ShouldProcess($out,'Create review ZIP')) {
-        New-Zip $out $root $selected
+        # Write the exact bytes inspected before approval, not a second read of live files.
+        Add-Type -AssemblyName System.IO.Compression
+        $stream=$null;$zip=$null;$created=$false;$complete=$false;$done=0
+        try {
+            Assert-OrdinaryPath ([IO.Path]::GetDirectoryName($out))
+            $stream=[IO.File]::Open($out,[IO.FileMode]::CreateNew,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+            $created=$true
+            $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
+            foreach($row in $selected){
+                $entry=$zip.CreateEntry($row.RelativePath.Replace('\','/'),[IO.Compression.CompressionLevel]::Optimal)
+                $target=$entry.Open()
+                try{$target.Write($row.Bytes,0,$row.Bytes.Length)}finally{$target.Dispose()}
+                $done++;Show-Step $done $selected.Count 'Archiving'
+            }
+            $zip.Dispose();$zip=$null
+            $stream.Dispose();$stream=$null
+            $complete=$true
+        }finally{
+            try{if($zip){$zip.Dispose()}}finally{
+                try{if($stream){$stream.Dispose()}}finally{
+                    if($created -and !$complete){[IO.File]::Delete($out)}
+                }
+            }
+        }
         Write-Host "Package saved: $out"
     }
 

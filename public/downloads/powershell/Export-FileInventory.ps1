@@ -2,7 +2,7 @@
 .SYNOPSIS
 File Inventory - Export relative file paths, sizes and dates as CSV.
 .NOTES
-Developed by Holf Services. Version 1.1.0. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -196,7 +196,7 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Inventory | v1.1.0' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | File Inventory | v1.1.1' }
 
     $root=Get-LocationPath $Path 'Folder path'
     if(!$OutputPath -and !$NonInteractive){
@@ -215,7 +215,18 @@ try {
         [pscustomobject]@{ RelativePath=$name; Extension=$_.Extension; Bytes=$_.Length; CreatedUtc=$_.CreationTimeUtc.ToString('o'); ModifiedUtc=$_.LastWriteTimeUtc.ToString('o') }
     })
     if (!$rows.Count) { Write-Host 'No files found; no report created.'; return }
-    $rows | Export-Csv -LiteralPath $out -NoTypeInformation -Encoding UTF8 -NoClobber
+    Assert-OrdinaryPath ([IO.Path]::GetDirectoryName($out))
+    $stream=[IO.File]::Open($out,[IO.FileMode]::CreateNew)
+    $complete=$false
+    try{
+        $writer=[IO.StreamWriter]::new($stream,[Text.UTF8Encoding]::new($true))
+        try{
+            $rows | ConvertTo-Csv -NoTypeInformation | ForEach-Object {$writer.WriteLine($_)}
+        }finally{$writer.Dispose()}
+        $complete=$true
+    }finally{
+        try{$stream.Dispose()}finally{if(!$complete){[IO.File]::Delete($out)}}
+    }
     Write-Host "Exported $($rows.Count) rows to $out"
 
 } catch [System.OperationCanceledException] {

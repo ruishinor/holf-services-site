@@ -2,7 +2,7 @@
 .SYNOPSIS
 Git Status Overview - Inspect a selected repository's branch and working-tree status; omit remote URLs.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -194,9 +194,12 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Git Status Overview | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Git Status Overview | v1.1.1' }
 
     $root=Get-LocationPath $Path 'Repository folder'
+    foreach($name in @('GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES')){
+        if([Environment]::GetEnvironmentVariable($name,'Process')){throw "Git environment override $name is set. Open a normal PowerShell window and try again."}
+    }
     $git=Get-Command git.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if(!$git){throw 'Git is not installed or git.exe is not on PATH.'}
     $top=& $git.Source -C $root rev-parse --show-toplevel
