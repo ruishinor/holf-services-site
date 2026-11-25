@@ -13,7 +13,6 @@ import UtilityPreview from './utilities/UtilityPreview.astro';
 import { utilityTools } from '../content/utility-tools';
 import psTools from '../content/powershell-tools.json';
 import psCommands from '../content/powershell-commands.json';
-const projectUtilityPreviews = utilityTools.filter(tool => tool.standalone);
 import ProjectCard from './ProjectCard.astro';
 import InlineStrong from './InlineStrong.astro';
 
@@ -45,7 +44,8 @@ interface Props {
   copy: SiteCopy;
 }
 
-const { lang, copy } = Astro.props;
+const { lang, copy }: Props = Astro.props;
+const projectUtilityPreviews = utilityTools.filter(tool => tool.standalone);
 const projectsHref = lang === 'no' ? '/no/prosjekter/' : '/en/projects/';
 const alternateHref = lang === 'no' ? '/en/projects/' : '/no/prosjekter/';
 const projectHref = (slug: string) => `${projectsHref}${slug}/`;
