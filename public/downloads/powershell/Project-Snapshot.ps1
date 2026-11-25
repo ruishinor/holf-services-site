@@ -205,8 +205,12 @@ try {
     if ([IO.Path]::GetExtension($out) -ne '.zip' -or $out.StartsWith($root.TrimEnd('\','/')+'\',[StringComparison]::OrdinalIgnoreCase)) {throw 'Choose a .zip outside the project.'}
     $available=@{}
     $totalBytes=[long]0
-    foreach($f in (Get-TreeFiles $root @('.git','node_modules','.venv','dist','build','.vercel'))){$available[(Get-RelativeName $root $f.FullName)]=$f}
-    $selected=@(foreach($name in ($Files|Sort-Object -Unique)){
+    foreach($f in (Get-TreeFiles $root @('.git','node_modules','.venv','dist','build','.vercel'))){
+        $key=Get-RelativeName $root $f.FullName
+        if($available.ContainsKey($key)){throw "Ambiguous case-sensitive filenames: $key"}
+        $available[$key]=$f
+    }
+    $selected=@(foreach($name in ($Files|ForEach-Object {$_.Replace('/','\')}|Sort-Object -Unique)){
         $name=$name.Replace('/','\')
         if (!$available.ContainsKey($name) -or $name -match '(?i)(^|[\\/])(?:\.env[^\\/]*|[^\\/]*credential[^\\/]*|[^\\/]*secret[^\\/]*|id_rsa|id_ed25519)(?:[\\/]|$)' -or [IO.Path]::GetExtension($name) -notin @('.py','.js','.ts','.json','.md','.txt','.html','.css','.cs','.ps1','.toml','.yaml','.yml')) {throw "Not an allowed source file: $name"}
         if ($available[$name].Length -gt 1MB) {throw "File exceeds 1 MB: $name"}

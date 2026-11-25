@@ -243,6 +243,45 @@ try{
         [void][System.Management.Automation.Language.Parser]::ParseInput($cmd.command,[ref]$tokens,[ref]$errors)
         if($errors.Count){throw "Invalid quick command: $($cmd.title): $($errors -join '; ')"}
     }
+    # Verify behavior of the actual published quick commands, not rewritten test equivalents.
+    function Invoke-Quick([string]$Title,[string[]]$Answers){
+        $cmd=$cmds | Where-Object title -eq $Title
+        if(@($cmd).Count -ne 1){throw "Quick command identity missing: $Title"}
+        $queue=New-Object 'System.Collections.Generic.Queue[string]'
+        foreach($answer in $Answers){$queue.Enqueue($answer)}
+        function Read-Host { param([string]$Prompt) if(!$queue.Count){throw 'Unexpected prompt'}; return $queue.Dequeue() }
+        & ([scriptblock]::Create($cmd.command))
+    }
+    $r=@(Invoke-Quick 'File checksum' @(''))
+    Assert-True ($r.Count -eq 0) 'Blank quick command did not cancel'
+    $r=@(Invoke-Quick 'File checksum' @('"'+$file1+'"'))
+    Assert-True ($r.Count -eq 1 -and $r[0].Hash -eq (Get-FileHash -LiteralPath $file1).Hash) 'Quoted literal quick-command path failed'
+    $blankLines=Join-Path $out 'blank lines.txt'
+    [IO.File]::WriteAllText($blankLines,('first'+[Environment]::NewLine+[Environment]::NewLine+'third'),$utf8)
+    Assert-True ((Invoke-Quick 'Count text lines' @($blankLines)) -eq 3) 'Quick command did not count blank lines'
+    $headerOnly=Join-Path $out 'header.csv';[IO.File]::WriteAllText($headerOnly,'a,b',$utf8)
+    $r=@(Invoke-Quick 'CSV column names' @($headerOnly))
+    Assert-True ($r.Count -eq 1 -and $r[0] -is [string]) 'Header-only CSV not handled'
+    $failed=$false
+    try{Invoke-Quick 'Git working-tree status' @($sub)}catch{if($_.Exception.Message -notmatch 'repository root'){throw};$failed=$true}
+    Assert-True $failed 'Quick Git command accepted a nested directory'
+    $previousGitDir=[Environment]::GetEnvironmentVariable('GIT_DIR','Process')
+    try{
+        $env:GIT_DIR='not-the-requested-repository'
+        $failed=$false
+        try{Invoke-Tool 'Git-Status-Overview' @{Path=$gitRoot}}catch{if($_.Exception.Message -notmatch 'Git environment override'){throw};$failed=$true}
+        Assert-True $failed 'Git status ignored an environment override'
+    }finally{[Environment]::SetEnvironmentVariable('GIT_DIR',$previousGitDir,'Process')}
+    $insideTree=Join-Path $inspect 'tree.txt'
+    $failed=$false
+    try{Invoke-Tool 'Export-FolderTree' @{Path=$inspect;OutputPath=$insideTree}}catch{if($_.Exception.Message -notmatch 'outside'){throw};$failed=$true}
+    Assert-True ($failed -and !(Test-Path -LiteralPath $insideTree)) 'Folder tree wrote into source'
+    $json=Join-Path $out 'valid.json';[IO.File]::WriteAllText($json,'{"a":1}',$utf8)
+    $r=@(Invoke-Quick 'Check a JSON file' @($json))
+    Assert-True ($r.Count -eq 1 -and $r[0] -is [string]) 'JSON quick command failed valid input'
+    $badJson=Join-Path $out 'invalid.json';[IO.File]::WriteAllText($badJson,'{"a":',$utf8)
+    $failed=$false;try{Invoke-Quick 'Check a JSON file' @($badJson)}catch{$failed=$true}
+    Assert-True $failed 'JSON quick command accepted invalid syntax'
     Write-Host "PowerShell $($PSVersionTable.PSVersion): portable runtime checks passed."
 }finally{
     Pop-Location

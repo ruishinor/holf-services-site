@@ -9,7 +9,7 @@ A script is a file of instructions for Windows. You do not need to code.
 3. Find the saved .ps1 file in File Explorer. Right-click it and
    choose Copy as path.
 4. Open Windows PowerShell from Start. Type & and a space, paste the
-   copied path in quotes, and press Enter.
+   copied path (keep its quotes), and press Enter.
    Example: & "C:\Tools\Storage-Analyzer.ps1"
    Use the actual path where you saved the script.
 5. Answer the questions. Review any proposed changes before approving.

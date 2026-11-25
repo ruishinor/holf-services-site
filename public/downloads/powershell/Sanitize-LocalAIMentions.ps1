@@ -2,7 +2,7 @@
 .SYNOPSIS
 Sanitize AI Mentions — Local Folder
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -167,7 +167,7 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Sanitize AI Mentions - Local Folder | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Sanitize AI Mentions - Local Folder | v1.1.1' }
     $root=Get-Root $Path
 
     if (!$RelativeFile) {
@@ -180,8 +180,12 @@ try {
     }
     if($Find -ceq $Replacement){throw 'Find and replacement must differ.'}
     $available=@{}
-    foreach($item in (Get-TextCandidates $root)){$available[(Get-Relative $root $item.FullName)]=$item.FullName}
-    $plan=@(foreach($name in ($RelativeFile|Sort-Object -Unique)){
+    foreach($item in (Get-TextCandidates $root)){
+        $key=Get-Relative $root $item.FullName
+        if($available.ContainsKey($key)){throw "Ambiguous case-sensitive filenames: $key"}
+        $available[$key]=$item.FullName
+    }
+    $plan=@(foreach($name in ($RelativeFile|ForEach-Object {$_.Replace('/','\')}|Sort-Object -Unique)){
         $name=$name.Replace('/','\')
         if (!$available.ContainsKey($name)) {throw "Not an eligible file: $name"}
         $leaf=[IO.Path]::GetFileName($name)

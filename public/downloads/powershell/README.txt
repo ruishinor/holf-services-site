@@ -15,7 +15,7 @@ HOW TO RUN A SCRIPT
 2. If you downloaded a ZIP, right-click it and choose Extract All.
 3. Find the saved .ps1 file in File Explorer. Right-click it and choose
    Copy as path. Open Windows PowerShell from the Start menu.
-4. Type & followed by a space, paste the copied path in quotes and press
+4. Type & followed by a space, paste the copied path (keep its quotes) and press
    Enter. Example: & "C:\Tools\Storage-Analyzer.ps1"
    Use your real file path, not this example.
 5. Answer the questions. Check any proposed changes before approving them.
