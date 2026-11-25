@@ -20,11 +20,16 @@ const description=english?'Portable Windows PowerShell scripts and quick command
   <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip}/></a>
   <div id="top"></div>
   <SiteHeader lang={lang} copy={copy} alternateHref={alternatePath}/>
-  <main id="main-content" class="page-main" tabindex="-1">
+  <main id="main-content" class="page-main ps-page" tabindex="-1">
     <PageTools lang={lang} copy={copy} fallbackHref={parent} fallbackLabel="SimpleUtility"/>
     <div class="section-shell ps-page-shell"><PowerShellToolkit lang={lang}/></div>
   </main>
   <SiteFooter lang={lang} copy={copy} showContactCta={false}/>
 </BaseLayout>
 
-<style>.ps-page-shell{width:min(calc(100% - 2rem),1180px);padding-block:1.25rem 3rem}</style>
+<style>
+  .ps-page-shell{width:min(calc(100% - 2rem),1180px);padding-block:1.25rem 1.5rem}
+  /* Keep skip-link focus visible at the page heading, not around the entire long main landmark. */
+  .ps-page:focus-visible{outline:none}
+  .ps-page:focus-visible :global(.ps-kit h1){outline:3px solid var(--focus);outline-offset:4px}
+</style>

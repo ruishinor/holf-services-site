@@ -28,12 +28,14 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
   </header>
   <nav class="ps-nav" aria-label={en?'Toolkit sections':'Seksjoner i verktøypakken'}>
     <a href="#ps-tools" class="ps-primary">{en?'Browse scripts':'Se skript'} <span>{tools.length}</span></a>
-    <a href="#ps-packs">{en?'ZIP collections':'ZIP-samlinger'} <span>{bundles.length}</span></a>
     <a href="#ps-commands">{en?'Quick commands':'Hurtigkommandoer'} <span>{commands.length}</span></a>
+    <a href="#ps-packs">{en?'ZIP collections':'ZIP-samlinger'} <span>{bundles.length}</span></a>
     <a href="#ps-run">{en?'How to run':'Slik kjører du'}</a>
+    <a href="#ps-safety">{en?'Safety':'Sikkerhet'}</a>
   </nav>
   <section class="ps-section" aria-labelledby="ps-tools">
     <div class="ps-heading"><h2 id="ps-tools">{en?'Individual scripts':'Individuelle skript'}</h2><p>{en?'Choose a task and download its script. Open the guide for an example and any limits.':'Last ned bare verktøyet du trenger. Utvid et skript for formål, bruk, implementering og begrensninger.'}</p></div>
+    <p class="ps-before-run ps-meta">{en?'Before running a script, check its risk label and what it changes.':'Før du kjører et skript, sjekk risikomerket og hva det endrer.'} <a href="#ps-safety">{en?'Read the safety guide.':'Les sikkerhetsveiledningen.'}</a></p>
     <div class="ps-catalog">
       <div class="ps-filters">
         <label>{en?'Find a tool or task':'Finn et verktøy eller en oppgave'}<input type="search" data-ps-search placeholder={en?'e.g. duplicate, storage, Git':'f.eks. duplikat, lagring, Git'}/></label>
@@ -99,7 +101,7 @@ Files found: 2,418 | Total bytes: 14,700,000,000</pre><div class="ps-terminal-ba
     <div><strong class="ps-risk ps-risk-create">{riskNames.create}</strong><p>{en?'Makes a new file, such as a report or backup.':'Oppretter en rapport, sikkerhetskopi eller annet ønsket resultat.'}</p></div>
     <div><strong class="ps-risk ps-risk-modify">{riskNames.modify}</strong><p>{en?'Changes files you already have. Check the preview before agreeing.':'Endrer eksisterende filer. Se forhåndsvisningen før bekreftelse.'}</p></div>
   </div><p class="ps-meta">{en?'Tools that use the network are marked. Check reports before sharing: they can contain private filenames or PC details. Most scans skip linked files and folders; unreadable folders can stop a scan. Press Ctrl+C to stop. Any changes already made may remain.':'Nettverkstilgang merkes separat. Rapporter kan inneholde private filbaner eller maskindata. Skanning hopper over lenker og junctions; tilgangsfeil kan stoppe oppgaven. Ctrl+C avbryter, men endringer som allerede er gjort kan bestå.'}</p></section>
-  <footer class="ps-footer"><strong>Developed by Holf Services</strong><p class="ps-resources"><a href="https://holf.services">holf.services</a><a href="https://github.com/ruishinor">GitHub</a><a href="https://www.linkedin.com/in/alexander-holf/">LinkedIn</a></p><p>{en?'Was this useful? Have an idea for another tool, or a problem you would like help solving?':'Var dette nyttig? Forslag til en annen verktøypakke eller lignende utfordring?'} <a href={en?'/en/contact/':'/no/kontakt/'}>{en?'Get in touch.':'Ta kontakt.'}</a></p></footer>
+  <p class="ps-feedback">{en?'Have a suggestion for another tool, or a problem you would like help solving?':'Har du forslag til et nytt verktøy eller en oppgave du ønsker hjelp med?'} <a href={en?'/en/contact/':'/no/kontakt/'}>{en?'Get in touch.':'Ta kontakt.'}</a></p>
 </div>
 <script>
   const root=document.querySelector<HTMLElement>('[data-ps-kit]');
@@ -174,7 +176,7 @@ Files found: 2,418 | Total bytes: 14,700,000,000</pre><div class="ps-terminal-ba
   .ps-pack-details ul{margin:0;padding-left:1.15rem;font-size:.85rem}
   .ps-pack-details li a{display:inline-flex;min-height:30px;align-items:center;text-decoration:underline}
   .ps-resources{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;margin-top:.5rem!important;font-size:.87rem}
-  .ps-resources a,.ps-source,.ps-help a,.ps-footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+  .ps-resources a,.ps-source,.ps-help a,.ps-feedback a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
   .ps-catalog{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);min-width:0}
   .ps-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;padding:.85rem .95rem}
   .ps-filters label{display:grid;gap:.3rem;min-width:0;font-size:.83rem;font-weight:600}
@@ -218,7 +220,7 @@ Files found: 2,418 | Total bytes: 14,700,000,000</pre><div class="ps-terminal-ba
   .ps-command,.ps-help{border:1px solid var(--line-strong);border-radius:7px;padding:0 .75rem;background:var(--surface);min-width:0}
   .ps-help{margin-top:.6rem}
   .ps-modes{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-  .ps-modes article,.ps-safety,.ps-footer{border:1px solid var(--line-strong);border-radius:var(--radius);padding:.85rem 1rem;background:var(--surface);min-width:0}
+  .ps-modes article,.ps-safety{border:1px solid var(--line-strong);border-radius:var(--radius);padding:.85rem 1rem;background:var(--surface);min-width:0}
   .ps-modes ol{padding-left:1.2rem;margin:.4rem 0}
   .ps-terminal{margin-top:.8rem;border:1px solid #43505e;border-radius:8px;background:#141b23;color:#e3ebf3;padding:.8rem 1rem;max-width:750px}
   .ps-terminal-head{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid #43505e;padding-bottom:.45rem;font-size:.79rem;color:#b9c7d5}
@@ -229,7 +231,9 @@ Files found: 2,418 | Total bytes: 14,700,000,000</pre><div class="ps-terminal-ba
   .ps-terminal p{font-size:.77rem;color:#b9c7d5;margin:.5rem 0 0}
   .ps-safety{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:.65rem}
   .ps-safety p{font-size:.86rem;margin:.25rem 0}
-  .ps-footer{font-size:.9rem}
+  .ps-kit .ps-feedback{font-size:.9rem;color:var(--muted);margin:0;max-width:86ch}
+  .ps-feedback a,.ps-before-run a{text-decoration:underline;text-underline-offset:.2em}
+  .ps-before-run a{font-weight:600}
   @media(max-width:1000px){.ps-packs{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-script-row{grid-template-columns:36px minmax(0,1fr)}.ps-actions{grid-column:2;justify-content:flex-start}}
   @media(max-width:640px){.ps-kit{gap:1.25rem}.ps-hero{padding:.85rem}.ps-hero-disk{width:52px}.ps-packs,.ps-filters,.ps-doc-grid,.ps-command-list,.ps-modes,.ps-safety{grid-template-columns:minmax(0,1fr)}.ps-pack>p{min-height:0}.ps-pack-head{min-height:0}.ps-disk{width:32px}.ps-script{padding:.75rem}.ps-script-row{grid-template-columns:30px minmax(0,1fr);gap:.5rem}.ps-script-icon{width:30px;height:30px}.ps-doc{margin-left:0}.ps-code-row{flex-wrap:wrap}.ps-code-row pre{flex-basis:100%}.ps-terminal-bars>div{grid-template-columns:55px 1fr 48px}}
 </style>
