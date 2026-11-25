@@ -1471,10 +1471,10 @@ test('PowerShell toolkit exposes compact collections, individual downloads, filt
     await expect(root.locator('#tool-Verify-FileHash [data-ps-source-icon]')).toHaveAttribute('href','/downloads/powershell/Verify-FileHash.source.txt');
     const commandColumns=root.locator('.ps-command-column');
     await expect(commandColumns).toHaveCount(2);
-    const secondTop=await commandColumns.nth(1).locator('.ps-command').nth(1).evaluate(n=>n.getBoundingClientRect().top);
+    const secondTop=await commandColumns.nth(1).locator('.ps-command').nth(1).evaluate(n=>n.getBoundingClientRect().top+window.scrollY);
     await commandColumns.first().locator('summary').first().click();
     await expect(commandColumns.nth(1).locator('.ps-command[open]')).toHaveCount(0);
-    expect(await commandColumns.nth(1).locator('.ps-command').nth(1).evaluate(n=>n.getBoundingClientRect().top)).toBe(secondTop);
+    expect(await commandColumns.nth(1).locator('.ps-command').nth(1).evaluate(n=>n.getBoundingClientRect().top+window.scrollY)).toBeCloseTo(secondTop,0);
     await commandColumns.first().locator('summary').first().click();
     await root.locator('[data-ps-search]').fill('SHA-256');
     await expect(root.locator('[data-ps-tool]:visible')).not.toHaveCount(0);

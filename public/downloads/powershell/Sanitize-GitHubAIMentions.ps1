@@ -174,7 +174,7 @@ function Copy-GitHubRepository {
     $git=Get-Command git.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1
     $url='https://github.com/'+$name+'.git'
     Write-Host "Downloading $url to $destination (network access)."
-    & $git.Source -c core.hooksPath=NUL clone --depth 1 --single-branch --no-tags --no-recurse-submodules -- $url $destination
+    & $git.Source -c core.hooksPath=NUL clone --depth 1 --single-branch --no-tags --no-recurse-submodules -- $url $destination | Out-Host
     if($LASTEXITCODE -ne 0){throw 'Git clone failed. Inspect the destination before trying again.'}
     $revision=& $git.Source -C $destination rev-parse HEAD
     if($LASTEXITCODE -ne 0){throw 'Could not verify the cloned commit.'}

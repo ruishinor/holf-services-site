@@ -13,7 +13,7 @@ const groupName=(id:string)=>{const g=groups.find(g=>g.id===id);return g?(en?g.e
 const packDescriptions:Record<string,string>=en?{everyday:'Find, compare, rename and back up files.',windows:'Check your computer, battery and connection.',developer:'Check your coding tools, projects and local ports.',all:'All the scripts in a single download.'}:{everyday:'Filhåndtering og produktivitet',windows:'Maskin- og nettverksdiagnostikk',developer:'Praktiske utvikleroppgaver',all:'Alle publiserte skript i én ZIP'};
 const slash=String.fromCharCode(92);
 const scriptPath=(id:string)=>'& "C:'+slash+'Tools'+slash+id+'.ps1"';
-const displayedTools=tools.map(tool=>({...tool,limit:'limits' in tool?tool.limits:'',beginner:scriptPath(tool.id),advanced:[scriptPath(tool.id),tool.args,'-NonInteractive'].filter(Boolean).join(' '),searchText:Object.values(tool).flat().join(' ').toLowerCase()}));
+const displayedTools=tools.map(tool=>({...tool,limit:'limits' in tool?tool.limits:'',beginner:scriptPath(tool.id),advanced:[scriptPath(tool.id),tool.args,'-NonInteractive'].filter(Boolean).join(' '),searchText:Object.values(tool).flat().join(' ').toLowerCase(),networkAccess:('network' in tool&&tool.network)?'required':tool.risk==='network'?'optional':''}));
 const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).length }));
 ---
 <div class="ps-kit" data-ps-kit>
@@ -47,7 +47,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
             <a class="ps-script-icon" data-ps-source-icon href={base+tool.id+'.source.txt'} title={en?'Source code':'Kildekode'} aria-label={(en?'Source code: ':'Kildekode: ')+tool.title}><span aria-hidden="true">{tool.group==='files'?'▤':tool.group==='windows'?'⊞':tool.group==='backup'?'↥':'>_'}</span></a>
             <div class="ps-script-info">
               <h3>{tool.title}</h3><p>{en?tool.description:tool.no}</p>
-              <p class="ps-meta ps-tool-meta"><span class={'ps-risk ps-risk-'+tool.risk}>{riskNames[tool.risk]}</span>{(tool.risk==='network'||('network' in tool && tool.network))&&<span>{en?'Optional network':'Valgfritt nettverk'}</span>}<span>{groupName(tool.group)}</span><span>v{tool.version}</span><span class="ps-filename">{tool.id}.ps1</span></p>
+              <p class="ps-meta ps-tool-meta"><span class={'ps-risk ps-risk-'+tool.risk}>{riskNames[tool.risk]}</span>{tool.networkAccess&&<span>{tool.networkAccess==='required'?(en?'Requires network':'Krever nettverk'):(en?'Optional network':'Valgfritt nettverk')}</span>}<span>{groupName(tool.group)}</span><span>v{tool.version}</span><span class="ps-filename">{tool.id}.ps1</span></p>
             </div>
             <div class="ps-actions"><a class="ps-button ps-download" data-ps-download href={base+tool.id+'.ps1'} download={tool.id+'.ps1'} aria-label={(en?'Download ':'Last ned ')+tool.title+' (.ps1)'}>{en?'Download .ps1':'Last ned .ps1'} <span aria-hidden="true">↓</span></a><a class="ps-source" href={base+tool.id+'.source.txt'} aria-label={(en?'Inspect source: ':'Les kildekode: ')+tool.title}>{en?'Source code':'Kildekode'}</a></div>
           </div>
@@ -69,7 +69,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
   </section>
   <section aria-labelledby="ps-commands" class="ps-section">
     <div class="ps-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><p>{en?'A command is a short instruction you paste into PowerShell instead of downloading a file. Open a command, read it, then copy and run it. Network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
-    <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{[0,1].map(column=><div class="ps-command-column">{commands.filter((_,index)=>index%2===column).map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>)}</div>
+    <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{[0,1].map(column=><div class="ps-command-column">{commands.slice(column*Math.ceil(commands.length/2),(column+1)*Math.ceil(commands.length/2)).map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>)}</div>
     <p data-ps-copy-status role="status" class="ps-meta"></p>
   </section>
   <section aria-labelledby="ps-packs" class="ps-section">
