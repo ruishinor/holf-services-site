@@ -2,7 +2,7 @@
 .SYNOPSIS
 Batch File Renamer - Preview sequential filenames, then explicitly apply; never overwrites.
 .NOTES
-Developed by Holf Services. Version 1.0.0. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -87,7 +87,7 @@ function Read-Value([string]$Value,[string]$Prompt) {
         if ($NonInteractive) { throw "Required: $Prompt" }
         $Value = Read-Host "$Prompt (blank cancels)"
     }
-    if ([string]::IsNullOrWhiteSpace($Value)) { throw 'Cancelled: no value supplied.' }
+    if ([string]::IsNullOrWhiteSpace($Value)) { throw [System.OperationCanceledException]::new('No value supplied.') }
     return $Value.Trim().Trim('"')
 }
 function Assert-OrdinaryPath([string]$Path) {
@@ -125,6 +125,7 @@ function Get-TreeFiles([string]$Root,[string[]]$Exclude = @()) {
     $count = 0
     while ($pending.Count -gt 0) {
         $folder = $pending.Pop()
+        Assert-OrdinaryPath $folder
         foreach ($item in (Get-ChildItem -LiteralPath $folder -Force -ErrorAction Stop)) {
             if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
             if ($item.Name -in $Exclude) { continue }
@@ -147,7 +148,7 @@ function Show-Step([int]$Done,[int]$Total,[string]$Label) {
     }
 }
 function Show-Bars($Rows,[string]$ValueProperty,[string]$NameProperty) {
-    if ($NonInteractive) { return }
+    if ($NonInteractive -or @($Rows).Count -eq 0) { return }
     $max = ($Rows | Measure-Object -Property $ValueProperty -Maximum).Maximum
     if (!$max) { return }
     foreach ($row in $Rows) {
@@ -196,11 +197,12 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Batch File Renamer | v1.0.0' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Batch File Renamer | v1.0.1' }
 
     $root = Get-LocationPath $Path 'Folder path'
     $Prefix = Read-Value $Prefix 'Filename prefix'
-    if ($Prefix -match '[<>:"/\\|?*]' -or $Prefix -match '[. ]$') { throw 'Invalid filename prefix.' }
+    if (!$NonInteractive -and !$PSBoundParameters.ContainsKey('Pattern')) { $answer=Read-Host 'Filename pattern, e.g. *.jpg (blank = all)'; if($answer){$Pattern=$answer} }
+    if ($Prefix.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or $Prefix -match '[. ] { throw 'Invalid filename prefix.' }
     $files = @(Get-ChildItem -LiteralPath $root -File -Force | Where-Object { !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and $_.Name -like $Pattern } | Sort-Object Name)
     $i=0
     $plan = @(foreach ($file in $files) {
@@ -224,4 +226,35 @@ try {
     }
     Write-Host "Renamed $done files. If interrupted, previous renames remain."
 
+} catch [System.OperationCanceledException] {
+    if ($NonInteractive) { throw }
+    Write-Host 'Cancelled. No further actions taken.'
+} finally { Write-Footer }
+) { throw 'Invalid filename prefix.' }
+    $files = @(Get-ChildItem -LiteralPath $root -File -Force | Where-Object { !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and $_.Name -like $Pattern } | Sort-Object Name)
+    $i=0
+    $plan = @(foreach ($file in $files) {
+        $i++; $name = '{0}-{1:D4}{2}' -f $Prefix,$i,$file.Extension
+        if ($file.Name -ceq $name) { continue }
+        $target = Join-Path $root $name
+        if (Test-Path -LiteralPath $target) { throw "Collision: $target. No changes made." }
+        [pscustomobject]@{ Source=$file.FullName; Target=$target }
+    })
+    $plan | Format-Table -AutoSize | Out-Host
+    if (!$plan.Count) { Write-Host 'Nothing to rename.'; return }
+    if (!$WhatIfPreference -and !$Apply -and ($NonInteractive -or !(Confirm-Action "Rename $($plan.Count) files?"))) { Write-Host 'Preview only; nothing changed.'; return }
+    $done=0
+    foreach ($row in $plan) {
+        # File.Move refuses an existing target even if created since preview.
+        if ($PSCmdlet.ShouldProcess($row.Source, ('Rename to '+$row.Target))) {
+            Assert-OrdinaryPath $row.Source
+            [IO.File]::Move($row.Source,$row.Target)
+            $done++; Show-Step $done $plan.Count 'Renaming'
+        }
+    }
+    Write-Host "Renamed $done files. If interrupted, previous renames remain."
+
+} catch [System.OperationCanceledException] {
+    if ($NonInteractive) { throw }
+    Write-Host 'Cancelled. No further actions taken.'
 } finally { Write-Footer }

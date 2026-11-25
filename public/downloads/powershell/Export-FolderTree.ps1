@@ -2,7 +2,7 @@
 .SYNOPSIS
 Folder Structure Exporter - Export a readable relative file tree as UTF-8 text.
 .NOTES
-Developed by Holf Services. Version 1.0.0. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -85,7 +85,7 @@ function Read-Value([string]$Value,[string]$Prompt) {
         if ($NonInteractive) { throw "Required: $Prompt" }
         $Value = Read-Host "$Prompt (blank cancels)"
     }
-    if ([string]::IsNullOrWhiteSpace($Value)) { throw 'Cancelled: no value supplied.' }
+    if ([string]::IsNullOrWhiteSpace($Value)) { throw [System.OperationCanceledException]::new('No value supplied.') }
     return $Value.Trim().Trim('"')
 }
 function Assert-OrdinaryPath([string]$Path) {
@@ -123,6 +123,7 @@ function Get-TreeFiles([string]$Root,[string[]]$Exclude = @()) {
     $count = 0
     while ($pending.Count -gt 0) {
         $folder = $pending.Pop()
+        Assert-OrdinaryPath $folder
         foreach ($item in (Get-ChildItem -LiteralPath $folder -Force -ErrorAction Stop)) {
             if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
             if ($item.Name -in $Exclude) { continue }
@@ -145,7 +146,7 @@ function Show-Step([int]$Done,[int]$Total,[string]$Label) {
     }
 }
 function Show-Bars($Rows,[string]$ValueProperty,[string]$NameProperty) {
-    if ($NonInteractive) { return }
+    if ($NonInteractive -or @($Rows).Count -eq 0) { return }
     $max = ($Rows | Measure-Object -Property $ValueProperty -Maximum).Maximum
     if (!$max) { return }
     foreach ($row in $Rows) {
@@ -194,7 +195,7 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Folder Structure Exporter | v1.0.0' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Folder Structure Exporter | v1.0.1' }
 
     $root = Get-LocationPath $Path 'Folder path'
     $out = Get-NewPath $OutputPath 'New output text-file path'
@@ -208,4 +209,7 @@ try {
     try { $writer=[IO.StreamWriter]::new($stream,[Text.Encoding]::UTF8); try { $writer.WriteLine('Relative file tree'); foreach($line in $lines){$writer.WriteLine($line)} } finally {$writer.Dispose()} } finally {$stream.Dispose()}
     Write-Host "Exported $($files.Count) files to $out (empty folders omitted)."
 
+} catch [System.OperationCanceledException] {
+    if ($NonInteractive) { throw }
+    Write-Host 'Cancelled. No further actions taken.'
 } finally { Write-Footer }
