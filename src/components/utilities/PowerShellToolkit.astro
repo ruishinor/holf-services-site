@@ -10,22 +10,21 @@ const base='/downloads/powershell/';
 const groups=[{id:'files',en:'Files & folders',no:'Filer og mapper'},{id:'windows',en:'Windows diagnostics',no:'Windows-diagnostikk'},{id:'developer',en:'Developer tools',no:'Utviklerverktøy'},{id:'backup',en:'Backup & export',no:'Sikkerhetskopi og eksport'}];
 const riskNames:Record<string,string>=en?{read:'Read-only',create:'Creates files',modify:'Modifies files',network:'Read-only'}:{read:'Kun lesing',create:'Oppretter filer',modify:'Endrer filer',network:'Kun lesing'};
 const groupName=(id:string)=>{const g=groups.find(g=>g.id===id);return g?(en?g.en:g.no):id};
-const packDescriptions:Record<string,string>=en?{everyday:'File management and productivity',windows:'Computer and network inspection',developer:'Practical development workflows',all:'Every published script in one ZIP'}:{everyday:'Filhåndtering og produktivitet',windows:'Maskin- og nettverksdiagnostikk',developer:'Praktiske utvikleroppgaver',all:'Alle publiserte skript i én ZIP'};
+const packDescriptions:Record<string,string>=en?{everyday:'Find, compare, rename and back up files.',windows:'Check your computer, battery and connection.',developer:'Check your coding tools, projects and local ports.',all:'All the scripts in a single download.'}:{everyday:'Filhåndtering og produktivitet',windows:'Maskin- og nettverksdiagnostikk',developer:'Praktiske utvikleroppgaver',all:'Alle publiserte skript i én ZIP'};
+const slash=String.fromCharCode(92);
+const scriptPath=(id:string)=>'& "C:'+slash+'Tools'+slash+id+'.ps1"';
+const displayedTools=tools.map(tool=>({...tool,limit:'limits' in tool?tool.limits:'',beginner:scriptPath(tool.id),advanced:[scriptPath(tool.id),tool.args,'-NonInteractive'].filter(Boolean).join(' '),searchText:Object.values(tool).flat().join(' ').toLowerCase()}));
 const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).length }));
 ---
 <div class="ps-kit" data-ps-kit>
   <header class="ps-hero">
-    <div class="ps-identity">
-      <div class="ps-hero-disk"><PowerShellDisk number="PS" color="#64748b"/></div>
-      <div>
-        <p class="ps-kicker">SimpleUtility / Holf Services</p>
-        <h1>PowerShell Toolkit</h1>
-        <p class="ps-lead">{en?'Practical, portable scripts for everyday Windows tasks.':'Praktiske, portable skript for hverdagsoppgaver i Windows.'}</p>
-      </div>
-    </div>
-    <p>{en?'Download a script. Inspect its source. Run it locally and keep it for next time.':'Last ned et skript. Les kildekoden. Kjør det lokalt og behold det til neste gang.'}</p>
-    <div class="ps-trust" aria-label={en?'Toolkit characteristics':'Egenskaper'}><span>✓ {en?'No installer':'Ingen installasjon'}</span><span>✓ {en?'Inspectable source':'Kildekode tilgjengelig'}</span><span>✓ {en?'Local execution':'Lokal kjøring'}</span><span>✓ {en?'Reusable':'Gjenbrukbart'}</span></div>
-    <p class="ps-meta">Windows PowerShell 5.1 / PowerShell 7 · {en?'English script interfaces · Non-commercial license':'Engelske skriptgrensesnitt · Ikke-kommersiell lisens'}</p>
+    <div class="ps-identity"><div>
+      <h1>PowerShell Toolkit</h1>
+      <p class="ps-lead">{en?'Get everyday Windows tasks done without doing them one file at a time.':'Gjør vanlige Windows-oppgaver uten å håndtere én fil om gangen.'}</p>
+    </div></div>
+    <p>{en?'PowerShell is a way to tell Windows what to do by typing instructions. A script is a small file (.ps1) containing those instructions, already written for you. For example, one script can find duplicate files across an entire folder.':'PowerShell lar deg gi Windows instrukser ved å skrive tekst. Et skript er en liten fil (.ps1) med ferdigskrevne instrukser. Ett skript kan for eksempel finne identiske filer i en hel mappe.'}</p>
+    <div class="ps-start-steps"><strong>{en?'Get started in three steps':'Kom i gang på tre steg'}</strong><ol><li>{en?'Choose a tool below. Read what it does and check its source code.':'Velg et verktøy nedenfor. Les hva det gjør og sjekk kildekoden.'}</li><li>{en?'Download the .ps1 file. Open PowerShell from the Windows Start menu.':'Last ned .ps1-filen. Åpne PowerShell fra Start-menyen.'}</li><li>{en?'Type & and a space, then drag the saved file into PowerShell (or enter its full path in quotes). Press Enter and follow the questions.':'Skriv & og et mellomrom, dra filen inn i PowerShell (eller skriv hele filbanen i anførselstegn). Trykk Enter og svar på spørsmålene.'}</li></ol><a href="#ps-run">{en?'See an example and help if Windows blocks it':'Se et eksempel og få hjelp hvis Windows blokkerer filen'}</a></div>
+    <p class="ps-meta">{en?'No installer or account. Runs on your Windows PC. Scripts are in English.':'Ingen installasjon eller konto. Kjøres på din Windows-PC. Skriptene er på engelsk.'} · Windows PowerShell 5.1 / PowerShell 7</p>
   </header>
   <nav class="ps-nav" aria-label={en?'Toolkit sections':'Seksjoner i verktøypakken'}>
     <a href="#ps-tools" class="ps-primary">{en?'Browse scripts':'Se skript'} <span>{tools.length}</span></a>
@@ -33,20 +32,8 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
     <a href="#ps-commands">{en?'Quick commands':'Hurtigkommandoer'} <span>{commands.length}</span></a>
     <a href="#ps-run">{en?'How to run':'Slik kjører du'}</a>
   </nav>
-  <section aria-labelledby="ps-packs" class="ps-section">
-    <div class="ps-heading"><h2 id="ps-packs">{en?'Download a collection':'Last ned en samling'}</h2><p class="ps-meta">{en?'Four portable ZIPs. Extract and run each script independently.':'Fire portable ZIP-filer. Pakk ut og kjør hvert skript uavhengig.'}</p></div>
-    <div class="ps-packs">
-      {bundles.map(bundle=><article class="ps-pack" data-ps-pack>
-        <div class="ps-pack-head"><div class="ps-disk"><PowerShellDisk number={bundle.number} color={bundle.color}/></div><div><h3>{en?bundle.en:bundle.no}</h3><p class="ps-meta">{bundleTools(bundle).length} {en?'scripts · ZIP':'skript · ZIP'}</p></div></div>
-        <p>{packDescriptions[bundle.category]}</p>
-        <a class="ps-button" href={base+bundle.id+'.zip'} download={bundle.id+'.zip'}>{en?'Download ZIP':'Last ned ZIP'} <span aria-hidden="true">↓</span></a>
-        <details class="ps-pack-details"><summary>{en?'View contents':'Se innhold'}</summary><ul>{bundleTools(bundle).map(tool=><li><a href={'#tool-'+tool.id}>{tool.title}</a></li>)}</ul></details>
-      </article>)}
-    </div>
-    <p class="ps-resources"><a href={base+'Start-Here.txt'}>{en?'Start here':'Kom i gang'}</a><a href={base+'README.txt'}>README</a><a href={base+'CHANGELOG.md'}>{en?'Changelog':'Endringslogg'}</a><a href={base+'LICENSE.txt'}>{en?'License':'Lisens'}</a><a href={base+'SHA256SUMS.txt'}>SHA-256 {en?'checksums':'kontrollsummer'}</a></p>
-  </section>
   <section class="ps-section" aria-labelledby="ps-tools">
-    <div class="ps-heading"><h2 id="ps-tools">{en?'Individual scripts':'Individuelle skript'}</h2><p>{en?'Download just the tool you need. Expand a script for its purpose, usage, implementation and limitations.':'Last ned bare verktøyet du trenger. Utvid et skript for formål, bruk, implementering og begrensninger.'}</p></div>
+    <div class="ps-heading"><h2 id="ps-tools">{en?'Individual scripts':'Individuelle skript'}</h2><p>{en?'Pick a task. Download one small file. Open its guide if you want to know how it works.':'Last ned bare verktøyet du trenger. Utvid et skript for formål, bruk, implementering og begrensninger.'}</p></div>
     <div class="ps-catalog">
       <div class="ps-filters">
         <label>{en?'Find a tool or task':'Finn et verktøy eller en oppgave'}<input type="search" data-ps-search placeholder={en?'e.g. duplicate, storage, Git':'f.eks. duplikat, lagring, Git'}/></label>
@@ -55,7 +42,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
       </div>
       <div class="ps-results"><p class="ps-meta" aria-live="polite"><strong data-ps-count>{tools.length}</strong> {en?'matching scripts':'skript funnet'}</p><button type="button" data-ps-reset>{en?'Reset filters':'Nullstill filtre'}</button></div>
       <div class="ps-script-list">
-        {tools.map(tool=><article id={'tool-'+tool.id} class="ps-script" data-ps-tool data-category={tool.group} data-audience={tool.audience} data-search={Object.values(tool).flat().join(' ').toLowerCase()}>
+        {displayedTools.map(tool=><article id={'tool-'+tool.id} class="ps-script" data-ps-tool data-category={tool.group} data-audience={tool.audience} data-search={tool.searchText}>
           <div class="ps-script-row">
             <div class="ps-script-icon" aria-hidden="true">{tool.group==='files'?'▤':tool.group==='windows'?'⊞':tool.group==='backup'?'↥':'>_'}</div>
             <div class="ps-script-info">
@@ -65,14 +52,14 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
             <div class="ps-actions"><a class="ps-button ps-download" data-ps-download href={base+tool.id+'.ps1'} download={tool.id+'.ps1'} aria-label={(en?'Download ':'Last ned ')+tool.title+' (.ps1)'}>{en?'Download .ps1':'Last ned .ps1'} <span aria-hidden="true">↓</span></a><a class="ps-source" href={base+tool.id+'.source.txt'} aria-label={(en?'Inspect source: ':'Les kildekode: ')+tool.title}>{en?'Source code':'Kildekode'}</a></div>
           </div>
           <details class="ps-doc" data-ps-doc>
-            <summary>{en?'What it does · how to use · learn from the code':'Hva det gjør · slik brukes det · lær av koden'}</summary>
+            <summary>{en?'How it works and how to run it':'Hva det gjør · slik brukes det · lær av koden'}</summary>
             <div class="ps-doc-body">
-              <div class="ps-doc-grid"><div><h4>{en?'What does it do?':'Hva gjør det?'}</h4><p>{en?tool.description:tool.no}</p></div><div><h4>{en?'Why would I use it?':'Hvorfor bruke det?'}</h4><p>{en?tool.why:tool.whyNo}</p></div><div><h4>{en?'How does it work?':'Hvordan fungerer det?'}</h4><p>{en?tool.how:tool.howNo}</p><pre><code>{tool.example}</code></pre><p class="ps-meta">{en?'Key command or concept, not the complete script.':'Sentral kommando eller konsept, ikke hele skriptet.'}</p></div><div><h4>{en?'What can I learn?':'Hva kan jeg lære?'}</h4><div class="ps-topics">{tool.topics.map(topic=><span lang="en">{topic}</span>)}</div></div></div>
-              <h4>{en?'Run it':'Kjør skriptet'}</h4><p>{en?'Beginner: replace the example with your saved script path, then follow the prompts.':'Nybegynner: erstatt eksempelfilbanen med din egen, og følg spørsmålene.'}</p>
-              <div class="ps-code-row"><pre><code>{'& "C:\\Tools\\'+tool.id+'.ps1"'}</code></pre><button type="button" data-ps-copy={'& "C:\\Tools\\'+tool.id+'.ps1"'}>{en?'Copy':'Kopier'}</button></div>
-              <p>{en?'Developer: use explicit parameters for repeatable runs. Change all example paths.':'Utvikler: bruk eksplisitte parametere for gjentatte kjøringer. Endre alle eksempelfilbaner.'}</p>
-              <div class="ps-code-row"><pre><code>{'& "C:\\Tools\\'+tool.id+'.ps1" '+(tool.args?tool.args+' ':'')+'-NonInteractive'}</code></pre><button type="button" data-ps-copy={'& "C:\\Tools\\'+tool.id+'.ps1" '+(tool.args?tool.args+' ':'')+'-NonInteractive'}>{en?'Copy':'Kopier'}</button></div>
-              {'limits' in tool && <p class="ps-limit"><strong>{en?'Limitations:':'Begrensninger:'}</strong> <span lang="en">{tool.limits}</span></p>}
+              <div class="ps-doc-grid"><div><h4>{en?'What does it do?':'Hva gjør det?'}</h4><p>{en?tool.description:tool.no}</p></div><div><h4>{en?'When is it useful?':'Hvorfor bruke det?'}</h4><p>{en?tool.why:tool.whyNo}</p></div><div><h4>{en?'How does it work?':'Hvordan fungerer det?'}</h4><p>{en?tool.how:tool.howNo}</p><pre><code>{tool.example}</code></pre><p class="ps-meta">{en?'A line of code or an idea used by the script, not the whole program.':'Sentral kommando eller konsept, ikke hele skriptet.'}</p></div><div><h4>{en?'If you want to learn the code':'Hva kan jeg lære?'}</h4><div class="ps-topics">{tool.topics.map(topic=><span lang="en">{topic}</span>)}</div></div></div>
+              <h4>{en?'Run it':'Kjør skriptet'}</h4><p>{en?'Open PowerShell and run the file. This is an example: use the path where you saved it.':'Nybegynner: erstatt eksempelfilbanen med din egen, og følg spørsmålene.'}</p>
+              <div class="ps-code-row"><pre><code>{tool.beginner}</code></pre><button type="button" data-ps-copy={tool.beginner}>{en?'Copy example':'Kopier eksempel'}</button></div>
+              <p>{en?'Already comfortable with PowerShell? You can give the answers up front, so it does not ask questions. Change the example paths.':'Utvikler: bruk eksplisitte parametere for gjentatte kjøringer. Endre alle eksempelfilbaner.'}</p>
+              <div class="ps-code-row"><pre><code>{tool.advanced}</code></pre><button type="button" data-ps-copy={tool.advanced}>{en?'Copy example':'Kopier eksempel'}</button></div>
+              {tool.limit && <p class="ps-limit"><strong>{en?'Good to know:':'Greit å vite:'}</strong> <span lang="en">{tool.limit}</span></p>}
             </div>
           </details>
         </article>)}
@@ -81,26 +68,38 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
     </div>
   </section>
   <section aria-labelledby="ps-commands" class="ps-section">
-    <div class="ps-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><p>{en?'Small commands to copy into PowerShell, rather than full downloadable programs. Review before running. DNS and TCP commands contact the host you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
+    <div class="ps-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><p>{en?'A command is a single instruction you can paste into PowerShell. No file to download. Open a command, read it, then copy and run it. The two network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
     <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{commands.map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>
     <p data-ps-copy-status role="status" class="ps-meta"></p>
   </section>
+  <section aria-labelledby="ps-packs" class="ps-section">
+    <div class="ps-heading"><h2 id="ps-packs">{en?'Download several tools at once':'Last ned en samling'}</h2><p class="ps-meta">{en?'A ZIP is a folder of files packed into one download. Extract it and use any script on its own.':'Fire portable ZIP-filer. Pakk ut og kjør hvert skript uavhengig.'}</p></div>
+    <div class="ps-packs">
+      {bundles.map(bundle=><article class="ps-pack" data-ps-pack>
+        <div class="ps-pack-head"><div class="ps-disk"><PowerShellDisk number={bundle.number} color={bundle.color}/></div><div><h3>{en?bundle.en:bundle.no}</h3><p class="ps-meta">{bundleTools(bundle).length} {en?'scripts · ZIP':'skript · ZIP'}</p></div></div>
+        <p>{packDescriptions[bundle.category]}</p>
+        <a class="ps-button" href={base+bundle.id+'.zip'} download={bundle.id+'.zip'}>{en?'Download ZIP':'Last ned ZIP'} <span aria-hidden="true">↓</span></a>
+        <details class="ps-pack-details"><summary>{en?'See included tools':'Se innhold'}</summary><ul>{bundleTools(bundle).map(tool=><li><a href={'#tool-'+tool.id}>{tool.title}</a></li>)}</ul></details>
+      </article>)}
+    </div>
+    <p class="ps-resources"><a href={base+'Start-Here.txt'}>{en?'Start here':'Kom i gang'}</a><a href={base+'README.txt'}>README</a><a href={base+'CHANGELOG.md'}>{en?'Changelog':'Endringslogg'}</a><a href={base+'LICENSE.txt'}>{en?'License':'Lisens'}</a><a href={base+'SHA256SUMS.txt'}>SHA-256 {en?'checksums':'kontrollsummer'}</a></p>
+  </section>
   <section aria-labelledby="ps-run" class="ps-section">
-    <div class="ps-heading"><h2 id="ps-run">{en?'How to run a script':'Slik kjører du et skript'}</h2><p>{en?'The same script supports interactive use and explicit parameters. You do not need to be in the script’s directory.':'Samme skript støtter interaktiv bruk og eksplisitte parametere. Du trenger ikke stå i skriptets mappe.'}</p></div>
-    <div class="ps-modes"><article><h3>{en?'Beginner mode':'Nybegynnermodus'}</h3><ol><li>{en?'Inspect the source, download the .ps1 file (or extract the ZIP).':'Les kildekoden, last ned .ps1-filen (eller pakk ut ZIP).'}</li><li>{en?'Open PowerShell from Start and enter the full quoted file path after &.':'Åpne PowerShell fra Start, og skriv hele filbanen i anførselstegn etter &.'}</li><li>{en?'Follow the prompts. Review changes before confirming.':'Følg spørsmålene. Kontroller endringer før bekreftelse.'}</li></ol><pre><code>&amp; "C:\Tools\Storage-Analyzer.ps1"</code></pre></article><article><h3>{en?'Developer mode':'Utviklermodus'}</h3><p>{en?'Pass explicit parameters and -NonInteractive. File-changing tools require approval or -Apply. Use -WhatIf where supported.':'Oppgi parametere og -NonInteractive. Verktøy som endrer filer krever godkjenning eller -Apply. Bruk -WhatIf der det støttes.'}</p><pre><code>&amp; "C:\Tools\Storage-Analyzer.ps1" -Path "D:\Projects" -NonInteractive</code></pre></article></div>
+    <div class="ps-heading"><h2 id="ps-run">{en?'How to run a script':'Slik kjører du et skript'}</h2><p>{en?'You can run a saved script from any folder. Here are two ways to use the same file.':'Samme skript støtter interaktiv bruk og eksplisitte parametere. Du trenger ikke stå i skriptets mappe.'}</p></div>
+    <div class="ps-modes"><article><h3>{en?'Let the script ask you':'Nybegynnermodus'}</h3><ol><li>{en?'Read the source code, then save the .ps1 file (extract it first if it is in a ZIP).':'Les kildekoden, last ned .ps1-filen (eller pakk ut ZIP).'}</li><li>{en?'Open PowerShell from Start. Type & and a space, then the file's full path in quotes.':'Åpne PowerShell fra Start, og skriv hele filbanen i anførselstegn etter &.'}</li><li>{en?'Press Enter and answer the questions. Check any proposed changes before confirming.':'Følg spørsmålene. Kontroller endringer før bekreftelse.'}</li></ol><pre><code>&amp; "C:\Tools\Storage-Analyzer.ps1"</code></pre></article><article><h3>{en?'Give it the answers up front':'Utviklermodus'}</h3><p>{en?'A parameter is an answer you give in the command itself. For example, -Path tells the script which folder to check. -NonInteractive tells it not to ask questions. Tools that rename or package files need -Apply to make changes; -WhatIf shows what would happen where supported.':'Oppgi parametere og -NonInteractive. Verktøy som endrer filer krever godkjenning eller -Apply. Bruk -WhatIf der det støttes.'}</p><pre><code>&amp; "C:\Tools\Storage-Analyzer.ps1" -Path "D:\Projects" -NonInteractive</code></pre></article></div>
     <div class="ps-terminal" aria-label={en?'Illustrative console output':'Illustrert konsollutskrift'}><div class="ps-terminal-head"><span>▣ Windows PowerShell</span><span>{en?'Illustrative output':'Eksempelutskrift'}</span></div><pre>SimpleUtility | Storage Analyzer | v1.0.0
 Folder or drive path: D:\Documents
 Discovering files... 500 found
 Files found: 2,418 | Total bytes: 16,000,000,000</pre><div class="ps-terminal-bars"><div><span>Projects</span><meter min="0" max="100" value="100">100%</meter><span>8.4 GB</span></div><div><span>Videos</span><meter min="0" max="100" value="50">50%</meter><span>4.2 GB</span></div><div><span>Images</span><meter min="0" max="100" value="25">25%</meter><span>2.1 GB</span></div></div><p>{en?'Illustration of relative sizes with fictional data; actual output varies.':'Illustrasjon av relative størrelser med fiktive data; faktisk utskrift varierer.'}</p></div>
-    <details class="ps-help"><summary>{en?'If Windows blocks a downloaded script':'Hvis Windows blokkerer et nedlastet skript'}</summary><p>{en?'Inspect the source, verify the checksum and check Get-ExecutionPolicy -List. On a personally managed machine where policy permits, Unblock-File on the exact reviewed file removes its download marker. Never weaken workplace policy or disable execution policy globally.':'Les kildekoden, kontroller kontrollsummen og sjekk Get-ExecutionPolicy -List. På egen maskin der policy tillater det, fjerner Unblock-File nedlastingsmarkøren for den kontrollerte filen. Ikke omgå arbeidsplassens policy eller slå av policy globalt.'}</p></details>
-    <details class="ps-help"><summary>{en?'Verify a download':'Kontroller en nedlasting'}</summary><p>{en?'Compare the computed SHA-256 with the published manifest. A matching hash verifies the file against that manifest; it does not establish trust in the publisher. Scripts are not Authenticode-signed.':'Sammenlign beregnet SHA-256 med den publiserte listen. Samsvar viser at filen matcher listen, ikke at utgiveren er pålitelig. Skriptene er ikke Authenticode-signert.'}</p><pre><code>Get-FileHash -LiteralPath "C:\Tools\Storage-Analyzer.ps1" -Algorithm SHA256</code></pre><a href={base+'SHA256SUMS.txt'}>{en?'Published SHA-256 checksums':'Publiserte SHA-256-kontrollsummer'}</a></details>
+    <details class="ps-help"><summary>{en?'If Windows blocks a downloaded script':'Hvis Windows blokkerer et nedlastet skript'}</summary><p>{en?'Windows may block unsigned files downloaded from the internet. First read the code and check the file's checksum. Get-ExecutionPolicy -List shows the rules on your PC. If it is your own PC and its rules allow it, Unblock-File can remove the download marker from that one reviewed file. Never bypass your workplace rules or turn off protection for all scripts.':'Les kildekoden, kontroller kontrollsummen og sjekk Get-ExecutionPolicy -List. På egen maskin der policy tillater det, fjerner Unblock-File nedlastingsmarkøren for den kontrollerte filen. Ikke omgå arbeidsplassens policy eller slå av policy globalt.'}</p></details>
+    <details class="ps-help"><summary>{en?'Verify a download':'Kontroller en nedlasting'}</summary><p>{en?'A checksum is a digital fingerprint of a file. Run the command below using your saved file path. Compare the result with our published list. A match means the file matches the listed version; it does not prove the code is safe. These scripts are unsigned.':'Sammenlign beregnet SHA-256 med den publiserte listen. Samsvar viser at filen matcher listen, ikke at utgiveren er pålitelig. Skriptene er ikke Authenticode-signert.'}</p><pre><code>Get-FileHash -LiteralPath "C:\Tools\Storage-Analyzer.ps1" -Algorithm SHA256</code></pre><a href={base+'SHA256SUMS.txt'}>{en?'Published SHA-256 checksums':'Publiserte SHA-256-kontrollsummer'}</a></details>
   </section>
   <section class="ps-section" aria-labelledby="ps-safety"><div class="ps-heading"><h2 id="ps-safety">{en?'Know what a script changes':'Vit hva et skript endrer'}</h2></div><div class="ps-safety">
-    <div><strong class="ps-risk ps-risk-read">{riskNames.read}</strong><p>{en?'Inspects information without modifying existing files or system settings.':'Leser informasjon uten å endre eksisterende filer eller systeminnstillinger.'}</p></div>
-    <div><strong class="ps-risk ps-risk-create">{riskNames.create}</strong><p>{en?'Creates a report, backup or other requested output.':'Oppretter en rapport, sikkerhetskopi eller annet ønsket resultat.'}</p></div>
-    <div><strong class="ps-risk ps-risk-modify">{riskNames.modify}</strong><p>{en?'Changes existing files. Review the preview before applying.':'Endrer eksisterende filer. Se forhåndsvisningen før bekreftelse.'}</p></div>
-  </div><p class="ps-meta">{en?'Network access is marked separately. Reports may include private paths or device information. Scans skip links and junctions; access errors can stop a task. Ctrl+C interrupts a script, but changes already made may remain.':'Nettverkstilgang merkes separat. Rapporter kan inneholde private filbaner eller maskindata. Skanning hopper over lenker og junctions; tilgangsfeil kan stoppe oppgaven. Ctrl+C avbryter, men endringer som allerede er gjort kan bestå.'}</p></section>
-  <footer class="ps-footer"><strong>Developed by Holf Services</strong><p class="ps-resources"><a href="https://holf.services">holf.services</a><a href="https://github.com/ruishinor">GitHub</a><a href="https://www.linkedin.com/in/alexander-holf/">LinkedIn</a></p><p>{en?'Found this useful? Suggestions for another kit, or a similar challenge?':'Var dette nyttig? Forslag til en annen verktøypakke eller lignende utfordring?'} <a href={en?'/en/contact/':'/no/kontakt/'}>{en?'Get in touch.':'Ta kontakt.'}</a></p></footer>
+    <div><strong class="ps-risk ps-risk-read">{riskNames.read}</strong><p>{en?'Looks at information. Does not change your existing files or Windows settings.':'Leser informasjon uten å endre eksisterende filer eller systeminnstillinger.'}</p></div>
+    <div><strong class="ps-risk ps-risk-create">{riskNames.create}</strong><p>{en?'Makes a new file, such as a report or backup.':'Oppretter en rapport, sikkerhetskopi eller annet ønsket resultat.'}</p></div>
+    <div><strong class="ps-risk ps-risk-modify">{riskNames.modify}</strong><p>{en?'Changes files you already have. Check the preview before agreeing.':'Endrer eksisterende filer. Se forhåndsvisningen før bekreftelse.'}</p></div>
+  </div><p class="ps-meta">{en?'Some tools can contact the internet; these are marked. Reports may contain private filenames or computer details. Check them before sharing. Scans skip folder shortcuts and linked folders; a lack of permission can stop a scan. Press Ctrl+C to stop a script. Changes it already made may remain.':'Nettverkstilgang merkes separat. Rapporter kan inneholde private filbaner eller maskindata. Skanning hopper over lenker og junctions; tilgangsfeil kan stoppe oppgaven. Ctrl+C avbryter, men endringer som allerede er gjort kan bestå.'}</p></section>
+  <footer class="ps-footer"><strong>Developed by Holf Services</strong><p class="ps-resources"><a href="https://holf.services">holf.services</a><a href="https://github.com/ruishinor">GitHub</a><a href="https://www.linkedin.com/in/alexander-holf/">LinkedIn</a></p><p>{en?'Was this useful? Have an idea for another tool, or a problem you would like help solving?':'Var dette nyttig? Forslag til en annen verktøypakke eller lignende utfordring?'} <a href={en?'/en/contact/':'/no/kontakt/'}>{en?'Get in touch.':'Ta kontakt.'}</a></p></footer>
 </div>
 <script>
   const root=document.querySelector<HTMLElement>('[data-ps-kit]');
@@ -142,13 +141,13 @@ Files found: 2,418 | Total bytes: 16,000,000,000</pre><div class="ps-terminal-ba
   .ps-kit{font-family:var(--font-sans);font-size:.98rem;line-height:1.55;display:grid;gap:1.75rem;min-width:0}
   .ps-kit p{margin:0 0 .45rem;line-height:1.5}
   .ps-kit h1,.ps-kit h2,.ps-kit h3,.ps-kit h4{font-family:var(--font-sans);letter-spacing:-.018em;line-height:1.22;font-weight:650;margin:0 0 .35rem;overflow-wrap:anywhere}
-  .ps-kit h1{font-size:clamp(1.75rem,3.2vw,2.55rem);font-weight:720}
-  .ps-kit h2{font-size:1.45rem}
+  .ps-kit h1{font-size:clamp(1.55rem,2.4vw,2rem);font-weight:650}
+  .ps-kit h2{font-size:1.23rem}
   .ps-kit h3{font-size:1.06rem}
   .ps-kit h4{font-size:.94rem}
-  .ps-hero{border:1px solid var(--line-strong);border-radius:var(--radius);padding:1.15rem 1.35rem;background:var(--surface)}
+  .ps-hero{padding:.15rem 0 .4rem;max-width:86ch}
   .ps-identity{display:flex;align-items:center;gap:.9rem;margin-bottom:.75rem}
-  .ps-hero-disk{width:70px;flex:none}
+  .ps-start-steps{margin:.8rem 0;padding:.7rem .9rem;background:var(--surface-strong);border-radius:6px}.ps-start-steps ol{margin:.35rem 0;padding-left:1.2rem}.ps-start-steps a{font-size:.88rem;text-decoration:underline;text-underline-offset:.2em}
   .ps-kicker{font-size:.8rem;color:var(--muted);font-weight:550}
   .ps-lead{font-size:1rem}
   .ps-trust{display:flex;flex-wrap:wrap;gap:.35rem 1.15rem;margin:.65rem 0}
@@ -167,9 +166,9 @@ Files found: 2,418 | Total bytes: 16,000,000,000</pre><div class="ps-terminal-ba
   .ps-heading p{max-width:85ch}
   .ps-packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;align-items:start}
   .ps-pack{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:.8rem;min-width:0;display:grid;gap:.45rem}
-  .ps-pack-head{display:flex;align-items:center;gap:.55rem;min-height:72px}
+  .ps-pack-head{display:flex;align-items:center;gap:.55rem;min-height:42px}
   .ps-pack-head>div:last-child{min-width:0}
-  .ps-disk{width:64px;flex:none}
+  .ps-disk{width:34px;flex:none}
   .ps-pack>p{font-size:.87rem;min-height:2.6em}
   .ps-pack-details summary,.ps-doc summary,.ps-command summary,.ps-help summary{cursor:pointer;min-height:44px;padding:.55rem 0;font-size:.87rem;font-weight:600}
   .ps-pack-details ul{margin:0;padding-left:1.15rem;font-size:.85rem}
@@ -227,5 +226,5 @@ Files found: 2,418 | Total bytes: 16,000,000,000</pre><div class="ps-terminal-ba
   .ps-safety p{font-size:.86rem;margin:.25rem 0}
   .ps-footer{font-size:.9rem}
   @media(max-width:1000px){.ps-packs{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-script-row{grid-template-columns:36px minmax(0,1fr)}.ps-actions{grid-column:2;justify-content:flex-start}}
-  @media(max-width:640px){.ps-kit{gap:1.25rem}.ps-hero{padding:.85rem}.ps-hero-disk{width:52px}.ps-packs,.ps-filters,.ps-doc-grid,.ps-command-list,.ps-modes,.ps-safety{grid-template-columns:minmax(0,1fr)}.ps-pack>p{min-height:0}.ps-pack-head{min-height:0}.ps-disk{width:52px}.ps-script{padding:.75rem}.ps-script-row{grid-template-columns:30px minmax(0,1fr);gap:.5rem}.ps-script-icon{width:30px;height:30px}.ps-doc{margin-left:0}.ps-code-row{flex-wrap:wrap}.ps-code-row pre{flex-basis:100%}.ps-terminal-bars>div{grid-template-columns:55px 1fr 48px}}
+  @media(max-width:640px){.ps-kit{gap:1.25rem}.ps-hero{padding:.85rem}.ps-hero-disk{width:52px}.ps-packs,.ps-filters,.ps-doc-grid,.ps-command-list,.ps-modes,.ps-safety{grid-template-columns:minmax(0,1fr)}.ps-pack>p{min-height:0}.ps-pack-head{min-height:0}.ps-disk{width:32px}.ps-script{padding:.75rem}.ps-script-row{grid-template-columns:30px minmax(0,1fr);gap:.5rem}.ps-script-icon{width:30px;height:30px}.ps-doc{margin-left:0}.ps-code-row{flex-wrap:wrap}.ps-code-row pre{flex-basis:100%}.ps-terminal-bars>div{grid-template-columns:55px 1fr 48px}}
 </style>
