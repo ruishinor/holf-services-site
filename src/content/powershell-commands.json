@@ -82,7 +82,7 @@
   {
     "title": "Listening TCP ports",
     "no": "TCP-porter som lytter",
-    "command": "Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess"
+    "command": "Get-NetTCPConnection | Where-Object State -eq Listen | Select-Object LocalAddress,LocalPort,OwningProcess"
   },
   {
     "title": "Recent system errors",
@@ -107,12 +107,12 @@
   {
     "title": "Git working-tree status",
     "no": "Git-status",
-    "command": "$p = Read-Host 'Repository path'; git --no-optional-locks -c core.fsmonitor=false -C $p status --short --branch"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'Repository path'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $root = (Get-Item -LiteralPath $p.Trim('\"')).FullName; & git.exe --no-optional-locks -c core.fsmonitor=false -C $root status --short --branch; if ($LASTEXITCODE -ne 0) { throw 'Git status failed.' } }"
   },
   {
     "title": "JSON syntax check",
     "no": "Sjekk JSON-syntaks",
-    "command": "$p = Read-Host 'JSON file path'; Get-Content -LiteralPath $p -Raw | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully'"
+    "command": "& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'JSON file path'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $json = Get-Content -LiteralPath $p.Trim('\"') -Raw -Encoding UTF8; if ([string]::IsNullOrWhiteSpace($json)) { throw 'The file is empty.' }; $json | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully' }"
   },
   {
     "title": "CSV column names",

@@ -1,4 +1,4 @@
-SimpleUtility | PowerShell Toolkit v1.0.0
+SimpleUtility | PowerShell Toolkit v1.0.1
 Developed by Holf Services - https://holf.services
 GitHub: https://github.com/ruishinor
 LinkedIn: https://www.linkedin.com/in/alexander-holf/
@@ -15,73 +15,73 @@ Scripts are English-language. Non-commercial use only; see LICENSE.txt.
 Each script remains independently executable. The ZIP contains only the selected collection's scripts plus this documentation, the command reference, license, changelog and checksums. Files are kept at the archive root for compatibility and easy extraction. The catalog below describes the complete repertoire; a smaller collection contains a subset.
 
 Storage-Analyzer.ps1 — Storage Analyzer
-Find which folders and files take up the most space.
-Reports grouped sizes, not a complete disk usage audit. Links are skipped; access errors can stop the scan.
+Find out what is taking up space on your computer.
+Shows up to 20 groups. Sizes are file lengths, not physical disk allocation. Links are skipped; access errors can stop the scan.
 
 Find-Duplicates.ps1 — Duplicate File Finder
-Identify identical files by size and SHA-256; never deletes.
+Find files with the same contents, even if their names are different.
 No files are deleted. Verify matches before removing anything.
 
 Find-Files.ps1 — File Finder
-Find files by name wildcard, minimum size and recent modification age.
+Find files by name, size or when they were last changed.
 
 
 Batch-Rename.ps1 — Batch File Renamer
-Preview sequential filenames, then explicitly apply; never overwrites.
+Rename a group of files in one go, using a name and a number.
 Non-recursive; numbering and prefix only. A failure can leave earlier renames applied.
 
 Export-FolderTree.ps1 — Folder Structure Exporter
-Export a readable relative file tree as UTF-8 text.
+Save a text list of your files and folders.
 
 
 Export-FileInventory.ps1 — File Inventory
-Export relative file paths, sizes and dates as CSV.
+Make a spreadsheet-friendly list of your files, sizes and dates.
 No report is created when there are no files.
 
 Compare-Folders.ps1 — Folder Comparison
-Compare relative filenames and content hashes; no synchronization.
+See what is the same, missing or different in two folders.
 Does not synchronize or change either folder.
 
 Backup-Folder.ps1 — Folder Backup
-Create a new ZIP of ordinary files; excludes links and empty folders.
+Make a ZIP copy of the files in a folder.
 Not a system image; excludes links, empty directories, ACLs and locked files. Protect archives containing private data.
 
 System-Info.ps1 — Computer Information
-Show OS, CPU, memory and storage information without machine identifiers.
+See your Windows version, processor, memory and disk space.
 
 
 Network-Diagnostics.ps1 — Internet Troubleshooter
-Inspect local adapter status and optionally test a user-selected host and TCP port.
+Check your network connection and whether a chosen address can be reached.
 Optional network traffic to the selected host; no third-party endpoint by default.
 
 Battery-Report.ps1 — Battery Report
-Generate an HTML battery report with Windows powercfg.
+Create a report about your laptop battery.
 Requires a supported battery; the Windows report may include device identifiers.
 
 Verify-FileHash.ps1 — File Hash Verifier
-Calculate SHA-256 and optionally compare an expected checksum.
+Check whether a file matches a known digital fingerprint.
 A matching checksum verifies equality with the expected value, not publisher trust.
 
 Dev-Environment-Check.ps1 — Developer Environment Check
-Check local availability and versions of common developer tools.
+See which common coding tools are available on your computer.
 File versions can differ from CLI-reported versions.
 
 Inspect-Ports.ps1 — Port Inspector
-List local listening TCP ports with owning process names.
+See which programs are waiting for local network connections.
 Local inspection only.
 
 Check-EnvironmentFile.ps1 — Environment File Checker
-Compare variable names in two files; never shows values.
+Compare setting names in two environment files without showing their values.
 Supports ordinary single-line assignments; not a full dotenv parser.
 
 Find-PotentialSecrets.ps1 — Local Secret Scanner
-Flag common potential credentials by relative path and line; never prints values.
+Look for possible passwords, tokens or keys accidentally left in project files.
 Heuristic only; skips large files, generated folders and unsupported extensions. False positives and negatives possible.
 
 Project-Snapshot.ps1 — Project Snapshot
-Package explicitly selected source files for review, with sensitive path exclusions.
+Pack selected project files into a ZIP for someone to review.
 Explicit files only; path and heuristic content checks cannot guarantee absence of secrets. Review contents before sharing.
 
 Git-Status-Overview.ps1 — Git Status Overview
-Inspect a selected repository's branch and working-tree status; omit remote URLs.
-Requires Git on PATH; status displays filenames, which may be sensitive.
+See your current Git branch and which files have changed.
+Requires Git on PATH and the repository root. Status displays filenames, which may be sensitive.

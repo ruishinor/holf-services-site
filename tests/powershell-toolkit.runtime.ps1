@@ -48,6 +48,8 @@ try{
     New-Item -ItemType Junction -Path $junction -Target $other | Out-Null
     $r=@(Invoke-Tool 'Find-Files' @{Path=$src;Pattern='*'})
     Assert-True ($r.Count -eq 2) 'Traversal followed junction'
+    $failed=$false;try{Invoke-Tool 'Verify-FileHash' @{Path=(Join-Path $junction 'a.txt')}}catch{$failed=$true}
+    Assert-True $failed 'Explicit file path traversed junction'
     [IO.Directory]::Delete($junction);$junction=$null
     Invoke-Tool 'Batch-Rename' @{Path=$src;Prefix='file';Pattern='*.txt'}
     Assert-True (Test-Path -LiteralPath $a) 'Preview unexpectedly changed files'
@@ -71,6 +73,40 @@ try{
     Assert-True ($r.Count -ge 5) 'Developer inventory incomplete'
     $failed=$false;try{Invoke-Tool 'Find-Files' @{Path=(Join-Path $work 'missing')}}catch{$failed=$true}
     Assert-True $failed 'Invalid path accepted'
+    $empty=Join-Path $work 'empty';[void][IO.Directory]::CreateDirectory($empty)
+    Assert-True (@(Invoke-Tool 'Storage-Analyzer' @{Path=$empty}).Count -eq 0) 'Empty storage result incorrect'
+    Assert-True (@(Invoke-Tool 'Find-Duplicates' @{Path=$empty}).Count -eq 0) 'Empty duplicate result incorrect'
+    Assert-True (@(Invoke-Tool 'Compare-Folders' @{Path=$empty;OtherPath=$empty}).Count -eq 0) 'Empty comparison incorrect'
+    & (Join-Path $kit 'Compare-Folders.ps1') -Path $empty -OtherPath $empty
+    $r=@(Invoke-Tool 'System-Info')
+    Assert-True (@($r|Where-Object { $_.PSObject.Properties['Windows'] }).Count -eq 1) 'System information missing OS'
+    $r=@(Invoke-Tool 'Network-Diagnostics')
+    Assert-True (@($r|Where-Object Name).Count -gt 0) 'Network adapter inventory empty'
+    $r=@(Invoke-Tool 'Inspect-Ports')
+    foreach($row in $r){Assert-True ($row.Port -ge 1 -and $row.Port -le 65535) 'Invalid listening port'}
+    $gitRoot=Join-Path $work 'git repo';[void][IO.Directory]::CreateDirectory($gitRoot)
+    & git.exe -C $gitRoot init --quiet
+    if($LASTEXITCODE -ne 0){throw 'Git fixture init failed'}
+    $r=@(Invoke-Tool 'Git-Status-Overview' @{Path=$gitRoot})
+    Assert-True ($r.Count -gt 0) 'Git status missing'
+    $sub=Join-Path $gitRoot 'nested';[void][IO.Directory]::CreateDirectory($sub)
+    $failed=$false;try{Invoke-Tool 'Git-Status-Overview' @{Path=$sub}}catch{$failed=$true}
+    Assert-True $failed 'Git accepted wrong repository root'
+    $report=Join-Path $out 'battery.html'
+    try {
+        Invoke-Tool 'Battery-Report' @{OutputPath=$report}
+        Assert-True ((Get-Item -LiteralPath $report).Length -gt 0) 'Battery report empty'
+    } catch {
+        if($_.Exception.Message -notmatch 'Windows could not generate a battery report|Windows did not produce a battery report'){throw}
+        Assert-True (!(Test-Path -LiteralPath $report)) 'Failed battery report left output'
+        Write-Host 'Battery hardware report not available on this runner; failure path verified.'
+    }
+    $cmds=Get-Content -LiteralPath (Join-Path $repo 'src/content/powershell-commands.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach($cmd in $cmds){
+        $tokens=$null;$errors=$null
+        [void][System.Management.Automation.Language.Parser]::ParseInput($cmd.command,[ref]$tokens,[ref]$errors)
+        if($errors.Count){throw "Invalid quick command: $($cmd.title): $($errors -join '; ')"}
+    }
     Write-Host "PowerShell $($PSVersionTable.PSVersion): portable runtime checks passed."
 }finally{
     Pop-Location

@@ -52,7 +52,7 @@ TCP connection test (network)
 $h = Read-Host 'Hostname to contact'; Test-NetConnection -ComputerName $h -Port 443
 
 Listening TCP ports
-Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess
+Get-NetTCPConnection | Where-Object State -eq Listen | Select-Object LocalAddress,LocalPort,OwningProcess
 
 Recent system errors
 Get-WinEvent -FilterHashtable @{LogName='System';Level=2} -MaxEvents 10 | Select-Object TimeCreated,Id,ProviderName
@@ -67,10 +67,10 @@ Execution policy inspection
 Get-ExecutionPolicy -List
 
 Git working-tree status
-$p = Read-Host 'Repository path'; git --no-optional-locks -c core.fsmonitor=false -C $p status --short --branch
+& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'Repository path'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $root = (Get-Item -LiteralPath $p.Trim('"')).FullName; & git.exe --no-optional-locks -c core.fsmonitor=false -C $root status --short --branch; if ($LASTEXITCODE -ne 0) { throw 'Git status failed.' } }
 
 JSON syntax check
-$p = Read-Host 'JSON file path'; Get-Content -LiteralPath $p -Raw | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully'
+& { $ErrorActionPreference = 'Stop'; $p = Read-Host 'JSON file path'; if ([string]::IsNullOrWhiteSpace($p)) { return }; $json = Get-Content -LiteralPath $p.Trim('"') -Raw -Encoding UTF8; if ([string]::IsNullOrWhiteSpace($json)) { throw 'The file is empty.' }; $json | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully' }
 
 CSV column names
 $p = Read-Host 'CSV file path'; Import-Csv -LiteralPath $p | Select-Object -First 1 | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name
