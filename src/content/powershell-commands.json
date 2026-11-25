@@ -1,0 +1,127 @@
+[
+  {
+    "title": "PowerShell version",
+    "no": "PowerShell-versjon",
+    "command": "$PSVersionTable.PSVersion"
+  },
+  {
+    "title": "Current folder",
+    "no": "Gjeldende mappe",
+    "command": "Get-Location"
+  },
+  {
+    "title": "List files",
+    "no": "Vis filer",
+    "command": "Get-ChildItem -Force"
+  },
+  {
+    "title": "Show available drives",
+    "no": "Vis tilgjengelige stasjoner",
+    "command": "Get-PSDrive -PSProvider FileSystem"
+  },
+  {
+    "title": "Largest files in a folder",
+    "no": "Største filer i en mappe",
+    "command": "$p = Read-Host 'Folder path'; Get-ChildItem -LiteralPath $p -File | Sort-Object Length -Descending | Select-Object -First 15 Name,Length"
+  },
+  {
+    "title": "Recently modified files",
+    "no": "Nylig endrede filer",
+    "command": "$p = Read-Host 'Folder path'; Get-ChildItem -LiteralPath $p -File | Sort-Object LastWriteTime -Descending | Select-Object -First 15 Name,LastWriteTime"
+  },
+  {
+    "title": "File checksum",
+    "no": "Kontrollsum for fil",
+    "command": "$p = Read-Host 'File path'; Get-FileHash -LiteralPath $p -Algorithm SHA256"
+  },
+  {
+    "title": "Read a text file",
+    "no": "Les tekstfil",
+    "command": "$p = Read-Host 'File path'; Get-Content -LiteralPath $p -TotalCount 50"
+  },
+  {
+    "title": "Count text lines",
+    "no": "Tell tekstlinjer",
+    "command": "$p = Read-Host 'File path'; (Get-Content -LiteralPath $p | Measure-Object -Line).Lines"
+  },
+  {
+    "title": "Search a text file",
+    "no": "Søk i tekstfil",
+    "command": "$p = Read-Host 'File path'; $q = Read-Host 'Search text'; Select-String -LiteralPath $p -Pattern $q -SimpleMatch"
+  },
+  {
+    "title": "Running processes by memory",
+    "no": "Prosesser etter minnebruk",
+    "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name,Id,WorkingSet64"
+  },
+  {
+    "title": "Running services",
+    "no": "Kjørende tjenester",
+    "command": "Get-Service | Where-Object Status -eq Running"
+  },
+  {
+    "title": "Windows version",
+    "no": "Windows-versjon",
+    "command": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber"
+  },
+  {
+    "title": "Network adapters",
+    "no": "Nettverkskort",
+    "command": "Get-NetAdapter | Select-Object Name,Status,LinkSpeed"
+  },
+  {
+    "title": "DNS lookup (network)",
+    "no": "DNS-oppslag (nettverk)",
+    "command": "$h = Read-Host 'Hostname to query'; Resolve-DnsName -Name $h"
+  },
+  {
+    "title": "TCP connection test (network)",
+    "no": "TCP-tilkoblingstest (nettverk)",
+    "command": "$h = Read-Host 'Hostname to contact'; Test-NetConnection -ComputerName $h -Port 443"
+  },
+  {
+    "title": "Listening TCP ports",
+    "no": "TCP-porter som lytter",
+    "command": "Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess"
+  },
+  {
+    "title": "Recent system errors",
+    "no": "Nylige systemfeil",
+    "command": "Get-WinEvent -FilterHashtable @{LogName='System';Level=2} -MaxEvents 10 | Select-Object TimeCreated,Id,ProviderName"
+  },
+  {
+    "title": "Find a command",
+    "no": "Finn en kommando",
+    "command": "$q = Read-Host 'Command name'; Get-Command -Name $q -ErrorAction SilentlyContinue"
+  },
+  {
+    "title": "Command help",
+    "no": "Kommandohjelp",
+    "command": "$q = Read-Host 'Command name'; Get-Help $q -Examples"
+  },
+  {
+    "title": "Execution policy inspection",
+    "no": "Se kjøringspolicy",
+    "command": "Get-ExecutionPolicy -List"
+  },
+  {
+    "title": "Git working-tree status",
+    "no": "Git-status",
+    "command": "$p = Read-Host 'Repository path'; git --no-optional-locks -c core.fsmonitor=false -C $p status --short --branch"
+  },
+  {
+    "title": "JSON syntax check",
+    "no": "Sjekk JSON-syntaks",
+    "command": "$p = Read-Host 'JSON file path'; Get-Content -LiteralPath $p -Raw | ConvertFrom-Json -ErrorAction Stop | Out-Null; 'JSON parsed successfully'"
+  },
+  {
+    "title": "CSV column names",
+    "no": "CSV-kolonnenavn",
+    "command": "$p = Read-Host 'CSV file path'; Import-Csv -LiteralPath $p | Select-Object -First 1 | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name"
+  },
+  {
+    "title": "Environment variable names only",
+    "no": "Kun navn på miljøvariabler",
+    "command": "Get-ChildItem Env: | Select-Object -ExpandProperty Name"
+  }
+]

@@ -5,6 +5,9 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import PageTools from '../../../components/PageTools.astro';
 import InlineStrong from '../../../components/InlineStrong.astro';
 import AdditionalUtilities from '../../../components/utilities/AdditionalUtilities.astro';
+import PowerShellDisk from '../../../components/utilities/PowerShellDisk.astro';
+import psTools from '../../../content/powershell-tools.json';
+import psCommands from '../../../content/powershell-commands.json';
 import en from '../../../content/copy.en.json';
 import no from '../../../content/copy.no.json';
 
@@ -17,7 +20,7 @@ const copy = english ? en : no;
 const canonicalPath = english ? '/en/simpleutility/' : '/no/simpleutility/';
 const alternatePath = english ? '/no/simpleutility/' : '/en/simpleutility/';
 const projectsHref = english ? '/en/projects/' : '/no/prosjekter/';
-const description = english ? 'A collection of simple browser-based tools for practical tasks.' : 'En samling enkle nettleserbaserte verktøy for praktiske oppgaver.';
+const description = english ? 'A collection of simple browser-based tools and portable Windows scripts for practical tasks.' : 'En samling enkle nettleserbaserte verktøy og portable Windows-skript for praktiske oppgaver.';
 ---
 <BaseLayout lang={lang} title="SimpleUtility — Alexander Holf" description={description} canonicalPath={canonicalPath} alternatePath={alternatePath} alternateLang={english ? 'no' : 'en'} schemaKind="collection">
   <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
@@ -33,6 +36,15 @@ const description = english ? 'A collection of simple browser-based tools for pr
     <section class="section-shell holf-utility-entry" aria-label={english ? 'Available tools' : 'Tilgjengelige verktøy'}>
       <AdditionalUtilities lang={lang} />
     </section>
+    <section class="section-shell ps-entry" aria-labelledby="ps-entry-title">
+      <PowerShellDisk number="PS" color="#64748b"/>
+      <div><p class="eyebrow">WINDOWS · POWERSHELL</p><h2 id="ps-entry-title">PowerShell Toolkit</h2>
+      <p>{english ? 'Practical, portable scripts for everyday Windows tasks and development. Inspect, download and run locally.' : 'Praktiske, portable skript for Windows og utvikling. Les kildekoden, last ned og kjør lokalt.'}</p>
+      <p>{psTools.length} {english ? 'scripts' : 'skript'} · {psCommands.length} {english ? 'quick commands' : 'hurtigkommandoer'}</p>
+      <a href={canonicalPath+'powershell/'}>{english?'Explore PowerShell Toolkit':'Se PowerShell Toolkit'} →</a></div>
+    </section>
   </main>
   <SiteFooter lang={lang} copy={copy} showContactCta={false} />
 </BaseLayout>
+
+<style is:global>.ps-entry{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:1.5rem;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);padding:1.4rem;margin-block:2rem;background:var(--surface)}.ps-entry a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;min-height:44px;align-items:center}@media(max-width:550px){.ps-entry{grid-template-columns:minmax(0,1fr)}}</style>

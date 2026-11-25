@@ -1,0 +1,117 @@
+---
+import tools from '../../content/powershell-tools.json';
+import commands from '../../content/powershell-commands.json';
+import { bundles, bundleTools } from '../../lib/powershell-kit.mjs';
+import PowerShellDisk from './PowerShellDisk.astro';
+interface Props {lang:'en'|'no'}
+const {lang}=Astro.props;
+const en=lang==='en';
+const base='/downloads/powershell/';
+const categories=[{id:'everyday',en:'Everyday files & folders',no:'Filer og mapper'},{id:'windows',en:'Windows diagnostics',no:'Windows-diagnostikk'},{id:'developer',en:'Developer tools',no:'Utviklerverktøy'}];
+const risks:Record<string,string>=en?{read:'Read-only',create:'Creates files',modify:'Modifies files',network:'Optional network access'}:{read:'Kun lesing',create:'Oppretter filer',modify:'Endrer filer',network:'Valgfri nettverkstilgang'};
+---
+<div class="ps-kit">
+  <section class="ps-intro" aria-labelledby="ps-start">
+    <div>
+      <h2 id="ps-start">{en?'Small software. Real problems. Yours to keep.':'Små programmer. Praktiske oppgaver. Dine å beholde.'}</h2>
+      <p>{en?'Download a script, inspect its source, and run it locally. No account or installer. Scripts prompt for paths when needed, or accept parameters for repeatable tasks.':'Last ned et skript, les kildekoden og kjør det lokalt. Ingen konto eller installasjon. Skriptene spør etter filbaner ved behov, eller tar imot parametere.'}</p>
+      <p class="ps-meta">{tools.length} {en?'standalone scripts':'selvstendige skript'} · {commands.length} {en?'quick commands':'hurtigkommandoer'} · Windows PowerShell 5.1 / PowerShell 7 · {en?'English script interfaces':'Engelske skriptgrensesnitt'}</p>
+    </div>
+    <PowerShellDisk number="PS" color="#64748b"/>
+  </section>
+  <section aria-labelledby="ps-packs">
+    <h2 id="ps-packs">{en?'Download a collection':'Last ned en samling'}</h2>
+    <div class="ps-packs">
+      {bundles.map(bundle=><article class="ps-pack">
+        <PowerShellDisk number={bundle.number} color={bundle.color}/>
+        <h3>{en?bundle.en:bundle.no}</h3>
+        <p class="ps-meta">{bundleTools(bundle).length} {en?'scripts · ZIP collection':'skript · ZIP-samling'}</p>
+        <a href={base+bundle.id+'.zip'} download={bundle.id+'.zip'}>{en?'Download ZIP':'Last ned ZIP'} ↓</a>
+      </article>)}
+    </div>
+    <p class="ps-links"><a href={base+'README.txt'}>{en?'Start here / README':'Kom i gang / README'}</a> · <a href={base+'LICENSE.txt'}>{en?'Non-commercial license':'Ikke-kommersiell lisens'}</a> · <a href={base+'SHA256SUMS.txt'}>{en?'SHA-256 checksums':'SHA-256-kontrollsummer'}</a></p>
+  </section>
+  <section aria-labelledby="ps-run">
+    <h2 id="ps-run">{en?'Run a script safely':'Kjør et skript på en trygg måte'}</h2>
+    <ol>
+      <li>{en?'Inspect the source and download the script. Extract ZIPs first.':'Les kildekoden og last ned skriptet. Pakk ut ZIP-filer først.'}</li>
+      <li>{en?'Open PowerShell from the Start menu. Type & followed by a space and the full quoted path to the downloaded file.':'Åpne PowerShell fra Start-menyen. Skriv & etterfulgt av mellomrom og hele filbanen i anførselstegn.'}</li>
+      <li><code>&amp; "C:\Users\User\Downloads\Storage-Analyzer.ps1"</code> — {en?'replace the example path with your actual path.':'erstatt eksempelet med din faktiske filbane.'}</li>
+      <li>{en?'Follow the prompts. Review previews before allowing changes. Use Ctrl+C to interrupt; previous changes may remain.':'Følg spørsmålene. Sjekk forhåndsvisningen før du tillater endringer. Ctrl+C avbryter; tidligere endringer kan bestå.'}</li>
+    </ol>
+    <details><summary>{en?'If Windows blocks the script':'Hvis Windows blokkerer skriptet'}</summary><p>{en?'Inspect the file first, verify its checksum, and check your execution policy with Get-ExecutionPolicy -List. On a personally managed machine where policy permits, Unblock-File on the exact reviewed file removes its download marker. Never weaken a workplace policy or disable execution policy globally.':'Les filen, kontroller kontrollsummen og sjekk kjøringspolicy med Get-ExecutionPolicy -List. På egen maskin der policy tillater det, fjerner Unblock-File nedlastingsmarkøren for den konkrete kontrollerte filen. Ikke omgå arbeidsplassens policy eller slå av policy globalt.'}</p></details>
+    <details><summary>{en?'Automate a script':'Automatiser et skript'}</summary><p>{en?'Inspect the param block in the source. Pass explicit parameters and -NonInteractive; previewed changes need -Apply.':'Se param-blokken i kildekoden. Oppgi eksplisitte parametere og -NonInteractive; endringer krever -Apply.'}</p><pre><code>&amp; "D:\Tools\Storage-Analyzer.ps1" -Path "D:\Projects" -NonInteractive</code></pre></details>
+    <p class="ps-meta">{en?'Local reports may contain private filenames or device data. Review before sharing. Tools skip links and junctions during scans; access errors may stop a task.':'Lokale rapporter kan inneholde private filnavn eller maskindata. Kontroller før deling. Skriptene hopper over lenker og junctions; tilgangsfeil kan stoppe oppgaven.'}</p>
+  </section>
+  <section aria-labelledby="ps-tools">
+    <h2 id="ps-tools">{en?'Standalone scripts':'Selvstendige skript'}</h2>
+    <div class="ps-filters">
+      <label>{en?'Search scripts':'Søk i skript'}<input type="search" data-ps-search placeholder={en?'e.g. files, backup, ports':'f.eks. filer, backup, porter'}/></label>
+      <label>{en?'Category':'Kategori'}<select data-ps-category><option value="all">{en?'All categories':'Alle kategorier'}</option>{categories.map(c=><option value={c.id}>{en?c.en:c.no}</option>)}</select></label>
+    </div>
+    <p class="ps-meta" aria-live="polite"><span data-ps-count>{tools.length}</span> {en?'matching scripts':'skript funnet'}</p>
+    <div class="ps-list">
+      {tools.map(tool=><article class="ps-tool" data-ps-tool data-category={tool.category} data-search={Object.values(tool).join(' ').toLowerCase()}>
+        <h3>{tool.title}</h3>
+        <p>{en?tool.description:tool.no}</p>
+        <p class="ps-meta">{risks[tool.risk]} · v{tool.version} · {tool.id}.ps1</p>
+        {'limits' in tool && <p class="ps-meta" lang="en">{tool.limits}</p>}
+        <div class="ps-links"><a href={base+tool.id+'.ps1'} download={tool.id+'.ps1'}>{en?'Download .ps1':'Last ned .ps1'} ↓</a><a href={base+tool.id+'.source.txt'}>{en?'Inspect source':'Les kildekode'}</a></div>
+      </article>)}
+    </div>
+  </section>
+  <section aria-labelledby="ps-commands">
+    <h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2>
+    <p>{en?'Copy a command into PowerShell. Review it first. The DNS and TCP commands contact the host you enter. Git requires an existing Git installation.':'Kopier en kommando til PowerShell. Les den først. DNS- og TCP-kommandoene kontakter verten du oppgir. Git krever at Git er installert.'}</p>
+    <div class="ps-list">
+      {commands.map(command=><article class="ps-tool"><h3>{en?command.title:command.no}</h3><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command} data-done={en?'Copied':'Kopiert'} data-failed={en?'Select and copy the text manually':'Marker og kopier teksten manuelt'}>{en?'Copy command':'Kopier kommando'}</button></article>)}
+    </div>
+    <p data-ps-copy-status role="status" class="ps-meta"></p>
+  </section>
+  <section class="ps-footer"><strong>Developed by Holf Services</strong><p class="ps-links"><a href="https://holf.services">holf.services</a> · <a href="https://github.com/ruishinor">GitHub</a> · <a href="https://www.linkedin.com/in/alexander-holf/">LinkedIn</a></p><p>{en?'Found this useful? Have suggestions for another kit, or a similar challenge you would like to solve?':'Var dette nyttig? Har du forslag til en annen verktøypakke, eller en lignende utfordring du vil løse?'} <a href={en?'/en/contact/':'/no/kontakt/'}>{en?'Get in touch.':'Ta kontakt.'}</a></p></section>
+</div>
+<script>
+  const search=document.querySelector<HTMLInputElement>('[data-ps-search]');
+  const category=document.querySelector<HTMLSelectElement>('[data-ps-category]');
+  const count=document.querySelector<HTMLElement>('[data-ps-count]');
+  const cards=[...document.querySelectorAll<HTMLElement>('[data-ps-tool]')];
+  function filter(){
+    const q=search?.value.trim().toLowerCase() ?? '';
+    let visible=0;
+    for(const card of cards){
+      const show=(category?.value==='all'||card.dataset.category===category?.value) && (card.dataset.search??'').includes(q);
+      card.hidden=!show;
+      if(show)visible++;
+    }
+    if(count)count.textContent=String(visible);
+  }
+  search?.addEventListener('input',filter); category?.addEventListener('change',filter);
+  const status=document.querySelector<HTMLElement>('[data-ps-copy-status]');
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-ps-copy]')){
+    button.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(button.dataset.psCopy??'');if(status)status.textContent=button.dataset.done??'Copied';}
+      catch{if(status)status.textContent=button.dataset.failed??'Copy manually';}
+    });
+  }
+</script>
+<style>
+  .ps-kit{display:grid;gap:2.25rem;min-width:0}
+  .ps-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,150px);gap:1.2rem;align-items:center}
+  .ps-kit section{min-width:0}
+  .ps-packs,.ps-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .ps-pack,.ps-tool,.ps-footer{border:1px solid var(--line-strong);border-radius:var(--radius);padding:1rem;background:var(--surface);min-width:0}
+  .ps-pack{display:grid;gap:.4rem;align-content:start}
+  .ps-pack h3,.ps-tool h3{font-size:1.1rem;margin:.35rem 0}
+  .ps-meta{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+  .ps-links{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
+  .ps-kit a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+  .ps-filters{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+  .ps-filters label{display:grid;gap:.3rem;min-width:0}
+  .ps-filters input,.ps-filters select,.ps-tool button{color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:.65rem;min-height:44px;min-width:0;font:inherit}
+  .ps-tool button{cursor:pointer}
+  .ps-tool[hidden]{display:none}
+  .ps-kit pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:.7rem;background:var(--surface-strong);border-radius:var(--radius-sm)}
+  .ps-kit code{overflow-wrap:anywhere}
+  .ps-kit summary{cursor:pointer;min-height:44px}
+  @media(max-width:680px){.ps-packs,.ps-list,.ps-filters{grid-template-columns:minmax(0,1fr)}.ps-intro{grid-template-columns:minmax(0,1fr)}}
+</style>
