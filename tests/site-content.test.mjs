@@ -409,12 +409,15 @@ const browserGates = workflowSteps
   .map((step, index) => ({step, index}))
   .filter(({step}) => step.split(/\r?\n/).some(line => line.trim() === 'run: npm run test:e2e:matrix'));
 assert.equal(browserGates.length, 2, 'Separate PR and full-release browser gates are required');
-const prGate = browserGates.find(({step}) => /^\s*if:\s*github\.event_name\s*==\s*'pull_request'\s*$/m.test(step));
-const releaseGate = browserGates.find(({step}) => /^\s*if:\s*github\.event_name\s*!=\s*'pull_request'\s*$/m.test(step));
-assert.ok(prGate, 'PR browser gate is required');
-assert.ok(releaseGate, 'Non-PR full browser gate is required');
-assert.match(prGate.step, /^\s*HOLF_E2E_TIER:\s*pr\s*$/m, 'PR gate must select focused tier');
+const conditionFor = step => step.match(/^\s*if:\s*(.+)$/m)?.[1].trim();
+const prGate = browserGates.find(({step}) => conditionFor(step) === "github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/main'");
+const releaseGate = browserGates.find(({step}) => conditionFor(step) === "github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'");
+assert.ok(prGate, 'Development browser gate must cover PRs and non-main pushes');
+assert.ok(releaseGate, 'Full browser gate must cover main pushes and manual certification');
+assert.match(prGate.step, /^\s*HOLF_E2E_TIER:\s*pr\s*$/m, 'Development gate must select focused tier');
 assert.doesNotMatch(releaseGate.step, /HOLF_E2E_TIER:\s*pr/, 'Release gate must not inherit focused PR tier');
+assert.match(workflow, /^  push:\s*\n    branches: \['\*\*'\]\s*\n  pull_request:\s*\n  workflow_dispatch:/m, 'Validation must cover all branches, PRs and manual certification');
+assert.equal(vercel.git?.deploymentEnabled, false, 'Automatic Git-triggered deployments must remain disabled');
 for (const {step, index} of browserGates) {
   assert.ok(index > stepFor('npm run test:dist') && index < stepFor('npm run budget:check'),
     'Browser gates must follow built output validation and precede asset budgets');
