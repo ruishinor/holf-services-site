@@ -72,7 +72,7 @@ THIS LICENSE EXCLUDES OR LIMITS RIGHTS OR LIABILITY THAT CANNOT LAWFULLY BE
 EXCLUDED OR LIMITED.
 
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess=$true,ConfirmImpact='Medium')]
 param(
     [string]$Path,
     [string[]]$Files,
@@ -90,11 +90,22 @@ function Read-Value([string]$Value,[string]$Prompt) {
     if ([string]::IsNullOrWhiteSpace($Value)) { throw 'Cancelled: no value supplied.' }
     return $Value.Trim().Trim('"')
 }
+function Assert-OrdinaryPath([string]$Path) {
+    $current = $Path
+    while ($current) {
+        $item = Get-Item -LiteralPath $current -Force -ErrorAction Stop
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Path contains a link or junction: $current" }
+        $parent = [IO.Path]::GetDirectoryName($current)
+        if (!$parent -or $parent -eq $current) { break }
+        $current = $parent
+    }
+}
 function Get-LocationPath([string]$Value,[string]$Prompt,[switch]$File) {
     $value = Read-Value $Value $Prompt
     $item = Get-Item -LiteralPath $value -Force -ErrorAction Stop
     if ($item.PSProvider.Name -ne 'FileSystem' -or ($File -and $item.PSIsContainer) -or (!$File -and !$item.PSIsContainer)) { throw "Wrong path type: $value" }
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Links and junctions are not accepted as roots.' }
+    Assert-OrdinaryPath $item.FullName
     return $item.FullName
 }
 function Get-NewPath([string]$Value,[string]$Prompt) {
@@ -105,6 +116,7 @@ function Get-NewPath([string]$Value,[string]$Prompt) {
     if (Test-Path -LiteralPath $full) { throw "Output already exists: $full" }
     $parent = Get-Item -LiteralPath ([IO.Path]::GetDirectoryName($full)) -Force
     if (!$parent.PSIsContainer -or ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Choose an existing ordinary output folder.' }
+    Assert-OrdinaryPath $parent.FullName
     return $full
 }
 function Get-TreeFiles([string]$Root,[string[]]$Exclude = @()) {
@@ -159,9 +171,10 @@ function New-Zip([string]$Destination,[string]$Root,$Files) {
     try {
         $stream = [IO.File]::Open($Destination,[IO.FileMode]::CreateNew,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
         $created = $true
-        $archive = New-Object IO.Compression.ZipArchive($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
+        $archive = [IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
         $i = 0
         foreach ($file in $Files) {
+            Assert-OrdinaryPath $file.FullName
             $name = (Get-RelativeName $Root $file.FullName).Replace('\','/')
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$file.FullName,$name,[IO.Compression.CompressionLevel]::Optimal)
             $i++; Show-Step $i $Files.Count 'Archiving'
@@ -195,13 +208,17 @@ try {
         $name=$name.Replace('/','\')
         if (!$available.ContainsKey($name) -or $name -match '(?i)(^|[\\/])(?:\.env[^\\/]*|[^\\/]*credential[^\\/]*|[^\\/]*secret[^\\/]*|id_rsa|id_ed25519)(?:[\\/]|$)' -or [IO.Path]::GetExtension($name) -notin @('.py','.js','.ts','.json','.md','.txt','.html','.css','.cs','.ps1','.toml','.yaml','.yml')) {throw "Not an allowed source file: $name"}
         if ($available[$name].Length -gt 1MB) {throw "File exceeds 1 MB: $name"}
+        $source = [IO.File]::ReadAllText($available[$name].FullName)
+        if ($source -match ('-----BEGIN (?:RSA |EC |OPENSSH )?'+'PRIVATE KEY-----') -or $source -match '(?:gh[opsu]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16})' -or $source -match '(?i)(?:api[_-]?key|password|client[_-]?secret|access[_-]?token)\s*[:=]\s*["'']?[A-Za-z0-9_./+=-]{12,}') { throw "Potential credential in $name. Review and sanitize manually." }
         $available[$name]
     })
     if (!$selected.Count) {throw 'No files selected.'}
     $selected | ForEach-Object { Write-Host ('  '+(Get-RelativeName $root $_.FullName)) }
     Write-Host 'Review contents manually before sharing. Secrets can occur in any source file.'
-    if (!$Apply -and ($NonInteractive -or !(Confirm-Action 'Package these files?'))) {Write-Host 'Preview only.';return}
-    New-Zip $out $root $selected
-    Write-Host "Package saved: $out"
+    if (!$WhatIfPreference -and !$Apply -and ($NonInteractive -or !(Confirm-Action 'Package these files?'))) {Write-Host 'Preview only.';return}
+    if ($PSCmdlet.ShouldProcess($out,'Create review ZIP')) {
+        New-Zip $out $root $selected
+        Write-Host "Package saved: $out"
+    }
 
 } finally { Write-Footer }

@@ -72,7 +72,7 @@ THIS LICENSE EXCLUDES OR LIMITS RIGHTS OR LIABILITY THAT CANNOT LAWFULLY BE
 EXCLUDED OR LIMITED.
 
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess=$true,ConfirmImpact='Medium')]
 param(
     [string]$Path,
     [string]$Prefix,
@@ -90,11 +90,22 @@ function Read-Value([string]$Value,[string]$Prompt) {
     if ([string]::IsNullOrWhiteSpace($Value)) { throw 'Cancelled: no value supplied.' }
     return $Value.Trim().Trim('"')
 }
+function Assert-OrdinaryPath([string]$Path) {
+    $current = $Path
+    while ($current) {
+        $item = Get-Item -LiteralPath $current -Force -ErrorAction Stop
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Path contains a link or junction: $current" }
+        $parent = [IO.Path]::GetDirectoryName($current)
+        if (!$parent -or $parent -eq $current) { break }
+        $current = $parent
+    }
+}
 function Get-LocationPath([string]$Value,[string]$Prompt,[switch]$File) {
     $value = Read-Value $Value $Prompt
     $item = Get-Item -LiteralPath $value -Force -ErrorAction Stop
     if ($item.PSProvider.Name -ne 'FileSystem' -or ($File -and $item.PSIsContainer) -or (!$File -and !$item.PSIsContainer)) { throw "Wrong path type: $value" }
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Links and junctions are not accepted as roots.' }
+    Assert-OrdinaryPath $item.FullName
     return $item.FullName
 }
 function Get-NewPath([string]$Value,[string]$Prompt) {
@@ -105,6 +116,7 @@ function Get-NewPath([string]$Value,[string]$Prompt) {
     if (Test-Path -LiteralPath $full) { throw "Output already exists: $full" }
     $parent = Get-Item -LiteralPath ([IO.Path]::GetDirectoryName($full)) -Force
     if (!$parent.PSIsContainer -or ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Choose an existing ordinary output folder.' }
+    Assert-OrdinaryPath $parent.FullName
     return $full
 }
 function Get-TreeFiles([string]$Root,[string[]]$Exclude = @()) {
@@ -159,9 +171,10 @@ function New-Zip([string]$Destination,[string]$Root,$Files) {
     try {
         $stream = [IO.File]::Open($Destination,[IO.FileMode]::CreateNew,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
         $created = $true
-        $archive = New-Object IO.Compression.ZipArchive($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
+        $archive = [IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create,$true)
         $i = 0
         foreach ($file in $Files) {
+            Assert-OrdinaryPath $file.FullName
             $name = (Get-RelativeName $Root $file.FullName).Replace('\','/')
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$file.FullName,$name,[IO.Compression.CompressionLevel]::Optimal)
             $i++; Show-Step $i $Files.Count 'Archiving'
@@ -199,12 +212,15 @@ try {
     })
     $plan | Format-Table -AutoSize | Out-Host
     if (!$plan.Count) { Write-Host 'Nothing to rename.'; return }
-    if (!$Apply -and ($NonInteractive -or !(Confirm-Action "Rename $($plan.Count) files?"))) { Write-Host 'Preview only; nothing changed.'; return }
+    if (!$WhatIfPreference -and !$Apply -and ($NonInteractive -or !(Confirm-Action "Rename $($plan.Count) files?"))) { Write-Host 'Preview only; nothing changed.'; return }
     $done=0
     foreach ($row in $plan) {
         # File.Move refuses an existing target even if created since preview.
-        [IO.File]::Move($row.Source,$row.Target)
-        $done++; Show-Step $done $plan.Count 'Renaming'
+        if ($PSCmdlet.ShouldProcess($row.Source, ('Rename to '+$row.Target))) {
+            Assert-OrdinaryPath $row.Source
+            [IO.File]::Move($row.Source,$row.Target)
+            $done++; Show-Step $done $plan.Count 'Renaming'
+        }
     }
     Write-Host "Renamed $done files. If interrupted, previous renames remain."
 
