@@ -1370,6 +1370,14 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       const href = await link.getAttribute('href');
       await expect(page.locator(href)).toHaveCount(1);
     }
+    const story = page.locator('.background-bridge-text');
+    const parts = story.locator('li.background-story-column');
+    await expect(story).toHaveRole('list');
+    await expect(parts).toHaveCount(2);
+    await expect(parts.locator('.background-story-number')).toHaveText(['01', '02']);
+    const locale = route.startsWith('/no/') ? 'no' : 'en';
+    const originalParagraphs = readContentJson(`copy.${locale}.json`).bridge.intro.split(/\n{2,}/).map(p => p.replace(/\*/g, '').trim());
+    expect((await parts.locator('p').allTextContents()).map(p => p.trim())).toEqual(originalParagraphs);
     await expect(page.locator('.background-entry')).toHaveCount(12);
     await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
     await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
@@ -1399,6 +1407,13 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       const tracks = (selector) => page.locator(selector).evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
       expect(await tracks('.background-entries--work')).toBe(width >= 980 ? 2 : 1);
       expect(await tracks('.background-bridge-text')).toBe(width >= 980 ? 2 : 1);
+      const [first, second] = await Promise.all([parts.first().boundingBox(), parts.last().boundingBox()]);
+      if (width >= 980) {
+        expect(first.x).toBeLessThan(second.x);
+        expect(Math.abs(first.y - second.y)).toBeLessThanOrEqual(1);
+      } else {
+        expect(first.y + first.height).toBeLessThanOrEqual(second.y + 1);
+      }
       expect(await tracks('.background-entries--education')).toBe(width >= 980 ? 2 : 1);
       expect(await tracks('.background-entries--community-other')).toBe(width >= 980 ? 2 : 1);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -1417,14 +1432,31 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
         headerBackground: getComputedStyle(header).backgroundImage, titleSize: parseFloat(getComputedStyle(heading).fontSize),
         metaSize: parseFloat(getComputedStyle(date).fontSize), sticky: getComputedStyle(document.querySelector('.background-navigation')).position };
     });
-    expect(layout.main).toBeLessThanOrEqual(1441);
-    expect(layout.main).toBeGreaterThanOrEqual(1439);
+    expect(Math.abs(layout.main - 1440)).toBeLessThanOrEqual(1);
     expect(layout.storyHeight).toBeLessThan(600);
     expect(layout.educationHeight).toBeLessThan(760);
     expect(layout.headerBackground).toContain('linear-gradient');
     expect(Math.abs(layout.main - layout.contact)).toBeLessThanOrEqual(1);
     expect(layout.titleSize).toBeGreaterThan(layout.metaSize);
     expect(layout.sticky).toBe('sticky');
+    // Measure real usable viewport, not just document width, at representative desktop sizes.
+    for (const [width, height] of [[1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      const dimensions = await page.evaluate(() => {
+        const header = document.querySelector('.site-header').getBoundingClientRect().height;
+        const nav = document.querySelector('.background-navigation').getBoundingClientRect().height;
+        const available = window.innerHeight - header - nav - 24;
+        return {
+          available,
+          story: document.querySelector('.background-bridge').getBoundingClientRect().height,
+          sections: [...document.querySelectorAll('.background-group')].map(node => ({ id: node.getAttribute('aria-labelledby'), height: node.getBoundingClientRect().height }))
+        };
+      });
+      expect(dimensions.story, `${route} narrative at ${width}x${height}`).toBeLessThanOrEqual(dimensions.available);
+      for (const section of dimensions.sections) {
+        expect(section.height, `${route} ${section.id} at ${width}x${height}`).toBeLessThanOrEqual(dimensions.available);
+      }
+    }
     const educationLink = nav.locator('a[href="#background-education"]');
     await educationLink.focus();
     await page.keyboard.press('Enter');
