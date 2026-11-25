@@ -2,9 +2,13 @@ name: PowerShell Toolkit
 "on":
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: powershell-toolkit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   toolkit:
     runs-on: windows-latest

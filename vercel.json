@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": false
+  },
   "redirects": [
     { "source": "/en/work", "destination": "/en/projects/", "permanent": true },
     { "source": "/en/work/", "destination": "/en/projects/", "permanent": true },

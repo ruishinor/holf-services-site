@@ -542,7 +542,7 @@ npm run validate
 npm audit --audit-level=high
 ```
 
-Push a feature branch, require hosted CI, deploy the exact tested commit to a protected Vercel preview, and run `npm run preview:verify -- DEPLOYMENT_ID`. Production is promoted only after the preview and pull-request acceptance record match that commit.
+Development pushes run GitHub CI without automatically deploying to Vercel. Create a protected preview only at a consolidated review milestone. Full release certification and an explicit production deployment are required; follow [the controlled release procedure](docs/RELEASE.md).
 
 ## Recovery and rollback
 

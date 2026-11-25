@@ -2,8 +2,9 @@ name: Validate
 
 "on":
   push:
-    branches: [main, 'stabilization/**', 'cx/**']
+    branches: ['**']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -82,17 +83,17 @@ jobs:
         run: |
           node -e "const fs = require('node:fs'); const { chromium, firefox, webkit } = require('@playwright/test'); for (const browser of [chromium, firefox, webkit]) { const executable = browser.executablePath(); if (!fs.existsSync(executable)) { console.error('Missing browser binary: ' + executable); process.exitCode = 1; } else { console.log('Ready: ' + executable); } }"
 
-      # PR: 2 full-engine profiles + Firefox/WebKit security/utility smoke.
-      # Push/release: preserve the full four-engine test matrix and viewport sweep.
-      - name: Validate PR browser behavior and security contracts
-        if: github.event_name == 'pull_request'
+      # Routine development: the existing PR-tier browser matrix.
+      # Main pushes and deliberate manual certification: full release matrix.
+      - name: Validate development browser behavior and security contracts
+        if: github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/main'
         env:
           HOME: /root
           HOLF_E2E_TIER: pr
         run: npm run test:e2e:matrix
 
       - name: Validate full release browser matrix
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
         env:
           HOME: /root
         run: npm run test:e2e:matrix
