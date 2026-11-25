@@ -1,5 +1,5 @@
 ---
-import { homeHrefFor, local } from '../lib/i18n';
+import { homeHrefFor, local, routesFor } from '../lib/i18n';
 import backgroundData from '../content/background.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -12,18 +12,24 @@ type SiteCopy = typeof import('../content/copy.en.json');
 interface Props { lang: 'en' | 'no'; copy: SiteCopy; }
 const { lang, copy } = Astro.props;
 const alternateHref = lang === 'no' ? '/en/background/' : '/no/bakgrunn/';
-const backgroundSections = backgroundData.sections;
+type LocalizedText = { en: string; no: string };
+type BackgroundItem = { period: string; title: LocalizedText; text: LocalizedText; context?: LocalizedText; qualification?: LocalizedText; achievement?: LocalizedText };
+type BackgroundSection = { id: string; title: LocalizedText; intro: LocalizedText; items: BackgroundItem[] };
+const backgroundSections: BackgroundSection[] = backgroundData.sections;
+const labels = lang === 'no'
+  ? { navigation: 'På denne siden', intro: 'Introduksjon', achievement: 'Akademisk arbeid', community: 'Mer om fellesskap og initiativer' }
+  : { navigation: 'On this page', intro: 'Introduction', achievement: 'Academic work', community: 'More about community and initiatives' };
 ---
 <a class="skip-link" href="#main-content"><InlineStrong text={copy.ui.skip} /></a>
 <div id="top"></div>
 <SiteHeader lang={lang} copy={copy} currentPage="background" alternateHref={alternateHref} />
-<main id="main-content" class="page-main" tabindex="-1">
+<main id="main-content" class="page-main background-page" tabindex="-1">
   <PageTools lang={lang} copy={copy} fallbackHref={homeHrefFor(lang)} />
 
-  <section class="page-hero page-hero-split section-shell">
+  <section id="background-introduction" class="page-hero page-hero-split section-shell" aria-labelledby="background-page-title">
     <div>
       <p class="eyebrow"><InlineStrong text={copy.background.eyebrow} /></p>
-      <h1><InlineStrong text={copy.pages.background.title} /></h1>
+      <h1 id="background-page-title"><InlineStrong text={copy.pages.background.title} /></h1>
       <p><InlineStrong text={copy.pages.background.intro} /></p>
     </div>
     <figure class="page-hero-media">
@@ -37,8 +43,18 @@ const backgroundSections = backgroundData.sections;
     </figure>
   </section>
 
+  <nav class="background-navigation section-shell" aria-label={labels.navigation}>
+    <span>{labels.navigation}</span>
+    <ul>
+      <li><a href="#background-introduction">{labels.intro}</a></li>
+      {backgroundSections.map((section) => (
+        <li><a href={`#background-${section.id}`}><InlineStrong text={local(section.title, lang)} /></a></li>
+      ))}
+    </ul>
+  </nav>
+
 <section class="background-bridge section-shell" aria-labelledby="background-bridge-title">
-  <div class="background-bridge-copy" data-reveal>
+  <div class="background-bridge-copy">
     <div class="background-bridge-heading">
       <p class="eyebrow"><InlineStrong text={copy.bridge.eyebrow} /></p>
       <h2 id="background-bridge-title">
@@ -60,23 +76,35 @@ const backgroundSections = backgroundData.sections;
 
       return (
         <section class="background-group section-shell" aria-labelledby={headingId}>
-          <header class="background-group-header" data-reveal>
+          <header class="background-group-header">
             <h2 id={headingId}><InlineStrong text={local(section.title, lang)} /></h2>
             <p><InlineStrong text={local(section.intro, lang)} /></p>
           </header>
 
-          <div class="timeline">
-            {section.items.map((item, index) => (
-              <article data-reveal>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <time>{item.period}</time>
-                <div>
+          <div class:list={['background-entries', `background-entries--${section.id}`]}>
+            {section.items.map((item) => (
+              <article class="background-entry">
+                <div class="background-entry-meta">
+                  <span class="background-period">{item.period}</span>
+                  {item.qualification && <span class="background-qualification"><InlineStrong text={local(item.qualification, lang)} /></span>}
+                </div>
+                <div class="background-entry-content">
                   <h3><InlineStrong text={local(item.title, lang)} /></h3>
-                  <p><InlineStrong text={local(item.text, lang)} /></p>
+                  {item.context && <p class="background-context"><InlineStrong text={local(item.context, lang)} /></p>}
+                  <p class="background-description"><InlineStrong text={local(item.text, lang)} /></p>
+                  {item.achievement && (
+                    <div class="background-achievement">
+                      <span>{labels.achievement}</span>
+                      <p><InlineStrong text={local(item.achievement, lang)} /></p>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
           </div>
+          {section.id === 'community-other' && (
+            <a class="section-link background-community-link" href={routesFor(lang).community}>{labels.community}</a>
+          )}
         </section>
       );
     })}
@@ -85,88 +113,159 @@ const backgroundSections = backgroundData.sections;
 <SiteFooter lang={lang} copy={copy} />
 
 <style>
+  .background-page .section-shell { max-width: 82.5rem; }
+  .background-page [id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+  .background-page .page-hero-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+
+  .background-page .page-hero h1 {
+    font-size: clamp(2.15rem, 3.25vw, 2.75rem);
+    line-height: 1.13;
+  }
+
+  .background-page .page-hero-media { max-width: 36rem; justify-self: end; }
+  .background-page .page-hero-media figcaption { color: var(--muted); font-size: .875rem; margin-top: .5rem; }
+
+  .background-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem 1.25rem;
+    padding-block: .6rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .background-navigation > span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    font-weight: 650;
+  }
+
+  .background-navigation ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .background-navigation a, .background-community-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: .25em;
+  }
+
+  .background-navigation a:hover, .background-navigation a:focus-visible,
+  .background-community-link:hover, .background-community-link:focus-visible {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .background-bridge {
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .background-bridge-copy {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .background-bridge-heading h2, .background-group-header h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 2.5vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .background-bridge-heading h2 { margin-top: .75rem; }
+  .background-bridge-text { display: grid; gap: .85rem; max-width: 70ch; }
+  .background-bridge-text p { margin: 0; font-size: 1.0625rem; line-height: 1.65; }
+
   .background-groups {
     display: grid;
-    gap: clamp(3.5rem, 8vw, 6rem);
+    gap: clamp(2.75rem, 5vw, 4rem);
+    padding-block: clamp(2.75rem, 5vw, 4rem);
   }
 
-  .background-group {
+  .background-group { display: grid; gap: 1.5rem; }
+  .background-group-header { max-width: 70ch; }
+  .background-group-header p { margin: .55rem 0 0; font-size: 1rem; line-height: 1.6; }
+
+  .background-entries {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
   }
 
-  .background-group-header {
-    max-width: 52rem;
+  .background-entries--work { grid-template-columns: minmax(0, 1fr); }
+
+  .background-entry {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: .55rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
   }
 
-  .background-group-header h2,
-  .background-group-header p {
-    margin: 0;
+  .background-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.45;
   }
 
-  .background-group-header p {
-    max-width: 70ch;
-    margin-top: 0.75rem;
+  .background-period { font-family: var(--font-mono); font-weight: 650; }
+  .background-qualification { font-weight: 600; }
+  .background-entry-content { min-width: 0; }
+  .background-entry h3 { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.25; text-wrap: pretty; }
+  .background-context { margin: .35rem 0 0; color: var(--text); font-size: 1rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+  .background-description { margin: .65rem 0 0; max-width: 72ch; font-size: 1.0625rem; line-height: 1.6; overflow-wrap: anywhere; }
+
+  .background-entries--work .background-entry {
+    grid-template-columns: minmax(6rem, .18fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    padding-block: 1.5rem;
   }
 
-.background-group .timeline article > span {
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.35;
-}
+  .background-entries--work .background-entry-meta { align-self: start; padding-top: .2rem; }
 
-.background-group .timeline time {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 650;
-  line-height: 1.4;
+  .background-achievement {
+    margin-top: 1rem;
+    max-width: 72ch;
+    padding: .75rem 1rem;
+    background: var(--surface-strong);
+    border-left: 3px solid var(--accent);
   }
 
-.background-bridge {
-  padding-block: clamp(2.75rem, 4vw, 4rem);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
+  .background-achievement > span { color: var(--text); font-size: .875rem; font-weight: 650; }
+  .background-achievement p { margin: .2rem 0 0; font-size: 1rem; line-height: 1.55; }
 
-.background-bridge-copy {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(3rem, 7vw, 7rem);
-  align-items: start;
-}
+  .background-entries--community-other .background-entry h3 { font-size: clamp(1.2rem, 1.6vw, 1.375rem); }
+  .background-community-link { justify-self: start; }
 
-.background-bridge-heading {
-  max-width: 34rem;
-}
-
-.background-bridge-heading h2 {
-  margin: 1rem 0 0;
-  font-size: clamp(2rem, 3vw, 3.2rem);
-}
-
-.background-bridge-text {
-  display: grid;
-  gap: 1rem;
-  max-width: 70ch;
-}
-
-.background-bridge-text p {
-  margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.7;
-}
-
-@media (max-width: 800px) {
-  .background-bridge-copy {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  @media (max-width: 900px) {
+    .background-page .page-hero-split, .background-bridge-copy { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .background-page .page-hero-media { justify-self: start; }
   }
 
-  .background-bridge-heading {
-    max-width: none;
+  @media (max-width: 767px) {
+    .background-entries, .background-entries--work .background-entry { grid-template-columns: minmax(0, 1fr); }
+    .background-entries--work .background-entry-meta { padding-top: 0; }
+    .background-navigation { align-items: flex-start; }
+    .background-navigation > span { width: 100%; }
+    .background-navigation ul { gap: 0 .9rem; }
+    .background-entry { padding-block: 1.25rem; }
   }
-}
 </style>
