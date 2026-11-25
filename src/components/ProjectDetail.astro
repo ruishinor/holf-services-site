@@ -1,6 +1,7 @@
 ---
 import { homeHrefFor, local } from '../lib/i18n';
 import projects from '../content/projects.json';
+import site from '../content/site.json';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import PageTools from './PageTools.astro';
@@ -43,8 +44,11 @@ const externalLinks = ('links' in project && Array.isArray(project.links) ? proj
 const tagsByLanguage = ('tagsByLanguage' in project ? project.tagsByLanguage : undefined) as Record<'en' | 'no', string[]> | undefined;
 const tags = tagsByLanguage?.[lang] ?? project.tags;
 const showcase = ('showcase' in project ? project.showcase : undefined) as Showcase | undefined;
-const hasProjectLinks = Boolean(project.url || externalLinks.length > 0);
 const isProgressPal = project.slug === 'progresspal';
+const hasProjectLinks = isProgressPal || Boolean(project.url || externalLinks.length > 0);
+const accessSubject = lang === 'no' ? 'Foresp\u00f8rsel om tilgang til ProgressPal' : 'ProgressPal access request';
+const accessBody = lang === 'no' ? 'Hei,\n\nJeg \u00f8nsker \u00e5 be om tilgang til ProgressPal.\n\nNavn:\nForm\u00e5l:\n\nVennlig hilsen\n' : 'Hello,\n\nI would like to request access to ProgressPal.\n\nName:\nPurpose:\n\nBest regards,\n';
+const accessHref = `mailto:${site.identity.email}?subject=${encodeURIComponent(accessSubject)}&body=${encodeURIComponent(accessBody)}`;
 const fields = [
   ['problem', copy.ui.problem],
   ['evidence', copy.ui.evidence],
@@ -78,9 +82,10 @@ const visibleFields = isProgressPal ? [fields[0], fields[3], fields[2], fields[4
         <div class="project-detail-actions">
           {externalLinks.length > 0 && !isProgressPal && <p class="project-detail-actions-label"><InlineStrong text={copy.ui.publicEventPages} /></p>}
           <div class="project-detail-action-links">
-            {project.url && <a class:list={['button', isProgressPal ? 'button-primary' : 'button-secondary']} href={project.url} target="_blank" rel="noopener noreferrer">{isProgressPal ? (lang === 'no' ? 'Åpne appen' : 'Open app') : <InlineStrong text={copy.publicSite} />} ↗</a>}
-            {externalLinks.map((link, index) => (
-              <a class:list={["button", isProgressPal && index === 0 ? "button-primary" : "button-secondary"]} href={link.url} target="_blank" rel="noopener noreferrer">
+            {isProgressPal && <a class="button button-primary" href={accessHref}>{lang === 'no' ? 'Be om tilgang' : 'Request access'} ↗</a>}
+            {!isProgressPal && project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.publicSite} /> ↗</a>}
+            {!isProgressPal && externalLinks.map((link) => (
+              <a class="button button-secondary" href={link.url} target="_blank" rel="noopener noreferrer">
                 <InlineStrong text={local(link.label, lang)} /> ↗
               </a>
             ))}
