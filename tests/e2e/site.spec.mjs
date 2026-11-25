@@ -1678,3 +1678,31 @@ test('SimpleUtility mobile and tablet cards preserve usable reading width and di
     }
   }
 });
+
+
+test('SimpleUtility gallery screenshots use compact preview dimensions', async ({ page }) => {
+  for (const lang of ['en', 'no']) {
+    await page.goto('/'+lang+'/simpleutility/');
+    for (const width of [320, 390, 680, 900, 901, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sizes = await page.locator('.utility-card--gallery').evaluateAll(cards => cards.map(card => {
+        const style = getComputedStyle(card);
+        const innerWidth = card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const preview = card.querySelector('.utility-gallery-preview');
+        const img = preview.querySelector('img');
+        const primary = card.classList.contains('utility-card--primary');
+        const previousWidth = primary && window.innerWidth > 900
+          ? (innerWidth - parseFloat(style.columnGap)) * 1.35 / 2.35 : innerWidth;
+        return { ratio: preview.getBoundingClientRect().width / previousWidth,
+          imageWidth: img.getBoundingClientRect().width,
+          previewWidth: preview.getBoundingClientRect().width,
+          height: img.getBoundingClientRect().height, primary };
+      }));
+      for (const size of sizes) {
+        expect(size.ratio, lang + ' at ' + width).toBeLessThanOrEqual(.70);
+        expect(size.imageWidth).toBeLessThanOrEqual(size.previewWidth + 1);
+        if (size.primary) expect(size.height).toBeLessThanOrEqual(261);
+      }
+    }
+  }
+});
