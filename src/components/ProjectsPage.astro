@@ -11,6 +11,9 @@ import PageTools from './PageTools.astro';
 import UtilityCard from './utilities/UtilityCard.astro';
 import UtilityPreview from './utilities/UtilityPreview.astro';
 import { utilityTools } from '../content/utility-tools';
+import psTools from '../content/powershell-tools.json';
+import psCommands from '../content/powershell-commands.json';
+const projectUtilityPreviews = utilityTools.filter(tool => tool.standalone);
 import ProjectCard from './ProjectCard.astro';
 import InlineStrong from './InlineStrong.astro';
 
@@ -250,12 +253,12 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
         title="SimpleUtility"
         description={lang === 'no' ? 'Enkle verktøy for praktiske oppgaver, rett i nettleseren.' : 'Simple tools for everyday tasks, right in your browser.'}
         featured
-        hint={`${utilityTools.length} ${lang === 'no' ? 'verktøy · Rett i nettleseren' : 'tools · Browser-based'}`}
+        hint={lang === 'no' ? `${utilityTools.length} nettleserverktøy · ${psTools.length} PowerShell-skript · ${psCommands.length} hurtigkommandoer` : `${utilityTools.length} browser tools · ${psTools.length} PowerShell scripts · ${psCommands.length} quick commands`}
       >
-        {utilityTools.slice(0, utilityTools.length >= 4 ? 4 : 2).map(tool => (
+        {projectUtilityPreviews.slice(0, projectUtilityPreviews.length >= 4 ? 4 : 2).map(tool => (
           <span class="utility-feature-preview">
-            <UtilityPreview kind={tool.preview} slug={tool.slug} />
-            <small>{local(tool.shortTitle, lang)}</small>
+            <UtilityPreview kind={tool.preview} />
+            <small>{tool.preview === 'diagram' ? (lang === 'no' ? 'Diagrammer' : 'Diagrams') : local(tool.shortTitle, lang)}</small>
           </span>
         ))}
       </UtilityCard>
