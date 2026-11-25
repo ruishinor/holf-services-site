@@ -1426,3 +1426,20 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     }
   });
 }
+
+
+test('public site heading typography follows the Background editorial hierarchy', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const route of ['/en/', '/en/projects/', '/en/community/', '/en/background/', '/en/articles/', '/en/contact/', '/no/', '/no/prosjekter/', '/no/fellesskap/', '/no/bakgrunn/', '/no/artikler/', '/no/kontakt/']) {
+    await page.goto(route);
+    const h1 = page.locator('main h1').first();
+    await expect(h1).toBeVisible();
+    const metrics = await h1.evaluate(node => {
+      const style = getComputedStyle(node);
+      return { family: style.fontFamily, weight: style.fontWeight, leading: parseFloat(style.lineHeight) / parseFloat(style.fontSize) };
+    });
+    expect(metrics.family, route).toContain('Inter');
+    expect(metrics.weight, route).toBe('750');
+    expect(metrics.leading, route).toBeCloseTo(1.13, 2);
+  }
+});
