@@ -1379,6 +1379,14 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     const originalParagraphs = readContentJson(`copy.${locale}.json`).bridge.intro.split(/\n{2,}/).map(p => p.replace(/\*/g, '').trim());
     expect((await parts.locator('p').allTextContents()).map(p => p.trim())).toEqual(originalParagraphs);
     await expect(page.locator('.background-entry')).toHaveCount(12);
+    const sections = readContentJson('background.json').sections;
+    for (const section of sections) {
+      const group = page.locator(`.background-entries--${section.id}`);
+      await expect(group.locator('.background-column-label')).toHaveText(['01', '02']);
+      await expect(group.locator('.background-entry-number')).toHaveCount(0);
+      await expect(group.locator('.background-period')).toHaveText(section.items.map(item => item.period));
+      await expect(group.locator('.background-entry h3')).toHaveText(section.items.map(item => item.title[locale]));
+    }
     await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
     await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
     const achievements = page.locator('details.background-achievement');
@@ -1416,6 +1424,16 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       }
       expect(await tracks('.background-entries--education')).toBe(width >= 980 ? 2 : 1);
       expect(await tracks('.background-entries--community-other')).toBe(width >= 980 ? 2 : 1);
+      for (const section of sections) {
+        const columns = page.locator(`.background-entries--${section.id} .background-entry-column`);
+        const [a, b] = await Promise.all([columns.first().boundingBox(), columns.last().boundingBox()]);
+        if (width >= 980) {
+          expect(a.x).toBeLessThan(b.x);
+          expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1);
+        } else {
+          expect(a.y + a.height).toBeLessThanOrEqual(b.y + 1);
+        }
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(1);
     }
