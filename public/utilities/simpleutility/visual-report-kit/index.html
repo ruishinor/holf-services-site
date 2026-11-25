@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-4QSsiMqySvWTbAkv/8xJ/1N6Y3yl7x3Ls6xfXmLC/q8=&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data: blob:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; font-src &#x27;none&#x27;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual Report Kit</title>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-71x97pxk/dSfy7JBR5wXmIQGJiJJFp8+GUrXRpetgSQ=&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data: blob:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; font-src &#x27;none&#x27;"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual Report Kit</title>
 <style>
 :root{color-scheme:dark;font:15px/1.45 Arial,sans-serif;background:#151515;color:#ededed;--line:#383838;--panel:#202020}*{box-sizing:border-box}body{margin:0}header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:#bcbcbc}main{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);min-height:calc(100vh - 70px)}aside{padding:20px;border-right:1px solid var(--line);background:#191919}section{min-width:0;padding:20px}label{display:block;font-size:13px;color:#ccc;margin:10px 0 4px}input,select,textarea,button{font:inherit;color:inherit}input,select,textarea{width:100%;background:#101010;border:1px solid #454545;border-radius:5px;padding:8px;min-width:0}input[type=color]{padding:3px;height:35px}input[type=checkbox]{width:auto}textarea{resize:vertical;min-height:65px}button{cursor:pointer;background:#292929;border:1px solid #484848;border-radius:5px;padding:8px 11px}button:hover{background:#383838}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #93b4d0;outline-offset:2px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.group{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rowedit{display:grid;grid-template-columns:minmax(0,1fr) 80px 40px 35px;gap:5px;margin:5px 0;align-items:center}.rowedit button{padding:5px}.rowedit input{padding:6px}.rowedit input[type=color]{padding:2px}.metricedit{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:5px;margin:5px 0}.preview{background:#0e0e0e;margin-top:16px;overflow:hidden;min-height:80px}.preview svg{display:block;width:100%;height:auto}.preview.native{overflow:auto}.preview.native svg{width:auto;max-width:none}.status{min-height:21px;color:#bcbcbc;font-size:13px;margin-top:10px}.error{color:#fca5a5}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}details summary{cursor:pointer}#raw{font:12px/1.5 monospace;min-height:170px}#file{display:none}.fieldline{display:flex;gap:5px;align-items:center}.fieldline label{margin:0}.spacer{flex:1}@media(max-width:850px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}section{padding:12px}}@media print{@page{margin:8mm}body{background:#fff}header,aside,.preview-controls,.status{display:none!important}main,section{display:block;padding:0;margin:0;min-height:0}.preview{margin:0;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.preview svg,.preview.native svg{width:100%;height:auto;max-width:100%}}
  .hs-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:14px 20px;margin:16px auto 0;border-top:1px solid #7776;max-width:1600px;font:13px/1.6 system-ui,sans-serif;color:inherit}.hs-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.hs-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media print{.hs-credit{display:none!important}}
 </style></head><body>
 <header><div><h1>Visual Report Kit</h1><small>Six layouts · offline · Holf Services</small></div><small>Everything runs in this browser.</small></header>
-<main><aside aria-label="Report editor"><h2>Report settings</h2><label for="template">Visual layout</label><select id="template"></select><div class="toolbar" style="margin-top:8px"><button id="sample">Load reference example</button><button id="clear">Clear data</button></div><label for="heading">Heading</label><input id="heading"><div class="pair"><div><label for="unit">Unit</label><input id="unit" placeholder="e.g. GiB, %, kr"></div><div><label for="decimals">Decimal places</label><select id="decimals"><option value="auto">As entered</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div><label for="maximum">Bar scale maximum (blank = largest value)</label><input id="maximum" type="number" min="0" step="any" placeholder="Automatic"><div id="introWrap"><label for="intro">Introduction</label><textarea id="intro"></textarea></div><div class="group" id="kpiWrap"><h2>Key metrics</h2><div id="kpis"></div></div><div class="group"><div class="toolbar"><h2 style="margin:0">Bar rows</h2><span class="spacer"></span><button id="add">+ Row</button></div><small>Label · value · colour · remove. Drag-free ordering: use the up/down buttons below.</small><div id="rows"></div><div class="toolbar"><button id="up">Move selected up</button><button id="down">Move selected down</button></div></div><div class="group" id="totalWrap"><h2>Summary total</h2><label for="totalLabel">Total label</label><input id="totalLabel"><label for="totalValue">Total value (blank = sum)</label><input id="totalValue" type="number" min="0" step="any"></div><div class="group"><label for="note">Annotation / caveat</label><textarea id="note"></textarea><label for="closing">Closing paragraph</label><textarea id="closing"></textarea></div><div class="group"><details><summary>Import / edit structured data</summary><p class="muted">JSON: full report. CSV: label,value,color (optional colour). Import replaces rows; JSON replaces all settings.</p><textarea id="raw" aria-label="JSON or CSV data" spellcheck="false"></textarea><div class="toolbar"><button id="showJson">Get current JSON</button><button id="applyJson">Apply JSON / CSV</button><button id="openFile">Open file</button><input id="file" type="file" accept=".json,.csv,text/csv,application/json"></div></details></div></aside>
+<main><aside aria-label="Report editor"><h2>Report settings</h2><label for="template">Visual layout</label><select id="template"></select><label for="example">Example report</label><select id="example"></select><small>Choose a sample from any domain, or enter your own data.</small><div class="toolbar" style="margin-top:8px"><button id="sample">Load example</button><button id="clear">Clear data</button></div><label for="heading">Heading</label><input id="heading"><div class="pair"><div><label for="unit">Unit</label><input id="unit" placeholder="e.g. %, ms, h, NOK"></div><div><label for="decimals">Decimal places</label><select id="decimals"><option value="auto">As entered</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div><label for="maximum">Bar scale maximum (blank = largest value)</label><input id="maximum" type="number" min="0" step="any" placeholder="Automatic"><div id="introWrap"><label for="intro">Introduction</label><textarea id="intro"></textarea></div><div class="group" id="kpiWrap"><h2>Key metrics</h2><div id="kpis"></div></div><div class="group"><div class="toolbar"><h2 style="margin:0">Bar rows</h2><span class="spacer"></span><button id="add">+ Row</button></div><small>Label · value · colour · remove. Drag-free ordering: use the up/down buttons below.</small><div id="rows"></div><div class="toolbar"><button id="up">Move selected up</button><button id="down">Move selected down</button></div></div><div class="group" id="totalWrap"><h2>Summary total</h2><label for="totalLabel">Total label</label><input id="totalLabel"><label for="totalValue">Total value (blank = sum)</label><input id="totalValue" type="number" min="0" step="any"></div><div class="group"><label for="note">Annotation / caveat</label><textarea id="note"></textarea><label for="closing">Closing paragraph</label><textarea id="closing"></textarea></div><div class="group"><details><summary>Import / edit structured data</summary><p class="muted">JSON: full report. CSV: label,value,color (optional colour). Import replaces rows; JSON replaces all settings.</p><textarea id="raw" aria-label="JSON or CSV data" spellcheck="false"></textarea><div class="toolbar"><button id="showJson">Get current JSON</button><button id="applyJson">Apply JSON / CSV</button><button id="openFile">Open file</button><input id="file" type="file" accept=".json,.csv,text/csv,application/json"></div></details></div></aside>
 <section><div class="preview-controls"><div class="toolbar"><h2 style="margin:0">Report preview</h2><span class="spacer"></span><button id="svg">Save SVG</button><button id="png">Save PNG</button><button id="html">Save HTML</button><button id="json">Save JSON</button><button id="print">Print / PDF</button></div><div class="toolbar" style="margin-top:10px"><label class="fieldline"><input id="native" type="checkbox"> Reference-size preview</label><span class="spacer"></span><small id="dimensions"></small></div></div><div class="preview" id="preview"></div><p id="status" class="status" role="status" aria-live="polite"></p></section></main>
 <footer class="hs-credit" aria-label="Developer information"><strong>Developed by Holf Services</strong><span>SimpleUtility · <a href="https://holf.services/en/contact/" target="_blank" rel="noopener noreferrer">Get in touch</a> · <a href="https://github.com/RuishiNOR" target="_blank" rel="noopener noreferrer">RuishiNOR GitHub</a> · <a href="https://www.linkedin.com/in/alexanderholf/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://holf.services" target="_blank" rel="noopener noreferrer">holf.services</a></span><span>Non-commercial use only · Attribution required when publicly shared.</span></footer>
 <script>
@@ -13,340 +13,310 @@
 const C={bg:'#0e0e0e',text:'#ededed',muted:'#c2c2c2',red:'#dc2626',amber:'#d97706',green:'#16a34a',slate:'#64748b',track:'#1c1c1c',line:'#323232',positive:'#00bf63'};
 const row=(label,value,color=C.slate)=>({label,value,color});
 const samples={
-  "progression": {
-    "template": "progression",
-    "heading": "Free-space progression",
+  "target": {
+    "template": "target",
+    "heading": "Project readiness against targets",
     "intro": "",
-    "unit": "GiB",
-    "decimals": "2",
-    "maximum": 25,
+    "unit": "%",
+    "decimals": "auto",
+    "maximum": 100,
     "rows": [
       {
-        "label": "Before cleanup",
-        "value": "4",
+        "label": "Current readiness",
+        "value": "62",
+        "color": "#d97706"
+      },
+      {
+        "label": "Internal review threshold",
+        "value": "75",
         "color": "#64748b"
       },
       {
-        "label": "After initial dependencies",
-        "value": "6",
-        "color": "#64748b"
+        "label": "Pilot release target",
+        "value": "90",
+        "color": "#3b82f6"
       },
       {
-        "label": "After Playwright cleanup",
-        "value": "8",
-        "color": "#64748b"
-      },
-      {
-        "label": "After npm cache cleanup",
-        "value": "12",
-        "color": "#64748b"
-      },
-      {
-        "label": "After pip cache cleanup",
-        "value": "14",
-        "color": "#64748b"
-      },
-      {
-        "label": "After secondary caches",
-        "value": "16",
-        "color": "#64748b"
-      },
-      {
-        "label": "Current",
-        "value": "20",
+        "label": "Full readiness target",
+        "value": "100",
         "color": "#16a34a"
       }
     ],
     "kpis": [
       {
-        "label": "Total net space recovered",
-        "value": "16",
+        "label": "",
+        "value": "0",
         "color": "#00bf63"
       },
       {
-        "label": "Current free space",
-        "value": "20",
+        "label": "",
+        "value": "0",
         "color": "#ededed"
       }
     ],
     "totalLabel": "Total",
     "totalValue": null,
-    "note": "",
+    "note": "Illustrative targets for a sample project; readiness is a self-assessed measure.",
+    "closing": ""
+  },
+  "potential": {
+    "template": "potential",
+    "heading": "Application response time",
+    "intro": "",
+    "unit": "ms",
+    "decimals": "auto",
+    "maximum": 500,
+    "rows": [
+      {
+        "label": "Baseline median",
+        "value": "480",
+        "color": "#d97706"
+      },
+      {
+        "label": "After optimization",
+        "value": "260",
+        "color": "#16a34a"
+      },
+      {
+        "label": "Next performance target",
+        "value": "200",
+        "color": "#64748b"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "",
+        "value": "0",
+        "color": "#00bf63"
+      },
+      {
+        "label": "",
+        "value": "0",
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Lower is better. The target is a planning assumption, not a measured result.",
     "closing": ""
   },
   "opportunity": {
     "template": "opportunity",
-    "heading": "Remaining storage opportunity",
+    "heading": "Project workload allocation",
     "intro": "",
-    "unit": "GiB",
-    "decimals": "2",
-    "maximum": null,
-    "rows": [
-      {
-        "label": "Historical isolated validation",
-        "value": "8",
-        "color": "#64748b"
-      },
-      {
-        "label": "Historical release validation",
-        "value": "6",
-        "color": "#64748b"
-      },
-      {
-        "label": "Exact-commit validation",
-        "value": "3",
-        "color": "#64748b"
-      },
-      {
-        "label": "Archived downloads",
-        "value": "2",
-        "color": "#64748b"
-      }
-    ],
-    "kpis": [
-      {
-        "label": "",
-        "value": 0,
-        "color": "#00bf63"
-      },
-      {
-        "label": "",
-        "value": 0,
-        "color": "#ededed"
-      }
-    ],
-    "totalLabel": "Combined logical size",
-    "totalValue": null,
-    "note": "",
-    "closing": ""
-  },
-  "recovered": {
-    "template": "recovered",
-    "heading": "",
-    "intro": "",
-    "unit": "GiB",
-    "decimals": "2",
-    "maximum": null,
-    "rows": [
-      {
-        "label": "npm cache",
-        "value": "4",
-        "color": "#16a34a"
-      },
-      {
-        "label": "pip cache",
-        "value": "3",
-        "color": "#16a34a"
-      },
-      {
-        "label": "Playwright browsers",
-        "value": "2",
-        "color": "#16a34a"
-      },
-      {
-        "label": "Worktree dependencies",
-        "value": "1",
-        "color": "#16a34a"
-      }
-    ],
-    "kpis": [
-      {
-        "label": "Total net space recovered",
-        "value": "10",
-        "color": "#00bf63"
-      },
-      {
-        "label": "Available disk space",
-        "value": "20",
-        "color": "#ededed"
-      }
-    ],
-    "totalLabel": "Total",
-    "totalValue": null,
-    "note": "Example values for demonstration only.",
-    "closing": ""
-  },
-  "target": {
-    "template": "target",
-    "heading": "Recommended storage target",
-    "intro": "",
-    "unit": "GiB",
+    "unit": "h",
     "decimals": "auto",
-    "maximum": 50,
-    "rows": [
-      {
-        "label": "Current free space",
-        "value": "5",
-        "color": "#dc2626"
-      },
-      {
-        "label": "Short-term target",
-        "value": "15",
-        "color": "#d97706"
-      },
-      {
-        "label": "Preferred development headroom",
-        "value": "30",
-        "color": "#16a34a"
-      },
-      {
-        "label": "Comfortable development headroom",
-        "value": "50",
-        "color": "#16a34a"
-      }
-    ],
-    "kpis": [
-      {
-        "label": "",
-        "value": 0,
-        "color": "#00bf63"
-      },
-      {
-        "label": "",
-        "value": 0,
-        "color": "#ededed"
-      }
-    ],
-    "totalLabel": "Total",
-    "totalValue": null,
-    "note": "Practical working-space targets, not formal Windows requirements.",
-    "closing": "Review temporary files and archived projects before removing them."
-  },
-  "potential": {
-    "template": "potential",
-    "heading": "Remaining cleanup potential",
-    "intro": "",
-    "unit": "GiB",
-    "decimals": "2",
-    "maximum": 40,
-    "rows": [
-      {
-        "label": "Original free space",
-        "value": "4",
-        "color": "#dc2626"
-      },
-      {
-        "label": "Current free space",
-        "value": "20",
-        "color": "#16a34a"
-      },
-      {
-        "label": "Potential after validation cleanup",
-        "value": "35",
-        "color": "#64748b"
-      }
-    ],
-    "kpis": [
-      {
-        "label": "",
-        "value": 0,
-        "color": "#00bf63"
-      },
-      {
-        "label": "",
-        "value": 0,
-        "color": "#ededed"
-      }
-    ],
-    "totalLabel": "Total",
-    "totalValue": null,
-    "note": "Potential recovery assumes the remaining historical validation environments prove entirely redundant. This has not yet been established.",
-    "closing": ""
-  },
-  "inventory": {
-    "template": "inventory",
-    "heading": "Largest remaining storage consumers",
-    "intro": "Illustrative storage inventory for a sample workstation.",
-    "unit": "GiB",
-    "decimals": "2",
     "maximum": null,
     "rows": [
       {
-        "label": "Application data",
+        "label": "Implementation",
         "value": "18",
-        "color": "#d97706"
+        "color": "#3b82f6"
       },
       {
-        "label": "Archived projects",
-        "value": "12",
-        "color": "#64748b"
-      },
-      {
-        "label": "Media files",
-        "value": "9",
-        "color": "#64748b"
-      },
-      {
-        "label": "Build artifacts",
-        "value": "7",
-        "color": "#64748b"
-      },
-      {
-        "label": "Project assets",
-        "value": "6",
-        "color": "#64748b"
-      },
-      {
-        "label": "Dependency cache",
-        "value": "5",
-        "color": "#64748b"
-      },
-      {
-        "label": "Test fixtures",
-        "value": "4",
-        "color": "#64748b"
-      },
-      {
-        "label": "Working projects",
-        "value": "3",
-        "color": "#64748b"
-      },
-      {
-        "label": "Downloads",
-        "value": "2.5",
+        "label": "Testing",
+        "value": "10",
         "color": "#64748b"
       },
       {
         "label": "Documentation",
-        "value": "2",
+        "value": "6",
         "color": "#64748b"
       },
       {
-        "label": "Sample repositories",
-        "value": "1.5",
-        "color": "#64748b"
-      },
-      {
-        "label": "Temporary files",
-        "value": "1",
+        "label": "Planning and review",
+        "value": "6",
         "color": "#64748b"
       }
     ],
     "kpis": [
       {
         "label": "",
-        "value": 0,
+        "value": "0",
         "color": "#00bf63"
       },
       {
         "label": "",
-        "value": 0,
+        "value": "0",
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total planned workload",
+    "totalValue": null,
+    "note": "Illustrative planned hours for one project.",
+    "closing": ""
+  },
+  "progression": {
+    "template": "progression",
+    "heading": "Learning progress by week",
+    "intro": "",
+    "unit": "h",
+    "decimals": "auto",
+    "maximum": 40,
+    "rows": [
+      {
+        "label": "Week 1",
+        "value": "3",
+        "color": "#64748b"
+      },
+      {
+        "label": "Week 2",
+        "value": "7",
+        "color": "#64748b"
+      },
+      {
+        "label": "Week 3",
+        "value": "12",
+        "color": "#64748b"
+      },
+      {
+        "label": "Week 4",
+        "value": "18",
+        "color": "#64748b"
+      },
+      {
+        "label": "Week 5",
+        "value": "23",
+        "color": "#64748b"
+      },
+      {
+        "label": "Week 6",
+        "value": "30",
+        "color": "#16a34a"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "Practice completed",
+        "value": "30",
+        "color": "#00bf63"
+      },
+      {
+        "label": "Practice goal",
+        "value": "40",
         "color": "#ededed"
       }
     ],
     "totalLabel": "Total",
     "totalValue": null,
-    "note": "Illustrative logical folder sizes; allocated disk space may differ.",
+    "note": "Cumulative practice hours; figures are illustrative.",
+    "closing": ""
+  },
+  "recovered": {
+    "template": "recovered",
+    "heading": "Attendance by session",
+    "intro": "",
+    "unit": "",
+    "decimals": "auto",
+    "maximum": 30,
+    "rows": [
+      {
+        "label": "Introductory workshop",
+        "value": "24",
+        "color": "#3b82f6"
+      },
+      {
+        "label": "Practical session",
+        "value": "18",
+        "color": "#3b82f6"
+      },
+      {
+        "label": "Discussion and review",
+        "value": "15",
+        "color": "#3b82f6"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "Total registrations",
+        "value": "30",
+        "color": "#ededed"
+      },
+      {
+        "label": "Opening attendance",
+        "value": "24",
+        "color": "#00bf63"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Illustrative participant counts. The same person may attend multiple sessions.",
+    "closing": ""
+  },
+  "inventory": {
+    "template": "inventory",
+    "heading": "Open software issues by category",
+    "intro": "Ranked issue counts from a fictional development project.",
+    "unit": "",
+    "decimals": "auto",
+    "maximum": null,
+    "rows": [
+      {
+        "label": "User interface",
+        "value": "18",
+        "color": "#d97706"
+      },
+      {
+        "label": "Functionality",
+        "value": "12",
+        "color": "#64748b"
+      },
+      {
+        "label": "Accessibility",
+        "value": "9",
+        "color": "#64748b"
+      },
+      {
+        "label": "Performance",
+        "value": "7",
+        "color": "#64748b"
+      },
+      {
+        "label": "Documentation",
+        "value": "6",
+        "color": "#64748b"
+      },
+      {
+        "label": "Compatibility",
+        "value": "5",
+        "color": "#64748b"
+      },
+      {
+        "label": "Data validation",
+        "value": "4",
+        "color": "#64748b"
+      },
+      {
+        "label": "Error handling",
+        "value": "3",
+        "color": "#64748b"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "",
+        "value": "0",
+        "color": "#00bf63"
+      },
+      {
+        "label": "",
+        "value": "0",
+        "color": "#ededed"
+      }
+    ],
+    "totalLabel": "Total",
+    "totalValue": null,
+    "note": "Illustrative issue counts; frequency does not indicate severity.",
     "closing": ""
   }
 };
 const layouts={
- target:{name:'01 · Recommended targets',w:955,minH:397,l:13,r:21,top:17,title:22,first:67,step:56.5,font:17,value:18,bar:11,barGap:13,round:true,track:'#191919',note:17,closing:19},
- potential:{name:'02 · Cleanup potential',w:1219,minH:397,l:34,r:33,top:23,title:28,first:85,step:81,font:22,value:23,bar:18,barGap:16,round:true,note:21},
- opportunity:{name:'03 · Remaining opportunity + total',w:1210,minH:489,l:25,r:33,top:17,title:26,first:79,step:78,font:21,value:24,bar:15,barGap:17,round:false,total:true,note:21},
- progression:{name:'04 · KPI + sequential progression',w:1111,minH:667,l:36,r:38,top:126,title:22,first:175,step:70,font:19,value:22,bar:14,barGap:15,round:false,kpi:true,kpiTop:27,kpiLabel:19,kpiValue:32,kpiGap:18,note:19},
- recovered:{name:'05 · KPI + inline values',w:1024,minH:367,l:57,r:46,top:78,title:20,first:109,step:62,font:17,value:17,bar:11,barGap:9,round:true,kpi:true,kpiTop:19,kpiLabel:16,kpiValue:29,kpiGap:17,inline:true,note:18},
- inventory:{name:'06 · Ranked storage inventory',w:1018,minH:886,l:52,r:45,top:12,title:22,first:102,step:61.5,font:17,value:18,bar:11,barGap:14,round:false,intro:true,note:17}
+ target:{name:'01 · Target comparison',w:955,minH:397,l:13,r:21,top:17,title:22,first:67,step:56.5,font:17,value:18,bar:11,barGap:13,round:true,track:'#191919',note:17,closing:19},
+ potential:{name:'02 · Before / after',w:1219,minH:397,l:34,r:33,top:23,title:28,first:85,step:81,font:22,value:23,bar:18,barGap:16,round:true,note:21},
+ opportunity:{name:'03 · Breakdown with total',w:1210,minH:489,l:25,r:33,top:17,title:26,first:79,step:78,font:21,value:24,bar:15,barGap:17,round:false,total:true,note:21},
+ progression:{name:'04 · Progress over time + KPIs',w:1111,minH:667,l:36,r:38,top:126,title:22,first:175,step:70,font:19,value:22,bar:14,barGap:15,round:false,kpi:true,kpiTop:27,kpiLabel:19,kpiValue:32,kpiGap:18,note:19},
+ recovered:{name:'05 · KPI summary + inline values',w:1024,minH:367,l:57,r:46,top:78,title:20,first:109,step:62,font:17,value:17,bar:11,barGap:9,round:true,kpi:true,kpiTop:19,kpiLabel:16,kpiValue:29,kpiGap:17,inline:true,note:18},
+ inventory:{name:'06 · Ranked comparison',w:1018,minH:886,l:52,r:45,top:12,title:22,first:102,step:61.5,font:17,value:18,bar:11,barGap:14,round:false,intro:true,note:17}
 };
 const $=id=>document.getElementById(id), clone=o=>JSON.parse(JSON.stringify(o));
 let state, selected=-1, lastSVG='', size={w:0,h:0};
@@ -379,9 +349,10 @@ function editorRow(a,i,metric=false){const div=field('div',{className:metric?'me
 function selection(){for(const e of $('rows').children)e.style.outline=Number(e.dataset.index)===selected?'1px solid #7592ae':'';$('up').disabled=selected<=0;$('down').disabled=selected<0||selected>=state.rows.length-1;}
 function drawRows(){$('rows').replaceChildren(...state.rows.map((a,i)=>editorRow(a,i)));selection();}
 function refresh(){const d=layouts[state.template];for(const k of ['template','heading','intro','unit','decimals','maximum','totalLabel','totalValue','note','closing'])$(k).value=state[k]??'';$('kpiWrap').hidden=!d.kpi;$('totalWrap').hidden=!d.total;$('introWrap').hidden=false;$('kpis').replaceChildren(...state.kpis.map((a,i)=>editorRow(a,i,true)));drawRows();update();}
-function load(t){state=normalize({...clone(samples[t]),template:t});selected=-1;refresh();}
+function load(t){state=normalize({...clone(samples[t]),template:t});selected=-1;$('example').value=t;refresh();}
 for(const [k,v] of Object.entries(layouts))$('template').append(field('option',{value:k,textContent:v.name}));
-$('template').onchange=()=>{state.template=$('template').value;refresh()};$('sample').onclick=()=>{if(confirm('Replace current data with the selected reference example?'))load(state.template)};$('clear').onclick=()=>{if(!confirm('Clear current report data?'))return;state=normalize({template:state.template,rows:[],unit:state.unit,decimals:state.decimals,totalLabel:'Total'});selected=-1;refresh()};
+for(const k of Object.keys(layouts))$('example').append(field('option',{value:k,textContent:samples[k].heading}));
+$('template').onchange=()=>{state.template=$('template').value;$('example').value=state.template;refresh()};$('sample').onclick=()=>{if(confirm('Replace current data with the selected example?'))load($('example').value)};$('clear').onclick=()=>{if(!confirm('Clear current report data?'))return;state=normalize({template:state.template,rows:[],unit:state.unit,decimals:state.decimals,totalLabel:'Total'});selected=-1;refresh()};
 for(const k of ['heading','intro','unit','decimals','maximum','totalLabel','totalValue','note','closing'])$(k).addEventListener('input',()=>{state[k]=$(k).value;update()});
 $('add').onclick=()=>{if(state.rows.length>=500){status('Maximum 500 rows.',true);return;}state.rows.push(row('',0));selected=state.rows.length-1;drawRows();$('rows').lastElementChild.firstElementChild.focus();update()};
 function move(delta){const i=selected,j=i+delta;if(i<0||j<0||j>=state.rows.length)return;[state.rows[i],state.rows[j]]=[state.rows[j],state.rows[i]];selected=j;drawRows();update();}$('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
