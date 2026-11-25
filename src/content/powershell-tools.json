@@ -407,5 +407,103 @@
       "exit codes"
     ],
     "args": "-Path \"D:\\Project\""
+  },
+  {
+    "id": "Scan-LocalAIMentions",
+    "title": "Scan AI Mentions — Local Folder",
+    "description": "Find possible AI-related wording inside files in a local folder.",
+    "no": "Finn mulige AI-referanser i filinnhold.",
+    "category": "developer",
+    "risk": "read",
+    "network": false,
+    "version": "1.0.1",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Check for unwanted references before sharing a project.",
+    "whyNo": "Kontroller uønskede referanser før deling.",
+    "how": "Looks for common AI terms and product names, returning only file paths, line numbers and match categories.",
+    "howNo": "Søker etter vanlige AI-uttrykk og viser filbane, linjenummer og treffkategori.",
+    "example": "Select-String -Pattern <pattern>",
+    "topics": [
+      "Regular expressions",
+      "Text files",
+      "Filtering"
+    ],
+    "args": "-Path \"D:\\Project\"",
+    "limits": "Heuristic matches only; excludes dependencies, generated folders, likely secret files, links, unsupported encodings and files over 1 MiB. Scans current contents, not history."
+  },
+  {
+    "id": "Sanitize-LocalAIMentions",
+    "title": "Sanitize AI Mentions — Local Folder",
+    "description": "Replace exact unwanted wording in selected local files, with original copies saved.",
+    "no": "Bytt ut nøyaktig valgt tekst i valgte filer, med sikkerhetskopi.",
+    "category": "developer",
+    "risk": "modify",
+    "network": false,
+    "version": "1.0.1",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Remove unwanted wording from a project without blindly deleting whole lines.",
+    "whyNo": "Fjern uønsket ordlyd uten å slette hele linjer automatisk.",
+    "how": "Shows exact, case-sensitive matches in chosen files; applies approved replacements and saves the original bytes.",
+    "howNo": "Viser nøyaktige treff, erstatter godkjent tekst og lagrer originalfilene.",
+    "example": "$text.Replace($Find, $Replacement)",
+    "topics": [
+      "Literal replacement",
+      "Backup",
+      "Encoding",
+      "Preview"
+    ],
+    "args": "-Path \"D:\\Project\" -RelativeFile \"README.md\" -Find \"AI-generated draft\" -Replacement \"Draft\"",
+    "limits": "Only explicitly chosen eligible UTF-8 files; protected attribution/policy/lock files are excluded from edits. Preview by default in automation; explicit approval required. Preserve required disclosures and test changes. Partial updates can remain if interrupted."
+  },
+  {
+    "id": "Scan-GitHubAIMentions",
+    "title": "Scan AI Mentions — GitHub",
+    "description": "Download a GitHub repository and find possible AI-related wording.",
+    "no": "Finn mulige AI-referanser i filinnhold.",
+    "category": "developer",
+    "risk": "create",
+    "network": true,
+    "version": "1.0.1",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Check for unwanted references before sharing a project.",
+    "whyNo": "Kontroller uønskede referanser før deling.",
+    "how": "Looks for common AI terms and product names, returning only file paths, line numbers and match categories.",
+    "howNo": "Søker etter vanlige AI-uttrykk og viser filbane, linjenummer og treffkategori.",
+    "example": "Select-String -Pattern <pattern>",
+    "topics": [
+      "Regular expressions",
+      "Text files",
+      "Filtering"
+    ],
+    "args": "-Repository \"owner/repo\" -ClonePath \"D:\\RepoCopy\"",
+    "limits": "Requires Git and network access; creates a new local clone of the default branch. Uses existing Git authentication; never pushes or changes GitHub. Heuristic matches only; excludes dependencies, generated folders, likely secret files, links, unsupported encodings and files over 1 MiB. Scans current contents, not history."
+  },
+  {
+    "id": "Sanitize-GitHubAIMentions",
+    "title": "Sanitize AI Mentions — GitHub",
+    "description": "Download a GitHub repository and replace exact wording in files you choose.",
+    "no": "Bytt ut nøyaktig valgt tekst i valgte filer, med sikkerhetskopi.",
+    "category": "developer",
+    "risk": "modify",
+    "network": true,
+    "version": "1.0.1",
+    "group": "developer",
+    "audience": "developer",
+    "why": "Remove unwanted wording from a project without blindly deleting whole lines.",
+    "whyNo": "Fjern uønsket ordlyd uten å slette hele linjer automatisk.",
+    "how": "Shows exact, case-sensitive matches in chosen files; applies approved replacements and saves the original bytes.",
+    "howNo": "Viser nøyaktige treff, erstatter godkjent tekst og lagrer originalfilene.",
+    "example": "$text.Replace($Find, $Replacement)",
+    "topics": [
+      "Literal replacement",
+      "Backup",
+      "Encoding",
+      "Preview"
+    ],
+    "args": "-Repository \"owner/repo\" -ClonePath \"D:\\RepoCopy\" -RelativeFile \"README.md\" -Find \"AI-generated draft\" -Replacement \"Draft\"",
+    "limits": "Requires Git and network access; creates a new local clone of the default branch. Uses existing Git authentication; never pushes or changes GitHub. Only explicitly chosen eligible UTF-8 files; protected attribution/policy/lock files are excluded from edits. Preview by default in automation; explicit approval required. Preserve required disclosures and test changes. Partial updates can remain if interrupted."
   }
 ]

@@ -2,6 +2,8 @@
 
 ## 1.0.1
 
+- Added four local/GitHub wording inspection and exact-replacement tools. GitHub tools prepare local copies; they never commit or push.
+
 - Consistent path validation, cancellation and empty-result handling.
 - Interactive file search and rename filters; network port selection.
 - Git root and native-command checks; diagnostic failure handling.
