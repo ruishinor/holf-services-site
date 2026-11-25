@@ -9,6 +9,8 @@ import SiteFooter from './SiteFooter.astro';
 import GitHubActivity from './GitHubActivity.astro';
 import PageTools from './PageTools.astro';
 import UtilityCard from './utilities/UtilityCard.astro';
+import UtilityPreview from './utilities/UtilityPreview.astro';
+import { utilityTools } from '../content/utility-tools';
 import ProjectCard from './ProjectCard.astro';
 import InlineStrong from './InlineStrong.astro';
 
@@ -247,9 +249,30 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
         href={lang === 'no' ? '/no/simpleutility/' : '/en/simpleutility/'}
         title="SimpleUtility"
         description={lang === 'no' ? 'Enkle verktøy for praktiske oppgaver, rett i nettleseren.' : 'Simple tools for everyday tasks, right in your browser.'}
-        hint={lang === 'no' ? 'Se tilgjengelige verktøy' : 'Browse available tools'}
-      />
+        featured
+        hint={`${utilityTools.length} ${lang === 'no' ? 'verktøy · Rett i nettleseren' : 'tools · Browser-based'}`}
+      >
+        {utilityTools.filter(tool => tool.standalone).slice(0, utilityTools.filter(tool => tool.standalone).length >= 4 ? 4 : 2).map(tool => (
+          <span class="utility-feature-preview">
+            <UtilityPreview kind={tool.preview} />
+            <small>{local(tool.shortTitle, lang)}</small>
+          </span>
+        ))}
+      </UtilityCard>
     </section>
+    <GitHubActivity lang={lang} compact />
+    <div class="project-category-picker" data-project-category-picker hidden>
+      <label for={`project-category-${lang}`}>{lang === 'no' ? 'Prosjektkategori' : 'Project category'}</label>
+      <select id={`project-category-${lang}`} data-project-category>
+        <option value="">{lang === 'no' ? 'Velg en kategori' : 'Choose a category'}</option>
+        <option value="active">{copy.projectGroups.active.title} ({visibleActiveProjects.length})</option>
+        <optgroup label={copy.projectGroups.concepts.title}>
+          {conceptDomains.map((domain) => (
+            <option value={domain.id}>{local(domain.title, lang)} ({domain.projects.length})</option>
+          ))}
+        </optgroup>
+      </select>
+    </div>
     <section
       class="project-search"
       data-project-search
@@ -273,7 +296,6 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
       </div>
       <p class="project-search-status" role="status" aria-live="polite" data-project-search-status></p>
     </section>
-    <GitHubActivity lang={lang} compact />
   </div>
 
   <section class="project-search-output section-shell" data-project-search-results hidden>
@@ -293,18 +315,6 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
   </section>
 
   <div class="project-groups section-shell" data-project-panels>
-    <div class="project-category-picker" data-project-category-picker hidden>
-      <label for={`project-category-${lang}`}>{lang === 'no' ? 'Prosjektkategori' : 'Project category'}</label>
-      <select id={`project-category-${lang}`} data-project-category>
-        <option value="">{lang === 'no' ? 'Velg en kategori' : 'Choose a category'}</option>
-        <option value="active">{copy.projectGroups.active.title} ({visibleActiveProjects.length})</option>
-        <optgroup label={copy.projectGroups.concepts.title}>
-          {conceptDomains.map((domain) => (
-            <option value={domain.id}>{local(domain.title, lang)} ({domain.projects.length})</option>
-          ))}
-        </optgroup>
-      </select>
-    </div>
     <details class="project-group concept-domain project-group--active" data-project-panel="active" open>
       <summary>
         <h2 class="project-panel-summary-heading" id="project-group-active">
@@ -434,7 +444,7 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
   const projectSearchOutput = document.querySelector<HTMLElement>('[data-project-search-results]');
 
   if (projectPanelsRoot && projectPanelsRoot.dataset.projectPanelsReady !== 'true') {
-    const picker = projectPanelsRoot.querySelector<HTMLElement>('[data-project-category-picker]');
+    const picker = document.querySelector<HTMLElement>('[data-project-category-picker]');
     const category = picker?.querySelector<HTMLSelectElement>('[data-project-category]');
     const conceptSection = projectPanelsRoot.querySelector<HTMLElement>('.project-group--concepts');
     const projectPanels = Array.from(
@@ -545,6 +555,11 @@ const searchSummary = (project: Project) => local(project.summary, lang).split('
 
     projectSearchRoot.hidden = false;
     input?.addEventListener('input', updateSearch);
+    document.querySelector<HTMLSelectElement>('[data-project-category]')?.addEventListener('change', () => {
+      if (!input || !input.value) return;
+      input.value = '';
+      updateSearch();
+    });
     clearButton?.addEventListener('click', () => {
       if (!input) return;
       input.value = '';

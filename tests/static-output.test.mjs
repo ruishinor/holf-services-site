@@ -281,11 +281,13 @@ for (const [label, html] of Object.entries({ enHome, noHome, enProjects, noProje
 }
 for (const [label, html] of Object.entries({ enProjects, noProjects })) {
   const support = html.indexOf('data-projects-support');
-  const utility = html.indexOf('class="utility-card"', support);
+  const utility = html.indexOf('utility-card--featured', support);
   const activity = html.indexOf('data-github-activity', support);
   const search = html.indexOf('data-project-search', support);
   assert.ok(support > 0, `${label}: missing shared supporting section`);
-  assert.ok(utility > support && search > utility && activity > search, `${label}: Search must sit beneath SimpleUtility and before GitHub activity`);
+  const category = html.indexOf('data-project-category-picker', support);
+  assert.ok(utility > support && activity > utility && category > activity && search > category, `${label}: support cards must precede category and search controls in reading order`);
+  assert.match(html.slice(support, activity), /data-utility-count/);
   assert.match(html.slice(support, activity + 60), /github-activity--compact/, `${label}: missing compact GitHub activity variant`);
   assert.equal(html.match(/data-github-activity/g)?.length, 1, `${label}: GitHub activity must be rendered exactly once`);
 }

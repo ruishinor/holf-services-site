@@ -1,19 +1,36 @@
 ---
-interface Props { href: string; title: string; description: string; hint?: string }
-const { href, title, description, hint } = Astro.props;
+interface Props { href: string; title: string; description: string; hint?: string; featured?: boolean; gallery?: boolean }
+const { href, title, description, hint, featured = false, gallery = false } = Astro.props;
 ---
-<a class="utility-card" href={href}>
+<a class:list={["utility-card", {"utility-card--featured": featured, "utility-card--gallery": gallery}]} href={href}>
+  {gallery && <div class="utility-gallery-preview"><slot /></div>}
+  <span class="utility-card-heading">
   <span class="utility-card-symbol" aria-hidden="true">◇</span>
   <span class="utility-card-copy">
     <strong>{title}</strong>
     <span>{description}</span>
-    {hint && <small>{hint}</small>}
+    {!featured && hint && <small>{hint}</small>}
   </span>
   <span class="utility-card-arrow" aria-hidden="true">→</span>
+  </span>
+  {featured && <><span class="utility-feature-previews"><slot /></span>{hint && <small class="utility-feature-count" data-utility-count>{hint}</small>}</>}
 </a>
 <style>
   .utility-card {display:flex;align-items:flex-start;gap:1rem;width:min(100%,700px);padding:1.1rem 1.3rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s,background .15s}
   .utility-card:hover,.utility-card:focus-visible {border-color:var(--accent);background:var(--surface-strong)}
+  .utility-card {flex-direction:column;gap:.7rem}
+  .utility-card-heading {display:flex;align-items:flex-start;gap:1rem;width:100%;min-width:0}
+  .utility-card--featured {border-color:color-mix(in srgb,var(--accent) 55%,var(--line-strong));background:var(--surface-strong)}
+  .utility-feature-previews {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;width:100%;margin-block:auto}
+  .utility-feature-previews :global(.utility-feature-preview) {display:grid;gap:.25rem;min-width:0;text-align:center}
+  .utility-feature-previews :global(small) {font-size:.73rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+  .utility-feature-count {color:var(--muted);font-size:.79rem}
+  .utility-card--gallery {width:100%;max-width:none;padding:1rem;flex:1}
+  .utility-gallery-preview {width:100%}
+  @media(max-width:580px) {
+    .utility-feature-previews {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .utility-feature-previews :global(.utility-feature-preview:nth-child(n+3)) {display:none}
+  }
   .utility-card-symbol {font-size:1.65rem;line-height:1.1;color:var(--text)}
   .utility-card-copy {display:grid;gap:.3rem;min-width:0;flex:1}
   .utility-card-copy strong {font-size:1.13rem}
