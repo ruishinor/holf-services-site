@@ -1352,6 +1352,8 @@ test('projects support cards and utility gallery stay aligned and share the tool
     await expect(featured.locator('img')).toHaveAttribute('src', '/media/utilities/diagramstudio.webp');
     await expect(page.locator('[data-utility-slug="diagram-studio-v1-5"] img')).toHaveAttribute('src', '/media/utilities/diagram-studio-v1-5.webp');
     await expect(page.locator('[data-utility-slug="interactive-checklist"] img')).toHaveAttribute('src', '/media/utilities/interactive-checklist.webp');
+    await expect(page.locator('[data-utility-slug="release-report-v1-5"] img')).toHaveAttribute('src', '/media/utilities/release-report-v1-5.webp');
+    await expect(page.locator('[data-utility-slug="visual-report-kit"] img')).toHaveAttribute('src', '/media/utilities/visual-report-kit.webp');
     await page.setViewportSize({ width: 900, height: 900 });
     expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
   }

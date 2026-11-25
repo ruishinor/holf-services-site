@@ -372,5 +372,19 @@
     "presentation": "natural",
     "type": "webp",
     "bytes": 11716
+  },
+  "/media/utilities/release-report-v1-5.webp": {
+    "width": 960,
+    "height": 600,
+    "presentation": "natural",
+    "type": "webp",
+    "bytes": 18610
+  },
+  "/media/utilities/visual-report-kit.webp": {
+    "width": 960,
+    "height": 600,
+    "presentation": "natural",
+    "type": "webp",
+    "bytes": 18208
   }
 }
