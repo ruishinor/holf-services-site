@@ -1318,3 +1318,31 @@ test('404 resolves the stored theme', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 })
+
+test('projects support cards and utility gallery stay aligned and share the tool inventory', async ({ page }) => {
+  for (const [route, hub] of [['/en/projects/', '/en/simpleutility/'], ['/no/prosjekter/', '/no/simpleutility/']]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const utility = page.locator('.utility-card--featured');
+    const activity = page.locator('.github-activity--compact .activity-panel');
+    const category = page.locator('[data-project-category]');
+    const search = page.locator('[data-project-search-input]');
+    const [u, a, c, s] = await Promise.all([utility.boundingBox(), activity.boundingBox(), category.boundingBox(), search.boundingBox()]);
+    expect(u && a && c && s).toBeTruthy();
+    expect(Math.abs(u.height - a.height)).toBeLessThanOrEqual(2);
+    expect(Math.abs(u.width - a.width)).toBeLessThanOrEqual(2);
+    expect(Math.abs(c.y - s.y)).toBeLessThanOrEqual(2);
+    expect(c.x).toBeLessThan(s.x);
+    await expect(utility.locator('.utility-feature-preview:visible')).toHaveCount(4);
+    const count = Number((await utility.locator('[data-utility-count]').textContent()).match(/\d+/)[0]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(utility.locator('.utility-feature-preview:visible')).toHaveCount(2);
+    expect((await category.boundingBox()).y).toBeLessThan((await search.boundingBox()).y);
+    await utility.click();
+    await expect(page).toHaveURL(new RegExp(hub + '$'));
+    await expect(page.locator('[data-utility-tool]')).toHaveCount(count);
+    expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(await page.locator('[data-utility-gallery]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(3);
+  }
+});

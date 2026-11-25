@@ -4,7 +4,6 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import PageTools from '../../../components/PageTools.astro';
 import InlineStrong from '../../../components/InlineStrong.astro';
-import DiagramstudioCard from '../../../components/utilities/DiagramstudioCard.astro';
 import AdditionalUtilities from '../../../components/utilities/AdditionalUtilities.astro';
 import en from '../../../content/copy.en.json';
 import no from '../../../content/copy.no.json';
@@ -32,7 +31,6 @@ const description = english ? 'A collection of simple browser-based tools for pr
       <p>{description}</p>
     </section>
     <section class="section-shell holf-utility-entry" aria-label={english ? 'Available tools' : 'Tilgjengelige verktøy'}>
-      <DiagramstudioCard lang={lang} />
       <AdditionalUtilities lang={lang} />
     </section>
   </main>

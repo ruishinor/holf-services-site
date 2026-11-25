@@ -1,31 +1,34 @@
 ---
 import UtilityCard from './UtilityCard.astro';
+import UtilityPreview from './UtilityPreview.astro';
+import { utilityTools } from '../../content/utility-tools';
 interface Props { lang: 'en' | 'no' }
 const { lang } = Astro.props;
 const english = lang === 'en';
-const tools = [
-  { slug: 'interactive-checklist', title: 'Interactive Checklist', en: 'Create and edit checklists, track progress and save a reusable HTML file.', no: 'Lag og rediger sjekklister, følg fremdriften og lagre en gjenbrukbar HTML-fil.' },
-  { slug: 'release-report-v1-5', title: 'Release Report v1.5', en: 'Build visual release reports, delivery summaries and verification overviews.', no: 'Lag visuelle versjonsrapporter, leveranseoversikter og oppsummeringer av verifikasjon.' },
-  { slug: 'diagram-studio-v1-5', title: 'Diagram Studio v1.5', en: 'Edit architecture diagrams, orchestration flows and roadmaps. Separate from the original Diagramstudio.', no: 'Rediger arkitekturdiagrammer, prosessflyt og veikart. Et eget verktøy ved siden av opprinnelig Diagramstudio.' },
-  { slug: 'visual-report-kit', title: 'Visual Report Kit', en: 'Create visual reports with six editable templates and CSV/JSON imports.', no: 'Lag visuelle rapporter med seks redigerbare maler og import av CSV/JSON.' }
-];
 ---
 <div class="additional-utilities">
-  <p class="utility-note">{english ? 'Open a tool in your browser or download a standalone ZIP. The four tools below have English interfaces and are licensed for non-commercial use with attribution when publicly shared.' : 'Åpne et verktøy i nettleseren eller last ned en selvstendig ZIP-fil. De fire verktøyene nedenfor har engelsk grensesnitt og kan brukes ikke-kommersielt med kreditering ved offentlig deling.'}</p>
-  {tools.map(tool => (
-    <article class="utility-entry">
-      <UtilityCard href={`/utilities/simpleutility/${tool.slug}/`} title={tool.title} description={english ? tool.en : tool.no} hint={english ? 'Open in browser · No installation' : 'Åpne i nettleseren · Ingen installasjon'} />
-      <div class="utility-downloads">
-        <a href={`/utilities/simpleutility/${tool.slug}/download.zip`} download={`${tool.slug}.zip`}>{english ? 'Download ZIP' : 'Last ned ZIP'}</a>
-        <a href={`/utilities/simpleutility/${tool.slug}/LICENSE.txt`}>{english ? 'License' : 'Lisens'}</a>
-      </div>
-    </article>
-  ))}
+  <p class="utility-note">{english ? 'Open a tool in your browser or download a standalone ZIP where available. Downloadable tools have English interfaces and are licensed for non-commercial use with attribution when publicly shared.' : 'Åpne et verktøy i nettleseren eller last ned en selvstendig ZIP-fil der det er tilgjengelig. Nedlastbare verktøy har engelsk grensesnitt og kan brukes ikke-kommersielt med kreditering ved offentlig deling.'}</p>
+  <div class="utility-gallery" data-utility-gallery>
+    {utilityTools.map(tool => (
+      <article class="utility-entry" data-utility-tool>
+        <UtilityCard gallery href={tool.standalone ? `/utilities/simpleutility/${tool.slug}/` : english ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/'} title={tool.title} description={english ? tool.en : tool.no} hint={english ? 'Open in browser' : 'Åpne i nettleseren'}>
+          <UtilityPreview kind={tool.preview} />
+        </UtilityCard>
+        {tool.standalone && <div class="utility-downloads">
+          <a href={`/utilities/simpleutility/${tool.slug}/download.zip`} download={`${tool.slug}.zip`}>{english ? 'Download ZIP' : 'Last ned ZIP'}</a>
+          <a href={`/utilities/simpleutility/${tool.slug}/LICENSE.txt`}>{english ? 'License' : 'Lisens'}</a>
+        </div>}
+      </article>
+    ))}
+  </div>
 </div>
 <style>
-  .additional-utilities {display:grid;gap:1rem;margin-top:1.25rem;width:min(100%,700px)}
-  .utility-note {color:var(--muted);font-size:.94rem;line-height:1.6;margin:0}
-  .utility-entry {display:grid;gap:.5rem;min-width:0}
+  .additional-utilities {display:grid;gap:1.25rem;width:100%}
+  .utility-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+  .utility-note {color:var(--muted);font-size:.94rem;line-height:1.6;margin:0;max-width:90ch}
+  .utility-entry {display:flex;flex-direction:column;gap:.5rem;min-width:0}
   .utility-downloads {display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:0 .25rem}
-  .utility-downloads a {color:var(--text);text-decoration:underline;text-underline-offset:.18em;padding:.4rem .15rem;font-size:.9rem}
+  .utility-downloads a {display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline;text-underline-offset:.18em;padding:.4rem .15rem;font-size:.9rem}
+  @media(max-width:1100px){.utility-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){.utility-gallery{grid-template-columns:minmax(0,1fr)}}
 </style>
