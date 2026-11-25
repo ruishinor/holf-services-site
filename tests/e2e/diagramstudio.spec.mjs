@@ -31,10 +31,23 @@ test('Diagramstudio uses Holf.Services layout and creates functional diagrams', 
 test('localized project pages link to Diagramstudio without disturbing portfolio cards', async ({ page }) => {
   for (const route of ['/en/projects/', '/no/prosjekter/']) {
     await page.goto(route);
-    const target = route.startsWith('/en/') ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/';
-    const card = page.locator(`.holf-utility-entry a[href="${target}"]`);
+    const english = route.startsWith('/en/');
+    const hub = english ? '/en/simpleutility/' : '/no/simpleutility/';
+    const target = english ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/';
+    const card = page.locator(`.holf-utility-entry a[href="${hub}"]`);
     await expect(card).toHaveCount(1);
-    await expect(card).toBeVisible();
+    await expect(card).toContainText('SimpleUtility');
+    await expect(page.locator(`.holf-utility-entry a[href="${target}"]`)).toHaveCount(0);
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(hub + '$'));
+    await expect(page.locator('h1')).toHaveText('SimpleUtility');
+    const tool = page.locator(`main a[href="${target}"]`);
+    await expect(tool).toBeVisible();
+    await tool.click();
+    await expect(page).toHaveURL(new RegExp(target + '$'));
+    await page.locator('#editor > summary').click();
+    await expect(page.locator('#editor')).toHaveAttribute('open', '');
+    await expect(page.locator('#generate')).toBeVisible();
   }
 });
 

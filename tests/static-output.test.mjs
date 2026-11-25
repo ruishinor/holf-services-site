@@ -64,6 +64,8 @@ const fixedHtmlRoutes = [
   'no/kontakt/index.html',
   'no/personvern/index.html',
   'no/prosjekter/index.html',
+  'en/simpleutility/index.html',
+  'no/simpleutility/index.html',
   'utilities/diagramstudio/index.html',
   'utilities/diagramstudio/en/index.html'
 ];
@@ -250,13 +252,25 @@ for (const [label, html] of Object.entries({ enHome, noHome, enProjects, noProje
 }
 for (const [label, html] of Object.entries({ enProjects, noProjects })) {
   const support = html.indexOf('data-projects-support');
-  const studio = html.indexOf('class="diagramstudio-card"', support);
+  const utility = html.indexOf('class="utility-card"', support);
   const activity = html.indexOf('data-github-activity', support);
   const search = html.indexOf('data-project-search', support);
   assert.ok(support > 0, `${label}: missing shared supporting section`);
-  assert.ok(studio > support && search > studio && activity > search, `${label}: Search must sit beneath Diagramstudio and before GitHub activity`);
+  assert.ok(utility > support && search > utility && activity > search, `${label}: Search must sit beneath SimpleUtility and before GitHub activity`);
   assert.match(html.slice(support, activity + 60), /github-activity--compact/, `${label}: missing compact GitHub activity variant`);
   assert.equal(html.match(/data-github-activity/g)?.length, 1, `${label}: GitHub activity must be rendered exactly once`);
+}
+for (const [locale, projectsHtml, toolHref] of [
+  ['en', enProjects, '/utilities/diagramstudio/en/'],
+  ['no', noProjects, '/utilities/diagramstudio/']
+]) {
+  const hubHref = `/${locale}/simpleutility/`;
+  const hub = await readFile(join(dist, locale, 'simpleutility/index.html'), 'utf8');
+  assert.ok(projectsHtml.includes(`href="${hubHref}"`));
+  assert.ok(!projectsHtml.includes(`href="${toolHref}"`));
+  assert.match(hub, /<h1>SimpleUtility<\/h1>/);
+  assert.ok(hub.includes(`href="${toolHref}"`));
+  assert.ok(hub.includes(`href="/${locale === 'en' ? 'no' : 'en'}/simpleutility/"`));
 }
 const enCase = await readFile(join(dist, 'en/projects/beredskap101/index.html'), 'utf8');
 const noCase = await readFile(join(dist, 'no/prosjekter/beredskap101/index.html'), 'utf8');

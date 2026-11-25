@@ -11,7 +11,7 @@ for (const locale of ['en', 'no']) {
       await page.locator(`[data-theme-select="${theme}"]`).first().click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       const region = page.locator('[data-projects-support]');
-      const left = region.locator('.diagramstudio-card');
+      const left = region.locator('.utility-card');
       const right = region.locator('.github-activity--compact .activity-panel');
       const leftBox = await left.boundingBox();
       const rightBox = await right.boundingBox();
@@ -19,7 +19,7 @@ for (const locale of ['en', 'no']) {
       expect(rightBox).not.toBeNull();
       expect(Math.abs(leftBox.y - rightBox.y)).toBeLessThanOrEqual(2);
       expect(Math.abs(leftBox.height - rightBox.height)).toBeLessThanOrEqual(2);
-      const leftTitleSize = await region.locator('.diagramstudio-card-copy strong').evaluate((el) => getComputedStyle(el).fontSize);
+      const leftTitleSize = await region.locator('.utility-card-copy strong').evaluate((el) => getComputedStyle(el).fontSize);
       const rightTitleSize = await region.locator('.activity-compact-heading h2').evaluate((el) => getComputedStyle(el).fontSize);
       expect(leftTitleSize).toBe(rightTitleSize);
       const scroll = await region.locator('.activity-scroll').evaluate((el) => ({ client: el.clientWidth, full: el.scrollWidth }));
@@ -33,7 +33,7 @@ for (const locale of ['en', 'no']) {
       // The selected theme comes from the same persisted theme system used by the rest of the site.
       await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
       const region = page.locator('[data-projects-support]');
-      const leftBox = await region.locator('.diagramstudio-card').boundingBox();
+      const leftBox = await region.locator('.utility-card').boundingBox();
       const rightBox = await region.locator('.github-activity--compact .activity-panel').boundingBox();
       expect(leftBox).not.toBeNull();
       expect(rightBox).not.toBeNull();
