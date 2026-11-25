@@ -199,11 +199,7 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
     border-block: 1px solid var(--line);
   }
 
-  .background-bridge-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.15rem;
-  }
+  .background-bridge-copy { display: grid; gap: 1.15rem; }
 
   .background-bridge-heading h2, .background-group-header h2 {
     margin: 0;
@@ -250,7 +246,7 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
     background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--bg)), color-mix(in srgb, var(--accent) 5%, var(--bg)));
     border-inline-start: 3px solid var(--accent);
   }
-  .background-group-header p { margin: .3rem 0 0; font-size: 1rem; line-height: 1.5; max-width: 92ch; }
+  .background-group-header p { margin: .3rem 0 0; color: var(--text); font-size: 1rem; line-height: 1.5; max-width: 80ch; }
 
   .background-entries {
     display: grid;
@@ -339,7 +335,7 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
   }
 
   @media (max-width: 900px) {
-    .background-page .page-hero-split, .background-bridge-copy { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .background-page .page-hero-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .background-page .page-hero-media { justify-self: start; }
   }
 
