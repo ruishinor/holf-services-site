@@ -351,5 +351,26 @@
     "width": 1200,
     "height": 720,
     "presentation": "natural"
+  },
+  "/media/utilities/diagramstudio.webp": {
+    "width": 1200,
+    "height": 750,
+    "presentation": "natural",
+    "type": "webp",
+    "bytes": 18448
+  },
+  "/media/utilities/diagram-studio-v1-5.webp": {
+    "width": 960,
+    "height": 600,
+    "presentation": "natural",
+    "type": "webp",
+    "bytes": 28136
+  },
+  "/media/utilities/interactive-checklist.webp": {
+    "width": 960,
+    "height": 600,
+    "presentation": "natural",
+    "type": "webp",
+    "bytes": 11716
   }
 }

@@ -10,9 +10,9 @@ const english = lang === 'en';
   <p class="utility-note">{english ? 'Open a tool in your browser or download a standalone ZIP where available. Downloadable tools have English interfaces and are licensed for non-commercial use with attribution when publicly shared.' : 'Åpne et verktøy i nettleseren eller last ned en selvstendig ZIP-fil der det er tilgjengelig. Nedlastbare verktøy har engelsk grensesnitt og kan brukes ikke-kommersielt med kreditering ved offentlig deling.'}</p>
   <div class="utility-gallery" data-utility-gallery>
     {utilityTools.map(tool => (
-      <article class="utility-entry" data-utility-tool>
-        <UtilityCard gallery href={tool.standalone ? `/utilities/simpleutility/${tool.slug}/` : english ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/'} title={tool.title} description={english ? tool.en : tool.no} hint={english ? 'Open in browser' : 'Åpne i nettleseren'}>
-          <UtilityPreview kind={tool.preview} />
+      <article class:list={["utility-entry", {"utility-entry--primary": !tool.standalone}]} data-utility-tool data-utility-slug={tool.slug}>
+        <UtilityCard gallery primary={!tool.standalone} eyebrow={!tool.standalone ? (english ? "FEATURED · ORIGINAL EDITOR" : "FREMHEVET · OPPRINNELIG VERKTØY") : tool.slug === "diagram-studio-v1-5" ? (english ? "SEPARATE STANDALONE EDITOR" : "EGET SELVSTENDIG VERKTØY") : undefined} href={tool.standalone ? `/utilities/simpleutility/${tool.slug}/` : english ? '/utilities/diagramstudio/en/' : '/utilities/diagramstudio/'} title={tool.title} description={english ? tool.en : tool.no} hint={english ? 'Open in browser' : 'Åpne i nettleseren'}>
+          <UtilityPreview kind={tool.preview} slug={tool.slug} />
         </UtilityCard>
         {tool.standalone && <div class="utility-downloads">
           <a href={`/utilities/simpleutility/${tool.slug}/download.zip`} download={`${tool.slug}.zip`}>{english ? 'Download ZIP' : 'Last ned ZIP'}</a>
@@ -24,11 +24,11 @@ const english = lang === 'en';
 </div>
 <style>
   .additional-utilities {display:grid;gap:1.25rem;width:100%}
-  .utility-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+  .utility-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:stretch}
   .utility-note {color:var(--muted);font-size:.94rem;line-height:1.6;margin:0;max-width:90ch}
   .utility-entry {display:flex;flex-direction:column;gap:.5rem;min-width:0}
   .utility-downloads {display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:0 .25rem}
   .utility-downloads a {display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline;text-underline-offset:.18em;padding:.4rem .15rem;font-size:.9rem}
-  @media(max-width:1100px){.utility-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .utility-entry--primary {grid-column:1/-1}
   @media(max-width:680px){.utility-gallery{grid-template-columns:minmax(0,1fr)}}
 </style>

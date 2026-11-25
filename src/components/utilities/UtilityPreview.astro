@@ -1,8 +1,16 @@
 ---
-interface Props { kind: 'diagram' | 'checklist' | 'release' | 'report' }
-const { kind } = Astro.props;
+import MediaImage from '../MediaImage.astro';
+interface Props { kind: 'diagram' | 'checklist' | 'release' | 'report'; slug?: string }
+const { kind, slug } = Astro.props;
+// Captured from the actual applications; uncropped, resized WebP derivatives.
+const screenshots: Record<string, string> = {
+  'diagramstudio': '/media/utilities/diagramstudio.webp',
+  'diagram-studio-v1-5': '/media/utilities/diagram-studio-v1-5.webp',
+  'interactive-checklist': '/media/utilities/interactive-checklist.webp',
+};
+const screenshot = slug ? screenshots[slug] : undefined;
 ---
-<!-- Illustrative output thumbnails, not screenshots. No external assets or requests. -->
+{screenshot ? <MediaImage src={screenshot} alt="" class="utility-preview utility-preview--screenshot" presentation="natural" /> : (
 <svg class="utility-preview" viewBox="0 0 180 84" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <rect width="180" height="84" rx="5" fill="#e8edf0"/>
   <rect x="7" y="7" width="166" height="70" rx="3" fill="#fafcfd" stroke="#b7c5cc"/>
@@ -32,9 +40,10 @@ const { kind } = Astro.props;
     <circle cx="46" cy="51" r="15" stroke="#789eae" stroke-width="8" stroke-dasharray="58 95" fill="none" transform="rotate(-90 46 51)"/>
     {[32,43,54,65].map((y,i)=><rect x="76" y={y} width={[50,80,62,40][i]} height="6" rx="1" fill={i===1?'#b87575':'#789eae'}/>)}
   </g>}
-</svg>
+</svg>)}
 <style>
-  .utility-preview {display:block;width:100%;height:auto;border-radius:var(--radius-sm)}
-  :global(.utility-feature-previews) .utility-preview {height:clamp(48px,5.2vw,82px);object-fit:contain;background:#e8edf0}
-  :global(.utility-gallery-preview) .utility-preview {max-height:140px;background:#e8edf0}
+  .utility-preview, :global(.utility-preview--screenshot) {display:block;width:100%;height:auto;border-radius:var(--radius-sm)}
+  :global(.utility-feature-previews) .utility-preview, :global(.utility-feature-previews .utility-preview--screenshot) {height:clamp(48px,5.2vw,82px);object-fit:contain;background:var(--bg-soft)}
+  :global(.utility-gallery-preview) .utility-preview, :global(.utility-gallery-preview .utility-preview--screenshot) {width:100%;aspect-ratio:8/5;height:auto;object-fit:contain;background:var(--bg-soft)}
+  :global(.utility-card--primary .utility-preview--screenshot) {max-height:400px}
 </style>

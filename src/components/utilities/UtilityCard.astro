@@ -1,12 +1,13 @@
 ---
-interface Props { href: string; title: string; description: string; hint?: string; featured?: boolean; gallery?: boolean }
-const { href, title, description, hint, featured = false, gallery = false } = Astro.props;
+interface Props { href: string; title: string; description: string; hint?: string; featured?: boolean; gallery?: boolean; primary?: boolean; eyebrow?: string }
+const { href, title, description, hint, featured = false, gallery = false, primary = false, eyebrow } = Astro.props;
 ---
-<a class:list={["utility-card", {"utility-card--featured": featured, "utility-card--gallery": gallery}]} href={href}>
+<a class:list={["utility-card", {"utility-card--featured": featured, "utility-card--gallery": gallery, "utility-card--primary": primary}]} href={href}>
   {gallery && <div class="utility-gallery-preview"><slot /></div>}
   <span class="utility-card-heading">
   <span class="utility-card-symbol" aria-hidden="true">◇</span>
   <span class="utility-card-copy">
+    {eyebrow && <small class="utility-card-eyebrow">{eyebrow}</small>}
     <strong>{title}</strong>
     <span>{description}</span>
     {!featured && hint && <small>{hint}</small>}
@@ -26,7 +27,12 @@ const { href, title, description, hint, featured = false, gallery = false } = As
   .utility-feature-previews :global(small) {font-size:.73rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
   .utility-feature-count {color:var(--muted);font-size:.79rem}
   .utility-card--gallery {width:100%;max-width:none;padding:1rem;flex:1}
-  .utility-gallery-preview {width:100%}
+  .utility-gallery-preview {width:100%;min-width:0}
+  .utility-card--primary {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);padding:clamp(1rem,2vw,1.5rem);border-color:color-mix(in srgb,var(--accent) 65%,var(--line-strong));background:var(--surface-strong)}
+  .utility-card--primary .utility-card-copy strong {font-size:clamp(1.5rem,2.7vw,2.25rem);line-height:1.2}
+  .utility-card--primary .utility-card-copy {gap:.7rem}
+  .utility-card-copy .utility-card-eyebrow {font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;font-weight:740;line-height:1.45;color:var(--text);border-left:3px solid var(--accent);padding-left:.5rem}
+  @media(max-width:680px){.utility-card--primary{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:580px) {
     .utility-feature-previews {grid-template-columns:repeat(2,minmax(0,1fr))}
     .utility-feature-previews :global(.utility-feature-preview:nth-child(n+3)) {display:none}
