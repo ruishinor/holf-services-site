@@ -2,7 +2,7 @@
 .SYNOPSIS
 Local Secret Scanner - Flag common potential credentials by relative path and line; never prints values.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -194,7 +194,7 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Local Secret Scanner | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Local Secret Scanner | v1.1.1' }
 
     $root=Get-LocationPath $Path 'Project folder'
     $rules=@(
@@ -205,6 +205,7 @@ try {
     $files=@(Get-TreeFiles $root @('.git','node_modules','.venv','dist','build') | Where-Object { $_.Length -le 1MB -and ($_.Extension -in @('.txt','.json','.js','.ts','.py','.ps1','.yaml','.yml','.toml','.ini','.xml','.md','.html','.cs','.config') -or $_.Name -like '.env*') })
     $i=0; $findings=0
     foreach($file in $files){
+        Assert-OrdinaryPath $file.FullName
         $lineNo=0
         foreach($line in [IO.File]::ReadLines($file.FullName)){
             $lineNo++

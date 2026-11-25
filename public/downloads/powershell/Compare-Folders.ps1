@@ -2,7 +2,7 @@
 .SYNOPSIS
 Folder Comparison - Compare relative filenames and content hashes; no synchronization.
 .NOTES
-Developed by Holf Services. Version 1.0.1. Windows PowerShell 5.1 / PowerShell 7.
+Developed by Holf Services. Version 1.1.1. Windows PowerShell 5.1 / PowerShell 7.
 HOLF SERVICES NON-COMMERCIAL SOFTWARE LICENSE
 Version 1.0
 
@@ -195,16 +195,26 @@ function Write-Footer {
 }
 
 try {
-    if (!$NonInteractive) { Write-Host 'SimpleUtility | Folder Comparison | v1.0.1' }
+    if (!$NonInteractive) { Write-Host 'SimpleUtility | Folder Comparison | v1.1.1' }
 
     $a=Get-LocationPath $Path 'First folder'
     $b=Get-LocationPath $OtherPath 'Second folder'
     $left=@{}; $right=@{}
-    foreach($file in (Get-TreeFiles $a)){ $left[(Get-RelativeName $a $file.FullName)]=$file }
-    foreach($file in (Get-TreeFiles $b)){ $right[(Get-RelativeName $b $file.FullName)]=$file }
+    foreach($file in (Get-TreeFiles $a)){
+        $key=Get-RelativeName $a $file.FullName
+        if($left.ContainsKey($key)){throw "Ambiguous case-sensitive filenames in first folder: $key"}
+        $left[$key]=$file
+    }
+    foreach($file in (Get-TreeFiles $b)){
+        $key=Get-RelativeName $b $file.FullName
+        if($right.ContainsKey($key)){throw "Ambiguous case-sensitive filenames in second folder: $key"}
+        $right[$key]=$file
+    }
     $keys=@(@($left.Keys)+@($right.Keys)|Sort-Object -Unique)
     $i=0
     $rows=@(foreach($key in $keys){
+        if($left.ContainsKey($key)){Assert-OrdinaryPath $left[$key].FullName}
+        if($right.ContainsKey($key)){Assert-OrdinaryPath $right[$key].FullName}
         $status=if(!$left.ContainsKey($key)){'Only second'}elseif(!$right.ContainsKey($key)){'Only first'}elseif($left[$key].Length -ne $right[$key].Length -or (Get-FileHash -LiteralPath $left[$key].FullName).Hash -ne (Get-FileHash -LiteralPath $right[$key].FullName).Hash){'Different'}else{'Same'}
         [pscustomobject]@{ RelativePath=$key; Status=$status }
         $i++; Show-Step $i $keys.Count 'Comparing'
