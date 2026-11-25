@@ -225,6 +225,25 @@ const noHome = await readFile(join(dist, 'no/index.html'), 'utf8');
 const enProjects = await readFile(join(dist, 'en/projects/index.html'), 'utf8');
 const noProjects = await readFile(join(dist, 'no/prosjekter/index.html'), 'utf8');
 
+// ProgressPal is an access-request-only portfolio entry in both languages.
+const accessOnlyProject = projects.find(project => project.slug === 'progresspal');
+assert.ok(accessOnlyProject);
+assert.equal(accessOnlyProject.url, '');
+assert.equal(accessOnlyProject.links, undefined);
+for (const [route, label] of [
+  ['en/projects/progresspal/index.html', 'Request access'],
+  ['no/prosjekter/progresspal/index.html', 'Be om tilgang']
+]) {
+  const html = await readFile(join(dist, route), 'utf8');
+  const actions = html.match(/<div class="project-detail-action-links">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(actions, route + ': missing access-request actions');
+  assert.equal((actions.match(/<a\b/g) ?? []).length, 1, route + ': must expose only the access-request action');
+  assert.match(actions, /href="mailto:[^"?]+\?subject=[^"&]+&(?:amp;)?body=[^"]+"/);
+  assert.ok(actions.includes(label), route + ': missing localized access-request label');
+  assert.doesNotMatch(actions, /href="https?:\/\//);
+}
+
+
 for (const [label, html] of Object.entries({ enHome, noHome, enProjects, noProjects })) {
   assert.match(html, /data-github-activity/, `${label}: missing GitHub activity section`);
   assert.match(html, /https:\/\/github\.com\/ruishinor/, `${label}: missing GitHub profile link`);

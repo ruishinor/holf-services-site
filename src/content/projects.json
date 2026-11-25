@@ -2217,22 +2217,6 @@
       "no": "Skjermbilde fra ProgressPal med aktivt oppdrag, programfremdrift og innganger til Pathways, Teknologioppslag, Mikroøkt og Utviklerblikk"
     },
     "url": "",
-    "links": [
-      {
-        "label": {
-          "en": "Open app",
-          "no": "Åpne appen"
-        },
-        "url": "https://progress-pal-seven.vercel.app/"
-      },
-      {
-        "label": {
-          "en": "Source code on GitHub",
-          "no": "Kildekode på GitHub"
-        },
-        "url": "https://github.com/ruishinor/ProgressPal"
-      }
-    ],
     "tags": [
       "TypeScript",
       "PWA",
