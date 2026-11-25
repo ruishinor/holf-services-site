@@ -202,35 +202,7 @@ try {
     $root = Get-LocationPath $Path 'Folder path'
     $Prefix = Read-Value $Prefix 'Filename prefix'
     if (!$NonInteractive -and !$PSBoundParameters.ContainsKey('Pattern')) { $answer=Read-Host 'Filename pattern, e.g. *.jpg (blank = all)'; if($answer){$Pattern=$answer} }
-    if ($Prefix.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or $Prefix -match '[. ] { throw 'Invalid filename prefix.' }
-    $files = @(Get-ChildItem -LiteralPath $root -File -Force | Where-Object { !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and $_.Name -like $Pattern } | Sort-Object Name)
-    $i=0
-    $plan = @(foreach ($file in $files) {
-        $i++; $name = '{0}-{1:D4}{2}' -f $Prefix,$i,$file.Extension
-        if ($file.Name -ceq $name) { continue }
-        $target = Join-Path $root $name
-        if (Test-Path -LiteralPath $target) { throw "Collision: $target. No changes made." }
-        [pscustomobject]@{ Source=$file.FullName; Target=$target }
-    })
-    $plan | Format-Table -AutoSize | Out-Host
-    if (!$plan.Count) { Write-Host 'Nothing to rename.'; return }
-    if (!$WhatIfPreference -and !$Apply -and ($NonInteractive -or !(Confirm-Action "Rename $($plan.Count) files?"))) { Write-Host 'Preview only; nothing changed.'; return }
-    $done=0
-    foreach ($row in $plan) {
-        # File.Move refuses an existing target even if created since preview.
-        if ($PSCmdlet.ShouldProcess($row.Source, ('Rename to '+$row.Target))) {
-            Assert-OrdinaryPath $row.Source
-            [IO.File]::Move($row.Source,$row.Target)
-            $done++; Show-Step $done $plan.Count 'Renaming'
-        }
-    }
-    Write-Host "Renamed $done files. If interrupted, previous renames remain."
-
-} catch [System.OperationCanceledException] {
-    if ($NonInteractive) { throw }
-    Write-Host 'Cancelled. No further actions taken.'
-} finally { Write-Footer }
-) { throw 'Invalid filename prefix.' }
+    if ($Prefix.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or $Prefix.EndsWith('.') -or $Prefix.EndsWith(' ')) { throw 'Invalid filename prefix.' }
     $files = @(Get-ChildItem -LiteralPath $root -File -Force | Where-Object { !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and $_.Name -like $Pattern } | Sort-Object Name)
     $i=0
     $plan = @(foreach ($file in $files) {

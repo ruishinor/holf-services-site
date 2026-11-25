@@ -44,10 +44,10 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
       <div class="ps-script-list">
         {displayedTools.map(tool=><article id={'tool-'+tool.id} class="ps-script" data-ps-tool data-category={tool.group} data-audience={tool.audience} data-search={tool.searchText}>
           <div class="ps-script-row">
-            <div class="ps-script-icon" aria-hidden="true">{tool.group==='files'?'▤':tool.group==='windows'?'⊞':tool.group==='backup'?'↥':'>_'}</div>
+            <a class="ps-script-icon" data-ps-source-icon href={base+tool.id+'.source.txt'} title={en?'Source code':'Kildekode'} aria-label={(en?'Source code: ':'Kildekode: ')+tool.title}><span aria-hidden="true">{tool.group==='files'?'▤':tool.group==='windows'?'⊞':tool.group==='backup'?'↥':'>_'}</span></a>
             <div class="ps-script-info">
               <h3>{tool.title}</h3><p>{en?tool.description:tool.no}</p>
-              <p class="ps-meta ps-tool-meta"><span class={'ps-risk ps-risk-'+tool.risk}>{riskNames[tool.risk]}</span>{tool.risk==='network'&&<span>{en?'Optional network':'Valgfritt nettverk'}</span>}<span>{groupName(tool.group)}</span><span>v{tool.version}</span><span class="ps-filename">{tool.id}.ps1</span></p>
+              <p class="ps-meta ps-tool-meta"><span class={'ps-risk ps-risk-'+tool.risk}>{riskNames[tool.risk]}</span>{(tool.risk==='network'||('network' in tool && tool.network))&&<span>{en?'Optional network':'Valgfritt nettverk'}</span>}<span>{groupName(tool.group)}</span><span>v{tool.version}</span><span class="ps-filename">{tool.id}.ps1</span></p>
             </div>
             <div class="ps-actions"><a class="ps-button ps-download" data-ps-download href={base+tool.id+'.ps1'} download={tool.id+'.ps1'} aria-label={(en?'Download ':'Last ned ')+tool.title+' (.ps1)'}>{en?'Download .ps1':'Last ned .ps1'} <span aria-hidden="true">↓</span></a><a class="ps-source" href={base+tool.id+'.source.txt'} aria-label={(en?'Inspect source: ':'Les kildekode: ')+tool.title}>{en?'Source code':'Kildekode'}</a></div>
           </div>
@@ -69,7 +69,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
   </section>
   <section aria-labelledby="ps-commands" class="ps-section">
     <div class="ps-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><p>{en?'A command is a short instruction you paste into PowerShell instead of downloading a file. Open a command, read it, then copy and run it. Network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
-    <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{commands.map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>
+    <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{[0,1].map(column=><div class="ps-command-column">{commands.filter((_,index)=>index%2===column).map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>)}</div>
     <p data-ps-copy-status role="status" class="ps-meta"></p>
   </section>
   <section aria-labelledby="ps-packs" class="ps-section">
@@ -209,7 +209,12 @@ Files found: 2,418 | Total bytes: 16,000,000,000</pre><div class="ps-terminal-ba
   .ps-kit pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:.6rem .75rem;background:var(--surface-strong);border:1px solid var(--line);border-radius:6px;font-size:.79rem;line-height:1.55;margin:.35rem 0;font-family:var(--font-mono)}
   .ps-kit code{font-family:var(--font-mono);overflow-wrap:anywhere}
   .ps-limit{border-left:3px solid #bb9454;padding:.4rem .65rem}
-  .ps-command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .75rem}
+  .ps-command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:start}
+  .ps-command-column{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+  .ps-kit :is(h1,h2,h3),.ps-command summary{background:linear-gradient(100deg,rgba(168,48,48,.16),rgba(168,48,48,.04) 72%,transparent);border-inline-start:2px solid rgba(168,48,48,.55);padding:.32rem .5rem;border-radius:3px}
+  .ps-kit .ps-script-icon{min-height:36px;text-decoration:none;cursor:pointer}
+  .ps-kit .ps-command summary{margin:.2rem -.25rem;padding:.55rem .5rem}
+  .ps-kit .ps-command[open] summary{margin-bottom:.35rem}
   .ps-command,.ps-help{border:1px solid var(--line-strong);border-radius:7px;padding:0 .75rem;background:var(--surface);min-width:0}
   .ps-help{margin-top:.6rem}
   .ps-modes{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
