@@ -375,12 +375,15 @@ test('canvas architecture add stays open until committed; invalid rename keeps f
 });
 
 test('mind-map labels edit from their boxes, including under overlapping SVG text', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(route);
   await page.locator('#editor > summary').click();
   await page.locator('#kind').selectOption('mindmap');
   await expect(page.locator('#canvas-add')).toBeVisible();
   const branch=page.locator('#rendered svg rect[data-canvas-slot="items:0"]');
-  await branch.click();
+  // The fixed header intercepted the locator's automatic WebKit scroll/click.
+  // Center the real SVG rectangle and verify the pointer hit target before clicking.
+  await clickSvgLabel(page, branch);
   await expect(page.locator('#canvas-inline-editor')).toBeVisible();
   await page.locator('#canvas-value').fill('Discovery');
   await page.locator('#canvas-save').click();

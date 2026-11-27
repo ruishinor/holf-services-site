@@ -1422,12 +1422,19 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     await expect(bachelor.locator('p')).toBeVisible();
     await page.keyboard.press('Space');
     await expect(bachelor.locator('p')).toBeHidden();
+    // Read both columns from one layout snapshot: independent protocol calls can
+    // sample different scroll positions during WebKit viewport reflow.
+    const columnBoxes = (columns) => columns.evaluateAll(nodes => nodes.map(node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     for (const width of [320, 390, 768, 979, 980, 1024, 1280, 1440, 1920, 2560]) {
       await page.setViewportSize({ width, height: 900 });
       const tracks = (selector) => page.locator(selector).evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
       expect(await tracks('.background-entries--work')).toBe(width >= 980 ? 2 : 1);
       expect(await tracks('.background-bridge-text')).toBe(width >= 980 ? 2 : 1);
-      const [first, second] = await Promise.all([parts.first().boundingBox(), parts.last().boundingBox()]);
+      const [first, second] = await columnBoxes(parts);
       if (width >= 980) {
         expect(first.x).toBeLessThan(second.x);
         expect(Math.abs(first.y - second.y)).toBeLessThanOrEqual(1);
@@ -1438,7 +1445,7 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       expect(await tracks('.background-entries--community-other')).toBe(width >= 980 ? 2 : 1);
       for (const section of sections) {
         const columns = page.locator(`.background-entries--${section.id} .background-entry-column`);
-        const [a, b] = await Promise.all([columns.first().boundingBox(), columns.last().boundingBox()]);
+        const [a, b] = await columnBoxes(columns);
         if (width >= 980) {
           expect(a.x).toBeLessThan(b.x);
           expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1);
