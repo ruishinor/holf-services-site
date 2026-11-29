@@ -17,6 +17,33 @@ try {
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(app).href);
   await page.locator('#stage svg').waitFor();
+  // Visual contract: reference-like portrait composition with two projects,
+  // no empty lower third, visible GitHub marks and a compact sparse state.
+  assert.equal(await page.inputValue('#previewBg'),'dark');
+  await page.fill('#name','Example Developer');
+  await page.fill('#username','octocat');
+  await page.fill('#bio','Software development student interested in practical digital tools. Open to internships and junior developer opportunities.');
+  await page.fill('#website','example.com');
+  await page.fill('#location','Oslo, Norway');
+  for(const name of ['NordicCiv','ProgressPal']){
+    await page.fill('#repo','https://github.com/octocat/'+name); await page.click('#add');
+  }
+  const geometry=await page.evaluate(()=>{
+    const svg=document.querySelector('#stage svg');
+    const background=svg.querySelector(':scope > g > rect').getBoundingClientRect();
+    const foreground=svg.querySelector(':scope > g:last-child').getBoundingClientRect();
+    const name=[...svg.querySelectorAll('text')].find(t=>t.textContent==='Example Developer');
+    return {bottomGap:(background.bottom-foreground.bottom)/background.height, height:background.height, font:Number(name.getAttribute('font-size')),marks:svg.querySelectorAll('path[d^="M6.766"]').length};
+  });
+  assert.ok(geometry.bottomGap>=0 && geometry.bottomGap<.13, JSON.stringify(geometry));
+  assert.ok(geometry.font>=38 && geometry.marks===3, JSON.stringify(geometry));
+  for(const id of ['showPhoto','showBio','showWebsite','showProjects','showLocation'])await page.uncheck('#'+id);
+  const sparse=await page.locator('#stage svg > g > rect').first().boundingBox();
+  assert.ok(sparse.height < geometry.height*.65,'sparse content should collapse the card');
+  for(const id of ['showPhoto','showBio','showWebsite','showProjects','showLocation'])await page.check('#'+id);
+  await page.getByRole('button',{name:'Remove project 1'}).click();
+  await page.getByRole('button',{name:'Remove project 1'}).click();
+
   await page.fill('#name','Åse Ødegård <script>alert(1)</script>');
   await page.fill('#username','octocat'); await page.fill('#bio','A practical developer. '.repeat(10));
   await page.fill('#website','javascript:alert(1)');
