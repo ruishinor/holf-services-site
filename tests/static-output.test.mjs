@@ -450,11 +450,14 @@ const enCasePageTools = enCase.match(/<nav class="page-tools[^"]*"[\s\S]*?<\/nav
 assert.equal((enCasePageTools.match(/data-history-back/g) ?? []).length, 1);
 assert.equal((enCasePageTools.match(/href="\/en\/projects\/"/g) ?? []).length, 1);
 assert.match(enCase, /property="og:image" content="https:\/\/holf\.services\/media\/projects\/beredskap101-workflow\.webp"/);
-assert.match(
-  enHome,
-  /<img\b(?=[^>]*src="\/media\/projects\/beredskap101-workflow\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 50%")[^>]*>/,
-  'Beredskap101 home card must use its explicit focal crop'
-);
+for (const project of projects.filter(item => item.featured)) {
+  const image = escapeRegExp(project.image);
+  const focal = escapeRegExp(project.imageDisplay.card.focalPoint);
+  const crop = new RegExp(`<img\\b(?=[^>]*src="${image}")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="${focal}")[^>]*>`);
+  for (const [locale, html] of [['en', enHome], ['no', noHome]]) {
+    assert.match(html, crop, `${locale}: ${project.slug} featured image must use its explicit focal crop`);
+  }
+}
 assert.match(
   enProjects,
   /<img\b(?=[^>]*src="\/media\/projects\/beredskap101-workflow\.webp")(?=[^>]*data-media-presentation="crop")(?=[^>]*data-media-focal-point="50% 50%")[^>]*>/,
