@@ -64,6 +64,9 @@ try {
   assert.ok(geometry.font>=38 && geometry.marks===3, JSON.stringify(geometry));
   assert.ok(geometry.widthRatio>.83 && geometry.widthRatio<.85, JSON.stringify(geometry));
   assert.equal(await page.locator('#stage svg text').getByText('Software development student.',{exact:true}).count(),1);
+  // V4 groups visibility controls inside a collapsed disclosure.
+  await page.getByText('Theme and visibility',{exact:true}).click();
+  assert.ok(await page.locator('#showPhoto').isVisible());
   for(const id of ['showPhoto','showBio','showWebsite','showProjects','showLocation'])await page.uncheck('#'+id);
   const sparse=await page.locator('#stage svg > g > rect').first().boundingBox();
   assert.ok(sparse.height < geometry.height*.65,'sparse content should collapse the card');
