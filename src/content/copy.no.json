@@ -96,7 +96,7 @@
       "Andre mindre og mellomstore prosjekter"
     ],
     "currentLabel": "Akkurat nå",
-    "currentValue": "Studerer programmering, utvikler digitale verktøy og driver Polaris Rucking Crew i Oslo.",
+    "currentValue": "Studerer programvareutvikling på Fagskolen Viken, utvikler digitale verktøy og driver Polaris Rucking Crew i Oslo.",
     "title": "Fra uklare idéer til løsninger som fungerer.",
     "tertiary": "Om Holf Services",
     "sideIntro": "Det skal ikke mye til for at jeg engasjerer meg i det å utforske nye ideer og teknologier gjennom prosjekter som starter fra blanke ark - så ta gjerne kontakt om dette treffer deg.\n\n",
@@ -150,14 +150,14 @@
   "background": {
     "eyebrow": "Bakgrunn",
     "title": "Fra beredskap og analyse til programvareutvikling.",
-    "intro": "Jeg studerer programmering på fagskole. Erfaringen min fra beredskap, analyse, koordinering og sikkerhet preger hvordan jeg jobber med digitale prosjekter.",
+    "intro": "Jeg studerer for tiden programvareutvikling på Fagskolen Viken. Erfaringene mine fra beredskap, analyse, koordinering og sikkerhet preger hvordan jeg jobber med digitale prosjekter. Domenekunnskapen min gjør det lettere å se nye bruksområder og ulike veier videre i prosjektene jeg jobber med.",
     "caption": "Noen ganger er det beste steget framover å ta et skritt tilbake.",
     "imageAlt": "Silhuett av Alexander inne i en hytte i Alaska, bak et trebord med en stol på hver side, mens han ser ut mot den grønne skogen"
   },
   "bridge": {
     "eyebrow": "Hvordan jeg havnet her",
     "title": "En litt annerledes inngang.",
-    "intro": "Jeg kom ikke inn i design, nettsider og digitale verktøy via et tradisjonelt byrå eller en karriere innen teknologi, selv om jeg vokste opp med en storebror som bidro til min interesse for teknologi. Han har kanskje *litt* av skylden.\n\nBakgrunnen min er praktisk prosjektarbeid, koordinering, teambuilding og kompetanseutvikling, i tillegg til beredskap, hendelseshåndtering og analyse. På tvers av disse områdene har jeg ofte opplevd det samme: Noe manglet, var unødvendig tungvint eller kunne vært gjort bedre.\n\nDa fikk jeg som regel mer lyst til å fikse det enn å jobbe rundt det. Over tid har det ført til kreativt arbeid med nettsider, programvare, trykksaker og merch.\n\nI oktober 2026 begynte jeg å studere programmering, og nå jobber jeg mot en rolle innen programvareutvikling. Jeg vil forstå hvordan programvare fungerer, hvordan den bygges og vedlikeholdes, og hvordan den kan bli enklere å bruke."
+    "intro": "Jeg kom ikke inn i design, nettsider og digitale verktøy via et tradisjonelt byrå eller en karriere innen teknologi, selv om jeg vokste opp med en storebror som bidro til min interesse for teknologi. Han har kanskje *litt* av skylden.\n\nBakgrunnen min er praktisk prosjektarbeid, koordinering, teambuilding og kompetanseutvikling, i tillegg til beredskap, hendelseshåndtering og analyse. På tvers av disse områdene har jeg ofte opplevd det samme: Noe manglet, var unødvendig tungvint eller kunne vært gjort bedre.\n\nDa fikk jeg som regel mer lyst til å fikse det enn å jobbe rundt det. Over tid har det ført til kreativt arbeid med nettsider, programvare, trykksaker og merch.\n\nI oktober 2026 begynte jeg å studere programvareutvikling, og nå jobber jeg mot en rolle innen programvareutvikling. Jeg vil forstå hvordan programvare fungerer, hvordan den bygges og vedlikeholdes, og hvordan den kan bli enklere å bruke."
   },
   "homePreviews": {
     "community": {
@@ -165,8 +165,8 @@
       "intro": "Polaris Rucking Crew er et gratis ukentlig fellesskap i Oslo bygget rundt rucking, inkludering og delt ansvar."
     },
     "background": {
-      "title": "Fra beredskap og analyse til programmering.",
-      "intro": "Jeg studerer programmering og tar med meg erfaringen min fra beredskap, analyse og praktisk koordinering."
+      "title": "Fra beredskap og analyse til programvareutvikling.",
+      "intro": "Jeg studerer programvareutvikling på Fagskolen Viken og tar med meg erfaringen min fra beredskap, analyse og praktisk koordinering."
     }
   },
   "writing": {
@@ -265,7 +265,7 @@
     },
     "background": {
       "title": "Fra beredskap og analyse til programvareutvikling.",
-      "intro": "Jeg studerer programmering på fagskole. Erfaringen min fra beredskap, analyse, koordinering og sikkerhet preger hvordan jeg jobber med digitale prosjekter."
+      "intro": "Jeg studerer for tiden programvareutvikling på Fagskolen Viken. Erfaringene mine fra beredskap, analyse, koordinering og sikkerhet preger hvordan jeg jobber med digitale prosjekter. Domenekunnskapen min gjør det lettere å se nye bruksområder og ulike veier videre i prosjektene jeg jobber med."
     },
     "articles": {
       "title": "Artikler om rucking, fellesskapsfølelse, tilhørighet og ledelse i praksis",
