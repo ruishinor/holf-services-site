@@ -135,7 +135,9 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
 <SiteFooter lang={lang} copy={copy} />
 
 <style>
-  .background-page .section-shell { max-width: 1440px; }
+  .background-page { overflow-wrap: anywhere; }
+  .background-page .section-shell { max-width: 1440px; min-width: 0; }
+  .background-page .page-hero-split > div, .background-navigation ul { min-width: 0; }
   .background-page [id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
   :global(main.background-page + .site-contact-cta) {
     max-width: 1440px;
@@ -332,6 +334,10 @@ const sectionLabels: Record<string, string> = { work: labels.work, education: la
 
   .background-entries--community-other .background-entry h3 { font-size: clamp(1.2rem, 1.6vw, 1.375rem); }
   .background-community-link { justify-self: start; }
+
+  @media (min-width: 980px) {
+    .background-entries--education .background-entry { padding-block: .45rem; }
+  }
 
   @media (min-width: 1200px) and (min-height: 680px) {
     .background-navigation {
