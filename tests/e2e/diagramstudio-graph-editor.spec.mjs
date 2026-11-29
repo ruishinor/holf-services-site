@@ -188,16 +188,61 @@ test('architecture node can be dragged without losing its connections', async ({
   test.skip(isMobile, 'The mobile editor uses keyboard and selection controls; pointer drag is verified on desktop.');
   await page.goto(route);
   const node = page.locator('#rendered [data-graph-node="n1"]');
-  await node.scrollIntoViewIfNeeded();
-  const xBefore = Number(await node.locator('rect').getAttribute('x'));
-  const bounds = await node.boundingBox();
-  expect(bounds).toBeTruthy();
-  await page.mouse.move(bounds.x + 28, bounds.y + 24);
+  const rect = node.locator('rect').first();
+  // Use a stable real pointer target rather than a browser-specific SVG group
+  // bounding box. The site has smooth scrolling and a fixed header.
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  await rect.scrollIntoViewIfNeeded();
+  const point = await rect.evaluate(async element => {
+    element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    let previous = null, stable = 0;
+    for (let frame = 0; frame < 30; frame++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const box = element.getBoundingClientRect();
+      const geometry = [box.left, box.top, box.width, box.height, scrollX, scrollY];
+      stable = previous && geometry.every((v, i) => Math.abs(v - previous[i]) < .2) ? stable + 1 : 0;
+      previous = geometry;
+      if (stable >= 3) break;
+    }
+    if (stable < 3) return null;
+    const box = element.getBoundingClientRect();
+    const owner = element.closest('[data-graph-node]');
+    for (const [fx, fy] of [[.2,.3],[.25,.2],[.35,.75],[.5,.75]]) {
+      const x = box.left + box.width * fx, y = box.top + box.height * fy;
+      const hit = document.elementFromPoint(x, y);
+      if (hit?.closest('[data-graph-node]') === owner &&
+          !hit.closest('[data-canvas-slot]') &&
+          x + 57 < innerWidth && y + 33 < innerHeight) return { x, y };
+    }
+    return null;
+  });
+  expect(point, 'stable visible box surface for a real pointer drag').not.toBeNull();
+  const xBefore = Number(await rect.getAttribute('x'));
+  // Record native events for diagnosis if the pointer is retargeted mid-drag.
+  const events = [];
+  await page.exposeFunction('recordArchitectureDrag', event => events.push(event));
+  await page.evaluate(() => {
+    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
+      document.querySelector('#rendered').addEventListener(type, e => {
+        if (type !== 'pointermove' || e.buttons) void window.recordArchitectureDrag({
+          type, x: e.clientX, y: e.clientY, buttons: e.buttons,
+          node: e.target.closest?.('[data-graph-node]')?.dataset.graphNode ?? null
+        });
+      }, true);
+    }
+  });
+  await page.mouse.move(point.x, point.y);
   await page.mouse.down();
-  await page.mouse.move(bounds.x + 85, bounds.y + 57, { steps: 4 });
-  await page.mouse.up();
-  const xAfter = Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'));
-  expect(xAfter).toBeGreaterThan(xBefore + 20);
+  try {
+    for (let step = 1; step <= 4; step++)
+      await page.mouse.move(point.x + 57 * step / 4, point.y + 33 * step / 4);
+  } finally {
+    await page.mouse.up();
+  }
+  await expect.poll(() => events.some(e => e.type === 'pointerdown' && e.node === 'n1'),
+    { message: 'pointerdown must hit the intended node' }).toBe(true);
+  const xAfter = Number(await node.locator('rect').getAttribute('x'));
+  expect(xAfter, JSON.stringify({ point, xBefore, xAfter, events })).toBeGreaterThan(xBefore + 20);
   await expect(page.locator('#rendered svg path[marker-end="url(#arr)"]')).toHaveCount(3);
 });
 
