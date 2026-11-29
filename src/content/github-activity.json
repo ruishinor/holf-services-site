@@ -1,47 +1,8 @@
 {
   "username": "ruishinor",
-  "updatedAt": "2026-11-28",
-  "totalContributions": 3343,
+  "updatedAt": "2026-11-29",
+  "totalContributions": 3485,
   "weeks": [
-    {
-      "days": [
-        {
-          "date": "2025-11-23",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-24",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-25",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-26",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-27",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-28",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-11-29",
-          "count": 0,
-          "level": 0
-        }
-      ]
-    },
     {
       "days": [
         {
@@ -2065,8 +2026,17 @@
         },
         {
           "date": "2026-11-28",
-          "count": 110,
+          "count": 173,
           "level": 2
+        }
+      ]
+    },
+    {
+      "days": [
+        {
+          "date": "2026-11-29",
+          "count": 79,
+          "level": 1
         }
       ]
     }
