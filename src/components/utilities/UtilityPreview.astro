@@ -9,10 +9,11 @@ const screenshots: Record<string, string> = {
   'interactive-checklist': '/media/utilities/interactive-checklist.webp',
   'release-report-v1-5': '/media/utilities/release-report-v1-5.webp',
   'visual-report-kit': '/media/utilities/visual-report-kit.webp',
+  'github-profile-card-generator': '/media/utilities/github-profile-card-generator.webp',
 };
 const screenshot = slug ? screenshots[slug] : undefined;
 ---
-{kind === 'profile' ? <img src="/utilities/simpleutility/github-profile-card-generator/preview.svg" alt="" width="540" height="960" loading="lazy" class="utility-preview utility-preview--screenshot" /> : screenshot ? <MediaImage src={screenshot} alt="" class="utility-preview utility-preview--screenshot" presentation="natural" /> : (
+{screenshot ? <MediaImage src={screenshot} alt="" class="utility-preview utility-preview--screenshot" presentation="natural" /> : (
 <svg class="utility-preview" viewBox="0 0 180 84" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <rect width="180" height="84" rx="5" fill="#e8edf0"/>
   <rect x="7" y="7" width="166" height="70" rx="3" fill="#fafcfd" stroke="#b7c5cc"/>

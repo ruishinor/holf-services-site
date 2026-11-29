@@ -393,5 +393,12 @@
     "type": "jpg",
     "bytes": 203704,
     "presentation": "natural"
+  },
+  "/media/utilities/github-profile-card-generator.webp": {
+    "width": 960,
+    "height": 600,
+    "presentation": "natural",
+    "type": "webp",
+    "bytes": 11544
   }
 }
