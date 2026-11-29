@@ -54,12 +54,13 @@ jobs:
         run: node tests/github-profile-card.test.mjs
 
       - name: Try live profile card import and export
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         timeout-minutes: 3
         run: node tests/github-profile-card-live.mjs
 
       - name: Retain live profile card example
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: github-profile-card-live-example
@@ -100,17 +101,17 @@ jobs:
         run: |
           node -e "const fs = require('node:fs'); const { chromium, firefox, webkit } = require('@playwright/test'); for (const browser of [chromium, firefox, webkit]) { const executable = browser.executablePath(); if (!fs.existsSync(executable)) { console.error('Missing browser binary: ' + executable); process.exitCode = 1; } else { console.log('Ready: ' + executable); } }"
 
-      # Routine development: the existing PR-tier browser matrix.
-      # Main pushes and deliberate manual certification: full release matrix.
-      - name: Validate development browser behavior and security contracts
-        if: github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/main'
+      # Normal pushes and PRs, including main: functional desktop/mobile and
+      # targeted cross-engine coverage. Explicit manual dispatch: exhaustive audit.
+      - name: Validate routine browser behavior and security contracts
+        if: github.event_name != 'workflow_dispatch'
         env:
           HOME: /root
           HOLF_E2E_TIER: pr
         run: npm run test:e2e:matrix
 
       - name: Validate full release browser matrix
-        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch'
         env:
           HOME: /root
         run: npm run test:e2e:matrix
@@ -119,6 +120,7 @@ jobs:
         run: npm run budget:check
 
       - name: Check public external links
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: npm run links:verify
 

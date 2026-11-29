@@ -14,12 +14,11 @@ const browserUse = executablePath
   : process.platform === 'win32'
     ? { channel: 'chrome' }
     : {};
-// A risk-based PR tier: full functional coverage in Chromium and mobile Chromium,
-// while Firefox/WebKit run cross-engine security and utility smoke tests.
-// An unset tier retains the original full 4-engine matrix for releases and local use.
+// Routine tier (including main): functional Chromium/mobile coverage and
+// targeted Firefox/WebKit smoke tests. Unset retains the deliberate full audit.
 const prTier = process.env.HOLF_E2E_TIER === 'pr';
 const runBrowserMatrix = process.env.PLAYWRIGHT_BROWSER_MATRIX === '1' || prTier;
-const crossBrowserSmoke = /(?:contact pages expose one direct professional email path|Diagramstudio uses Holf.Services layout|localized project pages link to Diagramstudio|Diagramstudio editor remains ahead|architecture node can be dragged without losing its connections|Venn has editable three-set intersections and directly draggable circles|mind-map labels edit from their boxes|Background editorial layout, section links and responsive reflow)/;
+const crossBrowserSmoke = /(?:key pages load no third-party subresources|keyboard users can skip navigation, open controls and follow the primary path|projects support cards and utility gallery stay aligned and share the tool inventory|contact pages expose one direct professional email path|Diagramstudio uses Holf.Services layout|localized project pages link to Diagramstudio|Diagramstudio editor remains ahead|architecture node can be dragged without losing its connections|Venn has editable three-set intersections and directly draggable circles|mind-map labels edit from their boxes|Background editorial layout, section links and responsive reflow)/;
 
 export default defineConfig({
   testDir: './tests/e2e',
