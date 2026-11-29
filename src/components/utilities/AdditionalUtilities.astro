@@ -16,6 +16,7 @@ const english = lang === 'en';
         </UtilityCard>
         {tool.standalone && <div class="utility-downloads">
           <a href={`/utilities/simpleutility/${tool.slug}/download.zip`} download={`${tool.slug}.zip`}>{english ? 'Download ZIP' : 'Last ned ZIP'}</a>
+          {tool.slug === 'github-profile-card-generator' && <a href={`/utilities/simpleutility/${tool.slug}/index.html`} download="github-profile-card-generator.html">{english ? 'Source HTML' : 'HTML-kilde'}</a>}
           <a href={`/utilities/simpleutility/${tool.slug}/LICENSE.txt`}>{english ? 'License' : 'Lisens'}</a>
         </div>}
       </article>

@@ -1,6 +1,6 @@
 ---
 import MediaImage from '../MediaImage.astro';
-interface Props { kind: 'diagram' | 'checklist' | 'release' | 'report'; slug?: string }
+interface Props { kind: 'diagram' | 'checklist' | 'release' | 'report' | 'profile'; slug?: string }
 const { kind, slug } = Astro.props;
 // Captured from the actual applications; uncropped, resized WebP derivatives.
 const screenshots: Record<string, string> = {
@@ -12,7 +12,7 @@ const screenshots: Record<string, string> = {
 };
 const screenshot = slug ? screenshots[slug] : undefined;
 ---
-{screenshot ? <MediaImage src={screenshot} alt="" class="utility-preview utility-preview--screenshot" presentation="natural" /> : (
+{kind === 'profile' ? <img src="/utilities/simpleutility/github-profile-card-generator/preview.svg" alt="" width="540" height="960" loading="lazy" class="utility-preview utility-preview--screenshot" /> : screenshot ? <MediaImage src={screenshot} alt="" class="utility-preview utility-preview--screenshot" presentation="natural" /> : (
 <svg class="utility-preview" viewBox="0 0 180 84" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <rect width="180" height="84" rx="5" fill="#e8edf0"/>
   <rect x="7" y="7" width="166" height="70" rx="3" fill="#fafcfd" stroke="#b7c5cc"/>

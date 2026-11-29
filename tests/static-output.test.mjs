@@ -73,7 +73,8 @@ const fixedHtmlRoutes = [
   'utilities/simpleutility/interactive-checklist/index.html',
   'utilities/simpleutility/release-report-v1-5/index.html',
   'utilities/simpleutility/diagram-studio-v1-5/index.html',
-  'utilities/simpleutility/visual-report-kit/index.html'
+  'utilities/simpleutility/visual-report-kit/index.html',
+  'utilities/simpleutility/github-profile-card-generator/index.html'
 ];
 const expectedHtmlRoutes = [
   ...fixedHtmlRoutes,
@@ -146,10 +147,11 @@ for (const path of htmlFiles) {
 
   if (name.startsWith('utilities/simpleutility/')) {
     const slug = name.split('/')[2];
-    assert.ok(['interactive-checklist','release-report-v1-5','diagram-studio-v1-5','visual-report-kit'].includes(slug), name);
+    assert.ok(['interactive-checklist','release-report-v1-5','diagram-studio-v1-5','visual-report-kit','github-profile-card-generator'].includes(slug), name);
     const policy = attribute(html, /<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i, name + ': missing utility CSP').replaceAll('&#x27;', "'");
     assert.match(policy, /default-src 'none'/);
-    assert.match(policy, /connect-src 'none'/);
+    if (slug === 'github-profile-card-generator') assert.match(policy, /connect-src https:\/\/api\.github\.com https:\/\/avatars\.githubusercontent\.com;/);
+    else assert.match(policy, /connect-src 'none'/);
     assert.match(policy, /object-src 'none'/);
     assert.match(policy, /base-uri 'none'/);
     assert.match(policy, /form-action 'none'/);
@@ -303,7 +305,7 @@ for (const [locale, projectsHtml, toolHref] of [
   assert.ok(!projectsHtml.includes(`href="${toolHref}"`));
   assert.match(hub, /<h1>SimpleUtility<\/h1>/);
   assert.ok(hub.includes(`href="${toolHref}"`));
-  for (const slug of ['interactive-checklist','release-report-v1-5','diagram-studio-v1-5','visual-report-kit']) {
+  for (const slug of ['interactive-checklist','release-report-v1-5','diagram-studio-v1-5','visual-report-kit','github-profile-card-generator']) {
     const base = '/utilities/simpleutility/' + slug + '/';
     assert.ok(hub.includes('href="' + base + '"'), locale + ': missing tool ' + slug);
     assert.ok(hub.includes('href="' + base + 'download.zip"'), locale + ': missing download ' + slug);

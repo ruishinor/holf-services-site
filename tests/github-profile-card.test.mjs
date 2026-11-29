@@ -1,0 +1,56 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+const root=resolve('public/utilities/simpleutility/github-profile-card-generator');
+const tmp=await mkdtemp(join(tmpdir(),'profile-card-'));
+const browser=await chromium.launch({headless:true});
+try {
+  execFileSync('python3',['-m','zipfile','-e',join(root,'download.zip'),tmp]);
+  const app=join(tmp,'github-profile-card-generator','index.html');
+  assert.deepEqual(await readFile(app),await readFile(join(root,'index.html')),'website and ZIP parity');
+  const context=await browser.newContext({acceptDownloads:true,offline:true});
+  const page=await context.newPage();
+  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(app).href);
+  await page.locator('#stage svg').waitFor();
+  await page.fill('#name','Åse Ødegård <script>alert(1)</script>');
+  await page.fill('#username','octocat'); await page.fill('#bio','A practical developer. '.repeat(10));
+  await page.fill('#website','javascript:alert(1)');
+  await page.fill('#location','Lillestrøm, Norway');
+  await page.fill('#repo','https://github.com.evil.example/a/b'); await page.click('#add');
+  assert.equal(await page.locator('#selected .project').count(),0);
+  for(const name of ['one','two','three','four','five','six']){await page.fill('#repo','https://github.com/octocat/'+name);await page.click('#add')}
+  assert.equal(await page.locator('#selected .project').count(),6);
+  await page.getByRole('button',{name:'Move down project 1'}).click();
+  assert.equal(await page.locator('#selected input').first().inputValue(),'two');
+  await page.getByRole('button',{name:'Remove project 1'}).click();
+  assert.equal(await page.locator('#selected .project').count(),5);
+  await page.locator('#selected input').first().fill('Nordic < & Ø');
+  const photo=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.fillStyle='#ff3200';g.fillRect(0,0,32,32);return c.toDataURL().split(',')[1]});
+  await page.locator('#photo').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:Buffer.from(photo,'base64')});
+  await page.waitForFunction(()=>document.querySelector('#photoState').textContent.includes('embedded'));
+  async function download(id){const [d]=await Promise.all([page.waitForEvent('download'),page.click('#'+id)]);return readFile(await d.path())}
+  const svg=(await download('svg')).toString();
+  assert.match(svg,/data:image\/png;base64,/); assert.doesNotMatch(svg,/<script>|href="javascript:/); assert.match(svg,/href="https:\/\/github.com\/octocat\/one"/);
+  const html=(await download('html')).toString();assert.match(html,/https:\/\/github.com\/octocat/);assert.doesNotMatch(html,/<script>/);
+  await page.uncheck('#showProjects'); assert.equal(await page.locator('#stage svg').getByText('Highlighted projects').count(),0);await page.check('#showProjects');
+  await page.selectOption('#theme','light');await page.selectOption('#theme','glass');
+  for(const [v,w,h] of [['2',1080,1920],['2.6666666666666665',1440,2560],['4',2160,3840]]){
+    await page.selectOption('#resolution',v);const bytes=await download('png');assert.equal(bytes.readUInt32BE(16),w);assert.equal(bytes.readUInt32BE(20),h);
+    const px=await page.evaluate(async(base64)=>{const im=new Image();im.src='data:image/png;base64,'+base64;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);return [g.getImageData(0,0,1,1).data[3],g.getImageData(Math.floor(c.width*.08),Math.floor(c.height*.4),1,1).data[3]]},bytes.toString('base64'));
+    assert.equal(px[0],0);assert.ok(px[1]>0&&px[1]<255,`translucent interior: ${px}`);
+  }
+  await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.deepEqual(errors,[]);await context.close();console.log('PASS: extracted ZIP offline, manual editing, selections, escaping, uploads, exports, PNG alpha, mobile width');
+  const online=await browser.newContext();const fixture=await online.newPage();
+  await fixture.route('https://api.github.com/users/**',route=>{const u=route.request().url();const headers={'access-control-allow-origin':'*'};if(u.includes('/repos?'))return route.fulfill({json:[{name:'NordicCiv',private:false,html_url:'https://github.com/octocat/NordicCiv'}],headers});if(u.endsWith('/missing'))return route.fulfill({status:404,headers});if(u.endsWith('/limited'))return route.fulfill({status:429,headers});return route.fulfill({json:{login:'octocat',name:'Fixture profile',bio:'Test biography',blog:'https://example.com',location:'Oslo',avatar_url:'https://avatars.githubusercontent.com/u/1'},headers})});
+  await fixture.route('https://avatars.githubusercontent.com/**',r=>r.fulfill({body:Buffer.from(photo,'base64'),contentType:'image/png',headers:{'access-control-allow-origin':'*'}}));
+  await fixture.goto(pathToFileURL(app).href);await fixture.fill('#query','https://github.com/octocat');await fixture.click('#import');await fixture.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Profile imported'));
+  assert.equal(await fixture.inputValue('#name'),'Fixture profile');assert.match(await fixture.locator('#photoState').textContent(),/embedded/);await fixture.getByRole('button',{name:'NordicCiv',exact:true}).click();assert.equal(await fixture.locator('#selected input').count(),1);
+  for(const [user,msg] of [['missing','not found'],['limited','rate limit']]){await fixture.fill('#query',user);await fixture.click('#import');await fixture.waitForFunction(m=>document.querySelector('#status').textContent.includes(m),msg);assert.equal(await fixture.inputValue('#name'),'Fixture profile')}
+  await online.close();console.log('PASS: public API fixtures, avatar embedding, repositories, 404 and 429 preservation');
+} finally {await browser.close();await rm(tmp,{recursive:true,force:true})}
