@@ -1390,8 +1390,8 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     const locale = route.startsWith('/no/') ? 'no' : 'en';
     const originalParagraphs = readContentJson(`copy.${locale}.json`).bridge.intro.split(/\n{2,}/).map(p => p.replace(/\*/g, '').trim());
     expect((await parts.locator('p').allTextContents()).map(p => p.trim())).toEqual(originalParagraphs);
-    await expect(page.locator('.background-entry')).toHaveCount(12);
     const sections = readContentJson('background.json').sections;
+    await expect(page.locator('.background-entry')).toHaveCount(sections.reduce((total, section) => total + section.items.length, 0));
     for (const section of sections) {
       const group = page.locator(`.background-entries--${section.id}`);
       await expect(group.locator('.background-column-label')).toHaveText(['01', '02']);
@@ -1399,8 +1399,9 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
       await expect(group.locator('.background-period')).toHaveText(section.items.map(item => item.period));
       await expect(group.locator('.background-entry h3')).toHaveText(section.items.map(item => item.title[locale]));
     }
-    await expect(page.locator('.background-entries--education .background-qualification')).toHaveCount(4);
-    await expect(page.locator('.background-entries--education .background-context')).toHaveCount(4);
+    const education = sections.find(section => section.id === 'education');
+    await expect(page.locator('.background-entries--education .background-qualification')).toHaveText(education.items.filter(item => item.qualification).map(item => item.qualification[locale]));
+    await expect(page.locator('.background-entries--education .background-context')).toHaveText(education.items.filter(item => item.context).map(item => item.context[locale]));
     const achievements = page.locator('details.background-achievement');
     await expect(achievements).toHaveCount(2);
     for (const disclosure of await achievements.all()) {
