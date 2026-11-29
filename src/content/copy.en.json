@@ -96,7 +96,7 @@
       "Other small to medium-sized projects"
     ],
     "currentLabel": "Currently",
-    "currentValue": "Developing tools and systems while running Polaris Rucking Crew in Oslo.",
+    "currentValue": "Studying software development at Fagskolen Viken, building digital tools and running Polaris Rucking Crew in Oslo.",
     "title": "From vague ideas to functioning solutions.",
     "tertiary": "About Holf Services",
     "sideIntro": "It doesn't take much for me to engage in exploring new ideas and technologies through projects that start from scratch - so feel free to get in touch if this resonates with you.\n\n",
@@ -148,26 +148,25 @@
     "cta": "Visit The Polaris Rucking Crew website"
   },
   "background": {
-  "eyebrow": "Background",
-  "title": "Experience from preparedness, emergency management, analysis and volunteer work.",
-  "intro": "My background includes preparedness and emergency management, analysis and open-source research, international volunteer work and team leadership.",
-  "caption": "Taking a step back can be the best way forward.",
-  "imageAlt": "Silhouette of Alexander standing inside a wooden cabin in Alaska, looking out across a green forest."
-},
+    "eyebrow": "Background",
+    "title": "From preparedness and analysis to software development.",
+    "intro": "I’m currently studying software development at Fagskolen Viken. My experience in emergency preparedness, analysis, coordination and security shapes how I approach digital projects. That domain knowledge helps me see new uses for the projects I work on and different ways to develop them further.",
+    "caption": "Taking a step back can be the best way forward.",
+    "imageAlt": "Silhouette of Alexander standing inside a wooden cabin in Alaska, looking out across a green forest."
+  },
   "bridge": {
     "eyebrow": "How I got here",
     "title": "A different route into this kind of work.",
-    "intro": "I didn't come into design, websites and digital tools through a traditional agency or tech career, although I did have a big brother who helped reinforce my interest in technology. He might be *partly* to blame.\n\nMy background is in practical project work, coordination, team-building and skills development, as well as contingency planning, incident management and analysis. Across these areas, I’ve often encountered the same pattern: something was missing, unclear or more difficult than it needed to be.\n\nI’ve always wanted to tackle those problems rather than work around them. Over time, that instinct led to creative work on websites, software, printed materials and merchandise.\n\nToday, I take the same approach with clients and partners: understand what is needed, find a practical way forward and help bring the project to a result that works."
+    "intro": "I didn't come into design, websites and digital tools through a traditional agency or tech career, although I did have a big brother who helped reinforce my interest in technology. He might be *partly* to blame.\n\nMy background is in practical project work, coordination, team-building and skills development, as well as contingency planning, incident management and analysis. Across these areas, I’ve often encountered the same pattern: something was missing, unclear or more difficult than it needed to be.\n\nI’ve always wanted to tackle those problems rather than work around them. Over time, that instinct led to creative work on websites, software, printed materials and merchandise.\n\nI started studying software development in October 2026 and am now working towards a role in software development. I want to understand how software works, how to build and maintain it, and how to make it easier for people to use."
   },
   "homePreviews": {
     "community": {
       "title": "Community built through shared effort.",
       "intro": "Polaris Rucking Crew is a free weekly community in Oslo built around rucking, inclusion and shared responsibility."
     },
-
     "background": {
-      "title": "Preparedness, analysis and practical coordination.",
-      "intro": "My background includes preparedness and emergency management, open-source research, national and international volunteer work and team leadership."
+      "title": "From preparedness and analysis to software development.",
+      "intro": "I’m studying software development at Fagskolen Viken and drawing on my experience in preparedness, analysis and practical coordination."
     }
   },
   "writing": {
@@ -265,8 +264,8 @@
       "intro": "Polaris Rucking Crew is a free weekly community in Oslo. This page documents the regular activities, larger events, participant material and related projects developed around shared effort, inclusion and responsibility."
     },
     "background": {
-      "title": "Experience across preparedness, security, analysis and volunteer work.",
-      "intro": "Selected professional experience, education and community work, and how these shape my approach to digital projects."
+      "title": "From preparedness and analysis to software development.",
+      "intro": "I’m currently studying software development at Fagskolen Viken. My experience in emergency preparedness, analysis, coordination and security shapes how I approach digital projects. That domain knowledge helps me see new uses for the projects I work on and different ways to develop them further."
     },
     "articles": {
       "title": "Articles about rucking, community and practical leadership.",

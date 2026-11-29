@@ -1,7 +1,93 @@
 [
   {
-    "slug": "beredskap101",
+    "slug": "nordicciv",
     "featured": true,
+    "group": "active",
+    "status": "working-build",
+    "year": "2026–",
+    "stage": {
+      "en": "Working build · ongoing development",
+      "no": "Fungerende versjon · under videreutvikling"
+    },
+    "category": {
+      "en": "Geographical data and interactive maps",
+      "no": "Geografiske data og interaktive kart"
+    },
+    "title": "NordicCiv",
+    "summary": {
+      "en": "An interactive map of Scandinavia that brings together geography, population, economic activity and environmental data. The idea is to make it easier to explore places, compare municipalities and understand how societies are connected.",
+      "no": "Et interaktivt kart over Skandinavia som samler geografiske data, befolkningstall, næringsdata og miljødata. Målet er å gjøre det enklere å utforske steder, sammenligne kommuner og forstå hvordan samfunn henger sammen."
+    },
+    "image": "/media/projects/nordicciv/overview.jpg",
+    "imageAlt": {
+      "en": "Screenshot of the NordicCiv map of Scandinavia from an earlier development build",
+      "no": "Skjermbilde av kartet over Skandinavia i en tidligere utviklingsversjon av NordicCiv"
+    },
+    "imageDisplay": {
+      "card": {
+        "presentation": "crop",
+        "focalPoint": "50% 50%"
+      },
+      "detail": {
+        "presentation": "natural"
+      }
+    },
+    "url": "",
+    "links": [
+      {
+        "label": {
+          "en": "Source code on GitHub",
+          "no": "Kildekode på GitHub"
+        },
+        "url": "https://github.com/ruishinor/nordicciv"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "Python",
+      "GIS",
+      "Data visualization"
+    ],
+    "tagsByLanguage": {
+      "en": [
+        "JavaScript",
+        "Python",
+        "GIS",
+        "Data visualization"
+      ],
+      "no": [
+        "JavaScript",
+        "Python",
+        "GIS",
+        "Datavisualisering"
+      ]
+    },
+    "details": {
+      "problem": {
+        "en": "Geographical and statistical information is often scattered across different sources. It can be hard to see how places relate to each other or compare figures that use different definitions and geographical boundaries.",
+        "no": "Geografisk og statistisk informasjon ligger ofte spredt på mange ulike steder. Det kan være vanskelig å se hvordan steder henger sammen, eller å sammenligne tall som bruker ulike definisjoner og geografiske avgrensninger."
+      },
+      "built": {
+        "en": "A Python pipeline collects, processes and checks public data. The browser application uses the prepared data to display maps, municipality profiles, comparisons and different map layers. The map engine builds on Andrej Karpathy’s MIT-licensed usaciv project. Data sources and their respective licences are documented in the repository.",
+        "no": "En databehandlingsflyt i Python henter inn, bearbeider og kontrollerer offentlige data. Nettleserløsningen bruker disse dataene til å vise kart, kommuneprofiler, sammenligninger og ulike kartlag. Kartmotoren bygger på Andrej Karpathys MIT-lisensierte usaciv-prosjekt. Datakilder og tilhørende lisenser er dokumentert på GitHub."
+      },
+      "role": {
+        "en": "I set the direction for the Scandinavian adaptation, choose the problems and features to explore, and work with requirements, usability and review of AI-assisted implementation. The project also gives me a way to develop my understanding of data processing and web development alongside my studies.",
+        "no": "Jeg setter retningen for den skandinaviske tilpasningen, velger hvilke problemstillinger og funksjoner som skal utforskes, og jobber med krav, brukervennlighet og gjennomgang av AI-støttet implementering. Prosjektet gir meg også en måte å bygge opp forståelsen min av databehandling og webutvikling ved siden av studiene."
+      },
+      "evidence": {
+        "en": "The repository documents data checks, unit tests and browser tests. The screenshot is from an earlier development build, not a claim about the current live version. The repository contains the source and instructions for running it locally.",
+        "no": "På GitHub er det dokumentert datakontroller, enhetstester og nettlesertester. Skjermbildet er fra en tidligere utviklingsversjon og viser ikke nødvendigvis dagens versjon. Der finner du også kildekoden og veiledning for å kjøre prosjektet lokalt."
+      },
+      "limits": {
+        "en": "Data coverage and resolution vary between sources. Some values are estimates and are labelled accordingly. More detailed geography and scenario simulation are under development. The map is not a substitute for official information or operational decision-making tools.",
+        "no": "Datadekning og oppløsning varierer mellom kildene. Noen verdier er beregnet og merket deretter. Mer detaljert geografi og simulering av scenarioer er under utvikling. Kartet erstatter ikke offisiell informasjon eller verktøy for operative beslutninger."
+      }
+    }
+  },
+  {
+    "slug": "beredskap101",
+    "featured": false,
     "group": "active",
     "status": "in-development",
     "year": "2025–",
@@ -80,7 +166,7 @@
   },
   {
     "slug": "polaris-rucking-crew",
-    "featured": true,
+    "featured": false,
     "group": "active",
     "status": "active",
     "year": "2024–",
@@ -430,11 +516,11 @@
     "slug": "rucking-revolution",
     "featured": true,
     "group": "active",
-    "status": "paused",
+    "status": "working-build",
     "year": "2025–",
     "stage": {
-      "en": "Temporarily paused",
-      "no": "Midlertidig satt på pause"
+      "en": "Working build · ongoing development",
+      "no": "Fungerende versjon · under videreutvikling"
     },
     "category": {
       "en": "Rucking guides and community resources",
@@ -442,8 +528,8 @@
     },
     "title": "Rucking Revolution",
     "summary": {
-      "en": "Practical guidance and tools for people who want to start, lead and sustain civilian rucking activities in their communities.",
-      "no": "Praktiske veiledninger og verktøy for personer som vil starte, lede og holde gående ruckingaktiviteter i sitt eget lokalmiljø."
+      "en": "A civilian rucking website with training tools, fitness assessments, searchable resources and guidance for people who want to start and lead local groups.",
+      "no": "Et nettsted for sivil rucking med treningsverktøy, fysiske tester, søkbare ressurser og veiledning for personer som vil starte og lede lokale grupper."
     },
     "image": "/media/projects/rucking-revolution.webp",
     "imageAlt": {
@@ -452,10 +538,10 @@
     },
     "url": "",
     "tags": [
-      "Education",
+      "JavaScript",
+      "Web development",
       "Rucking",
-      "Content",
-      "Leader resources"
+      "UX"
     ],
     "details": {
       "problem": {
@@ -463,20 +549,20 @@
         "no": "Informasjon om rucking handler ofte om eller er fokusert på produkter, fysisk prestasjon eller militært inspirert kultur. Det kan gjøre aktiviteten mindre relevant eller tilgjengelig for vanlige mennesker som ønsker trening, felles utfordringer og fellesskap."
       },
       "built": {
-        "en": "I built a public website with practical introductions to rucking and developed resources for planning activities, supporting participants and leading local groups.",
-        "no": "Jeg bygget et åpent nettsted med praktiske introduksjoner til rucking og utviklet ressurser for å planlegge aktiviteter, følge opp deltakere og lede lokale grupper."
+        "en": "The site brings together training guidance, searchable fitness assessments, comparison and planning tools, and local GPX route inspection. It uses JavaScript modules and pre-rendered pages, with interactive tools running in the browser.",
+        "no": "Nettstedet samler treningsveiledning, søkbare fysiske tester, sammenlignings- og planleggingsverktøy og visning av lokale GPX-filer. Det bruker JavaScript-moduler og ferdig genererte sider, med interaktive verktøy som kjører i nettleseren."
       },
       "role": {
-        "en": "Define the purpose and specifically the civilian direction, write and structure the content, develop the visual identity and user experience, and build the website and supporting tools.",
-        "no": "Definere formålet og særlig den sivile retningen, skrive og strukturere innholdet, utvikle den visuelle identiteten og brukeropplevelsen, og bygge selve nettstedet og eventuelle støtteverktøyer."
+        "en": "I set the civilian direction, structure the content, shape the visual identity and user experience, and direct AI-assisted implementation and testing. My experience organising rucking activities helps me decide which tools and resources are useful to explore.",
+        "no": "Jeg setter den sivile retningen, strukturerer innholdet, utformer visuell identitet og brukeropplevelse og leder AI-støttet implementering og testing. Erfaringen min med å organisere ruckingaktiviteter hjelper meg å vurdere hvilke verktøy og ressurser det er nyttig å utforske."
       },
       "evidence": {
-        "en": "The website is temporarily paused. The supporting tools work in their current private form. The material is informed by practical experience from organising and taking part in different rucking activities in various locations throughout Europe, Asia, and the United States. Its use is still too limited to assess any potential value or relevance to the target audience. This is mainly due to the website and supporting tools not being publicly promoted yet.",
-        "no": "Nettstedet er midlertidig satt på pause, og de private verktøyene fungerer. Innholdet er basert på praktisk erfaring fra organisering av og deltakelse i ulike rucking-aktiviteter på forskjellige steder i Europa, Asia og USA. Bruken er ennå for begrenset til å vurdere eventuell nytteverdi eller relevans for målgruppen. Dette skyldes hovedsakelig at nettstedet og støtteverktøyene ikke har blitt promotert."
+        "en": "The repository documents Node tests, browser tests and static-build checks. The training resources draw on practical experience with rucking activities; their longer-term usefulness to other groups has not been established.",
+        "no": "På GitHub er det dokumentert Node-tester, nettlesertester og kontroller av bygget. Treningsressursene bygger på praktisk erfaring med ruckingaktiviteter. Nytten for andre grupper over tid er ennå ikke dokumentert."
       },
       "limits": {
-        "en": "The website in its current state is not yet complete. The project as a whole currently covers several related topics. It may benefit from a clearer core structure around learning the foundations of rucking and starting, leading and sustaining local civilian groups before more material is added. Otherwise, there is a risk that it will end up as a scattered collection of material.",
-        "no": "Nettsiden i sin nåværende tilstand er ikke ferdigstilt. Prosjektet som helhet dekker flere relaterte temaer. Det kan være lurt å etablere en tydeligere primærstruktur rundt det å lære det grunnleggende innen rucking og starte, lede og holde gående lokale sivile grupper før mer innhold legges til. Ellers er det en risiko for at det ender opp som en løs samling av materiale."
+        "en": "Training plans are adjustable examples, not individual coaching. Route previews and event information depend on their sources. The project is still being developed.",
+        "no": "Treningsplanene er eksempler som kan tilpasses, ikke individuell oppfølging. Rutevisninger og arrangementsinformasjon avhenger av kildene. Prosjektet er fortsatt under utvikling."
       }
     },
     "imageDisplay": {
@@ -490,18 +576,27 @@
     },
     "tagsByLanguage": {
       "en": [
-        "Education",
+        "JavaScript",
+        "Web development",
         "Rucking",
-        "Content",
-        "Leader resources"
+        "UX"
       ],
       "no": [
-        "Opplæring",
+        "JavaScript",
+        "Webutvikling",
         "Rucking",
-        "Innhold",
-        "Lederressurser"
+        "UX"
       ]
-    }
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Source code on GitHub",
+          "no": "Kildekode på GitHub"
+        },
+        "url": "https://github.com/ruishinor/ruckrev-revisited"
+      }
+    ]
   },
   {
     "slug": "drawn-by-sound",
@@ -553,7 +648,7 @@
       },
       "limits": {
         "en": "Performance and visual results may vary somewhat between browsers, devices and audio sources. Live sound processing and graphics may work less smoothly on older or less powerful devices.",
-        "no": "Ytelsen og det visuelle resultatet kan kanskje variere mellom nettlesere, enheter og lydkilder. Behandling av lyd og grafikk i sanntid fungerer kanskje ikke like sømløst på eldre eller mindre kraftige enheter. Locally set privacy controls limit or prevent the user from using the microphone or uploading audio files, which will limit the tool’s functionality."
+        "no": "Ytelsen og det visuelle resultatet kan variere mellom nettlesere, enheter og lydkilder. Behandling av lyd og grafikk i sanntid kan gå tregere på eldre eller mindre kraftige enheter. Tilgang til mikrofon og lyd fra andre apper avhenger av nettleseren, enheten og brukerens tillatelser."
       }
     },
     "imageDisplay": {
@@ -997,8 +1092,8 @@
     },
     "title": "Cortex: Rapid Information Triage",
     "summary": {
-     "en": "A systematic triage framework for incident response that replaces impulsive reactions with a structured, logical sequence:\n\n💥Alert (detection) → Hypotheses (probable causes)\n→ Information needs and targeted collection\n→ Decisions (select appropriate action based on findings)\n→ Actions (execute the chosen response)\n→ Evaluate outcome (continuous learning and improvement).",
-     "no": "Et systematisk rammeverk – et triagekonsept – for håndtering av sikkerhetshendelser som er ment å erstatte impulsive reaksjoner med en strukturert logisk sekvens:\n\n💥Varsel (deteksjon) → Hypoteser (sannsynlige årsaker)\n→ Informasjonsbehov og målrettet innsamling)\n→ Beslutninger (velge passende tiltak basert på funn)\n→ Tiltak (gjennomføre valgte tiltak)\n→ Evaluering av utfall (erfaringslæring og kontinuerlig forbedring av fremtidige prosedyrer)."
+      "en": "A systematic triage framework for incident response that replaces impulsive reactions with a structured, logical sequence:\n\n💥Alert (detection) → Hypotheses (probable causes)\n→ Information needs and targeted collection\n→ Decisions (select appropriate action based on findings)\n→ Actions (execute the chosen response)\n→ Evaluate outcome (continuous learning and improvement).",
+      "no": "Et systematisk rammeverk – et triagekonsept – for håndtering av sikkerhetshendelser som er ment å erstatte impulsive reaksjoner med en strukturert logisk sekvens:\n\n💥Varsel (deteksjon) → Hypoteser (sannsynlige årsaker)\n→ Informasjonsbehov og målrettet innsamling)\n→ Beslutninger (velge passende tiltak basert på funn)\n→ Tiltak (gjennomføre valgte tiltak)\n→ Evaluering av utfall (erfaringslæring og kontinuerlig forbedring av fremtidige prosedyrer)."
     },
     "image": "/media/projects/concept-workbench/cortex-rapid-information-triage.webp",
     "imageAlt": {
@@ -2194,7 +2289,7 @@
   },
   {
     "slug": "progresspal",
-    "featured": false,
+    "featured": true,
     "group": "active",
     "status": "working-build",
     "year": "2026–",
@@ -2208,8 +2303,8 @@
     },
     "title": "ProgressPal",
     "summary": {
-      "en": "ProgressPal started as a CS50 tracker and is now a working, installable programming learning app (PWA). It combines lessons, exercises, short sessions and learning paths with XP and achievements. Progress is stored locally, with offline support. I designed the experience and led AI-assisted implementation and testing.",
-      "no": "ProgressPal startet som en CS50-tracker og er nå en fungerende, installerbar læringsapp (PWA) for programmering. Den kombinerer leksjoner, oppgaver, korte økter og læringsveier med XP og utmerkelser. Progresjonen lagres lokalt, med støtte for bruk uten nett. Jeg har utformet brukeropplevelsen og ledet AI-støttet implementering og testing."
+      "en": "ProgressPal started as a CS50 tracker and is now a programming learning app. It combines lessons, exercises, short sessions and learning paths with progress tracking. Study records are stored in the browser, with optional connected features. I designed the experience and lead AI-assisted development.",
+      "no": "ProgressPal startet som et verktøy for å følge fremdriften i CS50 og har utviklet seg til en læringsapp for programmering. Den samler leksjoner, oppgaver, korte økter og læringsveier med oversikt over fremdriften. Studiedata lagres i nettleseren, med mulighet for tilkoblede funksjoner. Jeg har utformet brukeropplevelsen og leder AI-støttet utvikling."
     },
     "image": "/media/projects/progresspal/home-current.webp",
     "imageAlt": {
@@ -2229,8 +2324,8 @@
         "no": "Det tar tid å lære programmering, og det er lett å miste oversikten over hva man bør gjøre videre. Fremdriften blir også vanskelig å se når oppgaver, ressurser og økter ligger spredt."
       },
       "built": {
-        "en": "ProgressPal brings lessons, practical exercises, short study sessions and guided learning paths into one installable web app (PWA). XP, levels and achievements make progress visible along the way.",
-        "no": "ProgressPal samler leksjoner, praktiske oppgaver, korte økter og læringsveier i én installerbar webapp (PWA). XP, nivåer og utmerkelser gjør fremdriften synlig underveis."
+        "en": "ProgressPal brings lessons, exercises, short study sessions and learning paths into an installable web app. The React and TypeScript interface uses IndexedDB for local learning records. Optional account features, backups and private Guild sharing use separate services; synchronization depends on the build.",
+        "no": "ProgressPal samler leksjoner, oppgaver, korte studieøkter og læringsveier i en installerbar webapp. Grensesnittet er bygget med React og TypeScript, og IndexedDB brukes til lokale studiedata. Valgfrie kontofunksjoner, sikkerhetskopier og privat deling i Guild bruker egne tjenester. Synkronisering avhenger av hvilken versjon som brukes."
       },
       "role": {
         "en": "I developed the concept, designed the learning flows, interface and progression system, and directed AI-assisted implementation. My work also includes testing, prioritising changes and ongoing improvements.",
@@ -2241,8 +2336,8 @@
         "no": "Den nåværende versjonen støtter sporing av fremdrift, studieøkter, erfaringspoeng, nivåer, milepæler, oversikter, sikkerhetskopiering og bruk uten nett. Hovedfunksjonene har automatiserte tester, men det bredere konseptet er ennå ikke testet over tid på tvers av de planlagte bruksområdene innen studier, arbeid og trening. Et RPG-skall ble implementert rundt progresjonssystemet for å gjøre det visuelt appellerende."
       },
       "limits": {
-        "en": "The app is still in development. Content and features are at different stages of maturity, and long-term usability across different learning paths has not yet been established.",
-        "no": "Appen er fortsatt under utvikling. Innhold og funksjoner er på ulike modenhetsnivåer, og brukervennlighet over tid og på tvers av forskjellige læringsløp er ennå ikke dokumentert."
+        "en": "Content and features are at different stages of development. Local data can be lost if browser storage is cleared, and the long-term usefulness of the learning tools has not yet been established.",
+        "no": "Innhold og funksjoner er på ulike utviklingsstadier. Lokale data kan gå tapt hvis nettleserlagringen slettes, og nytten av læringsverktøyene over tid er ennå ikke dokumentert."
       }
     },
     "imageDisplay": {
@@ -2763,14 +2858,14 @@
       "en": "Completed project",
       "no": "Fullført prosjekt"
     },
-  "category": {
-    "en": "Event and print design",
-    "no": "Design for arrangement og trykksaker"
+    "category": {
+      "en": "Event and print design",
+      "no": "Design for arrangement og trykksaker"
     },
     "title": "Operation Enduring Valor",
-  "summary": {
-    "en": "A completed design project for an 80 km ruck march for the annual D-Day commemoration in Normandy, France.\n\nI developed a 14-page mission brief inspired by original Second World War documents, including a stand-alone adaptation of the original Eisenhower motivational speech to the Allied forces. \n\nIn this was also a historical route overview with gpx coordinates mapped throughout the march – all of which could be carried with you while completing the march.",
-    "no": "Et ferdigstilt designprosjekt for en 80 km lang marsj med vekt i sekk i forbindelse med den årlige D-Day-markeringen i Normandie, Frankrike.\n\nJeg utarbeidet en 14-siders oppdragsbeskrivelse inspirert av originale dokumenter fra andre verdenskrig, inkludert en egen tilpasning av Eisenhowers opprinnelige motivasjonstale til de allierte styrkene.\n\nHer inngikk også en historisk oversikt over ruten med GPX-koordinater kartlagt langs hele marsjen – alt utarbeidet slik at deltakerne kunne bære det gjennom marsjen."
+    "summary": {
+      "en": "A completed design project for an 80 km ruck march for the annual D-Day commemoration in Normandy, France.\n\nI developed a 14-page mission brief inspired by original Second World War documents, including a stand-alone adaptation of the original Eisenhower motivational speech to the Allied forces. \n\nIn this was also a historical route overview with gpx coordinates mapped throughout the march – all of which could be carried with you while completing the march.",
+      "no": "Et ferdigstilt designprosjekt for en 80 km lang marsj med vekt i sekk i forbindelse med den årlige D-Day-markeringen i Normandie, Frankrike.\n\nJeg utarbeidet en 14-siders oppdragsbeskrivelse inspirert av originale dokumenter fra andre verdenskrig, inkludert en egen tilpasning av Eisenhowers opprinnelige motivasjonstale til de allierte styrkene.\n\nHer inngikk også en historisk oversikt over ruten med GPX-koordinater kartlagt langs hele marsjen – alt utarbeidet slik at deltakerne kunne bære det gjennom marsjen."
     },
     "image": "/media/background/oev.webp",
     "imageAlt": {
@@ -2785,25 +2880,25 @@
       "Print"
     ],
     "details": {
-    "problem": {
-      "en": "A long endurance event can easily become only a distance to finish. That was essentially all there was to it, with no contextual information to go alongside what you had to read up on yourself. As a participant myself, I was quite surprised and discouraged by such a significant and obvious shortcoming. I wanted to give participants something that could shift their mindset, connect the march to its historical context, and make the experience something “more”.",
-      "no": "Et langt utholdenhetsarrangement kan lett bli redusert til å være “bare en distanse som skal fullføres”. Dette var i all praksis bare det, uten noe kontekstuelt rundt det man selv leste seg opp på. Som deltaker selv, var jeg overrasket og ganske oppgitt over en så vesentlig og åpenbar mangel. Jeg ønsket å gi deltakere noe som kunne endre tankesettet, knytte marsjen til den historiske rammen og gjøre opplevelsen til noe \"mer\"."
-    },
-    "built": {
-      "en": "Researched original documents from the period (content, structure, the documents’ texture, and typography), adaptation of the original Eisenhower message to the event and the target audience, as well as design of a 14-page mission brief. For the historical route overview, I also mapped out the points of interest visually after creating the relevant GPX file. The package included the adapted letter, supporting material designed in the style of period documents and a separate two-sided version of the letter that could be carried during the march.",
-      "no": "Undersøkelse av originale dokumenter fra perioden (innhold, oppbygging, dokumentenes tekstur og typografi), tilpassing av det originale budskapet fra Eisenhower til å passe arrangementet og målgruppen, samt utforming av et 14-siders oppdragshefte. For oversikten over den historiske ruten kartla jeg også disse visuelt etter å ha laget den relevante GPX-filen. Pakken inneholdt det tilpassede brevet, støttemateriell utformet i samme stil som dokumenter fra perioden og en egen tosidig versjon av brevet som kunne tas med under marsjen."
-    },
-    "role": {
-      "en": "Development of the concept, research into source material, writing and editing the text, involving the European rucking community in the design process, laying out the pages in Photoshop, organising and performing quality control for the printing, promotion, sales and distribution.",
-      "no": "Utvikling av idéen, undersøkelse av kildematerialet, skriving og tilpasning av teksten, inkludering av det europeiske rucking-miljøet i designprosessen, utforming av sidene i Photoshop, organisering og kvalitetssikring av trykkingen, promotering, salg og distribusjon."
-    },
-    "evidence": {
-      "en": "A limited print run was produced of the entire mission booklet, as well as the individual motivation letter. Due to unexpectedly high interest from the rucking community, a couple of extra trips to the local printing press were required. The mission booklet and the motivation letter were produced as separate, hard-wearing ‘printed materials’, using a special type of material in line with the project’s aesthetic and purpose. Early feedback described the letter as motivating and well suited to the march. The finished product was sold as individual items (single page or full package) and delivered to participants well in advance of the march. It was also made available for sale to those interested in reading it outside the event itself or who wished to keep it as a memento of the community. The copies sold were sent by international post.",
-      "no": "Det ble produsert et begrenset opplag av hele oppdragsheftet, så vel som det enkelte motivasjonsbrevet. På grunn av uventet stor interesse fra rucking-miljøet, ble det et par ekstra turer til det lokale trykkeriet. Oppdragsheftet og motivasjonsbrevet ble laget som egne slitesterke \"trykksaker\", hvor det ble tatt i bruk spesielt materiale passende formålet. Tidlige tilbakemeldinger beskrev brevet som motiverende og godt egnet til marsjen. Det ferdige produktet ble solgt som enkeltartikler (én side eller hele pakken) og levert til deltakerne i god tid før marsjen. Det ble også lagt ut for salg til de som var interessert i å lese det utenfor selve arrangementet eller som ønsket å ha det som et minne fra fellesskapet. De solgte eksemplarene ble sendt med internasjonal post."
-    },
-    "limits": {
-      "en": "This was an independent motivational and design project inspired by historical documents. It was not an official event publication, and the adapted material was not intended to reproduce the original documents word for word.",
-      "no": "Dette var et selvstendig motivasjons- og designprosjekt inspirert av historiske dokumenter. Det var ikke en offisiell publikasjon for arrangementet, og det tilpassede materialet var ikke ment som en ordrett gjengivelse av originaldokumentene."
+      "problem": {
+        "en": "A long endurance event can easily become only a distance to finish. That was essentially all there was to it, with no contextual information to go alongside what you had to read up on yourself. As a participant myself, I was quite surprised and discouraged by such a significant and obvious shortcoming. I wanted to give participants something that could shift their mindset, connect the march to its historical context, and make the experience something “more”.",
+        "no": "Et langt utholdenhetsarrangement kan lett bli redusert til å være “bare en distanse som skal fullføres”. Dette var i all praksis bare det, uten noe kontekstuelt rundt det man selv leste seg opp på. Som deltaker selv, var jeg overrasket og ganske oppgitt over en så vesentlig og åpenbar mangel. Jeg ønsket å gi deltakere noe som kunne endre tankesettet, knytte marsjen til den historiske rammen og gjøre opplevelsen til noe \"mer\"."
+      },
+      "built": {
+        "en": "Researched original documents from the period (content, structure, the documents’ texture, and typography), adaptation of the original Eisenhower message to the event and the target audience, as well as design of a 14-page mission brief. For the historical route overview, I also mapped out the points of interest visually after creating the relevant GPX file. The package included the adapted letter, supporting material designed in the style of period documents and a separate two-sided version of the letter that could be carried during the march.",
+        "no": "Undersøkelse av originale dokumenter fra perioden (innhold, oppbygging, dokumentenes tekstur og typografi), tilpassing av det originale budskapet fra Eisenhower til å passe arrangementet og målgruppen, samt utforming av et 14-siders oppdragshefte. For oversikten over den historiske ruten kartla jeg også disse visuelt etter å ha laget den relevante GPX-filen. Pakken inneholdt det tilpassede brevet, støttemateriell utformet i samme stil som dokumenter fra perioden og en egen tosidig versjon av brevet som kunne tas med under marsjen."
+      },
+      "role": {
+        "en": "Development of the concept, research into source material, writing and editing the text, involving the European rucking community in the design process, laying out the pages in Photoshop, organising and performing quality control for the printing, promotion, sales and distribution.",
+        "no": "Utvikling av idéen, undersøkelse av kildematerialet, skriving og tilpasning av teksten, inkludering av det europeiske rucking-miljøet i designprosessen, utforming av sidene i Photoshop, organisering og kvalitetssikring av trykkingen, promotering, salg og distribusjon."
+      },
+      "evidence": {
+        "en": "A limited print run was produced of the entire mission booklet, as well as the individual motivation letter. Due to unexpectedly high interest from the rucking community, a couple of extra trips to the local printing press were required. The mission booklet and the motivation letter were produced as separate, hard-wearing ‘printed materials’, using a special type of material in line with the project’s aesthetic and purpose. Early feedback described the letter as motivating and well suited to the march. The finished product was sold as individual items (single page or full package) and delivered to participants well in advance of the march. It was also made available for sale to those interested in reading it outside the event itself or who wished to keep it as a memento of the community. The copies sold were sent by international post.",
+        "no": "Det ble produsert et begrenset opplag av hele oppdragsheftet, så vel som det enkelte motivasjonsbrevet. På grunn av uventet stor interesse fra rucking-miljøet, ble det et par ekstra turer til det lokale trykkeriet. Oppdragsheftet og motivasjonsbrevet ble laget som egne slitesterke \"trykksaker\", hvor det ble tatt i bruk spesielt materiale passende formålet. Tidlige tilbakemeldinger beskrev brevet som motiverende og godt egnet til marsjen. Det ferdige produktet ble solgt som enkeltartikler (én side eller hele pakken) og levert til deltakerne i god tid før marsjen. Det ble også lagt ut for salg til de som var interessert i å lese det utenfor selve arrangementet eller som ønsket å ha det som et minne fra fellesskapet. De solgte eksemplarene ble sendt med internasjonal post."
+      },
+      "limits": {
+        "en": "This was an independent motivational and design project inspired by historical documents. It was not an official event publication, and the adapted material was not intended to reproduce the original documents word for word.",
+        "no": "Dette var et selvstendig motivasjons- og designprosjekt inspirert av historiske dokumenter. Det var ikke en offisiell publikasjon for arrangementet, og det tilpassede materialet var ikke ment som en ordrett gjengivelse av originaldokumentene."
       }
     },
     "displayTitle": {

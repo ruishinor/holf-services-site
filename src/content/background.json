@@ -80,10 +80,29 @@
         "no": "Utdanning"
       },
       "intro": {
-        "en": "Formal study of leadership, risk, societal safety, emergency preparedness and crisis management.",
-        "no": "Formell utdanning innen ledelse, risiko, samfunnssikkerhet, beredskap og krisehåndtering."
+        "en": "Current studies in software development, alongside earlier studies in leadership, societal safety and emergency management.",
+        "no": "Pågående studier i programvareutvikling, i tillegg til tidligere utdanning innen ledelse, samfunnssikkerhet og beredskap."
       },
       "items": [
+        {
+          "period": "2026–",
+          "title": {
+            "en": "Software Development",
+            "no": "Programvareutvikling"
+          },
+          "text": {
+            "en": "Developing my understanding of programming fundamentals, software development, testing and version control through formal study and practical exercises.",
+            "no": "Bygger opp kunnskap om grunnleggende programmering, programvareutvikling, testing og versjonskontroll gjennom studier og praktiske oppgaver."
+          },
+          "qualification": {
+            "en": "Vocational college · ongoing",
+            "no": "Fagskole · pågående"
+          },
+          "context": {
+            "en": "Fagskolen Viken",
+            "no": "Fagskolen Viken"
+          }
+        },
         {
           "period": "2021–2024",
           "title": {

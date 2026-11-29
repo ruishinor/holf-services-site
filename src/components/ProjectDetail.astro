@@ -80,7 +80,7 @@ const visibleFields = isProgressPal ? [fields[0], fields[3], fields[2], fields[4
       <p><InlineStrong text={local(project.summary, lang)} /></p>
       {hasProjectLinks && (
         <div class="project-detail-actions">
-          {externalLinks.length > 0 && !isProgressPal && <p class="project-detail-actions-label"><InlineStrong text={copy.ui.publicEventPages} /></p>}
+          {externalLinks.length > 0 && !isProgressPal && <p class="project-detail-actions-label"><InlineStrong text={project.slug === 'polaris-events-and-scenarios' ? copy.ui.publicEventPages : lang === 'no' ? 'Prosjektlenker' : 'Project links'} /></p>}
           <div class="project-detail-action-links">
             {isProgressPal && <a class="button button-primary" href={accessHref}>{lang === 'no' ? 'Be om tilgang' : 'Request access'} ↗</a>}
             {!isProgressPal && project.url && <a class="button button-secondary" href={project.url} target="_blank" rel="noopener noreferrer"><InlineStrong text={copy.publicSite} /> ↗</a>}
