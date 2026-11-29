@@ -20,9 +20,10 @@ try {
   // Visual contract: reference-like portrait composition with two projects,
   // no empty lower third, visible GitHub marks and a compact sparse state.
   assert.equal(await page.inputValue('#previewBg'),'dark');
+  assert.equal(await page.inputValue('#opacity'),'98');
   await page.fill('#name','Example Developer');
   await page.fill('#username','octocat');
-  await page.fill('#bio','Software development student interested in practical digital tools. Open to internships and junior developer opportunities.');
+  await page.fill('#bio','Software development student.\nOpen to internships and junior developer opportunities.');
   await page.fill('#website','example.com');
   await page.fill('#location','Oslo, Norway');
   for(const name of ['NordicCiv','ProgressPal']){
@@ -31,12 +32,15 @@ try {
   const geometry=await page.evaluate(()=>{
     const svg=document.querySelector('#stage svg');
     const background=svg.querySelector(':scope > g > rect').getBoundingClientRect();
+    const canvas=svg.getBoundingClientRect();
     const foreground=svg.querySelector(':scope > g:last-child').getBoundingClientRect();
     const name=[...svg.querySelectorAll('text')].find(t=>t.textContent==='Example Developer');
-    return {bottomGap:(background.bottom-foreground.bottom)/background.height, height:background.height, font:Number(name.getAttribute('font-size')),marks:svg.querySelectorAll('path[d^="M6.766"]').length};
+    return {bottomGap:(background.bottom-foreground.bottom)/background.height, height:background.height, widthRatio:background.width/canvas.width, font:Number(name.getAttribute('font-size')),marks:svg.querySelectorAll('path[d^="M6.766"]').length};
   });
   assert.ok(geometry.bottomGap>=0 && geometry.bottomGap<.13, JSON.stringify(geometry));
   assert.ok(geometry.font>=38 && geometry.marks===3, JSON.stringify(geometry));
+  assert.ok(geometry.widthRatio>.83 && geometry.widthRatio<.85, JSON.stringify(geometry));
+  assert.equal(await page.locator('#stage svg text').getByText('Software development student.',{exact:true}).count(),1);
   for(const id of ['showPhoto','showBio','showWebsite','showProjects','showLocation'])await page.uncheck('#'+id);
   const sparse=await page.locator('#stage svg > g > rect').first().boundingBox();
   assert.ok(sparse.height < geometry.height*.65,'sparse content should collapse the card');
@@ -68,8 +72,8 @@ try {
   await page.selectOption('#theme','light');await page.selectOption('#theme','glass');
   for(const [v,w,h] of [['2',1080,1920],['2.6666666666666665',1440,2560],['4',2160,3840]]){
     await page.selectOption('#resolution',v);const bytes=await download('png');assert.equal(bytes.readUInt32BE(16),w);assert.equal(bytes.readUInt32BE(20),h);
-    const px=await page.evaluate(async(base64)=>{const im=new Image();im.src='data:image/png;base64,'+base64;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);return [g.getImageData(0,0,1,1).data[3],g.getImageData(Math.floor(c.width*.08),Math.floor(c.height*.4),1,1).data[3]]},bytes.toString('base64'));
-    assert.equal(px[0],0);assert.ok(px[1]>0&&px[1]<255,`translucent interior: ${px}`);
+    const px=await page.evaluate(async(base64)=>{const im=new Image();im.src='data:image/png;base64,'+base64;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);return [g.getImageData(0,0,1,1).data[3],g.getImageData(Math.floor(c.width*.13),Math.floor(c.height*.4),1,1).data[3]]},bytes.toString('base64'));
+    assert.equal(px[0],0);assert.equal(px[1],250,`98% interior alpha: ${px}`);
   }
   await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);await context.close();console.log('PASS: extracted ZIP offline, manual editing, selections, escaping, uploads, exports, PNG alpha, mobile width');
