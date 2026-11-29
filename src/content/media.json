@@ -386,5 +386,12 @@
     "presentation": "natural",
     "type": "webp",
     "bytes": 18208
+  },
+  "/media/projects/nordicciv/overview.jpg": {
+    "width": 1440,
+    "height": 900,
+    "type": "jpg",
+    "bytes": 203704,
+    "presentation": "natural"
   }
 }
