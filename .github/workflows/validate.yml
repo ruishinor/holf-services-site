@@ -50,6 +50,23 @@ jobs:
       - name: Synchronize live Polaris articles
         run: npm run articles:sync
 
+      - name: Validate profile card ZIP, offline exports and GitHub fixtures
+        run: node tests/github-profile-card.test.mjs
+
+      - name: Try live profile card import and export
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node tests/github-profile-card-live.mjs
+
+      - name: Retain live profile card example
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: github-profile-card-live-example
+          path: test-results/profile-card-live/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Validate media registry and budgets
         run: npm run media:check
 

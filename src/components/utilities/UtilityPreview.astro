@@ -1,6 +1,6 @@
 ---
 import MediaImage from '../MediaImage.astro';
-interface Props { kind: 'diagram' | 'checklist' | 'release' | 'report'; slug?: string }
+interface Props { kind: 'diagram' | 'checklist' | 'release' | 'report' | 'profile'; slug?: string }
 const { kind, slug } = Astro.props;
 // Captured from the actual applications; uncropped, resized WebP derivatives.
 const screenshots: Record<string, string> = {
@@ -9,6 +9,7 @@ const screenshots: Record<string, string> = {
   'interactive-checklist': '/media/utilities/interactive-checklist.webp',
   'release-report-v1-5': '/media/utilities/release-report-v1-5.webp',
   'visual-report-kit': '/media/utilities/visual-report-kit.webp',
+  'github-profile-card-generator': '/media/utilities/github-profile-card-generator.webp',
 };
 const screenshot = slug ? screenshots[slug] : undefined;
 ---
