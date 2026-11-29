@@ -188,13 +188,36 @@ test('architecture node can be dragged without losing its connections', async ({
   test.skip(isMobile, 'The mobile editor uses keyboard and selection controls; pointer drag is verified on desktop.');
   await page.goto(route);
   const node = page.locator('#rendered [data-graph-node="n1"]');
-  await node.scrollIntoViewIfNeeded();
-  const xBefore = Number(await node.locator('rect').getAttribute('x'));
-  const bounds = await node.boundingBox();
-  expect(bounds).toBeTruthy();
-  await page.mouse.move(bounds.x + 28, bounds.y + 24);
+  // Center the node before sampling coordinates. The previous drag ended below
+  // Firefox's 720px viewport; capture then produced an invalid leftward move.
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  const box = node.locator('rect');
+  await box.scrollIntoViewIfNeeded();
+  const gesture = await box.evaluate(async rect => {
+    rect.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    let previous = null, stableFrames = 0;
+    for (let frame = 0; frame < 30; frame++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const b = rect.getBoundingClientRect();
+      const values = [b.x, b.y, b.width, b.height, scrollX, scrollY];
+      if (previous && values.every((v, i) => Math.abs(v - previous[i]) < 0.2)) stableFrames++;
+      else stableFrames = 0;
+      previous = values;
+      if (stableFrames >= 3) break;
+    }
+    if (stableFrames < 3) return null;
+    const b = rect.getBoundingClientRect();
+    const start = { x: b.left + b.width * 0.2, y: b.top + b.height * 0.2 };
+    const end = { x: start.x + 57, y: start.y + 33 };
+    const visible = p => p.x >= 0 && p.x < innerWidth && p.y >= 0 && p.y < innerHeight;
+    if (!visible(start) || !visible(end) || document.elementFromPoint(start.x, start.y) !== rect) return null;
+    return { start, end };
+  });
+  expect(gesture, 'stable, unobscured in-viewport drag start and end').not.toBeNull();
+  const xBefore = Number(await box.getAttribute('x'));
+  await page.mouse.move(gesture.start.x, gesture.start.y);
   await page.mouse.down();
-  await page.mouse.move(bounds.x + 85, bounds.y + 57, { steps: 4 });
+  await page.mouse.move(gesture.end.x, gesture.end.y, { steps: 4 });
   await page.mouse.up();
   const xAfter = Number(await page.locator('#rendered [data-graph-node="n1"] rect').getAttribute('x'));
   expect(xAfter).toBeGreaterThan(xBefore + 20);
