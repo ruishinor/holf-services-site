@@ -42,7 +42,8 @@ export function createDownloadHandler(env = process.env, fetcher = fetch) {
   return async function handle(request) {
     if (request.method !== 'GET' && request.method !== 'POST') return json({}, 405);
     // Never read or write production counters from previews or local builds.
-    if (env.VERCEL_ENV !== 'production' || !redisUrl || !redisToken) return json({});
+    if (env.VERCEL_ENV !== 'production') return json({});
+    if (!redisUrl || !redisToken) return json({}, 503);
     try {
       if (request.method === 'GET') {
         const values = await redis(['MGET', ...downloadPaths.map(key)]);
