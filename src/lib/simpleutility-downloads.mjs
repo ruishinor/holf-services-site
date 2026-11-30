@@ -23,12 +23,14 @@ const json = (value, status = 200) => new Response(JSON.stringify(value), {
 });
 
 export function createDownloadHandler(env = process.env, fetcher = fetch) {
+  const redisUrl = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
+  const redisToken = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
   async function redis(command) {
-    const url = new URL(env.UPSTASH_REDIS_REST_URL);
+    const url = new URL(redisUrl);
     if (url.protocol !== 'https:') throw new Error('HTTPS required');
     const response = await fetcher(url, {
       method: 'POST',
-      headers: { Authorization: 'Bearer ' + env.UPSTASH_REDIS_REST_TOKEN, 'Content-Type': 'application/json' },
+      headers: { Authorization: 'Bearer ' + redisToken, 'Content-Type': 'application/json' },
       body: JSON.stringify(command),
       signal: AbortSignal.timeout(2500)
     });
@@ -40,7 +42,7 @@ export function createDownloadHandler(env = process.env, fetcher = fetch) {
   return async function handle(request) {
     if (request.method !== 'GET' && request.method !== 'POST') return json({}, 405);
     // Never read or write production counters from previews or local builds.
-    if (env.VERCEL_ENV !== 'production' || !env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) return json({});
+    if (env.VERCEL_ENV !== 'production' || !redisUrl || !redisToken) return json({});
     try {
       if (request.method === 'GET') {
         const values = await redis(['MGET', ...downloadPaths.map(key)]);
