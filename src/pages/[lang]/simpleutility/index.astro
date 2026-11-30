@@ -4,6 +4,7 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import PageTools from '../../../components/PageTools.astro';
 import InlineStrong from '../../../components/InlineStrong.astro';
+import ShareUrl from '../../../components/utilities/ShareUrl.astro';
 import AdditionalUtilities from '../../../components/utilities/AdditionalUtilities.astro';
 import PowerShellDisk from '../../../components/utilities/PowerShellDisk.astro';
 import psTools from '../../../content/powershell-tools.json';
@@ -41,7 +42,7 @@ const description = english ? 'A collection of simple browser-based tools and po
       <div><p class="eyebrow">WINDOWS · POWERSHELL</p><h2 id="ps-entry-title">PowerShell Toolkit</h2>
       <p>{english ? 'Find files, check your PC and save time on everyday tasks. Download a ready-made PowerShell script and run it on your Windows PC.' : 'Praktiske, portable skript for Windows og utvikling. Les kildekoden, last ned og kjør lokalt.'}</p>
       <p>{psTools.length} {english ? 'scripts' : 'skript'} · {psCommands.length} {english ? 'quick commands' : 'hurtigkommandoer'}</p>
-      <a href={canonicalPath+'powershell/'}>{english?'Explore PowerShell Toolkit':'Se PowerShell Toolkit'} →</a></div>
+      <a href={canonicalPath+'powershell/'}>{english?'Explore PowerShell Toolkit':'Se PowerShell Toolkit'} →</a><ShareUrl path={canonicalPath+'powershell/'} lang={lang}/></div>
     </section>
   </main>
   <SiteFooter lang={lang} copy={copy} showContactCta={false} />
