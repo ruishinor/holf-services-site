@@ -107,3 +107,6 @@ assert.equal((await counter(activation())).status, 429);
 assert.deepEqual(await (await createDownloadHandler({...counterEnv, VERCEL_ENV:'preview'}, () => { throw Error('must not call store'); })(activation())).json(), {});
 assert.equal((await createDownloadHandler(counterEnv, async () => { throw Error('unavailable'); })(activation())).status, 503);
 console.log('Download counter validation passed: visibility threshold, allowlist, origin, preview isolation and failure behavior.');
+
+const marketplaceCounter = createDownloadHandler({VERCEL_ENV:'production', KV_REST_API_URL:'https://redis.example.test', KV_REST_API_TOKEN:'test'}, fakeRedis);
+assert.deepEqual(await (await marketplaceCounter(new Request(counterUrl))).json(), {[downloadPaths[1]]: 5, [downloadPaths[2]]: 128});
