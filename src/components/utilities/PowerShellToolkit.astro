@@ -72,7 +72,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
     </div>
   </section>
   <section aria-labelledby="ps-commands" class="ps-section">
-    <div class="ps-heading"><div class="ps-share-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><ShareUrl path={`/${lang}/simpleutility/powershell/#ps-commands`} lang={lang}/></div><p>{en?'These are instructions you can copy straight into PowerShell. No file to download. Open one to see what it does, copy it, paste it into PowerShell and press Enter. Answer any questions. Network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
+    <div class="ps-heading ps-heading--share"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><ShareUrl path={`/${lang}/simpleutility/powershell/#ps-commands`} lang={lang}/><p>{en?'These are instructions you can copy straight into PowerShell. No file to download. Open one to see what it does, copy it, paste it into PowerShell and press Enter. Answer any questions. Network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
     <p class="ps-resources"><DownloadCount><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></DownloadCount></p><div class="ps-command-list">{[0,1].map(column=><div class="ps-command-column">{commands.slice(column*Math.ceil(commands.length/2),(column+1)*Math.ceil(commands.length/2)).map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><p class="ps-meta">{en?command.description:command.descriptionNo}</p><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>)}</div>
     <p data-ps-copy-status role="status" class="ps-meta"></p>
   </section>
@@ -150,7 +150,7 @@ Files found: 2,418 | Total bytes: 14,700,000,000</pre><div class="ps-terminal-ba
   .ps-kit h3{font-size:1.06rem}
   .ps-kit h4{font-size:.94rem}
   .ps-hero{padding:.15rem 0 .4rem;max-width:86ch}
-  .ps-share-heading{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}.ps-share-heading :is(h1,h2){margin:0}.ps-identity{display:flex;align-items:center;gap:.9rem;margin-bottom:.75rem}
+  .ps-heading--share{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.25rem}.ps-heading--share>h2{margin:0}.ps-heading--share>p{grid-column:1/-1}.ps-share-heading{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}.ps-share-heading :is(h1,h2){margin:0}.ps-identity{display:flex;align-items:center;gap:.9rem;margin-bottom:.75rem}
   .ps-start-steps{margin:.8rem 0;padding:.7rem .9rem;background:var(--surface-strong);border-radius:6px}.ps-start-steps ol{margin:.35rem 0;padding-left:1.2rem}.ps-start-steps a{font-size:.88rem;text-decoration:underline;text-underline-offset:.2em}
   .ps-kicker{font-size:.8rem;color:var(--muted);font-weight:550}
   .ps-lead{font-size:1rem}
