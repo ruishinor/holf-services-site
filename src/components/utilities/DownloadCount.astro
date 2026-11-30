@@ -16,7 +16,8 @@
     entry.label.textContent = new Intl.NumberFormat(english ? 'en' : 'nb-NO').format(value) + (english ? ' downloads' : ' nedlastinger');
     entry.label.hidden = false;
   }
-  if (entries.length) {
+  // Static development and preview builds must not call a production-only API.
+  if (entries.length && location.origin === 'https://holf.services') {
     fetch(endpoint).then(async response => response.ok ? await response.json() as Record<string, unknown> : {}).then((counts: Record<string, unknown>) => {
       for (const entry of entries) show(entry, counts[entry.path]);
     }).catch(() => {});
