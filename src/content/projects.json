@@ -13,15 +13,15 @@
       "en": "Geographical data and interactive maps",
       "no": "Geografiske data og interaktive kart"
     },
-    "title": "NordicCiv",
+    "title": "Samvev",
     "summary": {
-      "en": "An interactive map of Scandinavia that brings together geography, population, economic activity and environmental data. The idea is to make it easier to explore places, compare municipalities and understand how societies are connected.",
-      "no": "Et interaktivt kart over Skandinavia som samler geografiske data, befolkningstall, næringsdata og miljødata. Målet er å gjøre det enklere å utforske steder, sammenligne kommuner og forstå hvordan samfunn henger sammen."
+      "en": "An interactive map of Scandinavia that brings together geography, population, economic activity and environmental data. The idea is to make it easier to explore places, compare municipalities and understand how societies are connected. The name combines the Norwegian ideas of togetherness and weaving.",
+      "no": "Et interaktivt kart over Skandinavia som samler geografiske data, befolkningstall, næringsdata og miljødata. Målet er å gjøre det enklere å utforske steder, sammenligne kommuner og forstå hvordan samfunn henger sammen. Navnet spiller på hvordan ulike deler av samfunnet er vevd sammen."
     },
     "image": "/media/projects/nordicciv/overview.jpg",
     "imageAlt": {
-      "en": "Screenshot of the NordicCiv map of Scandinavia from an earlier development build",
-      "no": "Skjermbilde av kartet over Skandinavia i en tidligere utviklingsversjon av NordicCiv"
+      "en": "Screenshot of Samvev when the project was still called NordicCiv",
+      "no": "Skjermbilde av Samvev fra da prosjektet het NordicCiv"
     },
     "imageDisplay": {
       "card": {
@@ -39,7 +39,7 @@
           "en": "Source code on GitHub",
           "no": "Kildekode på GitHub"
         },
-        "url": "https://github.com/ruishinor/nordicciv"
+        "url": "https://github.com/ruishinor/SAMVEV"
       }
     ],
     "tags": [
@@ -72,8 +72,8 @@
         "no": "En databehandlingsflyt i Python henter inn, bearbeider og kontrollerer offentlige data. Nettleserløsningen bruker disse dataene til å vise kart, kommuneprofiler, sammenligninger og ulike kartlag. Kartmotoren bygger på Andrej Karpathys MIT-lisensierte usaciv-prosjekt. Datakilder og tilhørende lisenser er dokumentert på GitHub."
       },
       "role": {
-        "en": "I set the direction for the Scandinavian adaptation, choose the problems and features to explore, and work with requirements, usability and review of AI-assisted implementation. The project also gives me a way to develop my understanding of data processing and web development alongside my studies.",
-        "no": "Jeg setter retningen for den skandinaviske tilpasningen, velger hvilke problemstillinger og funksjoner som skal utforskes, og jobber med krav, brukervennlighet og gjennomgang av AI-støttet implementering. Prosjektet gir meg også en måte å bygge opp forståelsen min av databehandling og webutvikling ved siden av studiene."
+        "en": "I've long been interested in how society works and how its different parts depend on each other. When I came across usaciv, I wanted to explore what a similar map of Scandinavia could look like and go deeper into the connections between places.",
+        "no": "Jeg har lenge vært interessert i hvordan samfunnet fungerer og hvordan ulike deler av det er avhengige av hverandre. Da jeg kom over usaciv, fikk jeg lyst til å utforske hvordan et tilsvarende kart over Skandinavia kunne se ut, og gå dypere inn i sammenhengene mellom ulike steder."
       },
       "evidence": {
         "en": "The repository documents data checks, unit tests and browser tests. The screenshot is from an earlier development build, not a claim about the current live version. The repository contains the source and instructions for running it locally.",
@@ -553,8 +553,8 @@
         "no": "Nettstedet samler treningsveiledning, søkbare fysiske tester, sammenlignings- og planleggingsverktøy og visning av lokale GPX-filer. Det bruker JavaScript-moduler og ferdig genererte sider, med interaktive verktøy som kjører i nettleseren."
       },
       "role": {
-        "en": "I set the civilian direction, structure the content, shape the visual identity and user experience, and direct AI-assisted implementation and testing. My experience organising rucking activities helps me decide which tools and resources are useful to explore.",
-        "no": "Jeg setter den sivile retningen, strukturerer innholdet, utformer visuell identitet og brukeropplevelse og leder AI-støttet implementering og testing. Erfaringen min med å organisere ruckingaktiviteter hjelper meg å vurdere hvilke verktøy og ressurser det er nyttig å utforske."
+        "en": "The project grew out of my experience organising rucking activities. I wanted a place to bring together the things I found useful when planning training and developing a civilian rucking community.",
+        "no": "Prosjektet springer ut av erfaringene mine med å organisere ruckingaktiviteter. Jeg ønsket et sted å samle det jeg selv fant nyttig i planleggingen av trening og utviklingen av et sivilt ruckingfellesskap."
       },
       "evidence": {
         "en": "The repository documents Node tests, browser tests and static-build checks. The training resources draw on practical experience with rucking activities; their longer-term usefulness to other groups has not been established.",
@@ -639,8 +639,8 @@
         "no": "Utviklet et visualiseringsprogram som reagerer på lyd fra mikrofon, opplastede lydfiler eller en innebygd demonstrasjon. Den har flere ulike forhåndsdefinerte visuelle uttrykk, justerbare innstillinger og informasjon som hjelper brukeren med å se om lyd og grafikk fungerer."
       },
       "role": {
-        "en": "Defined the product direction, shaped the controls and user experience, set accessibility requirements, reviewed the implementation, and improved the tool over several rounds of testing.",
-        "no": "Definerte retningen for produktet, utformet kontrollene og brukeropplevelsen, satte krav til tilgjengelighet, gjennomgikk implementeringen og testet og forbedret verktøyet gjennom flere runder."
+        "en": "I wanted to explore how sound could become something visual, with controls that let people experiment without getting in the way of the experience. A lot of the work has gone into how the visualiser behaves on different screens and with different audio sources.",
+        "no": "Jeg ville utforske hvordan lyd kunne bli til noe visuelt, med kontroller som gjør det mulig å eksperimentere uten å komme i veien for selve opplevelsen. Mye av arbeidet har handlet om hvordan visualiseringen fungerer på ulike skjermer og med ulike lydkilder."
       },
       "evidence": {
         "en": "Automated tests cover important parts of the code and browser behaviour. I have also tested microphone input, audio files and the main controls on a physical mobile device.",
@@ -2303,8 +2303,8 @@
     },
     "title": "ProgressPal",
     "summary": {
-      "en": "ProgressPal started as a CS50 tracker and is now a programming learning app. It combines lessons, exercises, short sessions and learning paths with progress tracking. Study records are stored in the browser, with optional connected features. I designed the experience and lead AI-assisted development.",
-      "no": "ProgressPal startet som et verktøy for å følge fremdriften i CS50 og har utviklet seg til en læringsapp for programmering. Den samler leksjoner, oppgaver, korte økter og læringsveier med oversikt over fremdriften. Studiedata lagres i nettleseren, med mulighet for tilkoblede funksjoner. Jeg har utformet brukeropplevelsen og leder AI-støttet utvikling."
+      "en": "ProgressPal started as a CS50 tracker and is now a programming learning app. It combines lessons, exercises, short sessions and learning paths with progress tracking. Study records are stored in the browser, with optional connected features.",
+      "no": "ProgressPal startet som et verktøy for å følge fremdriften i CS50 og har utviklet seg til en læringsapp for programmering. Den samler leksjoner, oppgaver, korte økter og læringsveier med oversikt over fremdriften. Studiedata lagres i nettleseren, med mulighet for tilkoblede funksjoner."
     },
     "image": "/media/projects/progresspal/home-current.webp",
     "imageAlt": {
@@ -2328,8 +2328,8 @@
         "no": "ProgressPal samler leksjoner, oppgaver, korte studieøkter og læringsveier i en installerbar webapp. Grensesnittet er bygget med React og TypeScript, og IndexedDB brukes til lokale studiedata. Valgfrie kontofunksjoner, sikkerhetskopier og privat deling i Guild bruker egne tjenester. Synkronisering avhenger av hvilken versjon som brukes."
       },
       "role": {
-        "en": "I developed the concept, designed the learning flows, interface and progression system, and directed AI-assisted implementation. My work also includes testing, prioritising changes and ongoing improvements.",
-        "no": "Jeg utviklet konseptet, utformet læringsflytene, grensesnittet og progresjonssystemet, og ledet AI-støttet implementering. Arbeidet omfatter også testing, prioritering og løpende videreutvikling."
+        "en": "ProgressPal started with my own experience of learning programming through CS50. I wanted to make it easier to see what I had worked through, pick up where I left off and keep studying.",
+        "no": "ProgressPal startet med mine egne erfaringer med å lære programmering gjennom CS50. Jeg ønsket å gjøre det enklere å se hva jeg hadde gått gjennom, fortsette der jeg slapp og holde studiene i gang."
       },
       "evidence": {
         "en": "The current build supports progress tracking, study sessions, experience points, levels, achievements, summaries, backup and offline use. Its main functions have automated tests, but the broader concept has not yet been tested over time across the intended study, work and fitness use cases. An RPG shell was implemented around the progression system to make it visually appealing.",
