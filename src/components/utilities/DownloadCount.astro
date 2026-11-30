@@ -1,0 +1,39 @@
+<span class="download-with-count">
+  <slot />
+  <span class="download-count" data-download-count hidden></span>
+</span>
+<script>
+  const endpoint = '/api/simpleutility-downloads/';
+  const entries = [...document.querySelectorAll<HTMLElement>('.download-with-count')].flatMap(wrapper => {
+    const link = wrapper.querySelector<HTMLAnchorElement>('a[download]');
+    const label = wrapper.querySelector<HTMLElement>('[data-download-count]');
+    return link && label ? [{link, label, path: new URL(link.href).pathname, count: 0}] : [];
+  });
+  const english = document.documentElement.lang.startsWith('en');
+  function show(entry: typeof entries[number], value: unknown) {
+    if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 5 || value < entry.count) return;
+    entry.count = value;
+    entry.label.textContent = new Intl.NumberFormat(english ? 'en' : 'nb-NO').format(value) + (english ? ' downloads' : ' nedlastinger');
+    entry.label.hidden = false;
+  }
+  if (entries.length) {
+    fetch(endpoint).then(response => response.ok ? response.json() : {}).then(counts => {
+      for (const entry of entries) show(entry, counts[entry.path]);
+    }).catch(() => {});
+    for (const entry of entries) {
+      entry.link.addEventListener('click', event => {
+        if (!event.isTrusted || event.defaultPrevented || event.button !== 0) return;
+        // Do not cancel, delay or replace the original static file download.
+        fetch(endpoint, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({path: entry.path}), keepalive: true
+        }).then(response => response.ok ? response.json() : {}).then(data => show(entry, data.count)).catch(() => {});
+      });
+    }
+  }
+</script>
+<style>
+  .download-with-count {display:inline-flex;align-items:center;flex-wrap:wrap;gap:.4rem;min-width:0;max-width:100%}
+  .download-count {color:var(--muted);font-size:.82rem;font-weight:400;white-space:nowrap}
+  .download-count[hidden] {display:none}
+</style>
