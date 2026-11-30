@@ -17,7 +17,7 @@
     entry.label.hidden = false;
   }
   if (entries.length) {
-    fetch(endpoint).then(response => response.ok ? response.json() : {}).then(counts => {
+    fetch(endpoint).then(async response => response.ok ? await response.json() as Record<string, unknown> : {}).then((counts: Record<string, unknown>) => {
       for (const entry of entries) show(entry, counts[entry.path]);
     }).catch(() => {});
     for (const entry of entries) {
@@ -27,7 +27,7 @@
         fetch(endpoint, {
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({path: entry.path}), keepalive: true
-        }).then(response => response.ok ? response.json() : {}).then(data => show(entry, data.count)).catch(() => {});
+        }).then(async response => response.ok ? await response.json() as {count?: unknown} : {}).then((data: {count?: unknown}) => show(entry, data.count)).catch(() => {});
       });
     }
   }
