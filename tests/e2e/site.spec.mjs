@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.__holfCspViolations = [];
     document.addEventListener('securitypolicyviolation', (event) => {
-      window.__holfCspViolations.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'} [source=${event.sourceFile || 'unknown'}:${event.lineNumber ?? '?'}:${event.columnNumber ?? '?'}; disposition=${event.disposition || 'unknown'}]`);
+      window.__holfCspViolations.push(`${event.effectiveDirective}: ${event.blockedURI || 'inline'} [source=${event.sourceFile || 'unknown'}:${event.lineNumber ?? '?'}:${event.columnNumber ?? '?'}; disposition=${event.disposition || 'unknown'}; sample=${event.sample || 'unavailable'}; document=${event.documentURI}]`);
     });
   });
   page.on('console', (message) => {
@@ -1508,9 +1508,18 @@ for (const route of ['/en/background/', '/no/bakgrunn/']) {
     await educationLink.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#background-education$/);
-    await expect.poll(async () => page.locator('#background-education').evaluate(node =>
-      node.getBoundingClientRect().top >= Math.max(document.querySelector('.site-header').getBoundingClientRect().bottom, document.querySelector('.background-navigation').getBoundingClientRect().bottom) - 1
-    )).toBe(true);
+    await expect.poll(async () => page.locator('#background-education').evaluate(node => {
+      const top = node.getBoundingClientRect().top;
+      const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
+      const navigation = document.querySelector('.background-navigation').getBoundingClientRect().bottom;
+      const clear = top >= Math.max(header, navigation) - 1;
+      return clear ? 'clear' : JSON.stringify({ top, header, navigation,
+        scrollY: window.scrollY, viewport: [innerWidth, innerHeight],
+        scrollMargin: getComputedStyle(node).scrollMarginTop,
+        scrollPadding: getComputedStyle(document.documentElement).scrollPaddingTop,
+        focus: document.activeElement?.outerHTML.slice(0, 200),
+        hash: location.hash });
+    })).toBe('clear');
     await page.goto(route + '#background-education');
     await expect.poll(() => page.locator('#background-education').evaluate(node => node.getBoundingClientRect().top >= document.querySelector('.background-navigation').getBoundingClientRect().bottom - 1)).toBe(true);
     await page.setViewportSize({ width: 390, height: 844 });
