@@ -1,0 +1,59 @@
+name: Bounded historical secret audit
+on:
+  push:
+    branches: [security/portfolio-history-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        repo: ["ruishinor/holf-services-site"]
+    steps:
+      - name: Acquire pinned scanner
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan all advertised Git refs without executing repository code
+        env:
+          TARGET: ${{ matrix.repo }}
+          REPO_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TARGET" =~ ^ruishinor/[A-Za-z0-9_.-]+$ ]]
+          dest="$RUNNER_TEMP/target.git"
+          if [[ "$TARGET" == "$GITHUB_REPOSITORY" ]]; then
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)" git clone --mirror "https://github.com/$TARGET.git" "$dest" >"$RUNNER_TEMP/clone.log" 2>&1
+          else
+            git clone --mirror "https://github.com/$TARGET.git" "$dest" >"$RUNNER_TEMP/clone.log" 2>&1
+          fi
+          unset REPO_TOKEN
+          export TARGET REFS="$(git -C "$dest" for-each-ref | wc -l)" COMMITS="$(git -C "$dest" rev-list --all --count)"
+          cd "$RUNNER_TEMP"
+          printf '[extend]\nuseDefault = true\n' > scanner.toml
+          : > empty.ignore
+          code=0
+          "$RUNNER_TEMP/gitleaks" git "$dest" --config=scanner.toml --gitleaks-ignore-path=empty.ignore --ignore-gitleaks-allow --log-opts="--all --full-history" --redact=100 --report-format=json --report-path=report.json --exit-code=42 --no-banner >scan.log 2>&1 || code=$?
+          export SCAN_EXIT="$code"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          code=int(os.environ['SCAN_EXIT'])
+          rows=json.loads(Path('report.json').read_text()) if Path('report.json').exists() else []
+          if code not in (0,42) or not isinstance(rows,list) or (code==42 and not rows):
+              raise SystemExit('Scanner failed or output incomplete; no clearance.')
+          print('HISTORY_RESULT '+json.dumps({'repo':os.environ['TARGET'],'refs':int(os.environ['REFS']),'commits':int(os.environ['COMMITS']),'findings':len(rows),'rules':sorted(set(x.get('RuleID','unknown') for x in rows))}))
+          for x in rows[:100]:
+              p=x.get('File','')
+              safe=p if re.fullmatch(r'[A-Za-z0-9_./ @()+-]{1,180}',p) else '[path withheld]'
+              print('HISTORY_LOCATION '+json.dumps({'rule':x.get('RuleID'),'commit':x.get('Commit'),'line':x.get('StartLine'),'file':safe}))
+          PY
+          rm -f report.json scan.log clone.log
+          exit "$code"
