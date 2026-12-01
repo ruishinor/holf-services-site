@@ -1,4 +1,6 @@
 ---
+import DownloadCount from './DownloadCount.astro';
+import ShareUrl from './ShareUrl.astro';
 import tools from '../../content/powershell-tools.json';
 import commands from '../../content/powershell-commands.json';
 import { bundles, bundleTools } from '../../lib/powershell-kit.mjs';
@@ -19,7 +21,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
 <div class="ps-kit" data-ps-kit>
   <header class="ps-hero">
     <div class="ps-identity"><div>
-      <h1>PowerShell Toolkit</h1>
+      <div class="ps-share-heading"><h1>PowerShell Toolkit</h1><ShareUrl path={`/${lang}/simpleutility/powershell/`} lang={lang}/></div>
       <p class="ps-lead">{en?'Find files, check your PC and save time on repetitive jobs.':'Gjør vanlige Windows-oppgaver uten å håndtere én fil om gangen.'}</p>
     </div></div>
     <p>{en?'You can tell Windows what to do by typing instructions into PowerShell. A command is one instruction. A script (.ps1) is a file of ready-made instructions. For example, run the duplicate finder instead of opening hundreds of files yourself. You do not need to write code.':'PowerShell lar deg gi Windows instrukser ved å skrive tekst. Et skript er en liten fil (.ps1) med ferdigskrevne instrukser. Ett skript kan for eksempel finne identiske filer i en hel mappe.'}</p>
@@ -51,7 +53,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
               <h3>{tool.title}</h3><p>{en?tool.description:tool.no}</p>
               <p class="ps-meta ps-tool-meta"><span class={'ps-risk ps-risk-'+tool.risk}>{riskNames[tool.risk]}</span>{tool.networkAccess&&<span>{tool.networkAccess==='required'?(en?'Requires network':'Krever nettverk'):(en?'Optional network':'Valgfritt nettverk')}</span>}<span>{groupName(tool.group)}</span><span>v{tool.version}</span><span class="ps-filename">{tool.id}.ps1</span></p>
             </div>
-            <div class="ps-actions"><a class="ps-button ps-download" data-ps-download href={base+tool.id+'.ps1'} download={tool.id+'.ps1'} aria-label={(en?'Download ':'Last ned ')+tool.title+' (.ps1)'}>{en?'Download .ps1':'Last ned .ps1'} <span aria-hidden="true">↓</span></a><a class="ps-source" href={base+tool.id+'.source.txt'} aria-label={(en?'Inspect source: ':'Les kildekode: ')+tool.title}>{en?'Source code':'Kildekode'}</a></div>
+            <div class="ps-actions"><DownloadCount><a class="ps-button ps-download" data-ps-download href={base+tool.id+'.ps1'} download={tool.id+'.ps1'} aria-label={(en?'Download ':'Last ned ')+tool.title+' (.ps1)'}>{en?'Download .ps1':'Last ned .ps1'} <span aria-hidden="true">↓</span></a></DownloadCount><a class="ps-source" href={base+tool.id+'.source.txt'} aria-label={(en?'Inspect source: ':'Les kildekode: ')+tool.title}>{en?'Source code':'Kildekode'}</a></div>
           </div>
           <details class="ps-doc" data-ps-doc>
             <summary>{en?'How it works and how to run it':'Hva det gjør · slik brukes det · lær av koden'}</summary>
@@ -70,8 +72,8 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
     </div>
   </section>
   <section aria-labelledby="ps-commands" class="ps-section">
-    <div class="ps-heading"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><p>{en?'These are instructions you can copy straight into PowerShell. No file to download. Open one to see what it does, copy it, paste it into PowerShell and press Enter. Answer any questions. Network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
-    <p class="ps-resources"><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></p><div class="ps-command-list">{[0,1].map(column=><div class="ps-command-column">{commands.slice(column*Math.ceil(commands.length/2),(column+1)*Math.ceil(commands.length/2)).map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><p class="ps-meta">{en?command.description:command.descriptionNo}</p><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>)}</div>
+    <div class="ps-heading ps-heading--share"><h2 id="ps-commands">{en?'Quick commands':'Hurtigkommandoer'}</h2><ShareUrl path={`/${lang}/simpleutility/powershell/#ps-commands`} lang={lang}/><p>{en?'These are instructions you can copy straight into PowerShell. No file to download. Open one to see what it does, copy it, paste it into PowerShell and press Enter. Answer any questions. Network checks contact the address you enter.':'Små kommandoer du kopierer inn i PowerShell, fremfor hele programmer. Les før kjøring. DNS- og TCP-kommandoer kontakter verten du oppgir.'}</p></div>
+    <p class="ps-resources"><DownloadCount><a href={base+'QUICK-COMMANDS.txt'} download="QUICK-COMMANDS.txt">{en?'Download command reference (.txt)':'Last ned kommandoreferanse (.txt)'}</a></DownloadCount></p><div class="ps-command-list">{[0,1].map(column=><div class="ps-command-column">{commands.slice(column*Math.ceil(commands.length/2),(column+1)*Math.ceil(commands.length/2)).map(command=><details class="ps-command"><summary>{en?command.title:command.no}</summary><p class="ps-meta">{en?command.description:command.descriptionNo}</p><div class="ps-code-row"><pre><code>{command.command}</code></pre><button type="button" data-ps-copy={command.command}>{en?'Copy command':'Kopier kommando'}</button></div></details>)}</div>)}</div>
     <p data-ps-copy-status role="status" class="ps-meta"></p>
   </section>
   <section aria-labelledby="ps-packs" class="ps-section">
@@ -80,7 +82,7 @@ const toolByGroup=groups.map(g=>({ ...g, count:tools.filter(t=>t.group===g.id).l
       {bundles.map(bundle=><article class="ps-pack" data-ps-pack>
         <div class="ps-pack-head"><div class="ps-disk"><PowerShellDisk number={bundle.number} color={bundle.color}/></div><div><h3>{en?bundle.en:bundle.no}</h3><p class="ps-meta">{bundleTools(bundle).length} {en?'scripts · ZIP':'skript · ZIP'}</p></div></div>
         <p>{packDescriptions[bundle.category]}</p>
-        <a class="ps-button" href={base+bundle.id+'.zip'} download={bundle.id+'.zip'}>{en?'Download ZIP':'Last ned ZIP'} <span aria-hidden="true">↓</span></a>
+        <DownloadCount><a class="ps-button" href={base+bundle.id+'.zip'} download={bundle.id+'.zip'}>{en?'Download ZIP':'Last ned ZIP'} <span aria-hidden="true">↓</span></a></DownloadCount>
         <details class="ps-pack-details"><summary>{en?'See included tools':'Se innhold'}</summary><ul>{bundleTools(bundle).map(tool=><li><a href={'#tool-'+tool.id}>{tool.title}</a></li>)}</ul></details>
       </article>)}
     </div>
@@ -148,7 +150,7 @@ Files found: 2,418 | Total bytes: 14,700,000,000</pre><div class="ps-terminal-ba
   .ps-kit h3{font-size:1.06rem}
   .ps-kit h4{font-size:.94rem}
   .ps-hero{padding:.15rem 0 .4rem;max-width:86ch}
-  .ps-identity{display:flex;align-items:center;gap:.9rem;margin-bottom:.75rem}
+  .ps-heading--share{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.25rem}.ps-heading--share>h2{margin:0}.ps-heading--share>p{grid-column:1/-1}.ps-share-heading{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}.ps-share-heading :is(h1,h2){margin:0}.ps-identity{display:flex;align-items:center;gap:.9rem;margin-bottom:.75rem}
   .ps-start-steps{margin:.8rem 0;padding:.7rem .9rem;background:var(--surface-strong);border-radius:6px}.ps-start-steps ol{margin:.35rem 0;padding-left:1.2rem}.ps-start-steps a{font-size:.88rem;text-decoration:underline;text-underline-offset:.2em}
   .ps-kicker{font-size:.8rem;color:var(--muted);font-weight:550}
   .ps-lead{font-size:1rem}

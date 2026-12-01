@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          fetch-depth: 0
 
       # The checkout is owned by the host runner, but shell steps run inside
       # the Playwright container with a different UID. Trust only this path.
@@ -101,8 +103,24 @@ jobs:
         run: |
           node -e "const fs = require('node:fs'); const { chromium, firefox, webkit } = require('@playwright/test'); for (const browser of [chromium, firefox, webkit]) { const executable = browser.executablePath(); if (!fs.existsSync(executable)) { console.error('Missing browser binary: ' + executable); process.exitCode = 1; } else { console.log('Ready: ' + executable); } }"
 
+      - name: Select additional full audit for validation-policy changes
+        id: audit_scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Fail conservatively if the comparison base is unavailable (new ref,
+          # force-push, manual invocation or incomplete history).
+          full=true
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            if git diff --quiet "$BASE_SHA" HEAD -- .github/workflows/validate.yml playwright.config.mjs scripts/run-e2e.mjs tests/site-content.test.mjs; then
+              full=false
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "Additional full audit: $full"
+
       # Normal pushes and PRs, including main: functional desktop/mobile and
-      # targeted cross-engine coverage. Explicit manual dispatch: exhaustive audit.
+      # targeted cross-engine coverage. Manual or policy changes: exhaustive audit.
       - name: Validate routine browser behavior and security contracts
         if: github.event_name != 'workflow_dispatch'
         env:
@@ -111,7 +129,7 @@ jobs:
         run: npm run test:e2e:matrix
 
       - name: Validate full release browser matrix
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || steps.audit_scope.outputs.full == 'true'
         env:
           HOME: /root
         run: npm run test:e2e:matrix

@@ -1106,6 +1106,8 @@ test('native desktop reproduces the approved production density', async ({ page 
     ).toBeLessThanOrEqual(1);
 
     for (const button of metrics.buttons) {
+      expect(button.height, `${route}: CTA must retain a usable hit area`).toBeGreaterThanOrEqual(24);
+      expect(button.width, `${route}: CTA must retain a usable hit area`).toBeGreaterThanOrEqual(24);
       expect(button.x, `${route}: CTA must stay inside the hero copy`).toBeGreaterThanOrEqual(metrics.copy.x - 1);
       expect(button.x + button.width, `${route}: CTA must stay inside the hero copy`).toBeLessThanOrEqual(metrics.copy.x + metrics.copy.width + 1);
       expect(button.y, `${route}: CTA must stay inside the hero copy`).toBeGreaterThanOrEqual(metrics.copy.y - 1);

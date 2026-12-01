@@ -69,3 +69,44 @@ assert.equal(balancedColumns(3), 3, 'Three portfolio projects must resolve to th
 assert.equal(balancedColumns(4), 2, 'Four portfolio projects must resolve to two desktop columns');
 
 console.log('Unit validation passed: article image parser, URL guards, inline strong parser and balanced columns.');
+
+import { createDownloadHandler, downloadPaths } from '../src/lib/simpleutility-downloads.mjs';
+
+assert.equal(new Set(downloadPaths).size, downloadPaths.length);
+assert.ok(downloadPaths.includes('/downloads/powershell/QUICK-COMMANDS.txt'));
+assert.ok(downloadPaths.includes('/downloads/powershell/04-complete-collection.zip'));
+assert.ok(downloadPaths.includes('/utilities/simpleutility/github-profile-card-generator/index.html'));
+const counterEnv = { VERCEL_ENV: 'production', UPSTASH_REDIS_REST_URL: 'https://redis.example.test', UPSTASH_REDIS_REST_TOKEN: 'test' };
+const counterCommands = [];
+let nextCount = 4;
+const fakeRedis = async (_url, options) => {
+  const command = JSON.parse(options.body);
+  counterCommands.push(command);
+  return Response.json({result: command[0] === 'MGET' ? downloadPaths.map((_, i) => i === 0 ? '4' : i === 1 ? '5' : i === 2 ? '128' : null) : nextCount});
+};
+const counter = createDownloadHandler(counterEnv, fakeRedis);
+const counterUrl = 'https://holf.services/api/simpleutility-downloads/';
+const artifact = downloadPaths[0];
+const activation = (path = artifact, origin = 'https://holf.services') => new Request(counterUrl, {
+  method: 'POST', headers: {origin, 'content-type': 'application/json'}, body: JSON.stringify({path})
+});
+const readCounts = await counter(new Request(counterUrl));
+assert.equal(readCounts.headers.get('cache-control'), 'no-store');
+assert.deepEqual(await readCounts.json(), {[downloadPaths[1]]: 5, [downloadPaths[2]]: 128});
+assert.deepEqual(await (await counter(activation())).json(), {});
+nextCount = 5;
+assert.deepEqual(await (await counter(activation())).json(), {count: 5});
+assert.equal(counterCommands.at(-1)[0], 'EVAL');
+assert.equal(counterCommands.at(-1)[2], 2);
+const calls = counterCommands.length;
+assert.equal((await counter(activation('/not-allowed'))).status, 400);
+assert.equal((await counter(activation(artifact, 'https://other.example'))).status, 403);
+assert.equal(counterCommands.length, calls);
+nextCount = -1;
+assert.equal((await counter(activation())).status, 429);
+assert.deepEqual(await (await createDownloadHandler({...counterEnv, VERCEL_ENV:'preview'}, () => { throw Error('must not call store'); })(activation())).json(), {});
+assert.equal((await createDownloadHandler(counterEnv, async () => { throw Error('unavailable'); })(activation())).status, 503);
+console.log('Download counter validation passed: visibility threshold, allowlist, origin, preview isolation and failure behavior.');
+
+const marketplaceCounter = createDownloadHandler({VERCEL_ENV:'production', KV_REST_API_URL:'https://redis.example.test', KV_REST_API_TOKEN:'test'}, fakeRedis);
+assert.deepEqual(await (await marketplaceCounter(new Request(counterUrl))).json(), {[downloadPaths[1]]: 5, [downloadPaths[2]]: 128});
