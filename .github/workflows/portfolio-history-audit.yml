@@ -1,4 +1,4 @@
-name: Bounded historical secret audit
+name: Bounded current dependency audit
 on:
   push:
     branches: [security/portfolio-history-20261201]
@@ -6,22 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
-  history:
+  dependencies:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
         repo: ["ruishinor/holf-services-site"]
     steps:
-      - name: Acquire pinned scanner
+      - name: Acquire pinned dependency scanner
         run: |
           set -euo pipefail
-          curl -fsSL --retry 2 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
-          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
-      - name: Scan all advertised Git refs without executing repository code
+          curl -fsSL --retry 2 https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 -o "$RUNNER_TEMP/osv"
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  $RUNNER_TEMP/osv" | sha256sum -c -
+          chmod 755 "$RUNNER_TEMP/osv"
+      - name: Inspect current tracked manifests only; use offline advisory database
         env:
           TARGET: ${{ matrix.repo }}
           REPO_TOKEN: ${{ github.token }}
@@ -30,30 +30,61 @@ jobs:
           [[ "$TARGET" =~ ^ruishinor/[A-Za-z0-9_.-]+$ ]]
           dest="$RUNNER_TEMP/target.git"
           if [[ "$TARGET" == "$GITHUB_REPOSITORY" ]]; then
-            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)" git clone --mirror "https://github.com/$TARGET.git" "$dest" >"$RUNNER_TEMP/clone.log" 2>&1
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)" git clone --bare --depth=1 "https://github.com/$TARGET.git" "$dest" >"$RUNNER_TEMP/clone.log" 2>&1
           else
-            git clone --mirror "https://github.com/$TARGET.git" "$dest" >"$RUNNER_TEMP/clone.log" 2>&1
+            git clone --bare --depth=1 "https://github.com/$TARGET.git" "$dest" >"$RUNNER_TEMP/clone.log" 2>&1
           fi
           unset REPO_TOKEN
-          export TARGET REFS="$(git -C "$dest" for-each-ref | wc -l)" COMMITS="$(git -C "$dest" rev-list --all --count)"
+          export TARGET DEST="$dest" SNAP="$RUNNER_TEMP/manifests" REVISION="$(git -C "$dest" rev-parse HEAD)"
+          python3 - <<'PY'
+          import os, subprocess, pathlib, re
+          dest=os.environ['DEST']
+          out=pathlib.Path(os.environ['SNAP'])
+          out.mkdir()
+          names={'package-lock.json','npm-shrinkwrap.json','bun.lock','bun.lockb','pnpm-lock.yaml','yarn.lock','poetry.lock','uv.lock','Pipfile.lock','Cargo.lock','go.mod','go.sum','Gemfile.lock','composer.lock','packages.lock.json','gradle.lockfile','pubspec.lock','mix.lock','renv.lock','Package.resolved','pom.xml','pyproject.toml','requirements.txt','requirements.in'}
+          entries=subprocess.check_output(['git','-C',dest,'ls-tree','-r','-z','HEAD']).split(b'\0')
+          count=0
+          for item in entries:
+              if not item: continue
+              meta,raw=item.split(b'\t',1)
+              mode,kind,oid=meta.decode('ascii').split()
+              p=pathlib.PurePosixPath(raw.decode('utf-8',errors='strict'))
+              if kind!='blob' or mode not in ('100644','100755') or p.is_absolute() or '..' in p.parts: continue
+              if p.name not in names and not re.fullmatch(r'requirements[-_.A-Za-z0-9]*\.txt',p.name): continue
+              size=int(subprocess.check_output(['git','-C',dest,'cat-file','-s',oid]))
+              if size>32*1024*1024: raise SystemExit('Manifest exceeds scan bound; incomplete.')
+              target=out.joinpath(*p.parts)
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(subprocess.check_output(['git','-C',dest,'cat-file','blob',oid]))
+              count+=1
+          (out.parent/'manifest-count').write_text(str(count))
+          PY
+          export MANIFESTS="$(cat "$RUNNER_TEMP/manifest-count")"
           cd "$RUNNER_TEMP"
-          printf '[extend]\nuseDefault = true\n' > scanner.toml
-          : > empty.ignore
-          code=0
-          "$RUNNER_TEMP/gitleaks" git "$dest" --config=scanner.toml --gitleaks-ignore-path=empty.ignore --ignore-gitleaks-allow --log-opts="--all --full-history" --redact=100 --report-format=json --report-path=report.json --exit-code=42 --no-banner >scan.log 2>&1 || code=$?
+          code=128
+          if [[ "$MANIFESTS" != 0 ]]; then
+            code=0
+            "$RUNNER_TEMP/osv" scan source --recursive --offline --download-offline-databases --format=json "$SNAP" >osv.json 2>osv.log || code=$?
+          fi
           export SCAN_EXIT="$code"
           python3 - <<'PY'
-          import json, os, re
+          import json,os
           from pathlib import Path
           code=int(os.environ['SCAN_EXIT'])
-          rows=json.loads(Path('report.json').read_text()) if Path('report.json').exists() else []
-          if code not in (0,42) or not isinstance(rows,list) or (code==42 and not rows):
-              raise SystemExit('Scanner failed or output incomplete; no clearance.')
-          print('HISTORY_RESULT '+json.dumps({'repo':os.environ['TARGET'],'refs':int(os.environ['REFS']),'commits':int(os.environ['COMMITS']),'findings':len(rows),'rules':sorted(set(x.get('RuleID','unknown') for x in rows))}))
-          for x in rows[:100]:
-              p=x.get('File','')
-              safe=p if re.fullmatch(r'[A-Za-z0-9_./ @()+-]{1,180}',p) else '[path withheld]'
-              print('HISTORY_LOCATION '+json.dumps({'rule':x.get('RuleID'),'commit':x.get('Commit'),'line':x.get('StartLine'),'file':safe}))
+          if code not in (0,1,128):
+              print('DEPENDENCY_RESULT '+json.dumps({'repo':os.environ['TARGET'],'revision':os.environ['REVISION'],'status':'scanner-error','exit':code,'manifests':int(os.environ['MANIFESTS'])}))
+              raise SystemExit(2)
+          rows=json.loads(Path('osv.json').read_text()) if Path('osv.json').exists() and Path('osv.json').stat().st_size else {}
+          findings=set()
+          for result in rows.get('results',[]):
+              for item in result.get('packages',[]):
+                  package=item.get('package',{})
+                  for v in item.get('vulnerabilities',[]):
+                      findings.add((package.get('ecosystem',''),package.get('name',''),package.get('version',''),v.get('id','')))
+          if code==1 and not findings: raise SystemExit('Nonempty advisory status without structured findings; incomplete.')
+          print('DEPENDENCY_RESULT '+json.dumps({'repo':os.environ['TARGET'],'revision':os.environ['REVISION'],'status':'findings' if code==1 else 'no-supported-packages' if code==128 else 'no-known-findings','manifests':int(os.environ['MANIFESTS']),'findings':len(findings)}))
+          for eco,pkg,version,advisory in sorted(findings)[:100]:
+              print('DEPENDENCY_ADVISORY '+json.dumps({'ecosystem':eco,'package':pkg,'version':version,'id':advisory}))
           PY
-          rm -f report.json scan.log clone.log
-          exit "$code"
+          rm -f osv.json osv.log clone.log
+          if [[ "$code" == 1 ]]; then exit 1; fi
