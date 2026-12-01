@@ -1565,10 +1565,10 @@ test('public site heading typography follows the Background editorial hierarchy'
 });
 
 
-test('PowerShell toolkit exposes compact collections, individual downloads, filters and educational guides', async ({ page }) => {
-  const tools = readContentJson('powershell-tools.json');
-  const commands = readContentJson('powershell-commands.json');
-  for (const lang of ['en','no']) {
+for (const lang of ['en','no']) {
+  test(`PowerShell toolkit exposes compact collections, individual downloads, filters and educational guides (${lang})`, async ({ page }) => {
+    const tools = readContentJson('powershell-tools.json');
+    const commands = readContentJson('powershell-commands.json');
     await page.setViewportSize({width:1440,height:900});
     await page.goto('/'+lang+'/simpleutility/');
     expect(await page.evaluate(()=>document.querySelector('.holf-utility-entry').compareDocumentPosition(document.querySelector('.ps-entry')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
@@ -1644,10 +1644,15 @@ test('PowerShell toolkit exposes compact collections, individual downloads, filt
     await page.setViewportSize({width:375,height:812});
     await expect(root.locator('[data-ps-tool]:visible')).toHaveCount(tools.length);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+    await expect(hash.locator('.ps-doc-body')).toBeVisible();
     await hash.locator('summary').click();
+    await expect(hash.locator('.ps-doc-body')).toBeHidden();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
-  }
-});
+    await hash.locator('summary').click();
+    await expect(hash.locator('.ps-doc-body')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+  });
+}
 
 
 test('Projects and SimpleUtility introductions keep related content close', async ({ page }) => {
