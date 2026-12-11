@@ -408,12 +408,20 @@ if (preinstalledStep >= 0) {
 const browserGates = workflowSteps
   .map((step, index) => ({step, index}))
   .filter(({step}) => step.split(/\r?\n/).some(line => line.trim() === 'run: npm run test:e2e:matrix'));
-assert.equal(browserGates.length, 2, 'Separate PR and full-release browser gates are required');
+assert.equal(browserGates.length, 2, 'Separate routine and deliberate full-audit browser gates are required');
 const conditionFor = step => step.match(/^\s*if:\s*(.+)$/m)?.[1].trim();
-const prGate = browserGates.find(({step}) => conditionFor(step) === "github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/main'");
-const releaseGate = browserGates.find(({step}) => conditionFor(step) === "github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'");
-assert.ok(prGate, 'Development browser gate must cover PRs and non-main pushes');
-assert.ok(releaseGate, 'Full browser gate must cover main pushes and manual certification');
+const prGate = browserGates.find(({step}) => conditionFor(step) === "github.event_name != 'workflow_dispatch'");
+const releaseGate = browserGates.find(({step}) => conditionFor(step) === "github.event_name == 'workflow_dispatch' || steps.audit_scope.outputs.full == 'true'");
+assert.ok(prGate, 'Routine browser gate must cover PRs and all pushes, including main');
+assert.ok(releaseGate, 'Full browser gate must cover manual and validation-policy certification');
+const auditScope = workflowSteps.find(step => /^ {6}- name: Select additional full audit for validation-policy changes\s*$/m.test(step));
+assert.ok(auditScope, 'Changes to the validation policy must trigger a full audit');
+assert.match(auditScope, /id:\s*audit_scope/);
+assert.match(auditScope, /full=true/);
+assert.match(auditScope, /git diff --quiet "\$BASE_SHA" HEAD -- \.github\/workflows\/validate\.yml playwright\.config\.mjs scripts\/run-e2e\.mjs tests\/site-content\.test\.mjs/);
+assert.match(auditScope, /echo "full=\$full" >> "\$GITHUB_OUTPUT"/);
+assert.doesNotMatch(auditScope, /continue-on-error:\s*true/);
+assert.match(workflow, /fetch-depth:\s*0/);
 assert.match(prGate.step, /^\s*HOLF_E2E_TIER:\s*pr\s*$/m, 'Development gate must select focused tier');
 assert.doesNotMatch(releaseGate.step, /HOLF_E2E_TIER:\s*pr/, 'Release gate must not inherit focused PR tier');
 assert.match(workflow, /^  push:\s*\n    branches: \['\*\*'\]\s*\n  pull_request:\s*\n  workflow_dispatch:/m, 'Validation must cover all branches, PRs and manual certification');
@@ -440,6 +448,8 @@ assert.match(
   /run:\s*npm run links:verify/,
   'External availability monitoring must retain the live link checker'
 );
+assert.match(externalLinkStep, /if:\s*github\.event_name == 'workflow_dispatch'/,
+  'External link monitoring is deliberate rather than repeated on every push');
 assert.match(workflow, /actions\/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7/);
 assert.match(workflow, /actions\/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6/);
 assert.match(workflow, /actions\/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7/);

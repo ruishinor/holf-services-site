@@ -542,7 +542,7 @@ npm run validate
 npm audit --audit-level=high
 ```
 
-Development pushes run GitHub CI without automatically deploying to Vercel. Create a protected preview only at a consolidated review milestone. Full release certification and an explicit production deployment are required; follow [the controlled release procedure](docs/RELEASE.md).
+Development pushes run GitHub CI without automatically deploying to Vercel. Create a protected preview only at a consolidated review milestone. Risk-based release certification and an explicit production deployment are required; use the full browser matrix for substantial cross-browser changes or deliberate audits and follow [the controlled release procedure](docs/RELEASE.md).
 
 ## Recovery and rollback
 
