@@ -1,47 +1,8 @@
 {
   "username": "ruishinor",
-  "updatedAt": "2026-12-02",
-  "totalContributions": 5440,
+  "updatedAt": "2026-12-11",
+  "totalContributions": 6192,
   "weeks": [
-    {
-      "days": [
-        {
-          "date": "2025-11-30",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-12-01",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-12-02",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-12-03",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-12-04",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-12-05",
-          "count": 0,
-          "level": 0
-        },
-        {
-          "date": "2025-12-06",
-          "count": 0,
-          "level": 0
-        }
-      ]
-    },
     {
       "days": [
         {
@@ -1968,22 +1929,22 @@
         {
           "date": "2026-11-17",
           "count": 397,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-11-18",
           "count": 497,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-11-19",
           "count": 278,
-          "level": 3
+          "level": 2
         },
         {
           "date": "2026-11-20",
           "count": 375,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-11-21",
@@ -1997,12 +1958,12 @@
         {
           "date": "2026-11-22",
           "count": 225,
-          "level": 3
+          "level": 2
         },
         {
           "date": "2026-11-23",
           "count": 157,
-          "level": 2
+          "level": 1
         },
         {
           "date": "2026-11-24",
@@ -2027,7 +1988,7 @@
         {
           "date": "2026-11-28",
           "count": 304,
-          "level": 4
+          "level": 2
         }
       ]
     },
@@ -2036,22 +1997,71 @@
         {
           "date": "2026-11-29",
           "count": 345,
-          "level": 4
+          "level": 2
         },
         {
           "date": "2026-11-30",
-          "count": 258,
-          "level": 3
+          "count": 259,
+          "level": 2
         },
         {
           "date": "2026-12-01",
-          "count": 161,
-          "level": 2
+          "count": 164,
+          "level": 1
         },
         {
           "date": "2026-12-02",
-          "count": 108,
-          "level": 2
+          "count": 694,
+          "level": 4
+        },
+        {
+          "date": "2026-12-03",
+          "count": 25,
+          "level": 1
+        },
+        {
+          "date": "2026-12-04",
+          "count": 15,
+          "level": 1
+        },
+        {
+          "date": "2026-12-05",
+          "count": 21,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "days": [
+        {
+          "date": "2026-12-06",
+          "count": 29,
+          "level": 1
+        },
+        {
+          "date": "2026-12-07",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-08",
+          "count": 15,
+          "level": 1
+        },
+        {
+          "date": "2026-12-09",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-12-10",
+          "count": 48,
+          "level": 1
+        },
+        {
+          "date": "2026-12-11",
+          "count": 6,
+          "level": 1
         }
       ]
     }
