@@ -2,7 +2,8 @@ name: Refresh GitHub contribution calendar
 
 "on":
   schedule:
-    - cron: '23 6 * * *'
+    # Five-day intervals within each month, with six scheduled runs per month.
+    - cron: '23 6 1,6,11,16,21,26 * *'
   workflow_dispatch:
     inputs:
       publish:
